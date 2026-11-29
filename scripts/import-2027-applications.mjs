@@ -57,10 +57,10 @@ function getDocsForCountry(country) {
   return DOC_TEMPLATES_BY_COUNTRY[country] || DEFAULT_DOCS;
 }
 
-// All 30 named 2027 student records extracted from the 3 tabs (CHINA, MALAYSIA, EUROPE)
+// All 36 student records extracted from the 3 tabs (CHINA, MALAYSIA, EUROPE)
 // of Google Sheet 1S4Vn0FFAcc9zFDAoc7ZmVyuAVrezjMgFAEXKJa8sqOo, including embedded Drive folder URLs.
 export const RECORDS_2027 = [
-  // ── TAB 1: CHINA (23 named records) ──
+  // ── TAB 1: CHINA (29 records) ──
   {
     country: 'China',
     remark: 'EduExpress',
@@ -70,10 +70,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'PhD',
     program: 'Computer Science & Technology (CST)',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
     university: null,
-    notes: 'Pending docs: publications, LOR | Applications count: 2',
+    notes: 'Applications count: 2 (Sheet App 3: 2.0)',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1oJ7IHYLOoMLdWau4uQPDXthLMn4b5hB6?usp=sharing',
   },
@@ -134,10 +134,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'Foundation',
     program: 'Mechanical',
-    sheetStatus: 'Offer Received',
-    stage: 'admitted',
-    university: 'HIT',
-    notes: 'HIT — Offer Received (March 2027 Foundation + Mechanical)',
+    sheetStatus: 'Enrolled',
+    stage: 'fly',
+    university: 'Harbin Institute of Technology',
+    notes: 'HIT — Enrolled (March 2027 Foundation + Mechanical)',
     reference: 'BheUni',
     driveLink: 'https://drive.google.com/drive/folders/10e1iPae9bGVpqrINIzqCHgUMUG65yiqS?usp=sharing',
   },
@@ -166,10 +166,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'Masters',
     program: 'Social Work',
-    sheetStatus: 'Applied',
-    stage: 'submitted',
+    sheetStatus: 'Rejected',
+    stage: 'application_withdraw',
     university: 'NJIT',
-    notes: 'Applied: NJIT (Social Work)',
+    notes: 'NJIT (Social Work) — Application Rejected',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1MKIu5gVqBG4vmGvYRPz5YdB4LhEO9g8M?usp=sharing',
   },
@@ -195,7 +195,7 @@ export const RECORDS_2027 = [
     name: 'ROKEYA ISLAM MIRA',
     nationality: 'Bangladesh',
     passport: 'A17103835',
-    intake: 'March 2027',
+    intake: 'September 2027',
     degree: 'L+Bachelor',
     program: 'Business Administration',
     sheetStatus: 'Ready',
@@ -262,10 +262,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'Masters',
     program: 'Design',
-    sheetStatus: 'Ready',
-    stage: 'ready',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
     university: 'NJIT',
-    notes: 'Documents Ready for NJIT (Design)',
+    notes: 'Applied: NJIT (Design)',
     reference: 'SAKIB',
     driveLink: 'https://drive.google.com/drive/folders/1Ha5WC-NMYQBoY6VjiQ1lxrBrt6jp3THM?usp=sharing',
   },
@@ -345,7 +345,7 @@ export const RECORDS_2027 = [
     program: 'Computer Science & Technology (CST)',
     sheetStatus: 'Documents Pending',
     stage: 'documents',
-    university: 'HIT',
+    university: 'Harbin Institute of Technology',
     notes: 'Pending docs: Bank, Medical',
     reference: 'Meta',
     driveLink: 'https://drive.google.com/drive/folders/1ql5sNgnX6q9h1G4OeFBrcaUMMCfbIbhQ?usp=sharing',
@@ -423,15 +423,114 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'L+Bachelor',
     program: 'General / Open Major',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Offer Received',
+    stage: 'admitted',
     university: 'Changchun University of Science and Technology',
-    notes: 'Pending docs: Bank, Police',
+    notes: 'Offer Received: Changchun University of Science and Technology | L- sonali bank',
     reference: 'AZFAR',
     driveLink: 'https://drive.google.com/drive/folders/1-PyRw3CuBnaAwGT8R_9LZ5a7GeRP-B-t?usp=sharing',
   },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'MUMTAHANA ELAHI MOU',
+    nationality: 'Bangladesh',
+    passport: 'A04727207',
+    intake: 'March 2027',
+    degree: 'PhD',
+    program: 'Design',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: null,
+    notes: 'Target: Business, Design | Physical: 5\'5", 63 kg, Blood: A-',
+    bloodGroup: 'A-',
+    reference: 'AFSANA',
+    driveLink: 'https://drive.google.com/drive/folders/1K-ZTxm3zv1aTglacDB2QGIO6BXDMi2Tg?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'MD MAHMUDUL HASAN ARIF',
+    nationality: 'Bangladesh',
+    passport: 'A18591286',
+    intake: 'March 2027',
+    degree: 'L+Bachelor',
+    program: 'Tourism & Hospitality',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: null,
+    notes: 'L+ Major (Tourism & Hospitality) — Documents Pending',
+    reference: 'MUKTA',
+    driveLink: 'https://drive.google.com/drive/folders/1cMVdfF4SazmMmqVwB2bSQHQ8USblOfHe?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'MD RAHIM UDDIN',
+    nationality: 'Bangladesh',
+    passport: 'A11218540',
+    intake: 'March 2027',
+    degree: 'Masters',
+    program: 'Accounting & Finance',
+    sheetStatus: 'Ready',
+    stage: 'ready',
+    university: 'NJIT',
+    notes: 'Documents Ready for NJIT (Accounting & Finance)',
+    reference: 'AFSANA',
+    driveLink: 'https://drive.google.com/drive/folders/1xItBQa3MiqarQ9fsd8qGNxm8QNjbSUqd?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'MD AMIMUL AHSAN',
+    nationality: 'Bangladesh',
+    passport: 'A08073640',
+    intake: 'March 2027',
+    degree: 'Masters',
+    program: 'Social Work',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: 'NJIT',
+    notes: 'Target: NJIT (Social Work) | Pending: bank, police, LOR, MOI',
+    reference: 'N/A',
+    driveLink: 'https://drive.google.com/drive/folders/1PZP9IkmNtd8zs1tGKJDAMJyLLCmRwqre?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'Moshiur Rahman Bhuiyan',
+    nationality: 'Bangladesh',
+    passport: 'A03660455',
+    intake: 'March 2027',
+    degree: 'Masters',
+    program: 'Accounting & Finance',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: 'Guangzhou University',
+    notes: 'Target: Guangzhou (L+Masters, Accounting & Finance) | Pending: bank, medical, police, LOR | Physical: 5\'10", 68 kg, Blood: A+',
+    bloodGroup: 'A+',
+    reference: 'MUKTA',
+    driveLink: 'https://drive.google.com/drive/folders/1DPgL234N-zQCTMoqyOQYd0SMENfXX0Tt?usp=drive_link',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'Samia Islam',
+    nationality: 'Bangladesh',
+    passport: 'A04233611',
+    intake: 'March 2027',
+    degree: 'Masters',
+    program: 'Accounting & Finance',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: 'Guangzhou University',
+    notes: 'Target: Guangzhou (L+Masters, Accounting & Finance) | Pending: bank, medical, police, LOR | Physical: 5\'2", 64 kg, Blood: O-',
+    bloodGroup: 'O-',
+    reference: 'MUKTA',
+    driveLink: 'https://drive.google.com/drive/folders/1z4W79HWKABkFHND7jm81V-0-g3FWJ6-1?usp=drive_link',
+  },
 
-  // ── TAB 2: MALAYSIA (4 named records) ──
+  // ── TAB 2: MALAYSIA (4 records) ──
   {
     country: 'Malaysia',
     remark: 'EduExpress',
@@ -444,7 +543,7 @@ export const RECORDS_2027 = [
     sheetStatus: 'Given',
     stage: 'submitted',
     university: 'INTI International University',
-    notes: 'Status in 2027 Malaysia sheet: Given (INTI)',
+    notes: 'Status in Malaysia sheet: Given (INTI)',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1Vu8lGqCfdEHKMkfHc0fne76MIBtWSDSY?usp=sharing',
   },
@@ -457,10 +556,10 @@ export const RECORDS_2027 = [
     intake: 'January 2027',
     degree: 'Foundation',
     program: 'Foundation',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Withdrawn',
+    stage: 'application_withdraw',
     university: 'INTI International University (Subang)',
-    notes: 'Target: INTI Subang',
+    notes: 'Withdrawn (INTI Subang)',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1qKYbu5ktFgpIagkFehAnA8zrwN1xYtOB?usp=sharing',
   },
@@ -492,12 +591,12 @@ export const RECORDS_2027 = [
     sheetStatus: 'Given',
     stage: 'submitted',
     university: 'UniSZA (Universiti Sultan Zainal Abidin)',
-    notes: 'Status in 2027 Malaysia sheet: Given (UNIZA)',
+    notes: 'Status in Malaysia sheet: Given (UNIZA)',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1630Tfpe3l5OAgLn1VGrsIhEbJQm4Re1Y?usp=sharing',
   },
 
-  // ── TAB 3: EUROPE (3 named records) ──
+  // ── TAB 3: EUROPE (3 records) ──
   {
     country: 'Hungary',
     remark: 'Agent',
@@ -548,23 +647,31 @@ export const RECORDS_2027 = [
   },
 ];
 
-function deriveStatus(stage) {
+function deriveStatus(stage, sheetStatus) {
+  if (sheetStatus === 'Rejected') return 'closed';
   switch (stage) {
+    case 'fly':
+      return 'enrolled';
     case 'admitted':
       return 'admission_received';
     case 'submitted':
       return 'application_submitted';
     case 'application_withdraw':
+    case 'documents_withdraw':
       return 'closed';
+    case 'ready':
+      return 'application_started';
     default:
       return 'application_started';
   }
 }
 
-function mapUniStatus(stage) {
-  if (stage === 'admitted') return 'admitted';
-  if (stage === 'submitted') return 'submitted';
-  if (stage === 'ready') return 'ready';
+function mapUniStatus(stage, sheetStatus) {
+  if (sheetStatus === 'Rejected') return 'rejected';
+  if (stage === 'fly' || sheetStatus === 'Enrolled') return 'admitted';
+  if (stage === 'admitted' || sheetStatus === 'Offer Received') return 'admitted';
+  if (stage === 'submitted' || sheetStatus === 'Applied') return 'submitted';
+  if (stage === 'ready' || sheetStatus === 'Ready') return 'ready';
   return 'documents';
 }
 
@@ -586,8 +693,8 @@ async function main() {
       SAKIB: employees.find((e) => e.name.toLowerCase().includes('sakib')) || null,
     };
 
-    const existingApps = await prisma.lead.findMany({
-      where: { isApplication: true },
+    // Preload all leads
+    const allLeads = await prisma.lead.findMany({
       select: {
         id: true,
         leadRef: true,
@@ -596,12 +703,13 @@ async function main() {
         country: true,
         assessIntake: true,
         publicToken: true,
+        isApplication: true,
       },
     });
 
-    // Determine next sequential LEAD-04XX number
+    // Determine highest sequential LEAD-04XX number
     let maxRefNum = 445;
-    for (const a of existingApps) {
+    for (const a of allLeads) {
       const m = String(a.leadRef || '').match(/(?:LEAD|APP)-(\d+)/i);
       if (m) {
         const n = Number.parseInt(m[1], 10);
@@ -619,17 +727,23 @@ async function main() {
       const matchedEmp = empByKeyword[refUpper] || null;
       const channelType = rec.remark === 'Agent' ? 'B2B' : 'B2C';
       const source = rec.remark === 'Agent' ? 'B2B' : 'In-House';
-      const status = deriveStatus(rec.stage);
+      const status = deriveStatus(rec.stage, rec.sheetStatus);
 
-      // Match existing 2027 application by (passport + 2027 intake) or (normalized name + country + 2027 intake)
-      const existing = existingApps.find((a) => {
-        const is2027 = String(a.assessIntake || '').includes('2027');
-        if (!is2027) return false;
-        if (rec.passport && a.passport && a.passport.toUpperCase() === rec.passport.toUpperCase()) {
-          return true;
-        }
-        return normalizeName(a.name) === normalizeName(rec.name) && a.country.toLowerCase() === rec.country.toLowerCase();
-      });
+      // Match lead by passport or normalized name + country, prioritizing existing applications
+      const existing =
+        allLeads.find((a) => {
+          if (!a.isApplication) return false;
+          if (rec.passport && a.passport && a.passport.toUpperCase() === rec.passport.toUpperCase()) {
+            return true;
+          }
+          return normalizeName(a.name) === normalizeName(rec.name) && a.country.toLowerCase() === rec.country.toLowerCase();
+        }) ||
+        allLeads.find((a) => {
+          if (rec.passport && a.passport && a.passport.toUpperCase() === rec.passport.toUpperCase()) {
+            return true;
+          }
+          return normalizeName(a.name) === normalizeName(rec.name) && a.country.toLowerCase() === rec.country.toLowerCase();
+        });
 
       let leadId;
       let leadRef;
@@ -657,8 +771,8 @@ async function main() {
             source,
             leadMarket: 'Bangladesh',
             referrer: rec.reference,
-            assignedEmployeeId: matchedEmp?.id || null,
-            assignedTo: matchedEmp?.name || null,
+            assignedEmployeeId: matchedEmp?.id || undefined,
+            assignedTo: matchedEmp?.name || undefined,
             driveLink: rec.driveLink,
             applicationNotes: rec.notes,
             bloodGroup: rec.bloodGroup || undefined,
@@ -710,7 +824,7 @@ async function main() {
           },
         });
         leadId = created.id;
-        existingApps.push({
+        allLeads.push({
           id: created.id,
           leadRef: created.leadRef,
           name: created.name,
@@ -718,6 +832,7 @@ async function main() {
           country: created.country,
           assessIntake: created.assessIntake,
           publicToken: created.publicToken,
+          isApplication: true,
         });
         createdCount++;
       }
@@ -734,7 +849,7 @@ async function main() {
         const initialStatus =
           docType === 'Passport' && rec.passport
             ? 'received'
-            : rec.stage === 'ready' || rec.stage === 'submitted' || rec.stage === 'admitted'
+            : rec.stage === 'ready' || rec.stage === 'submitted' || rec.stage === 'admitted' || rec.stage === 'fly'
               ? 'received'
               : 'pending';
         const found = existingDocMap.get(docType.toLowerCase());
@@ -758,7 +873,7 @@ async function main() {
 
       // Ensure university application row exists if university specified
       if (rec.university) {
-        const uniStatus = mapUniStatus(rec.stage);
+        const uniStatus = mapUniStatus(rec.stage, rec.sheetStatus);
         const existingUni = await prisma.leadUniversityApp.findFirst({
           where: { leadId, university: rec.university },
         });
@@ -774,10 +889,10 @@ async function main() {
             },
           });
           uniAppsCreatedCount++;
-        } else if (existingUni.status !== uniStatus) {
+        } else if (existingUni.status !== uniStatus || existingUni.program !== rec.program || existingUni.notes !== rec.notes) {
           await prisma.leadUniversityApp.update({
             where: { id: existingUni.id },
-            data: { status: uniStatus, program: rec.program },
+            data: { status: uniStatus, program: rec.program, notes: rec.notes },
           });
         }
       }
