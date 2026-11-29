@@ -148,6 +148,7 @@ export default function StickyDishaChat({
     !pathname ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/track') ||
     pathname.startsWith('/login');
 
   const isCampaignLanding =

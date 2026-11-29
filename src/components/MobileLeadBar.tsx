@@ -67,6 +67,7 @@ export default function MobileLeadBar() {
     pathname === '/' ||
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/dashboard') ||
+    pathname?.startsWith('/track') ||
     pathname?.startsWith('/login') ||
     pathname?.startsWith('/sitemap-submission')
   ) {

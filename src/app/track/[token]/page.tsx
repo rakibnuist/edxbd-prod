@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import StudentPortalClient from '@/components/portal/StudentPortalClient';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Application Tracking Portal | EduExpress International' },
+  title: { absolute: 'Student Application Tracker' },
   robots: { index: false, follow: false, noarchive: true },
 };
 

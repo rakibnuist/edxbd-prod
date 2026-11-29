@@ -10,13 +10,11 @@ import {
   HelpCircle,
   Lock,
   MessageCircle,
-  Phone,
   Plane,
   Search,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import Link from 'next/link';
 
 export default function TrackLandingPage() {
   const router = useRouter();
@@ -33,8 +31,7 @@ export default function TrackLandingPage() {
     setSearching(true);
 
     try {
-      // If user pasted a full URL or direct token
-      const tokenMatch = clean.match(/[a-f0-9]{24}/i) || clean.match(/[a-zA-Z0-9_-]{12,64}/);
+      // If user pasted a 24-character hex token directly
       if (clean.length === 24 && /^[a-f0-9]+$/i.test(clean)) {
         router.push(`/track/${clean}`);
         return;
@@ -57,26 +54,26 @@ export default function TrackLandingPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'Could not find your tracking portal. Please check your tracking link or contact your counselor.',
+          : 'Could not find your tracking portal. Please check your reference or contact admissions support.',
       );
       setSearching(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-[#0a233b] to-slate-950 text-white">
-      {/* Top Header */}
-      <header className="border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#081c2e] to-[#12436b] text-xs font-extrabold text-amber-400 border border-white/10 shadow-sm">
-              EE
+    <div className="min-h-screen bg-slate-900 text-white flex flex-col justify-between">
+      {/* Top Header - White-Label */}
+      <header className="border-b border-white/10 bg-slate-950/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
+          <div className="flex items-center gap-2.5">
+            <div className="grid size-9 place-items-center rounded-xl bg-slate-800 text-cyan-400 border border-white/10 shadow-xs">
+              <ShieldCheck size={20} />
             </div>
             <div>
-              <p className="text-sm font-extrabold tracking-tight text-white">EduExpress International</p>
-              <p className="text-[11px] font-medium text-slate-400">Live Application Tracking Portal</p>
+              <p className="text-sm font-bold tracking-tight text-white">Application Tracking Portal</p>
+              <p className="text-[11px] font-medium text-slate-400">Student Admissions & Visa Status</p>
             </div>
-          </Link>
+          </div>
 
           <div className="flex items-center gap-3">
             <a
@@ -86,29 +83,29 @@ export default function TrackLandingPage() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition"
             >
               <MessageCircle size={14} className="text-emerald-400" />
-              <span className="hidden sm:inline">Counselor Support</span>
+              <span>Admissions Desk</span>
             </a>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:py-16">
+      <main className="mx-auto max-w-4xl px-4 py-12 sm:py-16 w-full flex-1">
         <div className="text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold text-cyan-300">
             <ShieldCheck size={14} />
-            Verified Student & Family Tracking
+            Official Application Tracking
           </div>
 
           <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl text-white">
-            Track Your Study Abroad <br className="hidden sm:inline" />
+            Track Your Application Status <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-300 bg-clip-text text-transparent">
-              Application in Real-Time
+              in Real-Time
             </span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Follow every stage of your university admission, JW202/DQ visa approval, medical check, embassy stamping, and flight departure with complete transparency.
+            Check the live progress of your university admission, visa clearance, medical review, and departure schedule with full transparency.
           </p>
         </div>
 
@@ -116,7 +113,7 @@ export default function TrackLandingPage() {
         <div className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl shadow-2xl sm:p-8">
           <form onSubmit={handleSearch} className="space-y-4">
             <label htmlFor="track-input" className="block text-xs font-bold uppercase tracking-wider text-cyan-300">
-              Enter Your Tracking Token, Reference ID, or Passport Number
+              Enter Tracking Token, Reference ID, or Passport Number
             </label>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -128,7 +125,7 @@ export default function TrackLandingPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="e.g. 676ceccd88741de3df748f4c, LEAD-0448, or Passport No."
-                  className="w-full rounded-2xl border border-white/15 bg-slate-900/80 pl-10 pr-4 py-3.5 text-sm font-medium text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                  className="w-full rounded-2xl border border-white/15 bg-slate-900/90 pl-10 pr-4 py-3.5 text-sm font-medium text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
                   required
                 />
               </div>
@@ -138,7 +135,7 @@ export default function TrackLandingPage() {
                 disabled={searching || !query.trim()}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 hover:from-blue-500 hover:to-cyan-500 disabled:opacity-50 transition"
               >
-                {searching ? 'Locating File…' : 'Track Status'}
+                {searching ? 'Locating Record…' : 'Track Status'}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -155,9 +152,9 @@ export default function TrackLandingPage() {
             <div className="flex items-start gap-2.5">
               <HelpCircle size={16} className="shrink-0 text-cyan-400 mt-0.5" />
               <div>
-                <p className="font-semibold text-slate-200">Where do I find my Tracking Token?</p>
+                <p className="font-semibold text-slate-200">Where do I find my Tracking ID?</p>
                 <p className="mt-0.5 leading-relaxed">
-                  Your 24-character token was sent via WhatsApp and email when your student file was opened at our Dhanmondi office.
+                  Your reference ID (e.g. LEAD-0448) or 24-character token was provided upon file registration via WhatsApp or email.
                 </p>
               </div>
             </div>
@@ -167,7 +164,7 @@ export default function TrackLandingPage() {
               <div>
                 <p className="font-semibold text-slate-200">Need immediate counselor help?</p>
                 <p className="mt-0.5 leading-relaxed">
-                  WhatsApp our admissions desk at{' '}
+                  WhatsApp the admissions desk at{' '}
                   <a
                     href="https://wa.me/8801983333566"
                     target="_blank"
@@ -176,27 +173,27 @@ export default function TrackLandingPage() {
                   >
                     +880 1983-333566
                   </a>{' '}
-                  to receive your direct tracking link.
+                  to retrieve your direct tracking link.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 6 Transparent Milestones Feature Highlights */}
-        <div className="mt-16">
+        {/* 6 Milestones Institutional Overview */}
+        <div className="mt-14">
           <p className="text-center text-xs font-bold uppercase tracking-wider text-slate-400">
-            What You Can Track in Real-Time
+            Admission & Visa Milestone Stages
           </p>
 
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
             {[
-              { title: '1. File Preparation', desc: 'Document checklist & Drive folder sync', icon: FileCheck },
-              { title: '2. Faculty Review', desc: 'University interview & assessment', icon: GraduationCap },
+              { title: '1. File Preparation', desc: 'Document verification & checklist sync', icon: FileCheck },
+              { title: '2. Faculty Review', desc: 'University assessment & interview pass', icon: GraduationCap },
               { title: '3. Official Offer', desc: 'Admission notice & scholarship letter', icon: Sparkles },
-              { title: '4. JW202 / DQ Form', desc: 'Official government visa clearance', icon: ShieldCheck },
-              { title: '5. Embassy Stamping', desc: 'X1/X2 student visa stamped in Dhaka', icon: CheckCircle2 },
-              { title: '6. Campus Arrival', desc: 'Airport pickup & dorm enrollment', icon: Plane },
+              { title: '4. Visa Clearance', desc: 'Official government JW202/DQ/eVAL clearance', icon: ShieldCheck },
+              { title: '5. Embassy Stamping', desc: 'Student visa stamped by the embassy', icon: CheckCircle2 },
+              { title: '6. Campus Arrival', desc: 'Flight departure, pickup & enrollment', icon: Plane },
             ].map((f, i) => {
               const Icon = f.icon;
               return (
@@ -209,23 +206,12 @@ export default function TrackLandingPage() {
             })}
           </div>
         </div>
-
-        {/* Dhanmondi Office Contact Banner */}
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-5 text-xs text-slate-300">
-          <div>
-            <p className="font-bold text-white">EduExpress International Head Office</p>
-            <p className="text-slate-400">Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="tel:+8801983333566"
-              className="inline-flex items-center gap-1.5 font-bold text-white hover:text-cyan-300"
-            >
-              <Phone size={13} className="text-cyan-400" /> +880 1983-333566
-            </a>
-          </div>
-        </div>
       </main>
+
+      {/* Institutional White-Label Footer */}
+      <footer className="border-t border-white/10 bg-slate-950/80 py-4 text-center text-xs text-slate-500">
+        <p>Application Tracking System · Admissions & Visa Services · Confidential Record</p>
+      </footer>
     </div>
   );
 }

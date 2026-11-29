@@ -208,15 +208,15 @@ export default function StudentPortalClient({ token }: { token: string }) {
           <GraduationCap size={40} className="mx-auto text-slate-300" />
           <h1 className="mt-4 text-lg font-bold text-slate-900">Tracking Link Unavailable</h1>
           <p className="mt-2 text-sm text-slate-600">
-            {error || 'This student tracking link is inactive or invalid. Please ask your EduExpress counselor for your latest link.'}
+            {error || 'This student tracking link is inactive or invalid. Please contact your admissions counselor for your direct tracking link.'}
           </p>
           <a
             href="https://wa.me/8801983333566"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
           >
-            <MessageCircle size={16} /> Contact EduExpress Support
+            <MessageCircle size={16} /> Admissions Support
           </a>
         </div>
       </div>
@@ -228,18 +228,18 @@ export default function StudentPortalClient({ token }: { token: string }) {
   const isBn = lang === 'bn';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/40 pb-14 text-slate-900">
-      {/* Top Header */}
+    <div className="min-h-screen bg-slate-50/70 pb-16 text-slate-900">
+      {/* Top Header - White-Label */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#081c2e] to-[#12436b] text-xs font-extrabold text-amber-400 shadow-sm">
-              EE
+            <div className="grid size-9 place-items-center rounded-xl bg-slate-900 text-cyan-400 shadow-xs">
+              <ShieldCheck size={20} />
             </div>
             <div>
-              <p className="text-sm font-extrabold tracking-tight text-[#081c2e]">EduExpress International</p>
+              <p className="text-sm font-bold tracking-tight text-slate-900">Application Tracking Portal</p>
               <p className="text-[11px] font-medium text-slate-500">
-                {isBn ? 'লাইভ অ্যাপ্লিকেশন ট্র্যাকিং পোর্টাল' : 'Live Student Tracking Portal'}
+                {isBn ? 'লাইভ অ্যাপ্লিকেশন ট্র্যাকিং' : 'Student Admissions & Visa Status'}
               </p>
             </div>
           </div>
@@ -257,7 +257,7 @@ export default function StudentPortalClient({ token }: { token: string }) {
             <button
               type="button"
               onClick={() => setLang((prev) => (prev === 'bn' ? 'en' : 'bn'))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               <Globe size={13} />
               {isBn ? 'English' : 'বাংলা'}
@@ -319,10 +319,10 @@ export default function StudentPortalClient({ token }: { token: string }) {
         <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              {isBn ? 'আপনার ডেডিকেটেড কাউন্সেলর' : 'Your Dedicated Counselor'}
+              {isBn ? 'আপনার ডেডিকেটেড কাউন্সেলর' : 'Your Assigned Counselor'}
             </p>
             <p className="mt-0.5 text-base font-bold text-slate-900">{counselor.name}</p>
-            <p className="text-xs text-slate-500">{counselor.role} · EduExpress Dhaka</p>
+            <p className="text-xs text-slate-500">{counselor.role} · Admissions Desk</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {counselor.whatsappUrl && (
@@ -358,7 +358,7 @@ export default function StudentPortalClient({ token }: { token: string }) {
               <p className="text-xs text-slate-500">
                 {isBn
                   ? 'এখন আর বারবার ফোন করার প্রয়োজন নেই — প্রতিটি আপডেট এখানে রিয়েল-টাইম দেখতে পাবেন।'
-                  : 'Real-time milestone updates synchronized directly with our Dhaka & China admissions desk.'}
+                  : 'Real-time milestone updates synchronized directly with the admissions desk.'}
               </p>
             </div>
             <button
@@ -602,6 +602,11 @@ export default function StudentPortalClient({ token }: { token: string }) {
             </div>
           )}
         </section>
+
+        {/* White-Label Footer */}
+        <footer className="pt-8 pb-4 text-center text-[11px] text-slate-400">
+          <p>Student Admissions & Visa Tracking Portal · Confidential Record</p>
+        </footer>
       </main>
 
       {/* QR Code Modal */}

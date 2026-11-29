@@ -7,6 +7,7 @@ export default function ConditionalFooter({ children }: { children: React.ReactN
   const pathname = usePathname();
   const hidden = pathname.startsWith('/admin')
     || pathname.startsWith('/dashboard')
+    || pathname.startsWith('/track')
     || isStandaloneCampaignRoute(pathname);
 
   if (hidden) return null;
