@@ -283,7 +283,9 @@ export default function StudentPortalClient({ token }: { token: string }) {
               </span>
               <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">{student.name}</h1>
               <p className="mt-1 text-sm text-cyan-100/90">
-                {student.country} · {student.university || student.program}
+                {student.country}
+                {student.degree ? ` · ${student.degree}` : ''}
+                {student.program ? ` · ${student.program}` : student.university ? ` · ${student.university}` : ''}
                 {student.gpa ? ` · GPA ${student.gpa.toFixed(2)}` : ''}
               </p>
             </div>
