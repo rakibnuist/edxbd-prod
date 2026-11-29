@@ -24,12 +24,22 @@ const SITEMAPS = [
 ];
 
 const EXTRA_PRIORITY_URLS = [
+  `${BASE_URL}/`,
   `${BASE_URL}/press`,
   `${BASE_URL}/china-study-report-bangladesh`,
   `${BASE_URL}/china-study-report.json`,
   `${BASE_URL}/bangladesh-study-abroad-market`,
   `${BASE_URL}/bangladesh-study-abroad-market.json`,
   `${BASE_URL}/bn/bangladesh-study-abroad-market`,
+  `${BASE_URL}/compare-costs`,
+  `${BASE_URL}/fees-and-transparency`,
+  `${BASE_URL}/china-visa-first-policy`,
+  `${BASE_URL}/education-consultant-dhaka`,
+  `${BASE_URL}/study-in-china-from-bangladesh`,
+  `${BASE_URL}/mbbs-in-china-bangladesh`,
+  `${BASE_URL}/csc-scholarship-bangladesh`,
+  `${BASE_URL}/index.html`,
+  `${BASE_URL}/study-in-china`,
   `${BASE_URL}/llms.txt`,
   `${BASE_URL}/llms-full.txt`,
 ];
