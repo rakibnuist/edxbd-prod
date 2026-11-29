@@ -9,6 +9,7 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -21,16 +22,16 @@ import {
   FolderOpen,
   Globe2,
   Handshake,
-  Kanban,
   Landmark,
   Loader2,
+  MoreHorizontal,
   Plane,
   Plus,
   Printer,
   RefreshCw,
   Search,
   ShieldCheck,
-  Table2,
+  SlidersHorizontal,
   Trash2,
   UserCheck,
   Users2,
@@ -39,7 +40,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { formatBdt } from '@/lib/finance-logic';
 import { canAccessFinanceRole, isAdminRole } from '@/lib/roles';
 import { toSafeExternalUrl } from '@/lib/safe-url';
-import { categorizeLeadSource, formatFriendlySource, getSourceCategoryDef } from '@/lib/lead-sources';
+import { categorizeLeadSource, getSourceCategoryDef } from '@/lib/lead-sources';
 import {
   APPLICATION_TRACKER_STAGES,
   EMBASSY_STATUSES,
@@ -118,9 +119,10 @@ export default function ApplicationTrackerClient() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
 
-  // Executive view controls
-  const [viewMode, setViewMode] = useState<'table' | 'board'>('table');
+  // View controls
   const [showAnalytics, setShowAnalytics] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(Boolean(urlStage));
 
   // Primary Multi-Dimensional Filters: Year, Intake Session, Channel (B2C/B2B), Counselor, Destination
   const [yearFilter, setYearFilter] = useState<string>(() => (urlSearch || urlStage ? 'all' : '2027'));
@@ -131,7 +133,7 @@ export default function ApplicationTrackerClient() {
   const [referrerFilter, setReferrerFilter] = useState<string>('all');
   const [destinationFilter, setDestinationFilter] = useState<string>('all');
 
-  // Pipeline & Secondary Filters
+  // Stage & Secondary Filters
   const [bucketFilter, setBucketFilter] = useState<BucketFilter>('all');
   const [stageFilter, setStageFilter] = useState<string>(() => urlStage || 'all');
   const [embassyFilter, setEmbassyFilter] = useState<string>('all');
@@ -154,6 +156,7 @@ export default function ApplicationTrackerClient() {
     if (urlStage) {
       setStageFilter(urlStage);
       setYearFilter('all');
+      setAdvancedFiltersOpen(true);
       setPage(1);
     }
   }
@@ -441,7 +444,7 @@ export default function ApplicationTrackerClient() {
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
   }, [timeScopedRows, channelFilter, counselorFilter]);
 
-  // Pipeline bucket KPI counts
+  // Stage bucket KPI counts
   const bucketCounts = useMemo(() => {
     const counts = {
       total: scopedRows.length,
@@ -463,7 +466,7 @@ export default function ApplicationTrackerClient() {
     return counts;
   }, [scopedRows]);
 
-  // Full filtered rows for Table & Kanban Board
+  // Full filtered rows for Register Table
   const filteredRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return scopedRows.filter((row) => {
@@ -648,7 +651,7 @@ export default function ApplicationTrackerClient() {
       'Major / Program',
       'Primary University',
       'All Universities',
-      'Pipeline Stage',
+      'Stage',
       'Embassy Status',
       'Hardcopy Status',
       'Passport',
@@ -767,19 +770,13 @@ export default function ApplicationTrackerClient() {
     );
   }
 
-  const boardColumns: Array<{
-    key: ApplicationStageDef['bucket'];
-    title: string;
-    subtitle: string;
-    accent: string;
-  }> = [
-    { key: 'docs', title: 'Docs & Ready', subtitle: 'Collection & file prep', accent: 'border-t-slate-500' },
-    { key: 'submitted', title: 'Submitted & Review', subtitle: 'Applied, interview, deposit', accent: 'border-t-violet-600' },
-    { key: 'admitted', title: 'Admitted & JW202', subtitle: 'Offers & DQ forms', accent: 'border-t-emerald-600' },
-    { key: 'visa', title: 'Visa Stage', subtitle: 'Embassy & approval', accent: 'border-t-orange-500' },
-    { key: 'flight', title: 'Ticket & Flown', subtitle: 'Payment, ticket, arrived', accent: 'border-t-[#0f3a5c]' },
-    { key: 'withdrawn', title: 'Withdrawn', subtitle: 'Docs / App withdraw', accent: 'border-t-rose-500' },
-  ];
+  const advancedFilterCount = [
+    isAdmin ? counselorFilter : 'all',
+    isAdmin ? referrerFilter : 'all',
+    stageFilter,
+    embassyFilter,
+    degreeFilter,
+  ].filter((v) => v !== 'all').length;
 
   const b2cPct = channelCounts.total > 0 ? Math.round((channelCounts.b2c / channelCounts.total) * 100) : 0;
   const b2bPct = channelCounts.total > 0 ? 100 - b2cPct : 0;
@@ -838,6 +835,15 @@ export default function ApplicationTrackerClient() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setNewModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f3a5c] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#071c2e]"
+            >
+              <Plus size={15} />
+              New Application
+            </button>
+
+            <button
+              type="button"
               onClick={() => setShowAnalytics((v) => !v)}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
                 showAnalytics
@@ -849,50 +855,6 @@ export default function ApplicationTrackerClient() {
               {showAnalytics ? 'Hide Insights' : 'Cohort Insights'}
             </button>
 
-            {/* View Toggle */}
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5">
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  viewMode === 'table'
-                    ? 'bg-white text-[#071c2e] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Table2 size={13} />
-                Excel Register
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('board')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  viewMode === 'board'
-                    ? 'bg-white text-[#071c2e] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Kanban size={13} />
-                Pipeline Board
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-            >
-              <Download size={14} />
-              CSV
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-            >
-              <Printer size={14} />
-              Print
-            </button>
             <button
               type="button"
               onClick={() => loadApplications(true)}
@@ -900,220 +862,51 @@ export default function ApplicationTrackerClient() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
             >
               <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
-              Refresh
+              <span className="hidden sm:inline">Refresh</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setNewModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f3a5c] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#071c2e]"
-            >
-              <Plus size={15} />
-              New Application
-            </button>
-          </div>
-        </div>
 
-        {/* EXECUTIVE DROPDOWN MENU SYSTEM */}
-        <div className="mt-4 border-t border-slate-100 pt-4">
-          <div className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 ${isAdmin ? 'lg:grid-cols-6' : 'lg:grid-cols-4'}`}>
-            {/* 1. Academic Cohort Dropdown */}
-            <div>
-              <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                <Calendar size={11} className="text-[#0f3a5c]" /> Cohort / Year
-              </label>
-              <select
-                value={yearFilter}
-                onChange={(e) => {
-                  setYearFilter(e.target.value);
-                  setExactIntakeFilter('all');
-                  setPage(1);
-                }}
-                className={`w-full rounded-xl border px-3 py-2 text-xs font-bold transition focus:border-[#0f3a5c] focus:outline-none ${
-                  yearFilter === '2027'
-                    ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950 font-extrabold'
-                    : yearFilter === '2026'
-                      ? 'border-sky-300 bg-sky-50/70 text-[#0f3a5c]'
-                      : 'border-slate-200 bg-white text-slate-800'
-                }`}
+            {/* Clean Export & Print Tools Menu */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setToolsOpen((v) => !v)}
+                aria-expanded={toolsOpen}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
               >
-                <option value="2027">
-                  2027 Admissions (Active Cohort · {yearBreakdown.find(([y]) => y === '2027')?.[1] || 0})
-                </option>
-                <option value="2026">
-                  2026 Admissions (Historical Archive · {yearBreakdown.find(([y]) => y === '2026')?.[1] || 0})
-                </option>
-                <option value="all">All Admissions (Full History · {allRows.length})</option>
-                {yearBreakdown
-                  .filter(([y]) => y !== '2027' && y !== '2026' && y !== 'Unscheduled')
-                  .map(([yr, count]) => (
-                    <option key={yr} value={yr}>
-                      {yr} Admissions ({count})
-                    </option>
-                  ))}
-                {yearBreakdown.some(([y]) => y === 'Unscheduled') && (
-                  <option value="Unscheduled">
-                    Unscheduled Intake ({yearBreakdown.find(([y]) => y === 'Unscheduled')?.[1] || 0})
-                  </option>
-                )}
-              </select>
-            </div>
+                <MoreHorizontal size={14} />
+                <span className="hidden sm:inline">Tools</span>
+                <ChevronDown size={12} className="text-slate-400" />
+              </button>
 
-            {/* 2. Intake Session Dropdown */}
-            <div>
-              <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                Intake Session
-              </label>
-              <select
-                value={sessionFilter}
-                onChange={(e) => {
-                  setSessionFilter(e.target.value as 'all' | IntakeSessionKey);
-                  setExactIntakeFilter('all');
-                  setPage(1);
-                }}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#0f3a5c] focus:outline-none"
-              >
-                <option value="all">All {yearFilter === 'all' ? '' : yearFilter + ' '}Intakes (General View)</option>
-                {INTAKE_SESSION_OPTIONS.map((opt) => (
-                  <option key={opt.key} value={opt.key}>
-                    {opt.label} ({sessionCounts[opt.key] || 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* 3. Channel (Admin: B2C/B2B + Source; Counselor: Acquisition Source only) */}
-            <div>
-              <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                <Handshake size={11} className="text-[#0b7a53]" /> {isAdmin ? 'Channel' : 'Acquisition Source'}
-              </label>
-              <select
-                value={channelFilter}
-                onChange={(e) => {
-                  const nextChannel = e.target.value as ChannelFilter;
-                  setChannelFilter(nextChannel);
-                  if (nextChannel !== 'b2b') setReferrerFilter('all');
-                  setPage(1);
-                }}
-                className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold transition focus:border-[#0f3a5c] focus:outline-none ${
-                  channelFilter === 'b2c'
-                    ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950 font-bold'
-                    : channelFilter === 'b2b'
-                      ? 'border-indigo-300 bg-indigo-50/70 text-indigo-950 font-bold'
-                      : 'border-slate-200 bg-white text-slate-800'
-                }`}
-              >
-                {isAdmin ? (
-                  <>
-                    <option value="all">All Channels &amp; Sources ({channelCounts.total})</option>
-                    <optgroup label="Main Channels">
-                      <option value="b2c">EduExpress Direct · B2C ({channelCounts.b2c})</option>
-                      <option value="b2b">Partner Network · B2B ({channelCounts.b2b})</option>
-                    </optgroup>
-                    <optgroup label="Acquisition Source">
-                      <option value="paid">🟣 Paid Ads (Meta / PPC)</option>
-                      <option value="organic">🟢 Organic (Website / SEO)</option>
-                      <option value="whatsapp">💬 WhatsApp Inbound</option>
-                      <option value="in_house">🏢 Office Walk-in / In-House</option>
-                    </optgroup>
-                  </>
-                ) : (
-                  <>
-                    <option value="all">All My Sources ({channelCounts.total})</option>
-                    <option value="paid">🟣 Paid Ads (Meta / PPC)</option>
-                    <option value="organic">🟢 Organic (Website / SEO)</option>
-                    <option value="whatsapp">💬 WhatsApp Inbound</option>
-                    <option value="in_house">🏢 Office Walk-in / In-House</option>
-                  </>
-                )}
-              </select>
-            </div>
-
-            {/* 4. B2B Partner Agent (Admin-only Sub-Filter) */}
-            {isAdmin && (
-              <div>
-                <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                  <Building2 size={11} className="text-indigo-600" /> B2B Partner Agent
-                </label>
-                <select
-                  value={referrerFilter}
-                  onChange={(e) => {
-                    setReferrerFilter(e.target.value);
-                    if (e.target.value !== 'all') setChannelFilter('b2b');
-                    setPage(1);
-                  }}
-                  className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
-                    referrerFilter !== 'all'
-                      ? 'border-indigo-400 bg-indigo-50 font-bold text-indigo-950'
-                      : 'border-slate-200 bg-white text-slate-800'
-                  }`}
-                >
-                  <option value="all">All Partner Agents ({channelCounts.topPartners.length})</option>
-                  {channelCounts.topPartners.map(([partner, count]) => (
-                    <option key={partner} value={partner}>
-                      {partner} ({count} files)
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {/* 5. Counselor Desk (Admin-only) */}
-            {isAdmin && (
-              <div>
-                <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                  <UserCheck size={11} className="text-[#0f3a5c]" /> Counselor Desk
-                </label>
-                <select
-                  value={counselorFilter}
-                  onChange={(e) => {
-                    setCounselorFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
-                    counselorFilter !== 'all'
-                      ? 'border-[#0f3a5c] bg-[#0f3a5c]/8 font-bold text-[#071c2e]'
-                      : 'border-slate-200 bg-white text-slate-800'
-                  }`}
-                >
-                  <option value="all">All Counselors ({counselorBreakdown.list.length})</option>
-                  {counselorBreakdown.list.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} ({c.total} files · {c.active} active)
-                    </option>
-                  ))}
-                  {counselorBreakdown.unassignedTotal > 0 && (
-                    <option value="__unassigned__">
-                      Partner / Unassigned Desk ({counselorBreakdown.unassignedTotal})
-                    </option>
-                  )}
-                </select>
-              </div>
-            )}
-
-            {/* 6. Destination Corridor */}
-            <div>
-              <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                <Globe2 size={11} className="text-[#0b7a53]" /> Destination Corridor
-              </label>
-              <select
-                value={destinationFilter}
-                onChange={(e) => {
-                  setDestinationFilter(e.target.value);
-                  setPage(1);
-                }}
-                className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
-                  destinationFilter !== 'all'
-                    ? 'border-[#0b7a53] bg-emerald-50 font-bold text-emerald-950'
-                    : 'border-slate-200 bg-white text-slate-800'
-                }`}
-              >
-                <option value="all">All Destinations ({destinationCounts.length})</option>
-                {destinationCounts.map(([dest, count]) => (
-                  <option key={dest} value={dest}>
-                    {dest} ({count} files)
-                  </option>
-                ))}
-              </select>
+              {toolsOpen && (
+                <>
+                  <div className="fixed inset-0 z-30" onClick={() => setToolsOpen(false)} />
+                  <div className="absolute right-0 z-40 mt-1.5 w-48 rounded-xl border border-slate-200 bg-white p-1.5 text-xs shadow-xl">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setToolsOpen(false);
+                        handleExportCsv();
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      <Download size={14} className="text-slate-500" />
+                      Export CSV ({filteredRows.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setToolsOpen(false);
+                        window.print();
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      <Printer size={14} className="text-slate-500" />
+                      Print Register
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -1449,7 +1242,7 @@ export default function ApplicationTrackerClient() {
         </div>
       )}
 
-      {/* 6 Clickable Pipeline KPI Buckets */}
+      {/* 6 Clickable Stage KPI Buckets */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 print:hidden">
         {[
           {
@@ -1539,7 +1332,7 @@ export default function ApplicationTrackerClient() {
         })}
       </section>
 
-      {/* Search & Granular Filter Toolbar */}
+      {/* Unified Search & Filter Toolbar */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs print:hidden">
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
           {/* Search */}
@@ -1547,6 +1340,7 @@ export default function ApplicationTrackerClient() {
             <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
+              aria-label="Search applications"
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -1561,58 +1355,252 @@ export default function ApplicationTrackerClient() {
             />
           </div>
 
-          {/* Exact Stage Filter */}
-          <div className="md:col-span-3">
-            <select
-              value={stageFilter}
-              onChange={(e) => {
-                setStageFilter(e.target.value);
-                setBucketFilter('all');
-                setPage(1);
-              }}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
-            >
-              <option value="all">Stage: All 17 Milestones</option>
-              {APPLICATION_TRACKER_STAGES.map((st) => (
-                <option key={st.key} value={st.key}>{st.label}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Embassy Status */}
+          {/* Cohort / Year */}
           <div className="md:col-span-2">
             <select
-              value={embassyFilter}
+              aria-label="Filter by cohort year"
+              value={yearFilter}
               onChange={(e) => {
-                setEmbassyFilter(e.target.value);
+                setYearFilter(e.target.value);
+                setExactIntakeFilter('all');
+                setPage(1);
+              }}
+              className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold transition focus:border-[#0f3a5c] focus:outline-none ${
+                yearFilter === '2027'
+                  ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950 font-bold'
+                  : yearFilter === '2026'
+                    ? 'border-sky-300 bg-sky-50/70 text-[#0f3a5c] font-bold'
+                    : 'border-slate-200 bg-white text-slate-700'
+              }`}
+            >
+              <option value="2027">2027 Cohort ({yearBreakdown.find(([y]) => y === '2027')?.[1] || 0})</option>
+              <option value="2026">2026 Archive ({yearBreakdown.find(([y]) => y === '2026')?.[1] || 0})</option>
+              <option value="all">All Years ({allRows.length})</option>
+              {yearBreakdown
+                .filter(([y]) => y !== '2027' && y !== '2026' && y !== 'Unscheduled')
+                .map(([yr, count]) => (
+                  <option key={yr} value={yr}>
+                    {yr} ({count})
+                  </option>
+                ))}
+              {yearBreakdown.some(([y]) => y === 'Unscheduled') && (
+                <option value="Unscheduled">
+                  Unscheduled ({yearBreakdown.find(([y]) => y === 'Unscheduled')?.[1] || 0})
+                </option>
+              )}
+            </select>
+          </div>
+
+          {/* Intake Session */}
+          <div className="md:col-span-2">
+            <select
+              aria-label="Filter by intake session"
+              value={sessionFilter}
+              onChange={(e) => {
+                setSessionFilter(e.target.value as 'all' | IntakeSessionKey);
+                setExactIntakeFilter('all');
                 setPage(1);
               }}
               className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
             >
-              <option value="all">Embassy: All</option>
-              {EMBASSY_STATUSES.map((st) => (
-                <option key={st} value={st}>Embassy: {st}</option>
+              <option value="all">All Intakes</option>
+              {INTAKE_SESSION_OPTIONS.map((opt) => (
+                <option key={opt.key} value={opt.key}>
+                  {opt.label} ({sessionCounts[opt.key] || 0})
+                </option>
               ))}
             </select>
           </div>
 
-          {/* Degree */}
-          <div className="md:col-span-3">
+          {/* Destination */}
+          <div className="md:col-span-2">
             <select
-              value={degreeFilter}
+              aria-label="Filter by destination"
+              value={destinationFilter}
               onChange={(e) => {
-                setDegreeFilter(e.target.value);
+                setDestinationFilter(e.target.value);
                 setPage(1);
               }}
               className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
             >
-              <option value="all">Degree Level: All</option>
-              {(data?.meta.degrees ?? []).map((deg) => (
-                <option key={deg} value={deg}>{deg}</option>
+              <option value="all">All Destinations ({destinationCounts.length})</option>
+              {destinationCounts.map(([dest, count]) => (
+                <option key={dest} value={dest}>
+                  {dest} ({count})
+                </option>
               ))}
             </select>
           </div>
+
+          {/* Channel + More Filters Toggle */}
+          <div className="flex items-center gap-2 md:col-span-2">
+            <select
+              aria-label="Filter by channel"
+              value={channelFilter}
+              onChange={(e) => {
+                const nextChannel = e.target.value as ChannelFilter;
+                setChannelFilter(nextChannel);
+                if (nextChannel !== 'b2b') setReferrerFilter('all');
+                setPage(1);
+              }}
+              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+            >
+              {isAdmin ? (
+                <>
+                  <option value="all">All Channels</option>
+                  <optgroup label="Main Channels">
+                    <option value="b2c">B2C Direct ({channelCounts.b2c})</option>
+                    <option value="b2b">B2B Partner ({channelCounts.b2b})</option>
+                  </optgroup>
+                  <optgroup label="Acquisition Source">
+                    <option value="paid">Paid Ads (Meta / PPC)</option>
+                    <option value="organic">Organic Website</option>
+                    <option value="whatsapp">WhatsApp Inbound</option>
+                    <option value="in_house">Office Walk-in / In-House</option>
+                  </optgroup>
+                </>
+              ) : (
+                <>
+                  <option value="all">All Sources</option>
+                  <option value="paid">Paid Ads (Meta / PPC)</option>
+                  <option value="organic">Organic Website</option>
+                  <option value="whatsapp">WhatsApp Inbound</option>
+                  <option value="in_house">Office Walk-in / In-House</option>
+                </>
+              )}
+            </select>
+
+            <button
+              type="button"
+              aria-expanded={advancedFiltersOpen}
+              onClick={() => setAdvancedFiltersOpen((v) => !v)}
+              title="More filters (Stage, Embassy, Degree, Counselor)"
+              className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-bold transition ${
+                advancedFiltersOpen || advancedFilterCount > 0
+                  ? 'border-[#0f3a5c] bg-[#0f3a5c]/8 text-[#071c2e]'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              <SlidersHorizontal size={13} />
+              {advancedFilterCount > 0 && <span className="tabular-nums">{advancedFilterCount}</span>}
+            </button>
+          </div>
         </div>
+
+        {/* Collapsible Secondary Filters */}
+        {advancedFiltersOpen && (
+          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div>
+              <label className="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                Exact Stage
+              </label>
+              <select
+                value={stageFilter}
+                onChange={(e) => {
+                  setStageFilter(e.target.value);
+                  setBucketFilter('all');
+                  setPage(1);
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+              >
+                <option value="all">All 17 Milestones</option>
+                {APPLICATION_TRACKER_STAGES.map((st) => (
+                  <option key={st.key} value={st.key}>{st.label}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                Embassy Status
+              </label>
+              <select
+                value={embassyFilter}
+                onChange={(e) => {
+                  setEmbassyFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+              >
+                <option value="all">All Embassy Statuses</option>
+                {EMBASSY_STATUSES.map((st) => (
+                  <option key={st} value={st}>{st}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                Degree Level
+              </label>
+              <select
+                value={degreeFilter}
+                onChange={(e) => {
+                  setDegreeFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+              >
+                <option value="all">All Degrees</option>
+                {(data?.meta.degrees ?? []).map((deg) => (
+                  <option key={deg} value={deg}>{deg}</option>
+                ))}
+              </select>
+            </div>
+
+            {isAdmin && (
+              <div>
+                <label className="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  Counselor Desk
+                </label>
+                <select
+                  value={counselorFilter}
+                  onChange={(e) => {
+                    setCounselorFilter(e.target.value);
+                    setPage(1);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+                >
+                  <option value="all">All Counselors ({counselorBreakdown.list.length})</option>
+                  {counselorBreakdown.list.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} ({c.total})
+                    </option>
+                  ))}
+                  {counselorBreakdown.unassignedTotal > 0 && (
+                    <option value="__unassigned__">
+                      Unassigned ({counselorBreakdown.unassignedTotal})
+                    </option>
+                  )}
+                </select>
+              </div>
+            )}
+
+            {isAdmin && (
+              <div>
+                <label className="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  B2B Partner Agent
+                </label>
+                <select
+                  value={referrerFilter}
+                  onChange={(e) => {
+                    setReferrerFilter(e.target.value);
+                    if (e.target.value !== 'all') setChannelFilter('b2b');
+                    setPage(1);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+                >
+                  <option value="all">All Partners ({channelCounts.topPartners.length})</option>
+                  {channelCounts.topPartners.map(([partner, count]) => (
+                    <option key={partner} value={partner}>
+                      {partner} ({count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Secondary Filter Strip */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
@@ -1717,9 +1705,8 @@ export default function ApplicationTrackerClient() {
         </div>
       )}
 
-      {/* VIEW 1: EXCEL-GRADE ROSTER TABLE & MOBILE ADAPTIVE CARDS */}
-      {viewMode === 'table' ? (
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      {/* APPLICATION REGISTER TABLE & MOBILE ADAPTIVE CARDS */}
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
           {/* Mobile Adaptive Cards (Screens < 768px) */}
           <div className="divide-y divide-slate-100 md:hidden print:hidden">
             {paginatedRows.length === 0 ? (
@@ -1876,7 +1863,7 @@ export default function ApplicationTrackerClient() {
                   <th className="px-3 py-3">Year · Intake &amp; Corridor</th>
                   <th className="px-3 py-3">University &amp; Program</th>
                   <th className="px-3 py-3">{isAdmin ? 'Channel & Counselor' : 'Source & Desk'}</th>
-                  <th className="px-3 py-3">Pipeline Stage</th>
+                  <th className="px-3 py-3">Stage</th>
                   <th className="px-3 py-3">Embassy / Visa</th>
                   <th className="px-3 py-3">Docs</th>
                   {canAccessFinance && <th className="px-3 py-3 text-right">Paid (৳)</th>}
@@ -2245,87 +2232,7 @@ export default function ApplicationTrackerClient() {
               </button>
             </div>
           </div>
-        </section>
-      ) : (
-        /* VIEW 2: PIPELINE KANBAN BOARD */
-        <section className="flex gap-4 overflow-x-auto pb-4">
-          {boardColumns.map((col) => {
-            const items = filteredRows.filter((r) => getStageBucket(r.applicationStage) === col.key);
-            if (col.key === 'withdrawn' && hideWithdrawn && items.length === 0) return null;
-            return (
-              <div
-                key={col.key}
-                className={`flex w-72 shrink-0 flex-col rounded-2xl border border-slate-200 border-t-4 bg-slate-50/70 ${col.accent}`}
-              >
-                <div className="flex items-center justify-between rounded-t-xl border-b border-slate-200 bg-white px-3.5 py-3">
-                  <div>
-                    <h3 className="text-xs font-extrabold text-[#071c2e]">{col.title}</h3>
-                    <p className="text-[10px] text-slate-500">{col.subtitle}</p>
-                  </div>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-slate-700">
-                    {items.length}
-                  </span>
-                </div>
-
-                <div className="max-h-[68vh] flex-1 space-y-2.5 overflow-y-auto p-2.5">
-                  {items.length === 0 ? (
-                    <p className="py-8 text-center text-[11px] text-slate-400">No files</p>
-                  ) : (
-                    items.map((row) => {
-                      const stageDef = getStageDef(row.applicationStage);
-                      const badgeCls = STAGE_BADGE_CLASSES[stageDef.tone];
-                      const b2b = isB2BRow(row);
-                      return (
-                        <button
-                          key={row.id}
-                          type="button"
-                          onClick={() => setActiveDrawerId(row.id)}
-                          className="w-full rounded-xl border border-slate-200 bg-white p-3 text-left shadow-2xs transition hover:border-[#0f3a5c]/50 hover:shadow-sm"
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <div className="flex items-center gap-1">
-                              <span className="font-mono text-[10px] font-bold text-[#0f3a5c]">
-                                {row.leadRef || 'FILE'}
-                              </span>
-                              {isAdmin && (
-                                <span
-                                  className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${
-                                    b2b ? 'bg-indigo-50 text-indigo-800' : 'bg-emerald-50 text-[#0b7a53]'
-                                  }`}
-                                >
-                                  {b2b ? 'B2B' : 'B2C'}
-                                </span>
-                              )}
-                            </div>
-                            <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${badgeCls}`}>
-                              {stageDef.shortLabel}
-                            </span>
-                          </div>
-                          <div className="mt-1.5 text-xs font-bold text-slate-900">{row.name}</div>
-                          <div className="mt-0.5 text-[11px] text-slate-500">
-                            {row.country} · {row.assessIntake || 'Intake TBD'}
-                          </div>
-                          {row.university && (
-                            <div className="mt-1 truncate text-[11px] font-medium text-slate-700">
-                              {row.university}
-                            </div>
-                          )}
-                          <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 text-[10px] text-slate-500">
-                            <span className="font-semibold tabular-nums">
-                              Docs {row.docsReceived}/{row.docsTotal}
-                            </span>
-                            <span>{isAdmin ? (row.employeeName || row.referrer || 'Unassigned') : (row.employeeName || 'My Desk')}</span>
-                          </div>
-                        </button>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </section>
-      )}
+      </section>
 
       {/* New / Promote Application Modal */}
       <NewApplicationModal

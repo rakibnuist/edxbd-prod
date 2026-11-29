@@ -7,7 +7,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Check,
-  CheckCircle2,
   ClipboardList,
   Clock,
   ExternalLink,
@@ -16,9 +15,7 @@ import {
   FolderCheck,
   FolderKanban,
   FolderPlus,
-  Globe2,
   Landmark,
-  Layers,
   MapPin,
   MessageCircle,
   Phone,
@@ -34,7 +31,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { canAccessFinanceRole } from '@/lib/roles';
 import AdminTeamManagerPanel from '@/components/admin/AdminTeamManagerPanel';
 import CounselorDashboardCheckInCard from '@/components/admin/CounselorDashboardCheckInCard';
-import type { ConsultancyExecutiveSnapshot } from '@/lib/consultancy-analytics';
 import { formatBdt, type FinanceDashboardSnapshot } from '@/lib/finance-logic';
 import { buildWhatsAppUrl } from '@/lib/wa-templates';
 import type {
@@ -102,7 +98,6 @@ interface DashboardStats {
   };
   officePulse?: OwnerOfficePulsePayload | null;
   counselorDesk?: CounselorDeskSummary | null;
-  consultancy?: ConsultancyExecutiveSnapshot | null;
   financeSnapshot?: FinanceDashboardSnapshot | null;
 }
 
@@ -159,7 +154,7 @@ export default function AdminDashboardPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Simplified Tabs & Actions
-  const [activeTab, setActiveTab] = useState<'enquiries' | 'pipeline' | 'finance' | 'pulse'>('enquiries');
+  const [activeTab, setActiveTab] = useState<'enquiries' | 'finance' | 'pulse'>('enquiries');
   const [leadSearch, setLeadSearch] = useState('');
   const [openingFileId, setOpeningFileId] = useState<string | null>(null);
   const [actionFeedback, setActionFeedback] = useState<{
@@ -333,9 +328,6 @@ export default function AdminDashboardPage() {
     );
   }
 
-  const metaPct = stats.totalLeads > 0 ? Math.round((stats.metaLeads / stats.totalLeads) * 100) : 0;
-  const webPct = Math.max(0, 100 - metaPct);
-
   const filteredRecentLeads = (stats.recentLeads || []).filter((lead) => {
     if (!leadSearch.trim()) return true;
     const q = leadSearch.trim().toLowerCase();
@@ -386,13 +378,6 @@ export default function AdminDashboardPage() {
             >
               <FolderKanban size={15} />
               Application Tracker ({stats.totalApplications ?? stats.inProgressLeads})
-            </Link>
-            <Link
-              href="/admin/leads"
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              <Users2 size={14} />
-              Leads ({stats.totalLeads})
             </Link>
             <button
               type="button"
@@ -541,86 +526,55 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      {/* Navigation Tabs (Simplify Everything into Clear Workspaces) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-2">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Navigation Tabs */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 pb-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab('enquiries')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+            activeTab === 'enquiries'
+              ? 'bg-[#0f3a5c] text-white shadow-sm'
+              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <Users2 size={15} />
+          Recent Enquiries
+          <span
+            className={`rounded-full px-2 py-0.5 text-[10px] ${
+              activeTab === 'enquiries' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'
+            }`}
+          >
+            {stats.recentLeads.length}
+          </span>
+        </button>
+
+        {canSeeFinance && stats.financeSnapshot && (
           <button
             type="button"
-            onClick={() => setActiveTab('enquiries')}
+            onClick={() => setActiveTab('finance')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === 'enquiries'
+              activeTab === 'finance'
                 ? 'bg-[#0f3a5c] text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <Users2 size={15} />
-            Recent Enquiries
-            <span
-              className={`rounded-full px-2 py-0.5 text-[10px] ${
-                activeTab === 'enquiries' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'
-              }`}
-            >
-              {stats.recentLeads.length}
-            </span>
+            <Landmark size={15} />
+            Financial Snapshot
           </button>
+        )}
 
-          <button
-            type="button"
-            onClick={() => setActiveTab('pipeline')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === 'pipeline'
-                ? 'bg-[#0f3a5c] text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <Layers size={15} />
-            Pipeline &amp; Demand
-          </button>
-
-          {canSeeFinance && stats.financeSnapshot && (
-            <button
-              type="button"
-              onClick={() => setActiveTab('finance')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeTab === 'finance'
-                  ? 'bg-[#0f3a5c] text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <Landmark size={15} />
-              Financial Snapshot
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('pulse')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-              activeTab === 'pulse'
-                ? 'bg-[#0f3a5c] text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <Activity size={15} />
-            {isCounselor ? 'Today Desk' : 'Office & Staff Pulse'}
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/admin/applications"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-900 transition hover:bg-sky-100"
-          >
-            <FolderKanban size={13} className="text-[#0f3a5c]" />
-            Full Tracker ({stats.totalApplications ?? stats.inProgressLeads}) →
-          </Link>
-          <Link
-            href="/admin/leads"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-          >
-            All Leads ({stats.totalLeads}) →
-          </Link>
-        </div>
+        <button
+          type="button"
+          onClick={() => setActiveTab('pulse')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+            activeTab === 'pulse'
+              ? 'bg-[#0f3a5c] text-white shadow-sm'
+              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <Activity size={15} />
+          {isCounselor ? 'Today Desk' : 'Office & Staff Pulse'}
+        </button>
       </div>
 
       {/* TAB 1: RECENT ENQUIRIES (FRONTLINE ACTION HUB) */}
@@ -839,270 +793,7 @@ export default function AdminDashboardPage() {
         </section>
       )}
 
-      {/* TAB 2: PIPELINE & DEMAND */}
-      {activeTab === 'pipeline' && (
-        <section className="space-y-6">
-          {/* 6-Stage Admissions Pipeline Funnel */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <h2 className="font-heading text-lg font-bold text-slate-900">Admissions Pipeline Funnel</h2>
-                <p className="text-xs text-slate-500">
-                  6-milestone progression across all {stats.totalLeads} student files
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {stats.consultancy && (
-                  <>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-800">
-                      Offer Yield: {stats.consultancy.stageFunnel.offerRatePercent}%
-                    </span>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
-                      Enrolled Yield: {stats.consultancy.stageFunnel.enrollmentRatePercent}%
-                    </span>
-                  </>
-                )}
-                <Link href="/admin/applications" className="ml-1 text-xs font-bold text-[#0f3a5c] hover:underline">
-                  Open Tracker →
-                </Link>
-              </div>
-            </div>
-
-            {stats.consultancy ? (
-              <>
-                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-                  {[
-                    {
-                      step: '1. New',
-                      count: stats.consultancy.stageFunnel.newLeads,
-                      sub: 'Untouched',
-                      cls: 'border-amber-200 bg-amber-50/70 text-amber-900',
-                      href: '/admin/leads?queue=new',
-                    },
-                    {
-                      step: '2. Counseling',
-                      count: stats.consultancy.stageFunnel.counselingQualified,
-                      sub: 'Qualified / Call',
-                      cls: 'border-sky-200 bg-sky-50/70 text-sky-900',
-                      href: '/admin/leads?queue=in_progress',
-                    },
-                    {
-                      step: '3. Applied',
-                      count: stats.consultancy.stageFunnel.universityApplied,
-                      sub: 'Uni Submitted',
-                      cls: 'border-indigo-200 bg-indigo-50/70 text-indigo-900',
-                      href: '/admin/applications',
-                    },
-                    {
-                      step: '4. Admitted',
-                      count: stats.consultancy.stageFunnel.offerAdmitted,
-                      sub: 'Offer / JW202',
-                      cls: 'border-violet-200 bg-violet-50/70 text-violet-900',
-                      href: '/admin/applications?stage=admitted',
-                    },
-                    {
-                      step: '5. Visa',
-                      count: stats.consultancy.stageFunnel.visaStage,
-                      sub: 'Embassy / Stamped',
-                      cls: 'border-blue-200 bg-blue-50/70 text-blue-900',
-                      href: '/admin/applications?stage=visa_approved',
-                    },
-                    {
-                      step: '6. Enrolled',
-                      count: stats.consultancy.stageFunnel.enrolledConverted,
-                      sub: 'Arrived / Won',
-                      cls: 'border-emerald-200 bg-emerald-50/70 text-emerald-900',
-                      href: '/admin/applications?stage=fly',
-                    },
-                  ].map((stage) => (
-                    <Link
-                      key={stage.step}
-                      href={stage.href}
-                      className={`rounded-2xl border p-3.5 text-center transition hover:shadow-sm ${stage.cls}`}
-                    >
-                      <p className="text-[11px] font-bold uppercase tracking-wide opacity-80">{stage.step}</p>
-                      <p className="mt-1 font-heading text-2xl font-bold">{stage.count}</p>
-                      <p className="mt-0.5 text-[11px] opacity-75">{stage.sub}</p>
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs text-slate-700">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    <span>
-                      <strong className="text-slate-900">{stats.consultancy.consultancyOps.activeUniApps}</strong> Active Uni Apps
-                    </span>
-                    <span>
-                      <strong className="text-emerald-700">{stats.consultancy.consultancyOps.offersReceivedCount}</strong> Offers Issued
-                    </span>
-                    <span>
-                      <strong className="text-amber-700">{stats.consultancy.consultancyOps.docsPendingReviewCount}</strong> Docs Pending Verify
-                    </span>
-                    {stats.consultancy.consultancyOps.medicalTrackCount > 0 && (
-                      <span>
-                        <strong className="text-teal-700">{stats.consultancy.consultancyOps.medicalTrackCount}</strong> MBBS Files
-                      </span>
-                    )}
-                  </div>
-                  <Link
-                    href="/admin/leads?queue=no_response"
-                    className="font-semibold text-amber-800 hover:underline"
-                  >
-                    {stats.consultancy.stageFunnel.noResponse} No-Response Follow-ups →
-                  </Link>
-                </div>
-              </>
-            ) : null}
-          </div>
-
-          {/* Lead Channels & Source Distribution */}
-          {!isCounselor && (
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-xl bg-blue-100 text-blue-700">
-                    <Layers size={20} />
-                  </span>
-                  <div>
-                    <h2 className="font-heading text-lg font-bold text-slate-900">Lead Channels &amp; Routing Engine</h2>
-                    <p className="text-xs text-slate-500">Live enquiry breakdown across Meta Instant Forms and Website assessments</p>
-                  </div>
-                </div>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
-                    stats.metaSync?.tokenConfigured && stats.metaSync?.pixelConfigured
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                      : 'border-amber-200 bg-amber-50 text-amber-800'
-                  }`}
-                >
-                  <CheckCircle2 size={14} />
-                  {stats.metaSync?.tokenConfigured && stats.metaSync?.pixelConfigured
-                    ? 'Pixel + CAPI Configured'
-                    : 'Check Meta Token in Settings'}
-                </span>
-              </div>
-
-              <div className="mt-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-                  <span>Lead Source Distribution</span>
-                  <span>
-                    {stats.metaLeads} Meta ({metaPct}%) · {stats.websiteLeads} Website ({webPct}%)
-                  </span>
-                </div>
-                <div className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div style={{ width: `${metaPct}%` }} className="bg-gradient-to-r from-blue-600 to-indigo-600" />
-                  <div style={{ width: `${webPct}%` }} className="bg-gradient-to-r from-cyan-400 to-teal-500" />
-                </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-blue-600" /> Meta Instant Forms &amp; Paid Social
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-cyan-400" /> Website Assessment &amp; Direct Forms
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Destination Demand & Deadlines */}
-          {stats.consultancy && (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div>
-                    <h3 className="font-heading text-base font-bold text-slate-900">Destination Country Demand</h3>
-                    <p className="text-xs text-slate-500">China flagship vs side study corridors</p>
-                  </div>
-                  <Globe2 size={18} className="text-[#0f3a5c]" />
-                </div>
-                <div className="mt-4 space-y-3">
-                  {stats.consultancy.countryDemand.length === 0 ? (
-                    <p className="text-xs text-slate-500">No destination demand data recorded yet.</p>
-                  ) : (
-                    stats.consultancy.countryDemand.map((item) => {
-                      const pct = stats.totalLeads > 0 ? Math.max(4, Math.round((item.total / stats.totalLeads) * 100)) : 0;
-                      const isChina = item.country === 'China';
-                      return (
-                        <div key={item.country} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-slate-800">{item.country}</span>
-                            <span className="text-slate-600">
-                              <strong className="text-slate-900">{item.total}</strong> files · {item.active} active
-                            </span>
-                          </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div
-                              className={`h-full rounded-full ${isChina ? 'bg-[#0f3a5c]' : 'bg-cyan-500'}`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div>
-                    <h3 className="font-heading text-base font-bold text-slate-900">Visa &amp; Departure Deadlines</h3>
-                    <p className="text-xs text-slate-500">Upcoming milestones within 120 days</p>
-                  </div>
-                  <Clock size={18} className="text-amber-600" />
-                </div>
-                <div className="mt-4 space-y-2.5">
-                  {stats.consultancy.urgentDeadlines.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-4 text-xs text-slate-500">
-                      No upcoming visa or departure cutoffs within 120 days.
-                    </div>
-                  ) : (
-                    stats.consultancy.urgentDeadlines.slice(0, 5).map((item) => {
-                      const urgentBadge =
-                        item.daysUntil < 0
-                          ? `Overdue ${Math.abs(item.daysUntil)}d`
-                          : item.daysUntil === 0
-                            ? 'Today'
-                            : `${item.daysUntil}d left`;
-                      const badgeTone =
-                        item.daysUntil <= 3
-                          ? 'bg-rose-100 text-rose-800 border-rose-200'
-                          : item.daysUntil <= 14
-                            ? 'bg-amber-100 text-amber-800 border-amber-200'
-                            : 'bg-sky-100 text-sky-800 border-sky-200';
-                      return (
-                        <Link
-                          key={item.id}
-                          href={`/admin/applications?search=${encodeURIComponent(item.name)}`}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 transition hover:border-slate-200 hover:bg-white"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="truncate text-xs font-bold text-slate-900">{item.name}</span>
-                              <span className="rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
-                                {item.country}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 truncate text-[11px] text-slate-500">
-                              {item.deadlineType === 'visa' ? 'Visa cutoff' : 'Flight'}: {item.deadlineDate}
-                            </p>
-                          </div>
-                          <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeTone}`}>
-                            {urgentBadge}
-                          </span>
-                        </Link>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* TAB 3: FINANCIAL SNAPSHOT (FINANCE ADMIN ONLY) */}
+      {/* TAB 2: FINANCIAL SNAPSHOT (FINANCE ADMIN ONLY) */}
       {activeTab === 'finance' && canSeeFinance && stats.financeSnapshot && (
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">

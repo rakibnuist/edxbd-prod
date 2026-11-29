@@ -12,7 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Columns3,
   Download,
   ExternalLink,
   FileText,
@@ -20,10 +19,8 @@ import {
   FolderCheck,
   FolderKanban,
   FolderPlus,
-  Globe2,
   GraduationCap,
   Inbox,
-  LayoutList,
   Mail,
   MessageCircle,
   MoreHorizontal,
@@ -196,36 +193,6 @@ function getAvatarTone(lead: LeadRecord, nowMs: number): string {
   }
   return 'bg-[#0f3a5c]/8 text-[#0f3a5c] ring-1 ring-[#0f3a5c]/15';
 }
-
-const KANBAN_COLUMNS: Array<{
-  id: string;
-  targetStatus: string;
-  label: string;
-  subtitle: string;
-  accent: string;
-  statuses: string[];
-}> = [
-  { id: 'new', targetStatus: 'new', label: 'New Enquiries', subtitle: 'Awaiting first call', accent: 'border-t-sky-500', statuses: ['new'] },
-  { id: 'contacted', targetStatus: 'contacted', label: 'Contacted', subtitle: 'Initial touch made', accent: 'border-t-blue-600', statuses: ['contacted'] },
-  { id: 'no_response', targetStatus: 'no_response', label: 'No Response', subtitle: 'Needs re-contact', accent: 'border-t-amber-500', statuses: ['no_response'] },
-  {
-    id: 'consultation',
-    targetStatus: 'consultation_scheduled',
-    label: 'Consultation & Qualified',
-    subtitle: 'Active counseling',
-    accent: 'border-t-emerald-600',
-    statuses: ['consultation_scheduled', 'consultation_completed', 'qualified'],
-  },
-  {
-    id: 'application',
-    targetStatus: 'application_started',
-    label: 'Open Application File',
-    subtitle: 'Drop to promote to Tracker',
-    accent: 'border-t-[#0f3a5c]',
-    statuses: ['application_started', 'application_submitted', 'admission_received', 'visa_applied', 'visa_approved'],
-  },
-  { id: 'closed', targetStatus: 'closed', label: 'Closed / Archived', subtitle: 'Not proceeding', accent: 'border-t-slate-400', statuses: ['closed', 'not_interested', 'enrolled', 'converted'] },
-];
 
 function AcademicBadges({ lead }: { lead: LeadRecord }) {
   const num = parseNumericGpa(lead.gpa, lead.assessAcademicResults);
@@ -532,12 +499,12 @@ function LeadDetailDrawer({
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
           {tab === 'overview' && (
             <>
-              {/* Pipeline Status Card */}
+              {/* Lead Status Card */}
               <section className="rounded-xl border border-slate-200 bg-white p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                      Pipeline Status
+                      Lead Status
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-500">
                       Update stage as you progress counseling and document review.
@@ -844,7 +811,6 @@ export default function LeadWorkspace({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [newLeadOpen, setNewLeadOpen] = useState(Boolean(initialNewModal));
   const [toolsOpen, setToolsOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<'table' | 'kanban'>('table');
   const [search, setSearch] = useState(initialSearch || '');
   const [queue, setQueue] = useState<LeadQueue>(() => normalizeInitialQueue(initialQueue));
   const [status, setStatus] = useState('all');
@@ -877,7 +843,6 @@ export default function LeadWorkspace({
       setPage(1);
     }
   }
-  const [draggingId, setDraggingId] = useState<string | null>(null);
   const [schedulingLead, setSchedulingLead] = useState<LeadRecord | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
@@ -1057,7 +1022,7 @@ export default function LeadWorkspace({
       key: 'all',
       label: 'All Enquiries',
       value: counts.all,
-      sub: 'Active intake pipeline',
+      sub: 'Active student enquiries',
       icon: Inbox,
       accent: 'text-[#071c2e]',
       ring: 'border-[#0f3a5c] bg-[#0f3a5c]/5',
@@ -1167,34 +1132,6 @@ export default function LeadWorkspace({
               <UserPlus size={14} />
               <span>Add Lead</span>
             </button>
-
-            {/* View Switcher */}
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5">
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  viewMode === 'table'
-                    ? 'bg-white text-[#071c2e] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <LayoutList size={13} />
-                Register
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('kanban')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  viewMode === 'kanban'
-                    ? 'bg-white text-[#071c2e] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Columns3 size={13} />
-                Pipeline
-              </button>
-            </div>
 
             {/* Admin Primary Sync */}
             {onSyncMeta && (
@@ -1314,7 +1251,7 @@ export default function LeadWorkspace({
         </div>
       </section>
 
-      {/* 2. Interactive 6-Card Pipeline Queue KPI Strip */}
+      {/* 2. Interactive 6-Card Queue KPI Strip */}
       <section aria-label="Lead queues" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {kpiCards.map((card) => {
           const Icon = card.icon;
@@ -1544,9 +1481,6 @@ export default function LeadWorkspace({
               { id: 'followup_today' as LeadQuickPreset, label: 'Due Today', icon: CalendarClock, badge: focusCounters.dueToday || null },
               { id: 'followup_overdue' as LeadQuickPreset, label: 'Overdue', icon: AlertCircle, badge: focusCounters.overdue || null },
               { id: 'sla_risk' as LeadQuickPreset, label: 'SLA > 2h', icon: Clock, badge: focusCounters.slaUntouched || null },
-              { id: 'china_hot' as LeadQuickPreset, label: 'China GPA ≥ 3.5', icon: GraduationCap, badge: null },
-              { id: 'paid_leads' as LeadQuickPreset, label: 'Paid Ads', icon: TrendingUp, badge: null },
-              { id: 'organic_leads' as LeadQuickPreset, label: 'Organic Web', icon: Globe2, badge: null },
             ].map((preset) => {
               const Icon = preset.icon;
               const active = quickPreset === preset.id && (preset.id !== 'all' || source !== 'cat:whatsapp');
@@ -1652,136 +1586,8 @@ export default function LeadWorkspace({
         </div>
       )}
 
-      {/* 4. Main Content: Pipeline Board or Executive Register Table */}
-      {viewMode === 'kanban' ? (
-        <section className="flex gap-4 overflow-x-auto pb-4">
-          {KANBAN_COLUMNS.map((col) => {
-            const colLeads = filtered.filter((l) => col.statuses.includes(l.status));
-            return (
-              <div
-                key={col.id}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={async (e) => {
-                  e.preventDefault();
-                  const droppedId = draggingId || e.dataTransfer.getData('text/plain');
-                  setDraggingId(null);
-                  if (droppedId) {
-                    const targetLead = leads.find((x) => x.id === droppedId);
-                    if (targetLead && !col.statuses.includes(targetLead.status)) {
-                      const payload: Record<string, unknown> = { status: col.targetStatus };
-                      if (col.id === 'application') payload.isApplication = true;
-                      await onUpdate(droppedId, payload);
-                    }
-                  }
-                }}
-                className={`flex w-72 shrink-0 flex-col rounded-2xl border border-slate-200 border-t-4 ${col.accent} bg-slate-50/80`}
-              >
-                <div className="flex items-center justify-between rounded-t-xl border-b border-slate-200 bg-white px-3.5 py-3">
-                  <div>
-                    <h3 className="text-xs font-extrabold text-[#071c2e]">{col.label}</h3>
-                    <p className="text-[10px] text-slate-500">{col.subtitle}</p>
-                  </div>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-slate-700">
-                    {colLeads.length}
-                  </span>
-                </div>
-                <div className="max-h-[68vh] flex-1 space-y-2.5 overflow-y-auto p-2.5">
-                  {colLeads.slice(0, 60).map((lead) => {
-                    const cat = categorizeLeadSource(lead.source, lead.utm, lead.channelType);
-                    const def = getSourceCategoryDef(cat);
-                    return (
-                      <div
-                        key={lead.id}
-                        draggable
-                        onDragStart={(e) => {
-                          setDraggingId(lead.id);
-                          e.dataTransfer.setData('text/plain', lead.id);
-                        }}
-                        className="cursor-grab rounded-xl border border-slate-200 bg-white p-3 shadow-2xs transition hover:border-[#0f3a5c]/40 hover:shadow-xs active:cursor-grabbing"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedId(lead.id)}
-                            className="text-left text-xs font-bold text-slate-900 hover:text-[#0f3a5c] hover:underline"
-                          >
-                            {lead.name}
-                          </button>
-                          <span className="shrink-0 text-[10px] font-semibold tabular-nums text-slate-400">
-                            {formatRelativeAge(lead.createdAt)}
-                          </span>
-                        </div>
-
-                        <p className="mt-1 text-[11px] font-medium text-slate-600">
-                          {lead.country || 'Destination TBD'}
-                          {lead.assessIntake ? ` · ${lead.assessIntake}` : ''}
-                        </p>
-                        {(lead.program || lead.assessSubject) && (
-                          <p className="truncate text-[11px] text-slate-500">{lead.program || lead.assessSubject}</p>
-                        )}
-
-                        <AcademicBadges lead={lead} />
-
-                        <div className="mt-2 flex flex-wrap items-center gap-1">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-bold uppercase ${def.badgeClass}`}
-                          >
-                            <span className="size-1.5 rounded-full" style={{ backgroundColor: def.dotColor }} />
-                            {def.shortLabel}
-                          </span>
-                          {lead.nextFollowup ? (
-                            <button
-                              type="button"
-                              onClick={() => setSchedulingLead(lead)}
-                              className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-bold ${getFollowupClassification(lead.nextFollowup).badgeClass}`}
-                            >
-                              <CalendarClock size={10} />
-                              {formatFollowupDisplay(lead.nextFollowup)}
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setSchedulingLead(lead)}
-                              className="inline-flex items-center gap-1 rounded border border-dashed border-slate-300 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 hover:border-slate-400 hover:text-slate-800"
-                            >
-                              + Follow-up
-                            </button>
-                          )}
-                        </div>
-
-                        <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-slate-100 pt-2">
-                          <div className="flex items-center gap-1.5">
-                            <WaTemplateButton lead={lead} compact onEnsureToken={onEnsureToken} />
-                            {!lead.isApplication && (
-                              <button
-                                type="button"
-                                onClick={() => onUpdate(lead.id, { isApplication: true, status: 'application_started' })}
-                                className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 hover:bg-emerald-100"
-                                title="Open file in Application Tracker"
-                              >
-                                <FolderPlus size={10} /> File
-                              </button>
-                            )}
-                          </div>
-                          <span className="truncate text-[10px] font-semibold text-slate-500">
-                            {lead.assignedTo || 'Unassigned'}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  {colLeads.length === 0 && (
-                    <div className="rounded-xl border border-dashed border-slate-300 py-8 text-center text-[11px] font-medium text-slate-400">
-                      Drop leads here
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </section>
-      ) : (
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      {/* 4. Main Content: Lead Register Table */}
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
           {/* Mobile Adaptive Cards (< 768px) */}
           <div className="divide-y divide-slate-100 md:hidden">
             {loading && !leads.length ? (
@@ -2205,8 +2011,7 @@ export default function LeadWorkspace({
               </div>
             </div>
           )}
-        </section>
-      )}
+      </section>
 
       {/* Executive Tabbed Slide-Over Lead Dossier */}
       {selected && (

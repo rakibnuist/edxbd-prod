@@ -7,7 +7,6 @@ import {
   verifyLiveStaffUser,
 } from '@/lib/auth-user';
 import { logAndFormatServerError } from '@/lib/api-error';
-import { buildConsultancyExecutiveSnapshot } from '@/lib/consultancy-analytics';
 import { getFinanceDashboardSnapshot } from '@/lib/finance-service';
 import { dhakaTodayIso } from '@/lib/kpi-workflow';
 import { buildCounselorDeskSummary, buildOwnerOfficePulse } from '@/lib/office-pulse';
@@ -172,10 +171,9 @@ export async function GET(request: NextRequest) {
       isAdmin ? getAllSettings() : Promise.resolve({} as Record<string, string>),
     ]);
 
-    const [officePulse, counselorDesk, consultancy, financeSnapshot] = await Promise.all([
+    const [officePulse, counselorDesk, financeSnapshot] = await Promise.all([
       isAdmin ? buildOwnerOfficePulse({ includeFinanceActivities: canSeeFinance }).catch(() => null) : Promise.resolve(null),
       !isAdmin ? buildCounselorDeskSummary(staff?.employee || null).catch(() => null) : Promise.resolve(null),
-      buildConsultancyExecutiveSnapshot(prisma, scopeWhere, todayIso).catch(() => null),
       canSeeFinance ? getFinanceDashboardSnapshot().catch(() => null) : Promise.resolve(null),
     ]);
 
@@ -207,7 +205,6 @@ export async function GET(request: NextRequest) {
       recentPartnerships,
       ...(officePulse ? { officePulse } : {}),
       ...(counselorDesk ? { counselorDesk } : {}),
-      ...(consultancy ? { consultancy } : {}),
       ...(canSeeFinance && financeSnapshot ? { financeSnapshot } : {}),
       ...(isAdmin && resolvedMeta
         ? {

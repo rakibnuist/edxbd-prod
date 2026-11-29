@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   FilePlus2,
   FolderOpen,
@@ -681,7 +681,7 @@ export default function NewApplicationModal({
 
             <div>
               <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Initial Pipeline Stage
+                Initial Stage
               </label>
               <select
                 value={applicationStage}

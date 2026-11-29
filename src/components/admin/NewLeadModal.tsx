@@ -199,7 +199,7 @@ export default function NewLeadModal({
                 Add New Student Lead
               </h2>
               <p className="text-[11px] text-slate-300">
-                Log incoming WhatsApp, phone, walk-in, or social inquiries directly into your pipeline
+                Log incoming WhatsApp, phone, walk-in, or social inquiries directly into your leads list
               </p>
             </div>
           </div>

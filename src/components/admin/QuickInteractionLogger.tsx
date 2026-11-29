@@ -254,7 +254,7 @@ export default function QuickInteractionLogger({
 
           <div>
             <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Update Lead Pipeline Status
+              Update Lead Status
             </label>
             <select
               value={autoStatus}

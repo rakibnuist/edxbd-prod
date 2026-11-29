@@ -205,7 +205,7 @@ export default function LeadPortalDrawerSection({
     setBusyAction(null);
     if (ok) {
       setAssignmentDirty(false);
-      setFeedback({ tone: 'ok', text: 'Pipeline stage, dossier dates & counselor assignment saved.' });
+      setFeedback({ tone: 'ok', text: 'Stage, dossier dates & counselor assignment saved.' });
       void loadPortalDetails();
     } else {
       setFeedback({ tone: 'err', text: 'Could not save workflow details. Check fields above and retry.' });
