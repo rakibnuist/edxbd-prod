@@ -187,7 +187,7 @@ async function applyLeadUpdateAndLog(
   if (isOpeningFile && !before.isApplication) {
     const docCount = await prisma.leadDocument.count({ where: { leadId: lead.id } });
     if (docCount === 0) {
-      const templateDocs = getDocsTemplateForDestination(lead.country);
+      const templateDocs = getDocsTemplateForDestination(lead.country, lead.degree, lead.program);
       await prisma.leadDocument.createMany({
         data: templateDocs.map((docType) => ({
           leadId: lead.id,

@@ -1,60 +1,222 @@
 import crypto from 'node:crypto';
 import { PrismaClient } from '@prisma/client';
 
-const DOC_TEMPLATES_BY_COUNTRY = {
-  China: [
+export function normalizeDegreeCategory(degree, program) {
+  const d = String(degree || '').trim().toLowerCase();
+  const p = String(program || '').trim().toLowerCase();
+
+  if (p.includes('mbbs') || d.includes('mbbs') || p.includes('medicine')) return 'MBBS';
+  if (d.includes('phd') || d.includes('ph.d') || d.includes('doctor')) return 'PhD';
+  if (d.includes('master') || d.includes('mastars') || d.includes('postgrad')) return 'Masters';
+  if (d.includes('bachelor') || d.includes('undergrad') || d.includes('bsc') || d.includes('bba') || d.includes('ba')) return 'Bachelor';
+  if (d.includes('language') || p.includes('chinese language') || d === 'language') return 'Language';
+  if (d.includes('foundation') || d.includes('pathway')) return 'Foundation';
+  if (d.includes('diploma')) return 'Diploma';
+  return 'Bachelor';
+}
+
+export function getDocsForProgram(country, degree, program) {
+  const c = String(country || '').trim().toLowerCase();
+  const cat = normalizeDegreeCategory(degree, program);
+
+  // 1. Malaysia (EMGS standard)
+  if (c === 'malaysia') {
+    if (cat === 'PhD') {
+      return [
+        'Passport (All Pages)',
+        'Passport-size Photo (Blue/White Background)',
+        'Master\'s Degree Certificate & Transcript',
+        'Bachelor\'s Degree Certificate & Transcript',
+        'Research Proposal',
+        'Two Academic Recommendation Letters',
+        'Curriculum Vitae (CV)',
+        'IELTS / MOI Certificate',
+        'Medical Health Declaration',
+      ];
+    }
+    if (cat === 'Masters') {
+      return [
+        'Passport (All Pages)',
+        'Passport-size Photo (Blue/White Background)',
+        'Bachelor\'s Degree Certificate & Transcript',
+        'SSC & HSC Certificates',
+        'Two Academic Recommendation Letters',
+        'Statement of Purpose (SOP)',
+        'Curriculum Vitae (CV)',
+        'IELTS / MOI Certificate',
+        'Medical Health Declaration',
+      ];
+    }
+    if (cat === 'Foundation' || cat === 'Language') {
+      return [
+        'Passport (All Pages)',
+        'Passport-size Photo (Blue/White Background)',
+        'SSC Certificate & Marksheet',
+        'HSC Certificate (if available)',
+        'Medical Health Declaration',
+        'IELTS / MOI Certificate',
+        'CV',
+      ];
+    }
+    return [
+      'Passport (All Pages)',
+      'Passport-size Photo (Blue/White Background)',
+      'HSC Certificate & Marksheet',
+      'SSC Certificate & Marksheet',
+      'IELTS / MOI Certificate',
+      'Medical Health Declaration',
+      'Curriculum Vitae (CV)',
+    ];
+  }
+
+  // 2. Europe
+  const isEurope = [
+    'hungary', 'finland', 'greece', 'malta', 'cyprus', 'georgia', 'croatia', 'uk',
+  ].includes(c);
+
+  if (isEurope) {
+    if (cat === 'PhD') {
+      return [
+        'Passport',
+        'Passport-size Photo',
+        'Master\'s Certificate & Transcript',
+        'Bachelor\'s Certificate & Transcript',
+        'Research Proposal / Study Plan',
+        'Two Recommendation Letters',
+        'Curriculum Vitae (CV)',
+        'IELTS Score / MOI Certificate',
+        'Bank Statement & Solvency',
+        'Health Insurance',
+      ];
+    }
+    if (cat === 'Masters') {
+      return [
+        'Passport',
+        'Passport-size Photo',
+        'Bachelor\'s Certificate & Transcript',
+        'SSC & HSC Certificates & Marksheets',
+        'Two Recommendation Letters',
+        'Statement of Purpose (SOP)',
+        'Curriculum Vitae (CV)',
+        'IELTS Score / MOI Certificate',
+        'Bank Statement & Solvency',
+        'Health Insurance',
+      ];
+    }
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'HSC Certificate & Marksheet',
+      'SSC Certificate & Marksheet',
+      'Statement of Purpose (SOP)',
+      'Recommendation Letter',
+      'Curriculum Vitae (CV)',
+      'IELTS Score / MOI Certificate',
+      'Bank Statement & Solvency',
+      'Health Insurance',
+    ];
+  }
+
+  // 3. China & Default
+  if (cat === 'PhD') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'Master\'s Degree Certificate',
+      'Master\'s Degree Transcript',
+      'Bachelor\'s Degree Certificate',
+      'Bachelor\'s Degree Transcript',
+      'Two Recommendation Letters',
+      'Research Proposal / Study Plan',
+      'Curriculum Vitae (CV)',
+      'Academic Publications / Papers',
+      'English Medium Certificate (MOI)',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+    ];
+  }
+
+  if (cat === 'Masters') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'Bachelor\'s Degree Certificate',
+      'Bachelor\'s Degree Transcript',
+      'SSC & HSC Certificates',
+      'Two Recommendation Letters',
+      'Statement of Purpose (SOP)',
+      'Curriculum Vitae (CV)',
+      'English Medium Certificate (MOI)',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+    ];
+  }
+
+  if (cat === 'MBBS') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'HSC Certificate (Pre-Medical Science)',
+      'HSC Marksheet (Biology, Physics, Chem)',
+      'SSC Certificate',
+      'SSC Marksheet',
+      'English Medium Certificate (MOI)',
+      'Recommendation Letter',
+      'Statement of Purpose (SOP)',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'Financial Guarantee Affidavit',
+    ];
+  }
+
+  if (cat === 'Language') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'Highest Academic Certificate',
+      'Highest Academic Marksheet',
+      'Statement of Purpose / Study Plan',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'NID / Birth Certificate',
+    ];
+  }
+
+  if (cat === 'Foundation' || cat === 'Diploma') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'SSC Certificate',
+      'SSC Marksheet',
+      'HSC Certificate & Marksheet',
+      'Statement of Purpose / Study Plan',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'NID / Birth Certificate',
+    ];
+  }
+
+  // Bachelor / Default Undergraduate
+  return [
     'Passport',
-    'SSC Certificate',
+    'Passport-size Photo',
     'HSC Certificate',
-    'SSC Marksheet',
     'HSC Marksheet',
-    'Passport-size Photo',
-    'NID/Birth Certificate',
+    'SSC Certificate',
+    'SSC Marksheet',
     'English Medium Certificate (MOI)',
-    'CV',
-    'Statement of Purpose',
-    'Police Clearance',
-    'Medical Check-up',
-    'Bank Statement',
-  ],
-  Hungary: [
-    'Passport',
-    'SSC Certificate',
-    'HSC Certificate',
-    'Marksheets',
-    'IELTS Score',
-    'Passport-size Photo',
-    'CV',
-    'Statement of Purpose',
-    'Recommendation Letters',
-    'Bank Statement',
-    'Health Insurance',
-  ],
-  Malaysia: [
-    'Passport',
-    'SSC Certificate',
-    'HSC Certificate',
-    'Marksheets',
-    'Passport-size Photo',
-    'Medical Declaration',
-    'IELTS / MOI',
-    'CV',
-  ],
-};
-
-const DEFAULT_DOCS = [
-  'Passport',
-  'SSC Certificate',
-  'HSC Certificate',
-  'Marksheets',
-  'Passport-size Photo',
-  'CV',
-  'Statement of Purpose',
-  'Bank Statement',
-];
-
-function getDocsForCountry(country) {
-  return DOC_TEMPLATES_BY_COUNTRY[country] || DEFAULT_DOCS;
+    'Recommendation Letter',
+    'Statement of Purpose (SOP)',
+    'Police Clearance Certificate',
+    'Foreigner Physical Examination (Medical)',
+    'Bank Solvency Statement',
+    'NID / Birth Certificate',
+  ];
 }
 
 // All 36 student records extracted from the 3 tabs (CHINA, MALAYSIA, EUROPE)
@@ -837,13 +999,29 @@ async function main() {
         createdCount++;
       }
 
-      // Ensure destination document checklist exists
+      // Ensure program document checklist exists
       const existingDocs = await prisma.leadDocument.findMany({
+        where: { leadId },
+        select: { id: true, docType: true, status: true, fileUrl: true, studentUploadedUrl: true, notes: true, updatedBy: true },
+      });
+      const templateDocs = getDocsForProgram(rec.country, rec.degree, rec.program);
+      const templateSet = new Set(templateDocs.map((d) => d.toLowerCase()));
+
+      // Clean up obsolete auto-generated docs not in the program template
+      for (const d of existingDocs) {
+        if (!templateSet.has(d.docType.toLowerCase()) && !d.fileUrl && !d.studentUploadedUrl && !d.notes) {
+          if (d.updatedBy === '2027-sheet-sync' || d.status === 'pending') {
+            await prisma.leadDocument.delete({ where: { id: d.id } });
+          }
+        }
+      }
+
+      // Re-fetch remaining docs after cleanup
+      const activeDocs = await prisma.leadDocument.findMany({
         where: { leadId },
         select: { id: true, docType: true, status: true },
       });
-      const existingDocMap = new Map(existingDocs.map((d) => [d.docType.toLowerCase(), d]));
-      const templateDocs = getDocsForCountry(rec.country);
+      const activeDocMap = new Map(activeDocs.map((d) => [d.docType.toLowerCase(), d]));
 
       for (const docType of templateDocs) {
         const initialStatus =
@@ -852,7 +1030,7 @@ async function main() {
             : rec.stage === 'ready' || rec.stage === 'submitted' || rec.stage === 'admitted' || rec.stage === 'fly'
               ? 'received'
               : 'pending';
-        const found = existingDocMap.get(docType.toLowerCase());
+        const found = activeDocMap.get(docType.toLowerCase());
         if (!found) {
           await prisma.leadDocument.create({
             data: {

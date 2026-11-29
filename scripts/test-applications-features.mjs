@@ -14,6 +14,8 @@ const {
   extractIntakeSession,
   extractIntakeYear,
   getDocsTemplateForDestination,
+  getDocsTemplateForProgram,
+  normalizeDegreeCategory,
   getIntakeSortValue,
   getStageBucket,
   getStageDef,
@@ -101,13 +103,44 @@ test('deriveLeadStatusFromStage and resolvePortalMilestoneStep handle all granul
   assert.equal(resolvePortalMilestoneStep('fly'), 6);
 });
 
-test('getDocsTemplateForDestination returns destination-specific checklists', () => {
-  assert.equal(getDocsTemplateForDestination('China').length, 13);
-  assert.equal(getDocsTemplateForDestination('china').length, 13);
-  assert.equal(getDocsTemplateForDestination('Malta').length, 11);
-  assert.equal(getDocsTemplateForDestination('Hungary').length, 11);
-  assert.equal(getDocsTemplateForDestination('Malaysia').length, 8);
-  assert.equal(getDocsTemplateForDestination('Finland').length, 8);
+test('getDocsTemplateForProgram and getDocsTemplateForDestination return program- and destination-specific checklists', () => {
+  // China PhD
+  const phd = getDocsTemplateForProgram('China', 'PhD', 'Computer Science');
+  assert.equal(phd.length, 14);
+  assert.ok(phd.includes("Master's Degree Certificate"));
+  assert.ok(phd.includes('Academic Publications / Papers'));
+
+  // China Masters
+  const masters = getDocsTemplateForProgram('China', 'Masters', 'Finance');
+  assert.equal(masters.length, 12);
+  assert.ok(masters.includes("Bachelor's Degree Certificate"));
+
+  // China MBBS
+  const mbbs = getDocsTemplateForProgram('China', 'Bachelor', 'MBBS (Clinical Medicine)');
+  assert.equal(mbbs.length, 13);
+  assert.ok(mbbs.includes('HSC Certificate (Pre-Medical Science)'));
+
+  // China Bachelor
+  const bsc = getDocsTemplateForProgram('China', 'Bachelor', 'Mechanical');
+  assert.equal(bsc.length, 13);
+  assert.ok(bsc.includes('HSC Certificate'));
+
+  // China Language
+  const lang = getDocsTemplateForProgram('China', 'Language', 'Chinese Language');
+  assert.equal(lang.length, 9);
+  assert.ok(lang.includes('Highest Academic Certificate'));
+
+  // Normalization check: L+Bachelor maps to Bachelor, not standalone language
+  assert.equal(normalizeDegreeCategory('L+Bachelor', 'Business Administration'), 'Bachelor');
+
+  // Malaysia
+  assert.equal(getDocsTemplateForDestination('Malaysia').length, 7);
+  assert.equal(getDocsTemplateForProgram('Malaysia', 'PhD').length, 9);
+  assert.equal(getDocsTemplateForProgram('Malaysia', 'Masters').length, 9);
+
+  // Europe
+  assert.equal(getDocsTemplateForProgram('Hungary', 'Masters').length, 10);
+  assert.equal(getDocsTemplateForProgram('Finland', 'Masters').length, 10);
 });
 
 test('validateApplicationPatchPayload enforces safe dates, amounts, stages, and URLs', () => {

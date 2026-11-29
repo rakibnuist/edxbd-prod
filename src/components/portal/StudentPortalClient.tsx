@@ -85,7 +85,7 @@ const UNI_STATUS_LABELS: Record<string, { bn: string; en: string; cls: string }>
 };
 
 export default function StudentPortalClient({ token }: { token: string }) {
-  const [lang, setLang] = useState<'bn' | 'en'>('bn');
+  const [lang, setLang] = useState<'bn' | 'en'>('en');
   const [data, setData] = useState<PortalPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -195,7 +195,7 @@ export default function StudentPortalClient({ token }: { token: string }) {
       <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
         <div className="flex items-center gap-3 rounded-2xl bg-white px-6 py-4 shadow-sm border border-slate-200 text-sm font-semibold text-slate-700">
           <RefreshCw size={18} className="animate-spin text-blue-600" />
-          <span>অ্যাপ্লিকেশন ট্র্যাকিং লোড হচ্ছে…</span>
+          <span>Loading Application Tracking…</span>
         </div>
       </div>
     );

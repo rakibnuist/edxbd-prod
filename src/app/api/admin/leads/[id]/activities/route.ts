@@ -196,7 +196,7 @@ export async function POST(
     if (leadUpdateData.isApplication === true && !lead.isApplication) {
       const docCount = await prisma.leadDocument.count({ where: { leadId: lead.id } });
       if (docCount === 0) {
-        const templateDocs = getDocsTemplateForDestination(lead.country);
+        const templateDocs = getDocsTemplateForDestination(lead.country, updatedLead.degree, updatedLead.program);
         await prisma.leadDocument.createMany({
           data: templateDocs.map((docType) => ({
             leadId: lead.id,

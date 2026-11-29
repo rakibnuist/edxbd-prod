@@ -128,77 +128,236 @@ export const DESTINATION_OPTIONS = [
   'Thailand',
 ] as const;
 
-export const DOC_TEMPLATES_BY_COUNTRY: Record<string, readonly string[]> = {
-  China: [
+export function normalizeDegreeCategory(
+  degree?: string | null,
+  program?: string | null,
+): 'PhD' | 'Masters' | 'Bachelor' | 'MBBS' | 'Foundation' | 'Language' | 'Diploma' {
+  const d = String(degree || '').trim().toLowerCase();
+  const p = String(program || '').trim().toLowerCase();
+
+  if (p.includes('mbbs') || d.includes('mbbs') || p.includes('medicine')) return 'MBBS';
+  if (d.includes('phd') || d.includes('ph.d') || d.includes('doctor')) return 'PhD';
+  if (d.includes('master') || d.includes('mastars') || d.includes('postgrad')) return 'Masters';
+  if (d.includes('language') || p.includes('chinese language') || d === 'language') return 'Language';
+  if (d.includes('foundation') || d.includes('pathway')) return 'Foundation';
+  if (d.includes('diploma')) return 'Diploma';
+  return 'Bachelor';
+}
+
+export function getDocsTemplateForProgram(
+  country?: string | null,
+  degree?: string | null,
+  program?: string | null,
+): readonly string[] {
+  const c = String(country || '').trim().toLowerCase();
+  const cat = normalizeDegreeCategory(degree, program);
+
+  // 1. Malaysia (EMGS standard)
+  if (c === 'malaysia') {
+    if (cat === 'PhD') {
+      return [
+        'Passport (All Pages)',
+        'Passport-size Photo (Blue/White Background)',
+        'Master\'s Degree Certificate & Transcript',
+        'Bachelor\'s Degree Certificate & Transcript',
+        'Research Proposal',
+        'Two Academic Recommendation Letters',
+        'Curriculum Vitae (CV)',
+        'IELTS / MOI Certificate',
+        'Medical Health Declaration',
+      ];
+    }
+    if (cat === 'Masters') {
+      return [
+        'Passport (All Pages)',
+        'Passport-size Photo (Blue/White Background)',
+        'Bachelor\'s Degree Certificate & Transcript',
+        'SSC & HSC Certificates',
+        'Two Academic Recommendation Letters',
+        'Statement of Purpose (SOP)',
+        'Curriculum Vitae (CV)',
+        'IELTS / MOI Certificate',
+        'Medical Health Declaration',
+      ];
+    }
+    if (cat === 'Foundation' || cat === 'Language') {
+      return [
+        'Passport (All Pages)',
+        'Passport-size Photo (Blue/White Background)',
+        'SSC Certificate & Marksheet',
+        'HSC Certificate (if available)',
+        'Medical Health Declaration',
+        'IELTS / MOI Certificate',
+        'CV',
+      ];
+    }
+    return [
+      'Passport (All Pages)',
+      'Passport-size Photo (Blue/White Background)',
+      'HSC Certificate & Marksheet',
+      'SSC Certificate & Marksheet',
+      'IELTS / MOI Certificate',
+      'Medical Health Declaration',
+      'Curriculum Vitae (CV)',
+    ];
+  }
+
+  // 2. Europe (Hungary, Greece, Finland, Malta, Cyprus, etc.)
+  const isEurope = [
+    'hungary', 'finland', 'greece', 'malta', 'cyprus', 'georgia', 'croatia', 'uk',
+  ].includes(c);
+
+  if (isEurope) {
+    if (cat === 'PhD') {
+      return [
+        'Passport',
+        'Passport-size Photo',
+        'Master\'s Certificate & Transcript',
+        'Bachelor\'s Certificate & Transcript',
+        'Research Proposal / Study Plan',
+        'Two Recommendation Letters',
+        'Curriculum Vitae (CV)',
+        'IELTS Score / MOI Certificate',
+        'Bank Statement & Solvency',
+        'Health Insurance',
+      ];
+    }
+    if (cat === 'Masters') {
+      return [
+        'Passport',
+        'Passport-size Photo',
+        'Bachelor\'s Certificate & Transcript',
+        'SSC & HSC Certificates & Marksheets',
+        'Two Recommendation Letters',
+        'Statement of Purpose (SOP)',
+        'Curriculum Vitae (CV)',
+        'IELTS Score / MOI Certificate',
+        'Bank Statement & Solvency',
+        'Health Insurance',
+      ];
+    }
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'HSC Certificate & Marksheet',
+      'SSC Certificate & Marksheet',
+      'Statement of Purpose (SOP)',
+      'Recommendation Letter',
+      'Curriculum Vitae (CV)',
+      'IELTS Score / MOI Certificate',
+      'Bank Statement & Solvency',
+      'Health Insurance',
+    ];
+  }
+
+  // 3. China (Flagship Destination) & Standard
+  if (cat === 'PhD') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'Master\'s Degree Certificate',
+      'Master\'s Degree Transcript',
+      'Bachelor\'s Degree Certificate',
+      'Bachelor\'s Degree Transcript',
+      'Two Recommendation Letters',
+      'Research Proposal / Study Plan',
+      'Curriculum Vitae (CV)',
+      'Academic Publications / Papers',
+      'English Medium Certificate (MOI)',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+    ];
+  }
+
+  if (cat === 'Masters') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'Bachelor\'s Degree Certificate',
+      'Bachelor\'s Degree Transcript',
+      'SSC & HSC Certificates',
+      'Two Recommendation Letters',
+      'Statement of Purpose (SOP)',
+      'Curriculum Vitae (CV)',
+      'English Medium Certificate (MOI)',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+    ];
+  }
+
+  if (cat === 'MBBS') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'HSC Certificate (Pre-Medical Science)',
+      'HSC Marksheet (Biology, Physics, Chem)',
+      'SSC Certificate',
+      'SSC Marksheet',
+      'English Medium Certificate (MOI)',
+      'Recommendation Letter',
+      'Statement of Purpose (SOP)',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'Financial Guarantee Affidavit',
+    ];
+  }
+
+  if (cat === 'Language') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'Highest Academic Certificate',
+      'Highest Academic Marksheet',
+      'Statement of Purpose / Study Plan',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'NID / Birth Certificate',
+    ];
+  }
+
+  if (cat === 'Foundation' || cat === 'Diploma') {
+    return [
+      'Passport',
+      'Passport-size Photo',
+      'SSC Certificate',
+      'SSC Marksheet',
+      'HSC Certificate & Marksheet',
+      'Statement of Purpose / Study Plan',
+      'Police Clearance Certificate',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'NID / Birth Certificate',
+    ];
+  }
+
+  // Bachelor / Default Undergraduate
+  return [
     'Passport',
-    'SSC Certificate',
+    'Passport-size Photo',
     'HSC Certificate',
-    'SSC Marksheet',
     'HSC Marksheet',
-    'Passport-size Photo',
-    'NID/Birth Certificate',
+    'SSC Certificate',
+    'SSC Marksheet',
     'English Medium Certificate (MOI)',
-    'CV',
-    'Statement of Purpose',
-    'Police Clearance',
-    'Medical Check-up',
-    'Bank Statement',
-  ],
-  Malta: [
-    'Passport',
-    'SSC Certificate',
-    'HSC Certificate',
-    'Marksheets',
-    'IELTS Score',
-    'Passport-size Photo',
-    'CV',
-    'Statement of Purpose',
-    'Bank Statement',
-    'Accommodation Proof',
-    'Sponsorship Letter',
-  ],
-  Hungary: [
-    'Passport',
-    'SSC Certificate',
-    'HSC Certificate',
-    'Marksheets',
-    'IELTS Score',
-    'Passport-size Photo',
-    'CV',
-    'Statement of Purpose',
-    'Recommendation Letters',
-    'Bank Statement',
-    'Health Insurance',
-  ],
-  Malaysia: [
-    'Passport',
-    'SSC Certificate',
-    'HSC Certificate',
-    'Marksheets',
-    'Passport-size Photo',
-    'Medical Declaration',
-    'IELTS / MOI',
-    'CV',
-  ],
-};
+    'Recommendation Letter',
+    'Statement of Purpose (SOP)',
+    'Police Clearance Certificate',
+    'Foreigner Physical Examination (Medical)',
+    'Bank Solvency Statement',
+    'NID / Birth Certificate',
+  ];
+}
 
-export const DEFAULT_TRACKER_DOCS: readonly string[] = [
-  'Passport',
-  'SSC Certificate',
-  'HSC Certificate',
-  'Marksheets',
-  'Passport-size Photo',
-  'CV',
-  'Statement of Purpose',
-  'Bank Statement',
-];
-
-export function getDocsTemplateForDestination(country?: string | null): readonly string[] {
-  if (!country) return DOC_TEMPLATES_BY_COUNTRY.China;
-  const key = Object.keys(DOC_TEMPLATES_BY_COUNTRY).find(
-    (k) => k.toLowerCase() === country.trim().toLowerCase(),
-  );
-  return key ? DOC_TEMPLATES_BY_COUNTRY[key] : DEFAULT_TRACKER_DOCS;
+export function getDocsTemplateForDestination(
+  country?: string | null,
+  degree?: string | null,
+  program?: string | null,
+): readonly string[] {
+  return getDocsTemplateForProgram(country, degree, program);
 }
 
 export function normalizeTrackerStage(raw?: string | null): string {

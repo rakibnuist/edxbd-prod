@@ -557,11 +557,15 @@ export default function ApplicationDetailDrawer({
       const res = await authenticatedFetch(`/api/admin/leads/${app.id}/portal`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'seed_documents' }),
+        body: JSON.stringify({
+          action: 'seed_documents',
+          degree: app.degree,
+          program: app.program,
+        }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
-        flashToast('Destination document checklist synced.');
+        flashToast('Program document checklist synced.');
         refreshDetail();
       } else {
         setError(json.error || json.message || 'Could not sync document checklist.');
@@ -1525,7 +1529,7 @@ export default function ApplicationDetailDrawer({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0f3a5c] hover:bg-slate-100 disabled:opacity-50"
                     >
                       <RefreshCw size={13} className={seedingDocs ? 'animate-spin' : ''} />
-                      Seed {app.country} Checklist
+                      Seed {app.degree || app.country} Checklist
                     </button>
                   </div>
 

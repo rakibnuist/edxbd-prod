@@ -8,7 +8,7 @@ import {
   verifyLiveStaffUser,
 } from '@/lib/auth-user';
 import { generatePublicToken, logActivityEvent } from '@/lib/crm-operations';
-import { getDocsTemplateForDestination } from '@/lib/application-tracker';
+import { getDocsTemplateForProgram } from '@/lib/application-tracker';
 import { jsonBodyErrorResponse, readLimitedJson } from '@/lib/request-body';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import prisma from '@/lib/prisma';
@@ -128,6 +128,8 @@ export async function POST(
         publicToken: true,
         assignedTo: true,
         assignedEmployeeId: true,
+        degree: true,
+        program: true,
       },
     });
     if (!lead) return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
@@ -154,7 +156,9 @@ export async function POST(
       });
       const existingDocsCount = await prisma.leadDocument.count({ where: { leadId: id } });
       if (existingDocsCount === 0) {
-        const templateDocs = getDocsTemplateForDestination(lead.country);
+        const reqDegree = typeof body.degree === 'string' && body.degree.trim() ? body.degree.trim() : lead.degree;
+        const reqProgram = typeof body.program === 'string' && body.program.trim() ? body.program.trim() : lead.program;
+        const templateDocs = getDocsTemplateForProgram(lead.country, reqDegree, reqProgram);
         await prisma.leadDocument.createMany({
           data: templateDocs.map((docType) => ({
             leadId: id,
@@ -176,7 +180,9 @@ export async function POST(
         select: { docType: true },
       });
       const existingSet = new Set(existingDocs.map((d) => d.docType.toLowerCase()));
-      const templateDocs = getDocsTemplateForDestination(lead.country);
+      const reqDegree = typeof body.degree === 'string' && body.degree.trim() ? body.degree.trim() : lead.degree;
+      const reqProgram = typeof body.program === 'string' && body.program.trim() ? body.program.trim() : lead.program;
+      const templateDocs = getDocsTemplateForProgram(lead.country, reqDegree, reqProgram);
       const missing = templateDocs.filter((doc) => !existingSet.has(doc.toLowerCase()));
       if (missing.length) {
         await prisma.leadDocument.createMany({

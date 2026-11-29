@@ -112,7 +112,7 @@ export async function GET(
     const counselorPhone = lead.assignedEmployee?.phone || '+8801983333566';
     const counselorWhatsappUrl = buildWhatsAppUrl(
       counselorPhone,
-      `আসসালামু আলাইকুম, আমি ${lead.name} আমার অ্যাপ্লিকেশন ট্র্যাকিং পোর্টাল থেকে যোগাযোগ করছি।`,
+      `Hello, I am ${lead.name} contacting from my student tracking portal regarding my application.`,
     );
 
     const updates = lead.activities

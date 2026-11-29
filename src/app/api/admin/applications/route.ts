@@ -17,6 +17,7 @@ import {
   deriveLeadStatusFromStage,
   generateNextLeadRef,
   getDocsTemplateForDestination,
+  getDocsTemplateForProgram,
   getIntakeSortValue,
   normalizeTrackerStage,
   validateApplicationPatchPayload,
@@ -567,7 +568,7 @@ export async function POST(request: NextRequest) {
 
       const docCount = await prisma.leadDocument.count({ where: { leadId: updated.id } });
       if (docCount === 0) {
-        const templateDocs = getDocsTemplateForDestination(updated.country);
+        const templateDocs = getDocsTemplateForProgram(updated.country, updated.degree, updated.program);
         await prisma.leadDocument.createMany({
           data: templateDocs.map((docType) => ({
             leadId: updated.id,
@@ -708,7 +709,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Auto-seed destination document checklist
-    const templateDocs = getDocsTemplateForDestination(country);
+    const templateDocs = getDocsTemplateForProgram(country, created.degree, created.program);
     await prisma.leadDocument.createMany({
       data: templateDocs.map((docType) => ({
         leadId: created.id,
