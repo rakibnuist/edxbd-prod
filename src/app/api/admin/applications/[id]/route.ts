@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole, isAdminRole } from '@/lib/auth';
 import {
-  canAccessLeadScope,
+  canAccessApplicationScope,
+  isB2BRecord,
   verifyLiveAdminUser,
   verifyLiveStaffUser,
 } from '@/lib/auth-user';
@@ -58,9 +59,15 @@ export async function GET(
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
-    if (!canAccessLeadScope({ role: actor.role, employee: actor.employee }, lead)) {
+    if (!isAdmin && isB2BRecord(lead)) {
       return NextResponse.json(
-        { message: 'Unauthorized - Application assigned to another counselor' },
+        { error: 'Access denied to B2B partner applications.' },
+        { status: 403, headers: NO_STORE_HEADERS },
+      );
+    }
+    if (!canAccessApplicationScope({ role: actor.role, employee: actor.employee }, lead)) {
+      return NextResponse.json(
+        { message: 'Unauthorized - You can only access your own assigned student applications.' },
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
@@ -248,9 +255,15 @@ export async function PATCH(
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
-    if (!canAccessLeadScope({ role: actor.role, employee: actor.employee }, existing)) {
+    if (!isAdmin && isB2BRecord(existing)) {
       return NextResponse.json(
-        { message: 'Unauthorized - Application assigned to another counselor' },
+        { error: 'Access denied to B2B partner applications.' },
+        { status: 403, headers: NO_STORE_HEADERS },
+      );
+    }
+    if (!canAccessApplicationScope({ role: actor.role, employee: actor.employee }, existing)) {
+      return NextResponse.json(
+        { message: 'Unauthorized - You can only modify your own assigned student applications.' },
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
@@ -278,13 +291,27 @@ export async function PATCH(
           { status: 403, headers: NO_STORE_HEADERS },
         );
       }
+      if (
+        isB2BRecord({
+          channelType: typeof data.channelType === 'string' ? data.channelType : undefined,
+          source: typeof data.source === 'string' ? data.source : undefined,
+        })
+      ) {
+        return NextResponse.json(
+          { error: 'Counselor accounts cannot move files into B2B partner channel.' },
+          { status: 403, headers: NO_STORE_HEADERS },
+        );
+      }
+      delete data.channelType;
+      delete data.referrer;
       if ('assignedEmployeeId' in data || 'assignedTo' in data) {
         const myEmpId = actor.employee?.id ?? null;
         const myEmpName = actor.employee?.name?.trim().toLowerCase() ?? null;
         const targetEmpId = data.assignedEmployeeId as string | null | undefined;
         const targetName = typeof data.assignedTo === 'string' ? data.assignedTo.trim().toLowerCase() : null;
-        const changingToOtherEmp = targetEmpId !== undefined && targetEmpId !== myEmpId && targetEmpId !== existing.assignedEmployeeId;
-        const changingToOtherName = targetName !== null && targetName !== myEmpName && targetName !== (existing.assignedTo || '').trim().toLowerCase();
+        const changingToOtherEmp = targetEmpId !== undefined && (!myEmpId || targetEmpId !== myEmpId);
+        const changingToOtherName =
+          'assignedTo' in data && (!myEmpName || targetName !== myEmpName);
         if (changingToOtherEmp || changingToOtherName) {
           return NextResponse.json(
             { error: 'Only administrators can reassign applications to another counselor.' },

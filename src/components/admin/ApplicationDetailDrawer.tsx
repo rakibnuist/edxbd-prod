@@ -402,9 +402,7 @@ export default function ApplicationDetailDrawer({
         departureDate: form.departureDate || null,
         nextFollowup: form.nextFollowup || null,
         driveLink: form.driveLink || null,
-        channelType: form.channelType,
         source: form.source,
-        referrer: form.referrer || null,
         ...(canSeeFinance
           ? {
               deposit: form.deposit ? Number(form.deposit) : 0,
@@ -416,6 +414,8 @@ export default function ApplicationDetailDrawer({
         medicalNotes: form.medicalNotes || null,
         ...(isAdmin
           ? {
+              channelType: form.channelType,
+              referrer: form.referrer || null,
               leadMarket: form.leadMarket,
               assignedEmployeeId: form.assignedEmployeeId || null,
             }
@@ -1240,20 +1240,24 @@ export default function ApplicationDetailDrawer({
                   {/* Section D: Operations, Commercial & Notes */}
                   <section className="rounded-xl border border-slate-200 bg-white p-4">
                     <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                      Channel (B2C / B2B), Counselor Assignment &amp; Processing Notes
+                      {isAdmin
+                        ? 'Channel (B2C / B2B), Counselor Assignment & Processing Notes'
+                        : 'Acquisition Source & Processing Notes'}
                     </h3>
                     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      <div>
-                        <label className="mb-1 block text-[11px] font-semibold text-slate-600">Channel (B2C / B2B)</label>
-                        <select
-                          value={form.channelType || 'B2C'}
-                          onChange={(e) => setForm({ ...form, channelType: e.target.value })}
-                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
-                        >
-                          <option value="B2C">EduExpress Direct (B2C)</option>
-                          <option value="B2B">Partner Agent (B2B)</option>
-                        </select>
-                      </div>
+                      {isAdmin && (
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-600">Channel (B2C / B2B)</label>
+                          <select
+                            value={form.channelType || 'B2C'}
+                            onChange={(e) => setForm({ ...form, channelType: e.target.value })}
+                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+                          >
+                            <option value="B2C">EduExpress Direct (B2C)</option>
+                            <option value="B2B">Partner Agent (B2B)</option>
+                          </select>
+                        </div>
+                      )}
                       <div>
                         <label className="mb-1 block text-[11px] font-semibold text-slate-600">Source Acquisition</label>
                         <select
@@ -1265,10 +1269,10 @@ export default function ApplicationDetailDrawer({
                           <option value="whatsapp_direct">💬 WhatsApp Inbound</option>
                           <option value="website_organic">🟢 Website (Organic / SEO)</option>
                           <option value="meta_ads">🟣 Meta Ads (Facebook / Instagram)</option>
-                          <option value="b2b_agent">🤝 Partner Agent (B2B)</option>
+                          {isAdmin && <option value="b2b_agent">🤝 Partner Agent (B2B)</option>}
                           <option value="referral">👥 Personal Referral</option>
                           <option value="In-House">🏢 In-House Direct</option>
-                          <option value="B2B">🤝 B2B</option>
+                          {isAdmin && <option value="B2B">🤝 B2B</option>}
                         </select>
                       </div>
                       {isAdmin && (
@@ -1288,15 +1292,17 @@ export default function ApplicationDetailDrawer({
                           </select>
                         </div>
                       )}
-                      <div>
-                        <label className="mb-1 block text-[11px] font-semibold text-slate-600">Partner Agency / Reference</label>
-                        <input
-                          type="text"
-                          value={form.referrer || ''}
-                          onChange={(e) => setForm({ ...form, referrer: e.target.value })}
-                          className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
-                        />
-                      </div>
+                      {isAdmin && (
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-600">Partner Agency / Reference</label>
+                          <input
+                            type="text"
+                            value={form.referrer || ''}
+                            onChange={(e) => setForm({ ...form, referrer: e.target.value })}
+                            className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+                          />
+                        </div>
+                      )}
                       {canSeeFinance && (
                         <>
                           <div>

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { register } from 'node:module';
 
 register(new URL('./lib/typescript-source-resolver.mjs', import.meta.url));
@@ -221,4 +222,37 @@ test('mapMetaGraphLeadToImportPayload converts Graph API field_data from form 98
   assert.equal(mapped.adTrackingConsent, true);
   assert.equal(mapped.consentTimestamp, '2026-11-17T05:57:00.000Z');
   assert.match(mapped.message, /Lead ID: 153987654321001/);
+});
+
+test('Manual counselor lead creation accepts WhatsApp/phone leads without email, validates follow-up & channels, and enforces RBAC', () => {
+  const waLead = validateAdminLeadCreate({
+    name: 'Nusrat Jahan',
+    phone: '01712345678',
+    country: 'China',
+    source: 'whatsapp_direct',
+    assessIntake: 'March 2027',
+    assessBudget: '3-5 Lakh BDT',
+    assessAcademicLevel: 'HSC / Alim',
+    assessAcademicResults: '4.75',
+    nextFollowup: '2026-12-01T15:00',
+    notes: 'Inquired via WhatsApp about CSCA and scholarships.',
+  });
+  assert.equal(waLead.error, undefined);
+  assert.equal(waLead.data?.phone, '+8801712345678');
+  assert.equal(waLead.data?.email, 'no-email+8801712345678@leads.eduexpressint.com');
+  assert.equal(waLead.data?.source, 'whatsapp_direct');
+  assert.equal(waLead.data?.assessIntake, 'March 2027');
+  assert.equal(waLead.data?.assessBudget, '3-5 Lakh BDT');
+  assert.equal(waLead.data?.nextFollowup, '2026-12-01T15:00');
+
+  // Invalid non-empty email or malformed follow-up still fails validation
+  assert.ok(validateAdminLeadCreate({ name: 'Test', phone: '01712345678', country: 'China', email: 'not-an-email' }).error);
+  assert.ok(validateAdminLeadCreate({ name: 'Test', phone: '01712345678', country: 'China', nextFollowup: 'tomorrow' }).error);
+  assert.ok(validateAdminLeadCreate({ name: 'Test', phone: '01712345678', country: 'China', channelType: 'OTHER' }).error);
+
+  // Route enforces counselor single-lead auto-ownership, blocks counselor B2B & batch import
+  const leadsRoute = fs.readFileSync('src/app/api/admin/leads/route.ts', 'utf8');
+  assert.match(leadsRoute, /Unauthorized - Admin access required for batch lead import/);
+  assert.match(leadsRoute, /Counselor accounts cannot create B2B partner leads/);
+  assert.match(leadsRoute, /assignedEmployeeId = staff\.employee\.id/);
 });

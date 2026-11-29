@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAlertConfig, saveAlertConfig, sendTelegramAlert } from '@/lib/alerts';
 import { isAdminRole } from '@/lib/auth';
-import { buildCounselorLeadWhere, verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
+import {
+  buildCounselorVisibleLeadWhere,
+  canAccessLeadScope,
+  verifyLiveAdminUser,
+  verifyLiveStaffUser,
+} from '@/lib/auth-user';
 import { parseNumericGpa } from '@/lib/wa-templates';
 import { jsonBodyErrorResponse, readLimitedJson } from '@/lib/request-body';
 import prisma from '@/lib/prisma';
@@ -30,7 +35,7 @@ export async function GET(request: NextRequest) {
     }
 
     const isAdmin = isAdminRole(actor.role);
-    const leadScope = isAdmin ? {} : buildCounselorLeadWhere(staff?.employee || null);
+    const leadScope = isAdmin ? {} : buildCounselorVisibleLeadWhere(staff?.employee || null);
     const twoHoursAgo = new Date(Date.now() - 2 * 3600 * 1000);
     const threeDaysAgo = new Date(Date.now() - 72 * 3600 * 1000);
 
@@ -158,14 +163,28 @@ export async function GET(request: NextRequest) {
     const portalLeadMetaList = portalLeadIds.length
       ? await prisma.lead.findMany({
           where: { id: { in: portalLeadIds } },
-          select: { id: true, name: true, leadRef: true, isApplication: true, leadMarket: true },
+          select: {
+            id: true,
+            name: true,
+            leadRef: true,
+            isApplication: true,
+            leadMarket: true,
+            channelType: true,
+            source: true,
+            assignedEmployeeId: true,
+            assignedTo: true,
+          },
         })
       : [];
     const portalLeadMap = new Map(portalLeadMetaList.map((l) => [l.id, l]));
 
     for (const ev of portalEvents) {
       const leadMeta = ev.leadId ? portalLeadMap.get(ev.leadId) : null;
-      if (!isAdmin && leadMeta?.leadMarket === 'China') continue;
+      if (!isAdmin) {
+        if (!leadMeta || !canAccessLeadScope({ role: actor.role, employee: staff?.employee }, leadMeta)) {
+          continue;
+        }
+      }
       const href = leadMeta?.isApplication
         ? `/admin/applications?search=${encodeURIComponent(leadMeta.leadRef || leadMeta.name)}`
         : ev.leadId

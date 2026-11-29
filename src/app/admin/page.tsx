@@ -25,6 +25,7 @@ import {
   PiggyBank,
   RefreshCw,
   Search,
+  UserPlus,
   Users2,
   Wallet,
   X,
@@ -371,6 +372,14 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/admin/leads?new=1"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-400"
+              title="Manually add a new student lead from WhatsApp, phone, or walk-in"
+            >
+              <UserPlus size={15} />
+              Add Lead
+            </Link>
             <Link
               href="/admin/applications"
               className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition hover:bg-sky-300"

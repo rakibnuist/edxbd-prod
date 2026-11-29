@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole, isAdminRole } from '@/lib/auth';
-import { verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
+import { NON_B2B_LEAD_WHERE, verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
 import { seedDefaultMonthlyTargets } from '@/lib/crm-operations';
 import { computeEmployeeKpiReport, dhakaTodayIso, normalizeMonthParam, shiftIsoDays } from '@/lib/kpi-workflow';
 import { jsonBodyErrorResponse, readLimitedJson } from '@/lib/request-body';
@@ -82,19 +82,15 @@ export async function GET(request: NextRequest) {
         where: isAdmin
           ? undefined
           : {
-              OR: [
-                { assignedEmployeeId: selfEmpId },
-                ...(selfEmp
-                  ? [
-                      { assignedEmployeeId: null, assignedTo: selfEmp.name },
-                      {
-                        isApplication: true,
-                        assignedEmployeeId: null,
-                        assignedTo: null,
-                        referrer: { contains: selfEmp.name },
-                      },
-                    ]
-                  : []),
+              AND: [
+                { leadMarket: { not: 'China' } },
+                NON_B2B_LEAD_WHERE,
+                {
+                  OR: [
+                    { assignedEmployeeId: selfEmpId },
+                    ...(selfEmp ? [{ assignedEmployeeId: null, assignedTo: selfEmp.name }] : []),
+                  ],
+                },
               ],
             },
         select: {

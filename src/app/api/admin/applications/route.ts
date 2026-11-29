@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 import { canAccessFinanceRole } from '@/lib/auth';
 import {
-  buildCounselorLeadWhere,
-  canAccessLeadScope,
+  buildCounselorApplicationWhere,
+  canAccessApplicationScope,
+  isB2BRecord,
   verifyLiveAdminUser,
   verifyLiveStaffUser,
 } from '@/lib/auth-user';
@@ -54,19 +55,38 @@ export async function GET(request: NextRequest) {
     const search = (url.searchParams.get('search') || '').trim().toLowerCase();
     const hideWithdrawn = url.searchParams.get('hideWithdrawn') === '1';
 
-    // Strict China market isolation for counselors
+    // Strict China market & B2B isolation for counselors
     if (!isAdmin && market === 'china') {
       return NextResponse.json(
         { error: 'Access denied to China market applications.' },
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
+    if (!isAdmin && channel === 'b2b') {
+      return NextResponse.json(
+        { error: 'Access denied to B2B partner applications.' },
+        { status: 403, headers: NO_STORE_HEADERS },
+      );
+    }
+    if (!isAdmin && consultant && consultant.toLowerCase() !== 'all') {
+      const ownEmp = staff?.employee;
+      const matchesOwn =
+        Boolean(ownEmp) &&
+        (consultant === ownEmp!.id ||
+          consultant.toLowerCase() === ownEmp!.name.trim().toLowerCase());
+      if (!matchesOwn) {
+        return NextResponse.json(
+          { error: 'Access denied to other counselors’ applications.' },
+          { status: 403, headers: NO_STORE_HEADERS },
+        );
+      }
+    }
 
     const andFilters: Prisma.LeadWhereInput[] = [isApplicationLeadWhere()];
 
     if (!isAdmin) {
       andFilters.push({ leadMarket: { not: 'China' } });
-      andFilters.push(buildCounselorLeadWhere(staff?.employee ?? null));
+      andFilters.push(buildCounselorApplicationWhere(staff?.employee ?? null));
     } else if (market === 'china') {
       andFilters.push({ leadMarket: 'China' });
     } else if (market === 'bangladesh') {
@@ -77,9 +97,9 @@ export async function GET(request: NextRequest) {
       andFilters.push({
         OR: [{ channelType: 'B2C' }, { channelType: '' }],
       });
-    } else if (channel === 'b2b') {
+    } else if (isAdmin && channel === 'b2b') {
       andFilters.push({
-        OR: [{ channelType: 'B2B' }, { source: { in: ['B2B', 'Agent'] } }],
+        OR: [{ channelType: 'B2B' }, { source: { in: ['B2B', 'Agent', 'b2b_agent'] } }],
       });
     }
 
@@ -95,7 +115,7 @@ export async function GET(request: NextRequest) {
     if (embassy && embassy.toLowerCase() !== 'all') {
       andFilters.push({ embassyStatus: embassy });
     }
-    if (consultant && consultant.toLowerCase() !== 'all') {
+    if (isAdmin && consultant && consultant.toLowerCase() !== 'all') {
       andFilters.push({
         OR: [{ assignedEmployeeId: consultant }, { assignedTo: consultant }],
       });
@@ -106,7 +126,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const [leads, employees, promotableRaw, catalogUniversities, catalogPrograms] = await Promise.all([
+    const [rawLeads, employees, promotableRaw, catalogUniversities, catalogPrograms] = await Promise.all([
       prisma.lead.findMany({
         where: { AND: andFilters },
         include: {
@@ -116,18 +136,31 @@ export async function GET(request: NextRequest) {
         },
         orderBy: { updatedAt: 'desc' },
       }),
-      prisma.employee.findMany({
-        where: { active: true },
-        select: { id: true, empId: true, name: true, team: true },
-        orderBy: { name: 'asc' },
-      }),
+      isAdmin
+        ? prisma.employee.findMany({
+            where: { active: true },
+            select: { id: true, empId: true, name: true, team: true },
+            orderBy: { name: 'asc' },
+          })
+        : Promise.resolve(
+            staff?.employee
+              ? [
+                  {
+                    id: staff.employee.id,
+                    empId: staff.employee.empId,
+                    name: staff.employee.name,
+                    team: staff.employee.team,
+                  },
+                ]
+              : [],
+          ),
       prisma.lead.findMany({
         where: {
           AND: [
             { isApplication: false },
             { status: { notIn: ['not_interested', 'closed'] } },
             ...(!isAdmin
-              ? [{ leadMarket: { not: 'China' } }, buildCounselorLeadWhere(staff?.employee ?? null)]
+              ? [{ leadMarket: { not: 'China' } }, buildCounselorApplicationWhere(staff?.employee ?? null)]
               : []),
           ],
         },
@@ -151,6 +184,7 @@ export async function GET(request: NextRequest) {
           assignedEmployeeId: true,
           status: true,
           leadMarket: true,
+          channelType: true,
           source: true,
         },
         orderBy: { createdAt: 'desc' },
@@ -167,6 +201,11 @@ export async function GET(request: NextRequest) {
         take: 300,
       }),
     ]);
+
+    // Defense-in-depth strict counselor ownership filter (excludes B2B, China, unassigned, other counselors)
+    const leads = isAdmin
+      ? rawLeads
+      : rawLeads.filter((l) => canAccessApplicationScope({ role: actor.role, employee: staff?.employee }, l));
 
     // Finance-admin-only linkage: compute received & spent totals by leadId or leadRef
     const receivedByLead = new Map<string, number>();
@@ -375,9 +414,13 @@ export async function GET(request: NextRequest) {
                   .filter(Boolean)
               : [],
           })),
-          referrers: Array.from(referrerSet).sort(),
+          referrers: isAdmin ? Array.from(referrerSet).sort() : [],
           degrees: Array.from(degreeSet),
-          promotableLeads: promotableRaw,
+          promotableLeads: isAdmin
+            ? promotableRaw
+            : promotableRaw.filter((l) =>
+                canAccessApplicationScope({ role: actor.role, employee: staff?.employee }, l),
+              ),
         },
       },
       { headers: NO_STORE_HEADERS },
@@ -407,10 +450,29 @@ export async function POST(request: NextRequest) {
     const canSeeFinance = canAccessFinanceRole(actor.role);
     const body = await readLimitedJson(request, 32 * 1024);
 
-    // Block counselors from setting China market
+    if (!isAdmin && !staff?.employee) {
+      return NextResponse.json(
+        { error: 'Your counselor account is not linked to an active staff profile.' },
+        { status: 403, headers: NO_STORE_HEADERS },
+      );
+    }
+
+    // Block counselors from setting China market or B2B partner channel
     if (!isAdmin && typeof body.leadMarket === 'string' && body.leadMarket.trim().toLowerCase() === 'china') {
       return NextResponse.json(
         { error: 'Counselor accounts cannot create or modify China market files.' },
+        { status: 403, headers: NO_STORE_HEADERS },
+      );
+    }
+    if (
+      !isAdmin &&
+      isB2BRecord({
+        channelType: typeof body.channelType === 'string' ? body.channelType : undefined,
+        source: typeof body.source === 'string' ? body.source : undefined,
+      })
+    ) {
+      return NextResponse.json(
+        { error: 'Counselor accounts cannot create or modify B2B partner files.' },
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
@@ -431,9 +493,15 @@ export async function POST(request: NextRequest) {
           { status: 403, headers: NO_STORE_HEADERS },
         );
       }
-      if (!canAccessLeadScope({ role: actor.role, employee: staff?.employee }, existing)) {
+      if (!isAdmin && isB2BRecord(existing)) {
         return NextResponse.json(
-          { error: 'Unauthorized - Lead is assigned to another counselor.' },
+          { error: 'Access denied to B2B partner applications.' },
+          { status: 403, headers: NO_STORE_HEADERS },
+        );
+      }
+      if (!canAccessApplicationScope({ role: actor.role, employee: staff?.employee }, existing)) {
+        return NextResponse.json(
+          { error: 'Unauthorized - You can only promote your own assigned student leads.' },
           { status: 403, headers: NO_STORE_HEADERS },
         );
       }
@@ -448,6 +516,16 @@ export async function POST(request: NextRequest) {
         delete patch.paidAmount;
         delete patch.deposit;
       }
+      if (!isAdmin) {
+        delete patch.channelType;
+        delete patch.referrer;
+        delete patch.leadMarket;
+        delete patch.assignedEmployeeId;
+        delete patch.assignedTo;
+        if (typeof patch.source === 'string' && isB2BRecord({ source: patch.source })) {
+          delete patch.source;
+        }
+      }
       const nextStage = typeof patch.applicationStage === 'string' ? patch.applicationStage : normalizeTrackerStage(existing.applicationStage);
       const nextToken = existing.publicToken || generatePublicToken();
       let nextRef = (typeof patch.leadRef === 'string' ? patch.leadRef : existing.leadRef) || null;
@@ -456,7 +534,7 @@ export async function POST(request: NextRequest) {
         nextRef = generateNextLeadRef(refs.map((r) => r.leadRef));
       }
 
-      // Resolve assigned employee name if changed by admin
+      // Resolve assigned employee name if changed by admin; counselors always own their promoted files
       let assignedEmployeeId = existing.assignedEmployeeId;
       let assignedTo = existing.assignedTo;
       if (isAdmin && 'assignedEmployeeId' in patch) {
@@ -467,6 +545,9 @@ export async function POST(request: NextRequest) {
         } else {
           assignedTo = null;
         }
+      } else if (!isAdmin && staff?.employee) {
+        assignedEmployeeId = staff.employee.id;
+        assignedTo = staff.employee.name;
       }
 
       const updated = await prisma.lead.update({
@@ -543,12 +624,13 @@ export async function POST(request: NextRequest) {
     const country = typeof data.country === 'string' && data.country ? data.country : 'China';
     const stage = typeof data.applicationStage === 'string' ? data.applicationStage : 'documents';
     const market = isAdmin && data.leadMarket === 'China' ? 'China' : 'Bangladesh';
-    const channelType = data.channelType === 'B2B' ? 'B2B' : 'B2C';
-    const source = typeof data.source === 'string' && data.source
+    const channelType = isAdmin && data.channelType === 'B2B' ? 'B2B' : 'B2C';
+    const rawSource = typeof data.source === 'string' && data.source
       ? data.source
       : channelType === 'B2B'
         ? 'B2B'
         : 'In-House';
+    const source = !isAdmin && isB2BRecord({ source: rawSource }) ? 'In-House' : rawSource;
 
     let assignedEmployeeId: string | null = null;
     let assignedTo: string | null = null;
@@ -592,7 +674,7 @@ export async function POST(request: NextRequest) {
         university: (data.university as string | null) ?? null,
         nationality: (data.nationality as string | null) ?? (market === 'China' ? 'China' : 'Bangladesh'),
         passport: (data.passport as string | null) ?? null,
-        referrer: (data.referrer as string | null) ?? null,
+        referrer: isAdmin ? ((data.referrer as string | null) ?? null) : null,
         leadMarket: market,
         channelType,
         source,

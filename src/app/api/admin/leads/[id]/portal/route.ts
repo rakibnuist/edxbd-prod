@@ -3,6 +3,7 @@ import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole, isAdminRole } from '@/lib
 import {
   canAccessLeadScope,
   findLinkedEmployeeForUser,
+  isB2BRecord,
   verifyLiveAdminUser,
   verifyLiveStaffUser,
 } from '@/lib/auth-user';
@@ -47,6 +48,9 @@ export async function GET(
         name: true,
         country: true,
         leadMarket: true,
+        isApplication: true,
+        channelType: true,
+        source: true,
         publicToken: true,
         publicEnabled: true,
         applicationStage: true,
@@ -68,6 +72,9 @@ export async function GET(
     if (!lead) return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
     if (!isAdmin && lead.leadMarket === 'China') {
       return NextResponse.json({ message: 'Unauthorized - China market data is restricted' }, { status: 403 });
+    }
+    if (!isAdmin && isB2BRecord(lead)) {
+      return NextResponse.json({ message: 'Unauthorized - B2B partner data is restricted' }, { status: 403 });
     }
     if (!canAccessLeadScope({ role: actor.role, employee: actor.employee }, lead)) {
       return NextResponse.json({ message: 'Unauthorized - Lead assigned to another counselor' }, { status: 403 });
@@ -115,6 +122,9 @@ export async function POST(
         name: true,
         country: true,
         leadMarket: true,
+        isApplication: true,
+        channelType: true,
+        source: true,
         publicToken: true,
         assignedTo: true,
         assignedEmployeeId: true,
@@ -123,6 +133,9 @@ export async function POST(
     if (!lead) return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
     if (!isAdmin && lead.leadMarket === 'China') {
       return NextResponse.json({ message: 'Unauthorized - China market data is restricted' }, { status: 403 });
+    }
+    if (!isAdmin && isB2BRecord(lead)) {
+      return NextResponse.json({ message: 'Unauthorized - B2B partner data is restricted' }, { status: 403 });
     }
     if (!canAccessLeadScope({ role: decoded.role, employee: decoded.employee }, lead)) {
       return NextResponse.json({ message: 'Unauthorized - Lead assigned to another counselor' }, { status: 403 });
@@ -260,11 +273,23 @@ export async function PATCH(
     const { id } = await params;
     const lead = await prisma.lead.findUnique({
       where: { id },
-      select: { id: true, name: true, leadMarket: true, assignedTo: true, assignedEmployeeId: true },
+      select: {
+        id: true,
+        name: true,
+        leadMarket: true,
+        isApplication: true,
+        channelType: true,
+        source: true,
+        assignedTo: true,
+        assignedEmployeeId: true,
+      },
     });
     if (!lead) return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
     if (!isAdmin && lead.leadMarket === 'China') {
       return NextResponse.json({ message: 'Unauthorized - China market data is restricted' }, { status: 403 });
+    }
+    if (!isAdmin && isB2BRecord(lead)) {
+      return NextResponse.json({ message: 'Unauthorized - B2B partner data is restricted' }, { status: 403 });
     }
     if (!canAccessLeadScope({ role: decoded.role, employee: decoded.employee }, lead)) {
       return NextResponse.json({ message: 'Unauthorized - Lead assigned to another counselor' }, { status: 403 });
@@ -364,11 +389,23 @@ export async function DELETE(
     const { id } = await params;
     const lead = await prisma.lead.findUnique({
       where: { id },
-      select: { id: true, name: true, leadMarket: true, assignedTo: true, assignedEmployeeId: true },
+      select: {
+        id: true,
+        name: true,
+        leadMarket: true,
+        isApplication: true,
+        channelType: true,
+        source: true,
+        assignedTo: true,
+        assignedEmployeeId: true,
+      },
     });
     if (!lead) return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
     if (!isAdmin && lead.leadMarket === 'China') {
       return NextResponse.json({ message: 'Unauthorized - China market data is restricted' }, { status: 403 });
+    }
+    if (!isAdmin && isB2BRecord(lead)) {
+      return NextResponse.json({ message: 'Unauthorized - B2B partner data is restricted' }, { status: 403 });
     }
     if (!canAccessLeadScope({ role: decoded.role, employee: decoded.employee }, lead)) {
       return NextResponse.json({ message: 'Unauthorized - Lead assigned to another counselor' }, { status: 403 });

@@ -7,14 +7,29 @@ import {
   verifyStaffTokenFromRequest,
   verifyTokenFromRequest,
 } from '@/lib/auth';
+import {
+  NON_B2B_LEAD_WHERE,
+  buildCounselorApplicationWhere,
+  buildCounselorLeadWhere,
+  buildCounselorVisibleLeadWhere,
+  canAccessApplicationScope,
+  canAccessLeadScope,
+  isB2BRecord,
+  type LeadAccessSubject,
+  type LinkedEmployeeSummary,
+} from '@/lib/counselor-scope';
 
-export interface LinkedEmployeeSummary {
-  id: string;
-  empId: string;
-  name: string;
-  team: string;
-  email: string | null;
-}
+export {
+  NON_B2B_LEAD_WHERE,
+  buildCounselorApplicationWhere,
+  buildCounselorLeadWhere,
+  buildCounselorVisibleLeadWhere,
+  canAccessApplicationScope,
+  canAccessLeadScope,
+  isB2BRecord,
+  type LeadAccessSubject,
+  type LinkedEmployeeSummary,
+};
 
 export interface LiveStaffUser extends StaffAuthUser {
   name: string;
@@ -96,52 +111,5 @@ export async function verifyLiveStaffUser(request: Request): Promise<LiveStaffUs
     role: user.role,
     tokenVersion: user.tokenVersion,
     employee,
-  };
-}
-
-/** Checks whether a staff actor is allowed to view/work on a given Lead. */
-export function canAccessLeadScope(
-  actor: { role: unknown; employee?: LinkedEmployeeSummary | null },
-  lead: { assignedEmployeeId?: string | null; assignedTo?: string | null; leadMarket?: string | null },
-): boolean {
-  if (isAdminRole(actor.role)) return true;
-  if (actor.role !== 'counselor') return false;
-  if (lead.leadMarket === 'China') return false;
-
-  const emp = actor.employee;
-  if (lead.assignedEmployeeId) {
-    return Boolean(emp && lead.assignedEmployeeId === emp.id);
-  }
-  const assignedName = (lead.assignedTo || '').trim().toLowerCase();
-  if (!assignedName) {
-    return true;
-  }
-  if (!emp) return false;
-  return assignedName === emp.name.trim().toLowerCase();
-}
-
-/** Prisma WHERE clause scoping leads for a counselor (own leads + unassigned queue, excluding China market). */
-export function buildCounselorLeadWhere(employee: LinkedEmployeeSummary | null) {
-  const unassigned = {
-    assignedEmployeeId: null,
-    OR: [{ assignedTo: null }, { assignedTo: '' }],
-  };
-  const marketGuard = {
-    leadMarket: { not: 'China' },
-  };
-  if (!employee) {
-    return { AND: [marketGuard, unassigned] };
-  }
-  return {
-    AND: [
-      marketGuard,
-      {
-        OR: [
-          { assignedEmployeeId: employee.id },
-          { assignedEmployeeId: null, assignedTo: employee.name },
-          unassigned,
-        ],
-      },
-    ],
   };
 }

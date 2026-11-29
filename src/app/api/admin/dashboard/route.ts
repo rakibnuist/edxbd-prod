@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { canAccessFinanceRole, isAdminRole } from '@/lib/auth';
-import { buildCounselorLeadWhere, verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
+import {
+  buildCounselorApplicationWhere,
+  buildCounselorVisibleLeadWhere,
+  verifyLiveAdminUser,
+  verifyLiveStaffUser,
+} from '@/lib/auth-user';
 import { logAndFormatServerError } from '@/lib/api-error';
 import { buildConsultancyExecutiveSnapshot } from '@/lib/consultancy-analytics';
 import { getFinanceDashboardSnapshot } from '@/lib/finance-service';
@@ -37,7 +42,8 @@ export async function GET(request: NextRequest) {
 
     const isAdmin = isAdminRole(actor.role);
     const canSeeFinance = canAccessFinanceRole(actor.role);
-    const scopeWhere = isAdmin ? {} : buildCounselorLeadWhere(staff?.employee || null);
+    const scopeWhere = isAdmin ? {} : buildCounselorVisibleLeadWhere(staff?.employee || null);
+    const appScopeWhere = isAdmin ? {} : buildCounselorApplicationWhere(staff?.employee || null);
 
     const todayIso = dhakaTodayIso();
     const startOfToday = new Date(new Date(`${todayIso}T00:00:00.000Z`).getTime() - 6 * 3600 * 1000);
@@ -83,11 +89,11 @@ export async function GET(request: NextRequest) {
       prisma.lead.count({ where: { AND: [scopeWhere, { NOT: { source: { contains: 'meta' } } }] } }),
       prisma.lead.count({ where: { AND: [scopeWhere, { createdAt: { gte: startOfToday } }] } }),
       prisma.lead.count({ where: { AND: [scopeWhere, { country: 'China' }] } }),
-      prisma.lead.count({ where: { AND: [scopeWhere, { isApplication: true }] } }),
+      prisma.lead.count({ where: { AND: [appScopeWhere, { isApplication: true }] } }),
       prisma.lead.count({
         where: {
           AND: [
-            scopeWhere,
+            appScopeWhere,
             { isApplication: true },
             {
               OR: [

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse, after } from 'next/server';
-import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole } from '@/lib/auth';
+import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole, isAdminRole } from '@/lib/auth';
 import { canAccessLeadScope, verifyLiveStaffUser } from '@/lib/auth-user';
 import { generatePublicToken } from '@/lib/crm-operations';
 import { generateNextLeadRef, getDocsTemplateForDestination } from '@/lib/application-tracker';
@@ -29,6 +29,9 @@ export async function GET(
         assignedTo: true,
         assignedEmployeeId: true,
         leadMarket: true,
+        isApplication: true,
+        channelType: true,
+        source: true,
       },
     });
 
@@ -145,6 +148,16 @@ export async function POST(
     if (newStatus && newStatus !== lead.status && (!lead.isApplication || isAppPromotion)) {
       leadUpdateData.status = newStatus;
       if (isAppPromotion && !lead.isApplication) {
+        if (!isAdminRole(actor.role)) {
+          if (!actor.employee) {
+            return NextResponse.json(
+              { message: 'Your counselor account is not linked to an active staff profile.' },
+              { status: 403 },
+            );
+          }
+          leadUpdateData.assignedEmployeeId = actor.employee.id;
+          leadUpdateData.assignedTo = actor.employee.name;
+        }
         leadUpdateData.isApplication = true;
         if (!lead.leadRef) {
           const refs = await prisma.lead.findMany({ where: { leadRef: { not: null } }, select: { leadRef: true } });

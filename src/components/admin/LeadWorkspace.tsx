@@ -5,11 +5,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle, ArrowDownUp, ChevronLeft, ChevronRight, Columns3, Download, ExternalLink,
   Flame, FolderCheck, FolderKanban, FolderPlus, GraduationCap, LayoutList, Mail, Phone, RefreshCw, Search,
-  SlidersHorizontal, Upload, UserCheck, X, Clock, CalendarClock,
+  SlidersHorizontal, Upload, UserCheck, UserPlus, X, Clock, CalendarClock,
 } from 'lucide-react';
 import FollowupScheduler from '@/components/admin/FollowupScheduler';
 import LeadCopilotPanel from '@/components/admin/LeadCopilotPanel';
 import LeadPortalDrawerSection, { type EmployeeOption } from '@/components/admin/LeadPortalDrawerSection';
+import NewLeadModal from '@/components/admin/NewLeadModal';
 import QuickInteractionLogger from '@/components/admin/QuickInteractionLogger';
 import WaTemplateButton from '@/components/admin/WaTemplateButton';
 import { categorizeLeadSource, formatFriendlySource, getSourceCategoryDef } from '@/lib/lead-sources';
@@ -28,6 +29,7 @@ type Props = {
   initialLeadId?: string | null;
   initialQueue?: string | null;
   initialSearch?: string | null;
+  initialNewModal?: boolean;
   loading: boolean;
   importing?: boolean;
   syncingMeta?: boolean;
@@ -35,6 +37,7 @@ type Props = {
   notice: string | null;
   savingId: string | null;
   onRefresh: () => void;
+  onLeadCreated?: (lead: LeadRecord) => void;
   onSyncMeta?: () => Promise<void>;
   onAutoAssign?: (scope: 'new' | 'untouched_pool' | 'untouched_rebalance' | 'all_active') => Promise<void>;
   onUpdate: (id: string, data: Record<string, unknown>) => Promise<boolean>;
@@ -537,6 +540,7 @@ export default function LeadWorkspace({
   initialLeadId = null,
   initialQueue = null,
   initialSearch = null,
+  initialNewModal = false,
   loading,
   importing,
   syncingMeta,
@@ -544,6 +548,7 @@ export default function LeadWorkspace({
   notice,
   savingId,
   onRefresh,
+  onLeadCreated,
   onSyncMeta,
   onAutoAssign,
   onUpdate,
@@ -556,6 +561,7 @@ export default function LeadWorkspace({
   isCounselor = false,
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [newLeadOpen, setNewLeadOpen] = useState(Boolean(initialNewModal));
   const [viewMode, setViewMode] = useState<'table' | 'kanban'>('table');
   const [search, setSearch] = useState(initialSearch || '');
   const [queue, setQueue] = useState<LeadQueue>(() => normalizeInitialQueue(initialQueue));
@@ -569,14 +575,16 @@ export default function LeadWorkspace({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(initialLeadId);
-  const [prevUrlParams, setPrevUrlParams] = useState({ initialLeadId, initialQueue, initialSearch });
+  const [prevUrlParams, setPrevUrlParams] = useState({ initialLeadId, initialQueue, initialSearch, initialNewModal });
   if (
     prevUrlParams.initialLeadId !== initialLeadId ||
     prevUrlParams.initialQueue !== initialQueue ||
-    prevUrlParams.initialSearch !== initialSearch
+    prevUrlParams.initialSearch !== initialSearch ||
+    prevUrlParams.initialNewModal !== initialNewModal
   ) {
-    setPrevUrlParams({ initialLeadId, initialQueue, initialSearch });
+    setPrevUrlParams({ initialLeadId, initialQueue, initialSearch, initialNewModal });
     if (initialLeadId !== prevUrlParams.initialLeadId) setSelectedId(initialLeadId);
+    if (initialNewModal && !prevUrlParams.initialNewModal) setNewLeadOpen(true);
     if (initialQueue !== prevUrlParams.initialQueue) {
       setQueue(normalizeInitialQueue(initialQueue));
       setPage(1);
@@ -704,6 +712,17 @@ export default function LeadWorkspace({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {/* Primary Manual Lead Entry CTA (Counselors & Admins) */}
+          <button
+            type="button"
+            onClick={() => setNewLeadOpen(true)}
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700"
+            title="Manually add a student lead from WhatsApp, phone, office walk-in, or social DM"
+          >
+            <UserPlus size={15} />
+            <span>Add Lead</span>
+          </button>
+
           {/* Table vs Kanban Switcher */}
           <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm">
             <button
@@ -984,7 +1003,7 @@ export default function LeadWorkspace({
                   <option value="cat:organic">🟢 Organic (Website / SEO)</option>
                   <option value="cat:whatsapp">💬 WhatsApp Inbound</option>
                   <option value="cat:in_house">🏢 In-House / Walk-in</option>
-                  <option value="cat:b2b">🤝 Partner Network (B2B)</option>
+                  {!isCounselor && <option value="cat:b2b">🤝 Partner Network (B2B)</option>}
                 </optgroup>
                 <optgroup label="Specific Enquiries">
                   {sources.map((v) => (
@@ -1425,6 +1444,19 @@ export default function LeadWorkspace({
           onUpdate={onUpdate}
         />
       )}
+
+      <NewLeadModal
+        key={newLeadOpen ? 'new-lead-open' : 'new-lead-closed'}
+        open={newLeadOpen}
+        isCounselor={Boolean(isCounselor)}
+        employees={employees}
+        onClose={() => setNewLeadOpen(false)}
+        onCreated={(created, openDrawer) => {
+          onLeadCreated?.(created);
+          if (openDrawer) setSelectedId(created.id);
+        }}
+        onOpenExisting={(existingId) => setSelectedId(existingId)}
+      />
     </div>
   );
 }

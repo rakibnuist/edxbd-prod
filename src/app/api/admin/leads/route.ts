@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { canAccessFinanceRole, isAdminRole } from '@/lib/auth';
-import { buildCounselorLeadWhere, verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
+import {
+  buildCounselorVisibleLeadWhere,
+  canAccessLeadScope,
+  isB2BRecord,
+  verifyLiveAdminUser,
+  verifyLiveStaffUser,
+} from '@/lib/auth-user';
 import { isLeadStatus } from '@/lib/lead-workflow';
 import { sendCrmStage } from '@/lib/meta-crm-events';
 import { syncMetaInstantFormLeads } from '@/lib/meta-leads-sync';
@@ -63,7 +69,7 @@ export async function GET(request: NextRequest) {
 
     const where = isAdmin
       ? filterWhere
-      : { AND: [buildCounselorLeadWhere(staff?.employee || null), filterWhere] };
+      : { AND: [buildCounselorVisibleLeadWhere(staff?.employee || null), filterWhere] };
 
     const leads = await prisma.lead.findMany({
       where,
@@ -89,15 +95,24 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const decoded = await verifyLiveAdminUser(request);
-    
-    if (!decoded || !isAdminRole(decoded.role)) {
-      return NextResponse.json({ message: 'Unauthorized - Admin access required' }, { status: 403 });
+    const admin = await verifyLiveAdminUser(request);
+    const staff = admin ? null : await verifyLiveStaffUser(request);
+    const actor = admin || staff;
+
+    if (!actor) {
+      return NextResponse.json({ message: 'Unauthorized - Staff access required' }, { status: 403 });
     }
 
+    const isAdmin = Boolean(admin && isAdminRole(admin.role));
     const body = await readLimitedJson(request, 512 * 1024);
 
     if (Array.isArray(body.leads)) {
+      if (!isAdmin || !admin) {
+        return NextResponse.json(
+          { message: 'Unauthorized - Admin access required for batch lead import' },
+          { status: 403 },
+        );
+      }
       if (body.leads.length === 0) {
         return NextResponse.json({ error: 'Provide at least one lead to import.' }, { status: 400 });
       }
@@ -159,8 +174,8 @@ export async function POST(request: NextRequest) {
         });
         void logActivityEvent({
           type: 'lead_created',
-          actorName: decoded.email,
-          actorUserId: decoded.userId,
+          actorName: admin.email,
+          actorUserId: admin.userId,
           employeeId: assignedEmployeeId,
           leadId: lead.id,
           leadName: lead.name,
@@ -175,7 +190,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: 'No valid lead rows in import batch.' }, { status: 400 });
       }
 
-      const canSeeFinance = canAccessFinanceRole(decoded.role);
+      const canSeeFinance = canAccessFinanceRole(admin.role);
       const safeCreated = canSeeFinance
         ? created
         : created.map(({ serviceFee: _sf, paidAmount: _pa, deposit: _dep, ...rest }) => rest);
@@ -186,34 +201,118 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Single manual lead creation (permitted for both admins and active linked counselors)
+    if (!isAdmin && !staff?.employee) {
+      return NextResponse.json(
+        { error: 'Your counselor account is not linked to an active staff profile.' },
+        { status: 403 },
+      );
+    }
+
     const validated = validateAdminLeadCreate(body, isLeadStatus);
     if (!validated.data) {
       return NextResponse.json({ error: validated.error || 'Invalid lead payload' }, { status: 400 });
     }
 
-    const explicitAssignedTo = validated.data.assignedTo?.trim() || null;
-    let assignedTo: string | null = explicitAssignedTo;
-    let assignedEmployeeId: string | null = null;
-    if (explicitAssignedTo) {
-      const emp = await prisma.employee.findFirst({
-        where: { active: true, name: explicitAssignedTo },
-        select: { id: true, name: true },
-      });
-      if (emp) {
-        assignedEmployeeId = emp.id;
-        assignedTo = emp.name;
-      }
-    } else {
-      const autoAssigned = await resolveAutoAssignment({
-        assignedTeam: validated.data.assignedTeam,
-        country: validated.data.country,
-      });
-      assignedTo = autoAssigned.assignedTo;
-      assignedEmployeeId = autoAssigned.assignedEmployeeId;
+    // Counselors cannot create B2B partner leads or China-market-tagged internal files
+    if (
+      !isAdmin &&
+      isB2BRecord({
+        channelType: validated.data.channelType,
+        source: validated.data.source,
+      })
+    ) {
+      return NextResponse.json(
+        { error: 'Counselor accounts cannot create B2B partner leads.' },
+        { status: 403 },
+      );
     }
+
+    // Prevent accidental duplicate student entry by last-10-digit phone match (without leaking other counselors' or B2B data)
+    const phoneKey10 = validated.data.phone.replace(/\D/g, '').slice(-10);
+    if (phoneKey10.length >= 9) {
+      const candidates = await prisma.lead.findMany({
+        where: { phone: { contains: phoneKey10.slice(-8) } },
+        select: {
+          id: true,
+          phone: true,
+          isApplication: true,
+          leadMarket: true,
+          channelType: true,
+          source: true,
+          assignedEmployeeId: true,
+          assignedTo: true,
+        },
+        take: 15,
+      });
+      const dup = candidates.find(
+        (c) => String(c.phone || '').replace(/\D/g, '').slice(-10) === phoneKey10,
+      );
+      if (dup) {
+        const canSeeDup = isAdmin || canAccessLeadScope({ role: actor.role, employee: staff?.employee }, dup);
+        return NextResponse.json(
+          {
+            error: canSeeDup
+              ? 'A student lead with this phone number already exists in your queue.'
+              : 'A student with this phone number is already registered in the CRM.',
+            ...(canSeeDup ? { existingLeadId: dup.id, existingIsApplication: dup.isApplication } : {}),
+          },
+          { status: 409, headers: { 'Cache-Control': 'no-store, private' } },
+        );
+      }
+    }
+
+    let assignedTo: string | null = null;
+    let assignedEmployeeId: string | null = null;
+
+    if (!isAdmin && staff?.employee) {
+      // Counselor-created leads always belong to the creating counselor
+      assignedEmployeeId = staff.employee.id;
+      assignedTo = staff.employee.name;
+    } else {
+      const explicitEmpId =
+        typeof body.assignedEmployeeId === 'string' && body.assignedEmployeeId.trim()
+          ? body.assignedEmployeeId.trim()
+          : null;
+      const explicitAssignedTo = validated.data.assignedTo?.trim() || null;
+
+      if (explicitEmpId) {
+        const emp = await prisma.employee.findFirst({
+          where: { active: true, id: explicitEmpId },
+          select: { id: true, name: true },
+        });
+        if (emp) {
+          assignedEmployeeId = emp.id;
+          assignedTo = emp.name;
+        }
+      } else if (explicitAssignedTo) {
+        const emp = await prisma.employee.findFirst({
+          where: { active: true, name: explicitAssignedTo },
+          select: { id: true, name: true },
+        });
+        if (emp) {
+          assignedEmployeeId = emp.id;
+          assignedTo = emp.name;
+        } else {
+          assignedTo = explicitAssignedTo;
+        }
+      } else {
+        const autoAssigned = await resolveAutoAssignment({
+          assignedTeam: validated.data.assignedTeam,
+          country: validated.data.country,
+        });
+        assignedTo = autoAssigned.assignedTo;
+        assignedEmployeeId = autoAssigned.assignedEmployeeId;
+      }
+    }
+
+    const channelType = isAdmin && validated.data.channelType === 'B2B' ? 'B2B' : 'B2C';
     const lead = await prisma.lead.create({
       data: {
         ...validated.data,
+        channelType,
+        leadMarket: 'Bangladesh',
+        destinationInterest: validated.data.destinationInterest || validated.data.country.toLowerCase(),
         publicToken: generatePublicToken(),
         publicEnabled: true,
         gpa: parseNumericGpa(null, validated.data.assessAcademicResults),
@@ -222,18 +321,19 @@ export async function POST(request: NextRequest) {
         assignedEmployeeId,
       },
     });
+    const actorDisplay = staff?.employee?.name || actor.email;
     void logActivityEvent({
       type: 'lead_created',
-      actorName: decoded.email,
-      actorUserId: decoded.userId,
+      actorName: actorDisplay,
+      actorUserId: actor.userId,
       employeeId: assignedEmployeeId,
       leadId: lead.id,
       leadName: lead.name,
       toValue: assignedTo || lead.assignedTeam,
-      details: `Created in Admin (${lead.country})`,
+      details: `Manual entry (${lead.source} · ${lead.country})`,
     });
 
-    if (!canAccessFinanceRole(decoded.role)) {
+    if (!canAccessFinanceRole(actor.role)) {
       const { serviceFee: _sf, paidAmount: _pa, deposit: _dep, ...redactedLead } = lead;
       return NextResponse.json(redactedLead, { status: 201, headers: { 'Cache-Control': 'no-store, private' } });
     }

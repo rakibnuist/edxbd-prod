@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole, isAdminRole } from '@/lib/auth';
-import { verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
+import { NON_B2B_LEAD_WHERE, verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
 import { computeEmployeeKpiReport, normalizeMonthParam, shiftIsoDays } from '@/lib/kpi-workflow';
 import prisma from '@/lib/prisma';
 
@@ -61,20 +61,33 @@ export async function GET(
         orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
       }),
       prisma.lead.findMany({
-        where: {
-          OR: [
-            { assignedEmployeeId: employee.id },
-            { assignedEmployeeId: null, assignedTo: employee.name },
-            {
+        where: isAdminRole(actor.role)
+          ? {
+              OR: [
+                { assignedEmployeeId: employee.id },
+                { assignedEmployeeId: null, assignedTo: employee.name },
+                {
+                  AND: [
+                    { isApplication: true },
+                    { assignedEmployeeId: null },
+                    { assignedTo: null },
+                    { referrer: { contains: employee.name } },
+                  ],
+                },
+              ],
+            }
+          : {
               AND: [
-                { isApplication: true },
-                { assignedEmployeeId: null },
-                { assignedTo: null },
-                { referrer: { contains: employee.name } },
+                { leadMarket: { not: 'China' } },
+                NON_B2B_LEAD_WHERE,
+                {
+                  OR: [
+                    { assignedEmployeeId: employee.id },
+                    { assignedEmployeeId: null, assignedTo: employee.name },
+                  ],
+                },
               ],
             },
-          ],
-        },
         orderBy: { updatedAt: 'desc' },
         select: {
           id: true,

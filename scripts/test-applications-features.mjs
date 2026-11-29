@@ -23,6 +23,13 @@ const {
 } = await import('../src/lib/application-tracker.ts');
 
 const { resolvePortalMilestoneStep } = await import('../src/lib/student-portal.ts');
+const {
+  buildCounselorApplicationWhere,
+  buildCounselorVisibleLeadWhere,
+  canAccessApplicationScope,
+  canAccessLeadScope,
+  isB2BRecord,
+} = await import('../src/lib/counselor-scope.ts');
 
 test('Application Tracker defines all 17 stages, 11 university statuses, and accurate stage buckets', () => {
   assert.equal(APPLICATION_TRACKER_STAGES.length, 17);
@@ -137,11 +144,204 @@ test('validateApplicationPatchPayload enforces safe dates, amounts, stages, and 
   assert.ok(badDeposit.error);
 });
 
-test('Application Tracker API routes & UI enforce RBAC, China isolation, safe URLs, and admin navigation', () => {
+test('Counselor Application Tracker isolation strictly allows own B2C students and blocks B2B, unassigned, China, and other users', () => {
+  const empAfsana = {
+    id: 'emp_afsana',
+    empId: 'E-04',
+    name: 'Afsana Meme',
+    team: 'china',
+    email: 'afsana@eduexpressint.com',
+  };
+  const empMukta = {
+    id: 'emp_mukta',
+    empId: 'E-07',
+    name: 'Mukta Rahaman',
+    team: 'all',
+    email: 'mukta@eduexpressint.com',
+  };
+
+  const counselorAfsana = { role: 'counselor', employee: empAfsana };
+  const unlinkedCounselor = { role: 'counselor', employee: null };
+  const opsAdmin = { role: 'operations_admin', employee: null };
+  const superAdmin = { role: 'super_admin', employee: null };
+
+  // B2B detection
+  assert.equal(isB2BRecord({ channelType: 'B2B', source: 'In-House' }), true);
+  assert.equal(isB2BRecord({ channelType: 'B2C', source: 'B2B' }), true);
+  assert.equal(isB2BRecord({ channelType: 'B2C', source: 'Agent' }), true);
+  assert.equal(isB2BRecord({ channelType: 'B2C', source: 'b2b_agent' }), true);
+  assert.equal(isB2BRecord({ channelType: 'B2C', source: 'partner_referral' }), true);
+  assert.equal(isB2BRecord({ channelType: 'B2C', source: 'office_walkin' }), false);
+  assert.equal(isB2BRecord({ channelType: 'B2C', source: 'meta_ads' }), false);
+
+  // Own assigned B2C application -> ALLOWED
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'In-House',
+      assignedEmployeeId: empAfsana.id,
+      assignedTo: empAfsana.name,
+    }),
+    true,
+  );
+  // Legacy own assigned by name only -> ALLOWED
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'office_walkin',
+      assignedEmployeeId: null,
+      assignedTo: 'afsana meme',
+    }),
+    true,
+  );
+
+  // Unassigned B2C application -> DENIED for counselor
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'Meta',
+      assignedEmployeeId: null,
+      assignedTo: null,
+    }),
+    false,
+  );
+  // Another counselor's application -> DENIED
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'In-House',
+      assignedEmployeeId: empMukta.id,
+      assignedTo: empMukta.name,
+    }),
+    false,
+  );
+  // B2B partner application (unassigned) -> DENIED
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2B',
+      source: 'B2B',
+      assignedEmployeeId: null,
+      assignedTo: null,
+    }),
+    false,
+  );
+  // B2B partner application even if assigned to counselor -> DENIED
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2B',
+      source: 'Agent',
+      assignedEmployeeId: empAfsana.id,
+      assignedTo: empAfsana.name,
+    }),
+    false,
+  );
+  // China market application -> DENIED
+  assert.equal(
+    canAccessApplicationScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'China',
+      channelType: 'B2C',
+      source: 'In-House',
+      assignedEmployeeId: empAfsana.id,
+      assignedTo: empAfsana.name,
+    }),
+    false,
+  );
+  // Unlinked counselor -> DENIED everything
+  assert.equal(
+    canAccessApplicationScope(unlinkedCounselor, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'In-House',
+      assignedEmployeeId: null,
+      assignedTo: null,
+    }),
+    false,
+  );
+
+  // Lead-level access helper also strictly blocks unassigned/B2B applications (prevents /api/admin/leads/[id] bypass)
+  assert.equal(
+    canAccessLeadScope(counselorAfsana, {
+      isApplication: true,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'In-House',
+      assignedEmployeeId: null,
+      assignedTo: null,
+    }),
+    false,
+  );
+  assert.equal(
+    canAccessLeadScope(counselorAfsana, {
+      isApplication: false,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2B',
+      source: 'b2b_agent',
+      assignedEmployeeId: null,
+      assignedTo: null,
+    }),
+    false,
+  );
+  // Pre-application unassigned B2C lead remains claimable in Leads queue
+  assert.equal(
+    canAccessLeadScope(counselorAfsana, {
+      isApplication: false,
+      leadMarket: 'Bangladesh',
+      channelType: 'B2C',
+      source: 'website_organic',
+      assignedEmployeeId: null,
+      assignedTo: null,
+    }),
+    true,
+  );
+
+  // Admin roles retain full operational access across B2B, unassigned, and all counselors
+  for (const adminActor of [opsAdmin, superAdmin]) {
+    assert.equal(
+      canAccessApplicationScope(adminActor, {
+        isApplication: true,
+        leadMarket: 'China',
+        channelType: 'B2B',
+        source: 'B2B',
+        assignedEmployeeId: null,
+        assignedTo: null,
+      }),
+      true,
+    );
+  }
+
+  // Prisma WHERE builders: unlinked counselor matches nothing; linked counselor excludes unassigned & B2B
+  const unlinkedWhere = buildCounselorApplicationWhere(null);
+  assert.equal(unlinkedWhere.id, '__counselor_unlinked_no_access__');
+  const linkedWhereJson = JSON.stringify(buildCounselorApplicationWhere(empAfsana));
+  assert.match(linkedWhereJson, /"assignedEmployeeId":"emp_afsana"/);
+  assert.match(linkedWhereJson, /"channelType":"B2B"/);
+  assert.doesNotMatch(linkedWhereJson, /"assignedTo":null/);
+  const visibleWhereJson = JSON.stringify(buildCounselorVisibleLeadWhere(empAfsana));
+  assert.match(visibleWhereJson, /"isApplication":true/);
+  assert.match(visibleWhereJson, /"isApplication":false/);
+});
+
+test('Application Tracker API routes & UI enforce strict counselor isolation, B2B/China blocks, safe URLs, and admin navigation', () => {
   const listRoute = fs.readFileSync('src/app/api/admin/applications/route.ts', 'utf8');
   assert.match(listRoute, /verifyLiveAdminUser/);
   assert.match(listRoute, /verifyLiveStaffUser/);
-  assert.match(listRoute, /buildCounselorLeadWhere/);
+  assert.match(listRoute, /buildCounselorApplicationWhere/);
+  assert.match(listRoute, /canAccessApplicationScope/);
+  assert.match(listRoute, /isB2BRecord/);
   assert.match(listRoute, /leadMarket:\s*\{\s*not:\s*'China'\s*\}/);
   assert.match(listRoute, /readLimitedJson/);
   assert.match(listRoute, /no-store, private/);
@@ -149,7 +349,8 @@ test('Application Tracker API routes & UI enforce RBAC, China isolation, safe UR
   const detailRoute = fs.readFileSync('src/app/api/admin/applications/[id]/route.ts', 'utf8');
   assert.match(detailRoute, /verifyLiveAdminUser/);
   assert.match(detailRoute, /verifyLiveStaffUser/);
-  assert.match(detailRoute, /canAccessLeadScope/);
+  assert.match(detailRoute, /canAccessApplicationScope/);
+  assert.match(detailRoute, /isB2BRecord/);
   assert.match(detailRoute, /lead\.leadMarket === 'China'/);
   assert.match(detailRoute, /readLimitedJson/);
 
@@ -161,6 +362,11 @@ test('Application Tracker API routes & UI enforce RBAC, China isolation, safe UR
   const portalRoute = fs.readFileSync('src/app/api/admin/leads/[id]/portal/route.ts', 'utf8');
   assert.match(portalRoute, /export async function DELETE/);
   assert.match(portalRoute, /lead\.leadMarket === 'China'/);
+  assert.match(portalRoute, /isB2BRecord/);
+  assert.match(portalRoute, /isApplication:\s*true/);
+
+  const employeesRoute = fs.readFileSync('src/app/api/admin/employees/route.ts', 'utf8');
+  assert.match(employeesRoute, /id:\s*selfEmp\.id/);
 
   const layoutSrc = fs.readFileSync('src/app/admin/AdminLayoutClient.tsx', 'utf8');
   assert.match(layoutSrc, /href:\s*'\/admin\/applications'/);

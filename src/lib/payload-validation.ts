@@ -163,6 +163,10 @@ export function validateAdminLeadCreate(
     assessAcademicLevel?: string;
     assessAcademicResults?: string;
     assessLanguage?: string;
+    assessIntake?: string;
+    assessBudget?: string;
+    nextFollowup?: string;
+    channelType?: 'B2C' | 'B2B';
     riskFlag: boolean;
     medicalProgram: boolean;
     consentTimestamp: Date;
@@ -177,14 +181,20 @@ export function validateAdminLeadCreate(
   const name = readOptionalText(body, 'name', 120);
   if (name.error || !name.value) return { error: name.error || 'Name is required.' };
 
-  const emailRes = readOptionalText(body, 'email', 254);
-  if (emailRes.error || !emailRes.value) return { error: emailRes.error || 'Email is required.' };
-  const email = emailRes.value.toLowerCase();
-  if (!EMAIL_REGEX.test(email)) return { error: 'Invalid email format.' };
-
   const phone = readOptionalText(body, 'phone', 40);
   if (phone.error || !phone.value) return { error: phone.error || 'Phone is required.' };
   const normalizedPhone = normalizeMetaLeadPhone(phone.value) || phone.value;
+
+  const emailRes = readOptionalText(body, 'email', 254);
+  if (emailRes.error) return { error: emailRes.error };
+  let email: string;
+  if (emailRes.value) {
+    email = emailRes.value.toLowerCase();
+    if (!EMAIL_REGEX.test(email)) return { error: 'Invalid email format.' };
+  } else {
+    const phoneDigits = normalizedPhone.replace(/\D/g, '') || `${Date.now()}`;
+    email = `no-email+${phoneDigits}@leads.eduexpressint.com`;
+  }
 
   const country = readOptionalText(body, 'country', 120);
   if (country.error || !country.value) return { error: country.error || 'Country is required.' };
@@ -202,10 +212,47 @@ export function validateAdminLeadCreate(
   const assessAcademicLevel = readOptionalText(body, 'assessAcademicLevel', 120);
   const assessAcademicResults = readOptionalText(body, 'assessAcademicResults', 120);
   const assessLanguage = readOptionalText(body, 'assessLanguage', 120);
+  const assessIntake = readOptionalText(body, 'assessIntake', 80);
+  const assessBudget = readOptionalText(body, 'assessBudget', 120);
   const consentPolicyVersion = readOptionalText(body, 'consentPolicyVersion', 100);
 
-  for (const check of [program, message, source, leadType, notes, assignedTeam, assignedTo, destinationInterest, landingPage, utm, assessAcademicLevel, assessAcademicResults, assessLanguage, consentPolicyVersion]) {
+  for (const check of [
+    program,
+    message,
+    source,
+    leadType,
+    notes,
+    assignedTeam,
+    assignedTo,
+    destinationInterest,
+    landingPage,
+    utm,
+    assessAcademicLevel,
+    assessAcademicResults,
+    assessLanguage,
+    assessIntake,
+    assessBudget,
+    consentPolicyVersion,
+  ]) {
     if (check.error) return { error: check.error };
+  }
+
+  let nextFollowup: string | undefined;
+  if ('nextFollowup' in body && body.nextFollowup !== undefined && body.nextFollowup !== null && body.nextFollowup !== '') {
+    if (typeof body.nextFollowup !== 'string') return { error: 'nextFollowup must be text.' };
+    const normalized = body.nextFollowup.trim().replace(' ', 'T');
+    if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/.test(normalized)) {
+      return { error: 'nextFollowup must be YYYY-MM-DD or YYYY-MM-DDTHH:mm.' };
+    }
+    nextFollowup = normalized.slice(0, 16);
+  }
+
+  let channelType: 'B2C' | 'B2B' | undefined;
+  if ('channelType' in body && body.channelType !== undefined && body.channelType !== null && body.channelType !== '') {
+    if (typeof body.channelType !== 'string') return { error: 'channelType must be text.' };
+    const upper = body.channelType.trim().toUpperCase();
+    if (upper !== 'B2C' && upper !== 'B2B') return { error: 'channelType must be B2C or B2B.' };
+    channelType = upper;
   }
 
   let status = 'new';
@@ -263,6 +310,10 @@ export function validateAdminLeadCreate(
       ...(assessAcademicLevel.value ? { assessAcademicLevel: assessAcademicLevel.value } : {}),
       ...(assessAcademicResults.value ? { assessAcademicResults: assessAcademicResults.value } : {}),
       ...(assessLanguage.value ? { assessLanguage: assessLanguage.value } : {}),
+      ...(assessIntake.value ? { assessIntake: assessIntake.value } : {}),
+      ...(assessBudget.value ? { assessBudget: assessBudget.value } : {}),
+      ...(nextFollowup ? { nextFollowup } : {}),
+      ...(channelType ? { channelType } : {}),
       riskFlag: Boolean(body.riskFlag),
       medicalProgram: Boolean(body.medicalProgram),
       consentTimestamp,

@@ -68,6 +68,8 @@ async function applyLeadUpdateAndLog(
       name: true,
       country: true,
       leadMarket: true,
+      channelType: true,
+      source: true,
       status: true,
       isApplication: true,
       leadRef: true,
@@ -95,6 +97,13 @@ async function applyLeadUpdateAndLog(
     );
 
   if (isOpeningFile) {
+    if (!isAdminRole(actor.role)) {
+      if (!actor.employee) {
+        return { status: 'forbidden' };
+      }
+      updatePayload.assignedEmployeeId = actor.employee.id;
+      updatePayload.assignedTo = actor.employee.name;
+    }
     updatePayload.isApplication = true;
     if (!before.leadRef && !updatePayload.leadRef) {
       const refs = await prisma.lead.findMany({ where: { leadRef: { not: null } }, select: { leadRef: true } });

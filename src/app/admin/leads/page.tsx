@@ -12,6 +12,7 @@ function LeadsPageContent() {
   const initialLeadId = searchParams.get('lead');
   const initialQueue = searchParams.get('queue');
   const initialSearch = searchParams.get('search');
+  const initialNewModal = searchParams.get('new') === '1';
   const { isAuthenticated, loading: authLoading, authenticatedFetch, user } = useAuth();
   const isCounselor = user?.role === 'counselor';
   const [leads, setLeads] = useState<LeadRecord[]>([]);
@@ -242,6 +243,7 @@ function LeadsPageContent() {
       initialLeadId={initialLeadId}
       initialQueue={initialQueue}
       initialSearch={initialSearch}
+      initialNewModal={initialNewModal}
       loading={loading || authLoading}
       importing={importing}
       syncingMeta={syncingMeta}
@@ -252,6 +254,11 @@ function LeadsPageContent() {
         setLoading(true);
         setError(null);
         setRefresh((value) => value + 1);
+      }}
+      onLeadCreated={(created) => {
+        setLeads((prev) => [created, ...prev.filter((item) => item.id !== created.id)]);
+        setError(null);
+        setNotice(`Added new lead: ${created.name} (${created.phone}).`);
       }}
       isCounselor={isCounselor}
       onAutoAssign={isCounselor ? undefined : async (scope) => {

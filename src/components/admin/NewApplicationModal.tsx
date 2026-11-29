@@ -216,6 +216,11 @@ export default function NewApplicationModal({
 
     try {
       setSubmitting(true);
+      const effectiveChannel = isAdmin ? channelType : 'B2C';
+      const effectiveSource =
+        !isAdmin && (source === 'b2b_agent' || source === 'B2B' || source === 'Agent')
+          ? 'office_walkin'
+          : source;
       const payload: Record<string, unknown> =
         mode === 'promote'
           ? {
@@ -227,9 +232,9 @@ export default function NewApplicationModal({
               ...(university.trim() ? { university: university.trim() } : {}),
               applicationStage,
               embassyStatus,
-              channelType,
-              source: source || selectedLead?.source || 'In-House',
-              ...(referrer.trim() ? { referrer: referrer.trim() } : {}),
+              ...(isAdmin ? { channelType: effectiveChannel } : {}),
+              source: effectiveSource || selectedLead?.source || 'In-House',
+              ...(isAdmin && referrer.trim() ? { referrer: referrer.trim() } : {}),
               ...(canAccessFinance && deposit ? { deposit: Number(deposit) } : {}),
               ...(driveLink.trim() ? { driveLink: driveLink.trim() } : {}),
               ...(applicationNotes.trim() ? { applicationNotes: applicationNotes.trim() } : {}),
@@ -249,9 +254,9 @@ export default function NewApplicationModal({
               applicationStage,
               embassyStatus,
               leadMarket: 'Bangladesh',
-              channelType,
-              source: source || (channelType === 'B2B' ? 'B2B' : 'In-House'),
-              referrer: referrer.trim() || null,
+              channelType: effectiveChannel,
+              source: effectiveSource || (effectiveChannel === 'B2B' ? 'B2B' : 'In-House'),
+              referrer: isAdmin ? (referrer.trim() || null) : null,
               assignedEmployeeId: isAdmin && assignedEmployeeId ? assignedEmployeeId : undefined,
               ...(canAccessFinance ? { deposit: deposit ? Number(deposit) : 0 } : {}),
               driveLink: driveLink.trim() || null,
@@ -290,7 +295,9 @@ export default function NewApplicationModal({
             <div>
               <h2 className="font-heading text-base font-bold tracking-tight">Open Student Application File</h2>
               <p className="text-[11px] text-slate-300">
-                Register a direct (B2C) or partner agent (B2B) application file with separate Intake &amp; Year tracking
+                {isAdmin
+                  ? 'Register a direct (B2C) or partner agent (B2B) application file with separate Intake & Year tracking'
+                  : 'Register your student application file with separate Intake & Year tracking'}
               </p>
             </div>
           </div>
@@ -591,25 +598,27 @@ export default function NewApplicationModal({
               </div>
             )}
 
-            <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Channel (B2C / B2B) *
-              </label>
-              <select
-                value={channelType}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setChannelType(val);
-                  if (val === 'B2B' && source === 'office_walkin') {
-                    setSource('b2b_agent');
-                  }
-                }}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
-              >
-                <option value="B2C">EduExpress Direct (B2C)</option>
-                <option value="B2B">Partner Agent (B2B)</option>
-              </select>
-            </div>
+            {isAdmin && (
+              <div>
+                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Channel (B2C / B2B) *
+                </label>
+                <select
+                  value={channelType}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setChannelType(val);
+                    if (val === 'B2B' && source === 'office_walkin') {
+                      setSource('b2b_agent');
+                    }
+                  }}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+                >
+                  <option value="B2C">EduExpress Direct (B2C)</option>
+                  <option value="B2B">Partner Agent (B2B)</option>
+                </select>
+              </div>
+            )}
 
             <div>
               <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -624,7 +633,7 @@ export default function NewApplicationModal({
                 <option value="whatsapp_direct">💬 WhatsApp Inbound</option>
                 <option value="website_organic">🟢 Website (Organic / Direct)</option>
                 <option value="meta_ads">🟣 Meta Ads (Facebook / Instagram)</option>
-                <option value="b2b_agent">🤝 Partner Agent (B2B)</option>
+                {isAdmin && <option value="b2b_agent">🤝 Partner Agent (B2B)</option>}
                 <option value="referral">👥 Personal / Student Referral</option>
                 <option value="In-House">🏢 In-House Direct</option>
               </select>
@@ -650,23 +659,25 @@ export default function NewApplicationModal({
               </div>
             )}
 
-            <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Partner Agency / Reference
-              </label>
-              <input
-                list="tracker-referrer-list"
-                value={referrer}
-                onChange={(e) => setReferrer(e.target.value)}
-                placeholder="BheUni / Taufiq / Direct"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
-              />
-              <datalist id="tracker-referrer-list">
-                {referrers.map((r) => (
-                  <option key={r} value={r} />
-                ))}
-              </datalist>
-            </div>
+            {isAdmin && (
+              <div>
+                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Partner Agency / Reference
+                </label>
+                <input
+                  list="tracker-referrer-list"
+                  value={referrer}
+                  onChange={(e) => setReferrer(e.target.value)}
+                  placeholder="BheUni / Taufiq / Direct"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+                />
+                <datalist id="tracker-referrer-list">
+                  {referrers.map((r) => (
+                    <option key={r} value={r} />
+                  ))}
+                </datalist>
+              </div>
+            )}
 
             <div>
               <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">

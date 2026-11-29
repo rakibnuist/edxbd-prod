@@ -19,9 +19,12 @@ export async function GET(request: NextRequest) {
     }
 
     if (!isAdminRole(actor.role)) {
+      const selfEmp = staff?.employee;
+      if (!selfEmp) {
+        return NextResponse.json({ employees: [] }, { headers: { 'Cache-Control': 'no-store, private' } });
+      }
       const employees = await prisma.employee.findMany({
-        where: { active: true },
-        orderBy: [{ empId: 'asc' }],
+        where: { active: true, id: selfEmp.id },
         select: { id: true, empId: true, name: true, role: true, team: true, active: true },
       });
       return NextResponse.json({ employees }, { headers: { 'Cache-Control': 'no-store, private' } });

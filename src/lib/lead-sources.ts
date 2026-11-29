@@ -53,13 +53,16 @@ export const LEAD_SOURCE_CATEGORIES: readonly LeadSourceCategoryDef[] = [
 ] as const;
 
 export const STANDARD_SOURCE_OPTIONS = [
+  { value: 'whatsapp_direct', label: 'WhatsApp Inbound', category: 'whatsapp' },
+  { value: 'phone_call', label: 'Phone Call Inbound', category: 'in_house' },
+  { value: 'office_walkin', label: 'Office Walk-in (Dhanmondi)', category: 'in_house' },
+  { value: 'facebook_dm', label: 'Facebook / Messenger DM', category: 'paid' },
+  { value: 'instagram_dm', label: 'Instagram DM', category: 'paid' },
   { value: 'meta_ads', label: 'Meta Ads (Facebook / Instagram)', category: 'paid' },
   { value: 'website_organic', label: 'Website (Direct / SEO / Assessment)', category: 'organic' },
-  { value: 'whatsapp_direct', label: 'WhatsApp Inbound', category: 'whatsapp' },
-  { value: 'office_walkin', label: 'Office Walk-in (Dhanmondi)', category: 'in_house' },
+  { value: 'referral', label: 'Student / Personal Referral', category: 'in_house' },
   { value: 'in_house', label: 'In-House / Direct Entry', category: 'in_house' },
   { value: 'b2b_agent', label: 'Partner Agent / Sub-agent (B2B)', category: 'b2b' },
-  { value: 'referral', label: 'Student / Personal Referral', category: 'in_house' },
 ] as const;
 
 export function categorizeLeadSource(
@@ -81,7 +84,7 @@ export function categorizeLeadSource(
     return 'whatsapp';
   }
 
-  // 3. In-House / Walk-in
+  // 3. In-House / Walk-in / Direct Call
   if (
     s === 'in-house' ||
     s === 'in_house' ||
@@ -89,6 +92,8 @@ export function categorizeLeadSource(
     s === 'walk_in' ||
     s === 'office_walkin' ||
     s === 'office_visit' ||
+    s === 'phone_call' ||
+    s === 'phone_inbound' ||
     s === 'manual' ||
     s === 'referral'
   ) {
@@ -169,6 +174,9 @@ export function formatFriendlySource(source?: string | null, category?: LeadSour
   if (s === 'B2B' || s === 'b2b_agent') return 'B2B Partner';
   if (s === 'office_walkin') return 'Office Walk-in';
   if (s === 'whatsapp_direct') return 'WhatsApp Inbound';
+  if (s === 'phone_call') return 'Phone Call';
+  if (s === 'facebook_dm') return 'Facebook / Messenger DM';
+  if (s === 'instagram_dm') return 'Instagram DM';
 
   // Capitalize snake_case or kebab-case
   return s

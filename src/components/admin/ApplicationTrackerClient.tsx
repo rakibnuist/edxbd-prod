@@ -37,7 +37,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { formatBdt } from '@/lib/finance-logic';
-import { canAccessFinanceRole } from '@/lib/roles';
+import { canAccessFinanceRole, isAdminRole } from '@/lib/roles';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import { categorizeLeadSource, formatFriendlySource, getSourceCategoryDef } from '@/lib/lead-sources';
 import {
@@ -169,7 +169,7 @@ export default function ApplicationTrackerClient() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [inlineBusyId, setInlineBusyId] = useState<string | null>(null);
 
-  const isAdmin = data ? data.isAdmin : user?.role !== 'counselor';
+  const isAdmin = data ? data.isAdmin : isAdminRole(user?.role);
   const canAccessFinance = data ? Boolean(data.canAccessFinance) : canAccessFinanceRole(user?.role);
 
   const flashNotice = useCallback((tone: 'ok' | 'err', text: string) => {
@@ -638,11 +638,11 @@ export default function ApplicationTrackerClient() {
       'Intake Year',
       'Intake Session',
       'Full Intake',
-      'Channel (B2C/B2B)',
+      ...(isAdmin ? ['Channel (B2C/B2B)'] : []),
       'Source Channel',
       'Acquisition Source',
       'Counselor',
-      'Partner / Reference',
+      ...(isAdmin ? ['Partner / Reference'] : []),
       'Destination',
       'Degree',
       'Major / Program',
@@ -672,11 +672,11 @@ export default function ApplicationTrackerClient() {
         extractIntakeYear(r.assessIntake),
         extractIntakeSession(r.assessIntake),
         r.assessIntake || '',
-        isB2BRow(r) ? 'B2B Partner' : 'B2C Direct',
+        ...(isAdmin ? [isB2BRow(r) ? 'B2B Partner' : 'B2C Direct'] : []),
         getSourceCategoryDef(categorizeLeadSource(r.source, null, r.channelType)).label,
         r.source || 'In-House',
         r.employeeName || 'Unassigned',
-        r.referrer || '',
+        ...(isAdmin ? [r.referrer || ''] : []),
         r.country,
         r.degree || '',
         r.program || '',
@@ -810,16 +810,28 @@ export default function ApplicationTrackerClient() {
               <FolderKanban size={13} className="text-[#0b7a53]" />
               <span>EduExpress International · Dhaka HQ Operations</span>
               <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold tracking-normal text-emerald-800">
-                {allRows.length} Active Files · 2026–2027 Cohorts
+                {isAdmin
+                  ? `${allRows.length} Active Files · 2026–2027 Cohorts`
+                  : `${allRows.length} My Assigned Files`}
               </span>
             </div>
             <h1 className="font-heading text-2xl font-bold tracking-tight text-[#071c2e] sm:text-[26px]">
               Application &amp; Visa Tracker
             </h1>
             <p className="text-xs text-slate-500">
-              Segmented by <strong>Academic Year</strong>, <strong>Intake Session</strong>,{' '}
-              <strong>Channel (B2C Direct vs B2B Partner)</strong> &amp; <strong>Counselor Desk</strong> — synced with live{' '}
-              <span className="font-mono text-slate-700">/track</span> student portals.
+              {isAdmin ? (
+                <>
+                  Segmented by <strong>Academic Year</strong>, <strong>Intake Session</strong>,{' '}
+                  <strong>Channel (B2C Direct vs B2B Partner)</strong> &amp; <strong>Counselor Desk</strong> — synced with live{' '}
+                  <span className="font-mono text-slate-700">/track</span> student portals.
+                </>
+              ) : (
+                <>
+                  Your assigned student application files — segmented by <strong>Academic Year</strong>,{' '}
+                  <strong>Intake Session</strong> &amp; <strong>Destination</strong>, synced with live{' '}
+                  <span className="font-mono text-slate-700">/track</span> student portals.
+                </>
+              )}
             </p>
           </div>
 
@@ -903,7 +915,7 @@ export default function ApplicationTrackerClient() {
 
         {/* EXECUTIVE DROPDOWN MENU SYSTEM */}
         <div className="mt-4 border-t border-slate-100 pt-4">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <div className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 ${isAdmin ? 'lg:grid-cols-6' : 'lg:grid-cols-4'}`}>
             {/* 1. Academic Cohort Dropdown */}
             <div>
               <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
@@ -969,10 +981,10 @@ export default function ApplicationTrackerClient() {
               </select>
             </div>
 
-            {/* 3. Channel (B2C Direct vs B2B Partner) */}
+            {/* 3. Channel (Admin: B2C/B2B + Source; Counselor: Acquisition Source only) */}
             <div>
               <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                <Handshake size={11} className="text-[#0b7a53]" /> Channel
+                <Handshake size={11} className="text-[#0b7a53]" /> {isAdmin ? 'Channel' : 'Acquisition Source'}
               </label>
               <select
                 value={channelFilter}
@@ -990,77 +1002,93 @@ export default function ApplicationTrackerClient() {
                       : 'border-slate-200 bg-white text-slate-800'
                 }`}
               >
-                <option value="all">All Channels &amp; Sources ({channelCounts.total})</option>
-                <optgroup label="Main Channels">
-                  <option value="b2c">EduExpress Direct · B2C ({channelCounts.b2c})</option>
-                  <option value="b2b">Partner Network · B2B ({channelCounts.b2b})</option>
-                </optgroup>
-                <optgroup label="Acquisition Source">
-                  <option value="paid">🟣 Paid Ads (Meta / PPC)</option>
-                  <option value="organic">🟢 Organic (Website / SEO)</option>
-                  <option value="whatsapp">💬 WhatsApp Inbound</option>
-                  <option value="in_house">🏢 Office Walk-in / In-House</option>
-                </optgroup>
-              </select>
-            </div>
-
-            {/* 4. B2B Partner Agent (Sub-Filter) */}
-            <div>
-              <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                <Building2 size={11} className="text-indigo-600" /> B2B Partner Agent
-              </label>
-              <select
-                value={referrerFilter}
-                onChange={(e) => {
-                  setReferrerFilter(e.target.value);
-                  if (e.target.value !== 'all') setChannelFilter('b2b');
-                  setPage(1);
-                }}
-                className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
-                  referrerFilter !== 'all'
-                    ? 'border-indigo-400 bg-indigo-50 font-bold text-indigo-950'
-                    : 'border-slate-200 bg-white text-slate-800'
-                }`}
-              >
-                <option value="all">All Partner Agents ({channelCounts.topPartners.length})</option>
-                {channelCounts.topPartners.map(([partner, count]) => (
-                  <option key={partner} value={partner}>
-                    {partner} ({count} files)
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* 5. Counselor Desk */}
-            <div>
-              <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                <UserCheck size={11} className="text-[#0f3a5c]" /> Counselor Desk
-              </label>
-              <select
-                value={counselorFilter}
-                onChange={(e) => {
-                  setCounselorFilter(e.target.value);
-                  setPage(1);
-                }}
-                className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
-                  counselorFilter !== 'all'
-                    ? 'border-[#0f3a5c] bg-[#0f3a5c]/8 font-bold text-[#071c2e]'
-                    : 'border-slate-200 bg-white text-slate-800'
-                }`}
-              >
-                <option value="all">All Counselors ({counselorBreakdown.list.length})</option>
-                {counselorBreakdown.list.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name} ({c.total} files · {c.active} active)
-                  </option>
-                ))}
-                {counselorBreakdown.unassignedTotal > 0 && (
-                  <option value="__unassigned__">
-                    Partner / Unassigned Desk ({counselorBreakdown.unassignedTotal})
-                  </option>
+                {isAdmin ? (
+                  <>
+                    <option value="all">All Channels &amp; Sources ({channelCounts.total})</option>
+                    <optgroup label="Main Channels">
+                      <option value="b2c">EduExpress Direct · B2C ({channelCounts.b2c})</option>
+                      <option value="b2b">Partner Network · B2B ({channelCounts.b2b})</option>
+                    </optgroup>
+                    <optgroup label="Acquisition Source">
+                      <option value="paid">🟣 Paid Ads (Meta / PPC)</option>
+                      <option value="organic">🟢 Organic (Website / SEO)</option>
+                      <option value="whatsapp">💬 WhatsApp Inbound</option>
+                      <option value="in_house">🏢 Office Walk-in / In-House</option>
+                    </optgroup>
+                  </>
+                ) : (
+                  <>
+                    <option value="all">All My Sources ({channelCounts.total})</option>
+                    <option value="paid">🟣 Paid Ads (Meta / PPC)</option>
+                    <option value="organic">🟢 Organic (Website / SEO)</option>
+                    <option value="whatsapp">💬 WhatsApp Inbound</option>
+                    <option value="in_house">🏢 Office Walk-in / In-House</option>
+                  </>
                 )}
               </select>
             </div>
+
+            {/* 4. B2B Partner Agent (Admin-only Sub-Filter) */}
+            {isAdmin && (
+              <div>
+                <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <Building2 size={11} className="text-indigo-600" /> B2B Partner Agent
+                </label>
+                <select
+                  value={referrerFilter}
+                  onChange={(e) => {
+                    setReferrerFilter(e.target.value);
+                    if (e.target.value !== 'all') setChannelFilter('b2b');
+                    setPage(1);
+                  }}
+                  className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
+                    referrerFilter !== 'all'
+                      ? 'border-indigo-400 bg-indigo-50 font-bold text-indigo-950'
+                      : 'border-slate-200 bg-white text-slate-800'
+                  }`}
+                >
+                  <option value="all">All Partner Agents ({channelCounts.topPartners.length})</option>
+                  {channelCounts.topPartners.map(([partner, count]) => (
+                    <option key={partner} value={partner}>
+                      {partner} ({count} files)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* 5. Counselor Desk (Admin-only) */}
+            {isAdmin && (
+              <div>
+                <label className="mb-1 flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <UserCheck size={11} className="text-[#0f3a5c]" /> Counselor Desk
+                </label>
+                <select
+                  value={counselorFilter}
+                  onChange={(e) => {
+                    setCounselorFilter(e.target.value);
+                    setPage(1);
+                  }}
+                  className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold focus:border-[#0f3a5c] focus:outline-none ${
+                    counselorFilter !== 'all'
+                      ? 'border-[#0f3a5c] bg-[#0f3a5c]/8 font-bold text-[#071c2e]'
+                      : 'border-slate-200 bg-white text-slate-800'
+                  }`}
+                >
+                  <option value="all">All Counselors ({counselorBreakdown.list.length})</option>
+                  {counselorBreakdown.list.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} ({c.total} files · {c.active} active)
+                    </option>
+                  ))}
+                  {counselorBreakdown.unassignedTotal > 0 && (
+                    <option value="__unassigned__">
+                      Partner / Unassigned Desk ({counselorBreakdown.unassignedTotal})
+                    </option>
+                  )}
+                </select>
+              </div>
+            )}
 
             {/* 6. Destination Corridor */}
             <div>
@@ -1093,7 +1121,7 @@ export default function ApplicationTrackerClient() {
 
       {/* EXECUTIVE COHORT, CHANNEL & COUNSELOR INTELLIGENCE BOARD */}
       {showAnalytics && (
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-3 print:hidden">
+        <section className={`grid grid-cols-1 gap-4 ${isAdmin ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} print:hidden`}>
           {/* Card 1: Intake & Year Cohort Matrix */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -1165,6 +1193,9 @@ export default function ApplicationTrackerClient() {
             </div>
           </div>
 
+          {/* Card 2 & 3 (Admin-only): B2C vs B2B Partner Split + Counselor Desk Caseload */}
+          {isAdmin ? (
+            <>
           {/* Card 2: B2C Direct vs B2B Partner Network */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -1344,6 +1375,58 @@ export default function ApplicationTrackerClient() {
               )}
             </div>
           </div>
+            </>
+          ) : (
+            /* Counselor-only Card 2: Own Destinations Summary */
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div>
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071c2e]">
+                    My Destination Breakdown
+                  </h2>
+                  <p className="text-[11px] text-slate-500">
+                    Click any destination to isolate your assigned students
+                  </p>
+                </div>
+                <Globe2 size={15} className="text-[#0b7a53]" />
+              </div>
+              <div className="mt-3 space-y-2">
+                {destinationCounts.length === 0 ? (
+                  <p className="py-4 text-center text-xs text-slate-400">No assigned student files in current cohort</p>
+                ) : (
+                  destinationCounts.map(([dest, count]) => {
+                    const active = destinationFilter === dest;
+                    const pct = timeScopedRows.length > 0 ? Math.round((count / timeScopedRows.length) * 100) : 0;
+                    return (
+                      <button
+                        key={dest}
+                        type="button"
+                        onClick={() => {
+                          setDestinationFilter(active ? 'all' : dest);
+                          setPage(1);
+                        }}
+                        className={`w-full rounded-xl border p-2.5 text-left transition ${
+                          active
+                            ? 'border-[#0b7a53] bg-emerald-50/70 ring-1 ring-[#0b7a53]'
+                            : 'border-slate-100 bg-slate-50/70 hover:border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-slate-900">{dest}</span>
+                          <span className="font-bold tabular-nums text-[#0b7a53]">
+                            {count} files ({pct}%)
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                          <div className="h-full rounded-full bg-[#0b7a53]" style={{ width: `${Math.max(6, pct)}%` }} />
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -1469,7 +1552,11 @@ export default function ApplicationTrackerClient() {
                 setSearchQuery(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search student, Ref ID, passport, university, partner..."
+              placeholder={
+                isAdmin
+                  ? 'Search student, Ref ID, passport, university, partner...'
+                  : 'Search student, Ref ID, passport, university...'
+              }
               className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-3 text-xs font-medium text-slate-900 focus:border-[#0f3a5c] focus:bg-white focus:outline-none"
             />
           </div>
@@ -1788,7 +1875,7 @@ export default function ApplicationTrackerClient() {
                   <th className="px-3 py-3">Ref / Student &amp; Passport</th>
                   <th className="px-3 py-3">Year · Intake &amp; Corridor</th>
                   <th className="px-3 py-3">University &amp; Program</th>
-                  <th className="px-3 py-3">Channel &amp; Counselor</th>
+                  <th className="px-3 py-3">{isAdmin ? 'Channel & Counselor' : 'Source & Desk'}</th>
                   <th className="px-3 py-3">Pipeline Stage</th>
                   <th className="px-3 py-3">Embassy / Visa</th>
                   <th className="px-3 py-3">Docs</th>
@@ -2200,13 +2287,15 @@ export default function ApplicationTrackerClient() {
                               <span className="font-mono text-[10px] font-bold text-[#0f3a5c]">
                                 {row.leadRef || 'FILE'}
                               </span>
-                              <span
-                                className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${
-                                  b2b ? 'bg-indigo-50 text-indigo-800' : 'bg-emerald-50 text-[#0b7a53]'
-                                }`}
-                              >
-                                {b2b ? 'B2B' : 'B2C'}
-                              </span>
+                              {isAdmin && (
+                                <span
+                                  className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${
+                                    b2b ? 'bg-indigo-50 text-indigo-800' : 'bg-emerald-50 text-[#0b7a53]'
+                                  }`}
+                                >
+                                  {b2b ? 'B2B' : 'B2C'}
+                                </span>
+                              )}
                             </div>
                             <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${badgeCls}`}>
                               {stageDef.shortLabel}
@@ -2225,7 +2314,7 @@ export default function ApplicationTrackerClient() {
                             <span className="font-semibold tabular-nums">
                               Docs {row.docsReceived}/{row.docsTotal}
                             </span>
-                            <span>{row.employeeName || row.referrer || 'Unassigned'}</span>
+                            <span>{isAdmin ? (row.employeeName || row.referrer || 'Unassigned') : (row.employeeName || 'My Desk')}</span>
                           </div>
                         </button>
                       );
