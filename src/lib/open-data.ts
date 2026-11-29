@@ -18,6 +18,12 @@ export const OPEN_DATA_REPOSITORIES = {
   githubRawBase: 'https://raw.githubusercontent.com/rakibnuist/bangladesh-study-abroad-dataset/main/data',
   kaggleUrl:
     'https://www.kaggle.com/datasets/abdullahalrakibww/bangladesh-study-abroad-china-cost-benchmark-2027',
+  figshareDoi: '10.6084/m9.figshare.35151655',
+  figshareDoiUrl: 'https://doi.org/10.6084/m9.figshare.35151655',
+  figshareRecordUrl:
+    'https://figshare.com/articles/dataset/Bangladesh_Global_Study_Abroad_Cost_Scholarship_Dataset_2027_32_Countries_416_Verified_Universities/35151655',
+  harvardDataverseDoi: '10.7910/DVN/ZPC2NN',
+  harvardDataverseDoiUrl: 'https://doi.org/10.7910/DVN/ZPC2NN',
 } as const;
 
 export const OPEN_DATA_IDENTIFIERS = [
@@ -25,6 +31,10 @@ export const OPEN_DATA_IDENTIFIERS = [
   OPEN_DATA_REPOSITORIES.zenodoDoi,
   OPEN_DATA_REPOSITORIES.zenodoConceptDoiUrl,
   OPEN_DATA_REPOSITORIES.zenodoConceptDoi,
+  OPEN_DATA_REPOSITORIES.figshareDoiUrl,
+  OPEN_DATA_REPOSITORIES.figshareDoi,
+  OPEN_DATA_REPOSITORIES.harvardDataverseDoiUrl,
+  OPEN_DATA_REPOSITORIES.harvardDataverseDoi,
 ] as const;
 
 export const OPEN_DATA_SAME_AS = [
@@ -33,6 +43,9 @@ export const OPEN_DATA_SAME_AS = [
   OPEN_DATA_REPOSITORIES.zenodoRecordUrl,
   OPEN_DATA_REPOSITORIES.githubRepoUrl,
   OPEN_DATA_REPOSITORIES.kaggleUrl,
+  OPEN_DATA_REPOSITORIES.figshareDoiUrl,
+  OPEN_DATA_REPOSITORIES.figshareRecordUrl,
+  OPEN_DATA_REPOSITORIES.harvardDataverseDoiUrl,
 ] as const;
 
 export const OPEN_DATA_CSV_DOWNLOADS = {
