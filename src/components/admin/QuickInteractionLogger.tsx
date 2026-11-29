@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import {
+  Building2,
   Calendar,
-  CheckCircle2,
   Clock,
+  FileText,
   MessageCircle,
   Phone,
   PhoneCall,
+  PhoneOff,
   Send,
-  Sparkles,
-  User,
+  Star,
   Users,
   XCircle,
 } from 'lucide-react';
@@ -41,13 +42,13 @@ interface QuickInteractionLoggerProps {
 type InteractionChannel = 'Phone Call' | 'WhatsApp Chat' | 'Office Meeting';
 
 const OUTCOME_OPTIONS = [
-  { key: 'positive', label: 'Positive / Interested', emoji: '🌟', tone: 'emerald', newStatus: 'qualified' },
-  { key: 'followup', label: 'Follow-up Due', emoji: '📅', tone: 'amber', newStatus: 'contacted' },
-  { key: 'parent_discussed', label: 'Parent Talked', emoji: '👨‍👩‍👦', tone: 'indigo', newStatus: 'consultation_scheduled' },
-  { key: 'office_visit', label: 'Office Visit Booked', emoji: '🏢', tone: 'cyan', newStatus: 'consultation_scheduled' },
-  { key: 'docs_requested', label: 'Waiting for Docs', emoji: '📄', tone: 'blue', newStatus: 'contacted' },
-  { key: 'no_answer', label: 'No Answer / Busy', emoji: '📵', tone: 'slate', newStatus: 'no_response' },
-  { key: 'not_interested', label: 'Not Interested', emoji: '❌', tone: 'rose', newStatus: 'not_interested' },
+  { key: 'positive', label: 'Positive / Interested', icon: Star, tone: 'emerald', newStatus: 'qualified' },
+  { key: 'followup', label: 'Follow-up Due', icon: Calendar, tone: 'amber', newStatus: 'contacted' },
+  { key: 'parent_discussed', label: 'Parent Talked', icon: Users, tone: 'indigo', newStatus: 'consultation_scheduled' },
+  { key: 'office_visit', label: 'Office Visit Booked', icon: Building2, tone: 'cyan', newStatus: 'consultation_scheduled' },
+  { key: 'docs_requested', label: 'Waiting for Docs', icon: FileText, tone: 'blue', newStatus: 'contacted' },
+  { key: 'no_answer', label: 'No Answer / Busy', icon: PhoneOff, tone: 'slate', newStatus: 'no_response' },
+  { key: 'not_interested', label: 'Not Interested', icon: XCircle, tone: 'rose', newStatus: 'not_interested' },
 ] as const;
 
 const QUICK_NOTE_SNIPPETS = [
@@ -214,19 +215,20 @@ export default function QuickInteractionLogger({
           </label>
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {OUTCOME_OPTIONS.map((item) => {
+              const Icon = item.icon;
               const active = selectedOutcome === item.label;
               return (
                 <button
                   type="button"
                   key={item.key}
                   onClick={() => handleOutcomeSelect(item)}
-                  className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition active:scale-95 ${
+                  className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left text-xs font-semibold transition active:scale-95 ${
                     active
-                      ? 'border-[#0f3a5c] bg-[#0f3a5c] text-white shadow-sm'
+                      ? 'border-[#0f3a5c] bg-[#0f3a5c] text-white shadow-xs'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white'
                   }`}
                 >
-                  <span>{item.emoji}</span>
+                  <Icon size={13} className={active ? 'shrink-0 text-emerald-300' : 'shrink-0 text-slate-500'} />
                   <span className="truncate">{item.label}</span>
                 </button>
               );
@@ -244,9 +246,9 @@ export default function QuickInteractionLogger({
               onChange={(e) => setChannel(e.target.value as InteractionChannel)}
               className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
             >
-              <option value="Phone Call">📞 Phone Call</option>
-              <option value="WhatsApp Chat">💬 WhatsApp Chat / Audio</option>
-              <option value="Office Meeting">🏢 Dhanmondi Office Visit</option>
+              <option value="Phone Call">Phone Call</option>
+              <option value="WhatsApp Chat">WhatsApp Chat / Audio</option>
+              <option value="Office Meeting">Dhanmondi Office Visit</option>
             </select>
           </div>
 
