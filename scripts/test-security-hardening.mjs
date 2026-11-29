@@ -447,6 +447,14 @@ test('M-1: proxy redirect never reflects untrusted Host headers or allows open r
       search: '?intake=september',
     });
     assert.equal(target, 'https://eduexpressint.com/study-in-china-from-bangladesh?intake=september');
+
+    const indexTarget = resolveProxyRedirect({
+      hostHeader: legacyHost,
+      forwardedProtoHeader: 'https',
+      pathname: '/index.html',
+      search: '',
+    });
+    assert.equal(indexTarget, 'https://eduexpressint.com/');
   }
 
   // Legacy standalone CRM subdomain retirement redirects

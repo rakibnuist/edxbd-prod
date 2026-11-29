@@ -310,14 +310,34 @@ Before switching DNS/edge rules, inspect all active paths on `eduexpress.info`, 
 
 | Date Sent | Outreach Track | Target Organization / Outlet | Contact / URL | Target Asset Linked | Status (`Sent / Follow-up / Live / Declined`) | Live Backlink URL | `rel` / Anchor Text |
 |---|---|---|---|---|---|---|---|
-| `2026-11-__` | `Track 1A (Partner)` | Asia Pacific University (APU) | `apu.edu.my` | `/universities/asia-pacific-university` | `Ready to send` | — | — |
-| `2026-11-__` | `Track 1A (Partner)` | Taylor's University | `university.taylors.edu.my` | `/universities/taylors-university` | `Ready to send` | — | — |
+| `2026-11-22` | `Track 1A (Partner)` | Asia Pacific University (APU) | `info@apu.edu.my` | `/universities/asia-pacific-university` | `Sent (2 emails, follow-up due Dec 6)` | — | — |
+| `2026-11-22` | `Track 1A (Partner)` | Taylor's University | `internationaladmission@taylors.edu.my`, `applications@taylors.edu.my` | `/universities/taylors-university` | `Sent (2 emails, follow-up due Dec 6)` | — | — |
+| `2026-11-29` | `Batch 2A (.edu.my)` | Sunway University | `intadmission@sunway.edu.my`, `admissions@sunway.edu.my` | `/universities/sunway-university` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2A (.edu.my)` | UCSI University | `ao@ucsiuniversity.edu.my`, `info.enq@ucsiuniversity.edu.my` | `/universities/ucsi-university` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2A (.edu.my)` | Monash University Malaysia | `mum.admissions@monash.edu` | `/universities/monash-university-malaysia` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2A (.edu.my)` | University of Nottingham Malaysia | `SR@nottingham.edu.my`, `admissions@nottingham.edu.my` | `/universities/university-of-nottingham-malaysia` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2A (.ac.uk)` | Heriot-Watt University Malaysia | `hwum@hw.ac.uk` | `/universities/heriot-watt-university-malaysia` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2B (.edu.cn)` | Nantong University (NTU) | `admission@ntu.edu.cn`, `gjjy@ntu.edu.cn` | `/universities/ntu` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2B (.edu.cn)` | Central South University (CSU) | `admissions@csu.edu.cn`, `sie@csu.edu.cn` | `/universities/central-south-university` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2B (.edu.cn)` | Southwest Jiaotong University (SWJTU) | `iso@swjtu.edu.cn`, `is@swjtu.edu.cn` | `/universities/southwest-jiaotong-university` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Batch 2B (.edu.cn)` | Kunming Univ. of Science & Tech (KUST) | `international@kust.edu.cn` | `/universities/kunming-university-of-science-and-technology` | `Draft saved in Hostinger Mail` | — | — |
 | `2026-11-__` | `Track 1A (Verified)` | Guangzhou City Construction College | `gzccc.edu.cn` | `/universities/gzccc` | `Ready to send` | — | — |
 | `2026-11-__` | `Track 1B (Verify)` | Anhui University of Technology | `ahut.edu.cn` | `/universities/ahut` | `Ready to send` | — | — |
 | `2026-11-__` | `Track 1B (Verify)` | NUIST | `gjy.nuist.edu.cn` | `/universities/nuist` | `Ready to send` | — | — |
-| `2026-11-__` | `Digital PR (EN)` | The Daily Star / TBS / Dhaka Tribune | Education Desk | `/bangladesh-study-abroad-market` | `Ready to send` | — | — |
-| `2026-11-__` | `Digital PR (BN)` | Prothom Alo / Bonik Barta / Daily Campus | শিক্ষা ডেস্ক | `/bn/bangladesh-study-abroad-market` | `Ready to send` | — | — |
-| `2026-11-__` | `Seminar (Dhaka)` | Dhanmondi & Dhaka HSC / O-A Level Colleges | Career Counseling Desk | `/education-consultant-dhaka` | `Ready to send` | — | — |
+| `2026-11-21` | `Digital PR (EN)` | The Daily Star | `reporting@thedailystar.net`, `editor@thedailystar.net` | `/bangladesh-study-abroad-market` | `Sent` | — | — |
+| `2026-11-22` | `Digital PR (EN)` | The Business Standard (TBS) | `contact@tbsnews.net`, `oped.tbs@gmail.com` | `/bangladesh-study-abroad-market` | `Replied (Nov 27 active thread)` | — | — |
+| `2026-11-22` | `Digital PR (EN)` | The Asian Age | `news@dailyasianage.com`, `editor@dailyasianage.com` | `/bangladesh-study-abroad-market` | `Sent` | — | — |
+| `2026-11-29` | `Digital PR (EN)` | Dhaka Tribune *(Bing-proven)* | `submissions@dhakatribune.com`, `contact@dhakatribune.com` | `/bangladesh-study-abroad-market`, `/fees-and-transparency` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Digital PR (EN)` | The Financial Express BD | `editor@thefinancialexpress.com.bd`, `feonline99@gmail.com` | `/bangladesh-study-abroad-market`, `/press` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-21` | `Digital PR (BN)` | Prothom Alo | `news@prothomalo.com`, `editorial@prothomalo.com` | `/bn/bangladesh-study-abroad-market` | `Sent` | — | — |
+| `2026-11-21` | `Digital PR (BN)` | The Daily Campus & Bonik Barta | `news@thedailycampus.com`, `news@bonikbarta.com` | `/bn/bangladesh-study-abroad-market` | `Sent` | — | — |
+| `2026-11-29` | `Digital PR (BN)` | NTV Online *(Bing-proven)* | `newsroom@ntvbd.com`, `info@ntvbd.com` | `/bn/bangladesh-study-abroad-market`, `/press` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Digital PR (BN)` | Channel i Online *(Bing-proven)* | `online@channeli.tv`, `info@channelionline.com` | `/bn/bangladesh-study-abroad-market`, `/china-study-report-bangladesh` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-29` | `Digital PR (BN)` | JagoNews24 *(Bing-proven)* | `info@jagonews24.com`, `jagonews24@gmail.com` | `/bn/bangladesh-study-abroad-market`, `/china-visa-first-policy` | `Draft saved in Hostinger Mail` | — | — |
+| `2026-11-22` | `EdTech / Creators` | 10 Minute School & 3 YouTube Creators | `partnership@10minuteschool.com`, creators | `/compare-costs`, `/embed/cost-calculator` | `Sent` | — | — |
+| `2026-11-22` | `Career Offices` | UIU, EWU, AIUB, IUB Career Centers | `.edu` / `.ac.bd` career offices | `/education-consultant-dhaka`, `/embed/cost-calculator` | `Sent` | — | — |
+| `2026-11-22` | `Associations` | FACD-CAB & CBCA | `info@facdcab.org`, `cbcassociation2026@gmail.com` | `https://eduexpressint.com` | `Sent` | — | — |
+| `2026-11-29` | `Open Data (.edu)` | Harvard Dataverse | `dataverse.harvard.edu` | `/bangladesh-study-abroad-market`, `/press`, `/china-study-report-bangladesh` | `Submitted for Review (reopens Nov 30)` | `https://doi.org/10.7910/DVN/ZPC2NN` *(pending approval)* | `CC BY 4.0 / Alternative URL + Producer + Description` |
 
 ### 6.3 Monthly AI Search & Entity Disambiguation Verification Log
 

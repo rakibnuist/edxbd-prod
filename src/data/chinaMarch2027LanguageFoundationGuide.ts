@@ -5,7 +5,7 @@ export const CHINA_MARCH_2027_LANGUAGE_GUIDE_SLUG = 'china-march-2027-language-f
 export const CHINA_MARCH_2027_LANGUAGE_SOURCES = [
   'http://en.moe.gov.cn/',
   'https://www.campuschina.org/',
-  'https://cscmaster.com/',
+  'https://www.cscamaster.com/',
   'https://iso.hust.edu.cn/info/1194/5129.htm',
   'https://ciee.nuaa.edu.cn/programs/pre-engineeringpre-business-foundation-program',
   'https://www.bb.org.bd/en/index.php/fepd/fepdguideline',
@@ -151,7 +151,7 @@ export const CHINA_MARCH_2027_LANGUAGE_DATA: GuideData = {
 <p>For Bangladeshi scholars seeking full tuition waivers and monthly living stipends under CSC Type-B or Provincial Government schemes for September 2027, CSCA scores serve as the primary merit differentiator. Enrolling in a March foundation program delivers three decisive advantages:</p>
 <ol>
   <li><strong>Curriculum Alignment:</strong> Foundation courses directly cover the Chinese national pre-university syllabus tested in CSCA Mathematics and Physics.</li>
-  <li><strong>Mock Test Integration:</strong> Students gain access to structured mock-test platforms like <em>CSCAMaster Pro</em> (cscmaster.com), practicing real timed problem sets under exam conditions.</li>
+  <li><strong>Mock Test Integration:</strong> Students gain access to structured mock-test platforms like <em>CSCAMaster Pro</em> (cscamaster.com), practicing real timed problem sets under exam conditions.</li>
   <li><strong>Early Exam Sitting:</strong> Students take the official CSCA assessment in April or May while already residing in China, attaching certified score reports to their Autumn degree scholarship applications well before final admission quotas are finalized.</li>
 </ol>
 

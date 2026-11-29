@@ -53,11 +53,14 @@ export function isLocalHostname(normalizedHostname: string): boolean {
   return LOCAL_HOSTS.has(normalizedHostname) || normalizedHostname.endsWith('.localhost');
 }
 
+const LEGACY_INDEX_PATHS = new Set(['index.html', 'index.htm', 'index.php', 'home', 'home.html']);
+
 function buildCanonicalTargetUrl(pathname: string, search: string): string {
   const target = new URL(CANONICAL_ORIGIN);
   // Collapse leading slashes/backslashes so paths like //evil.com cannot form protocol-relative ambiguity.
   const strippedLeading = pathname.replace(/^[\\/]+/, '');
-  target.pathname = `/${strippedLeading}`;
+  const normalizedLower = strippedLeading.replace(/\/+$/, '').toLowerCase();
+  target.pathname = LEGACY_INDEX_PATHS.has(normalizedLower) ? '/' : `/${strippedLeading}`;
   if (search) {
     target.search = search.startsWith('?') ? search : `?${search}`;
   }

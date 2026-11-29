@@ -151,6 +151,57 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Legacy static index and short-slug aliases (consolidates eduexpress.info & old bookmarks)
+      {
+        source: '/index.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/index.htm',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/index.php',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/study-in-china',
+        destination: '/study-in-china-from-bangladesh',
+        permanent: true,
+      },
+      {
+        source: '/china',
+        destination: '/study-in-china-from-bangladesh',
+        permanent: true,
+      },
+      {
+        source: '/mbbs-in-china',
+        destination: '/mbbs-in-china-bangladesh',
+        permanent: true,
+      },
+      {
+        source: '/study-in-malaysia',
+        destination: '/study-in-malaysia-from-bangladesh',
+        permanent: true,
+      },
+      {
+        source: '/malaysia',
+        destination: '/study-in-malaysia-from-bangladesh',
+        permanent: true,
+      },
+      {
+        source: '/scholarship',
+        destination: '/csc-scholarship-bangladesh',
+        permanent: true,
+      },
+      {
+        source: '/csc',
+        destination: '/csc-scholarship-bangladesh',
+        permanent: true,
+      },
       // Retire the unauthenticated legacy dashboard in favor of the secured
       // admin console. These are operational redirects, not public SEO URLs.
       { source: '/dashboard', destination: '/admin', permanent: false },

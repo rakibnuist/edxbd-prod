@@ -3,7 +3,7 @@
 **Sender**: `info@eduexpressint.com` (EduExpress International, Dhanmondi, Dhaka 1209)
 **Core Assets Linked**:
 - Free Embeddable Study Abroad Cost Calculator: `https://eduexpressint.com/press#embed-widget` (Live iframe: `https://eduexpressint.com/embed/cost-calculator`)
-- Permanent Open Dataset (CC BY 4.0): `https://doi.org/10.5281/zenodo.24423801` (159 verified universities, 898 programs, 888 itemized fees, 276 scholarships)
+- Permanent Open Dataset (CC BY 4.0): `https://doi.org/10.5281/zenodo.24553975` (417 verified active universities across 12 countries incl. 354 in China & 1,785 China programs, 32-country outbound matrix)
 - Bangladesh Study Abroad Market Report 2027: `https://eduexpressint.com/bangladesh-study-abroad-market`
 - O-Level / SSC Study Pathway Guide: `https://eduexpressint.com/study-in-china-after-o-level-ssc`
 - Compare China First-Year Costs Tool: `https://eduexpressint.com/compare-costs`
