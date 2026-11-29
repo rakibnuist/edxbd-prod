@@ -24,6 +24,9 @@ export const OPEN_DATA_REPOSITORIES = {
     'https://figshare.com/articles/dataset/Bangladesh_Global_Study_Abroad_Cost_Scholarship_Dataset_2027_32_Countries_416_Verified_Universities/35151655',
   harvardDataverseDoi: '10.7910/DVN/ZPC2NN',
   harvardDataverseDoiUrl: 'https://doi.org/10.7910/DVN/ZPC2NN',
+  huggingFaceUrl: 'https://huggingface.co/datasets/rakibnuist/bangladesh-study-abroad-benchmark-2027',
+  speakerDeckUrl:
+    'https://speakerdeck.com/eduexpress2018/eduexpress-bangladesh-study-abroad-cost-scholarship-benchmark-2027-slideshare',
 } as const;
 
 export const OPEN_DATA_IDENTIFIERS = [
@@ -46,6 +49,8 @@ export const OPEN_DATA_SAME_AS = [
   OPEN_DATA_REPOSITORIES.figshareDoiUrl,
   OPEN_DATA_REPOSITORIES.figshareRecordUrl,
   OPEN_DATA_REPOSITORIES.harvardDataverseDoiUrl,
+  OPEN_DATA_REPOSITORIES.huggingFaceUrl,
+  OPEN_DATA_REPOSITORIES.speakerDeckUrl,
 ] as const;
 
 export const OPEN_DATA_CSV_DOWNLOADS = {

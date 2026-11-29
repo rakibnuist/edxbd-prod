@@ -340,6 +340,7 @@ Before switching DNS/edge rules, inspect all active paths on `eduexpress.info`, 
 | `2026-11-29` | `Open Data (.edu)` | Harvard Dataverse | `dataverse.harvard.edu` | `/bangladesh-study-abroad-market`, `/press`, `/china-study-report-bangladesh` | `Submitted for Review (reopens Nov 30)` | `https://doi.org/10.7910/DVN/ZPC2NN` *(pending approval)* | `CC BY 4.0 / Alternative URL + Producer + Description` |
 | `2026-11-30` | `Open Data (DA 90+)` | Figshare | `figshare.com` | `/bangladesh-study-abroad-market`, `/press` | `Live (DOI Minted)` | `https://doi.org/10.6084/m9.figshare.35151655` | `CC BY 4.0 / References + Description + 2 Files (2.2 MB)` |
 | `2026-11-30` | `Presentation Deck (DA 87)` | Speaker Deck | `speakerdeck.com` | `/bangladesh-study-abroad-market`, `/china-study-report-bangladesh` | `Live (12 Slides Rendered)` | `https://speakerdeck.com/eduexpress2018/eduexpress-bangladesh-study-abroad-cost-scholarship-benchmark-2027-slideshare` | `Description URLs + In-Slide Clickable Links` |
+| `2026-11-30` | `AI / Open Data (DA 92)` | Hugging Face Datasets | `huggingface.co` | `/bangladesh-study-abroad-market`, `/china-study-report-bangladesh` | `Live (9 Files, 4.93 MB)` | `https://huggingface.co/datasets/rakibnuist/bangladesh-study-abroad-benchmark-2027` | `Dataset Card Frontmatter + Homepage URL + CSVs` |
 
 ### 6.3 Monthly AI Search & Entity Disambiguation Verification Log
 
