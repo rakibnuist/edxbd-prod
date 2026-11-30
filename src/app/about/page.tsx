@@ -48,12 +48,7 @@ const structuredData = {
   primaryImageOfPage: { '@type': 'ImageObject', url: 'https://eduexpressint.com/og/about.jpg' },
   about: { '@id': 'https://eduexpressint.com/#organization' },
   mainEntity: {
-    '@type': 'Person',
     '@id': 'https://eduexpressint.com/author/abdullah-al-rakib#person',
-    name: 'Abdullah Al Rakib',
-    url: 'https://eduexpressint.com/author/abdullah-al-rakib',
-    jobTitle: 'Founder and CEO',
-    worksFor: { '@id': 'https://eduexpressint.com/#organization' },
   },
   isPartOf: { '@id': 'https://eduexpressint.com/#website' },
   publisher: { '@id': 'https://eduexpressint.com/#organization' },

@@ -126,6 +126,7 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
         publisher: { '@id': `${SITE}/#organization` },
         author: { '@id': `${SITE}/author/abdullah-al-rakib#person` },
         reviewedBy: { '@id': `${SITE}/author/abdullah-al-rakib#person` },
+        image: `${SITE}/og/china-guide.jpg`,
         primaryImageOfPage: primaryImageOfPageSchema('/og/china-guide.jpg'),
         breadcrumb: { '@id': `${canonical}#breadcrumb` },
         ...citationJsonLd(BMDC_GUIDE_SOURCES),

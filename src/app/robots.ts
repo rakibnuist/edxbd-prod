@@ -5,7 +5,21 @@ import { MetadataRoute } from 'next';
 // - AI/LLM crawlers explicitly allowed so ChatGPT, Claude, Perplexity,
 //   Gemini etc. can read and cite the site
 export default function robots(): MetadataRoute.Robots {
-  const privatePaths = ['/admin/', '/dashboard/', '/login', '/api/', '/sitemap-submission', '/track/', '/s/'];
+  const privatePaths = [
+    '/admin/',
+    '/dashboard/',
+    '/login',
+    '/api/',
+    '/sitemap-submission',
+    '/track/',
+    '/s/',
+    '/apply?*',
+    '/universities?*',
+    '/*?*trk=*',
+    '/*?*fbclid*',
+    '/*?*gclid*',
+    '/*?*utm_*',
+  ];
   return {
     rules: [
       {
@@ -26,6 +40,11 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: [
       'https://eduexpressint.com/sitemap.xml',
+      'https://eduexpressint.com/sitemaps/pages.xml',
+      'https://eduexpressint.com/sitemaps/countries.xml',
+      'https://eduexpressint.com/sitemaps/universities.xml',
+      'https://eduexpressint.com/sitemaps/guides.xml',
+      'https://eduexpressint.com/sitemaps/success-stories.xml',
     ],
   };
 }

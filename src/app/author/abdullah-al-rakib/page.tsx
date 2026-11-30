@@ -21,7 +21,7 @@ import { pageMetadata } from '@/lib/seo';
 const SITE = 'https://eduexpressint.com';
 const PATH = '/author/abdullah-al-rakib';
 const canonical = `${SITE}${PATH}`;
-const PERSON_ID = `${canonical}#person`;
+const PERSON_ID = `${canonical}#author`;
 export const revalidate = 3600;
 
 const AUTHOR_VERIFICATION_SOURCES = [
@@ -326,7 +326,7 @@ export default function AbdullahAlRakibAuthorPage() {
             },
             {
               title: '3. Zero Unverifiable Promises or Deceptive Shortcuts',
-              body: 'Under Abdullah Al Rakib’s editorial mandate, EduExpress content strictly prohibits "100% visa guarantee" language, fake cash-salary study gap schemes, borrowed bank "show-money" loans, or unrecognized territorial claims (such as promoting Northern Cyprus as the EU or selling Croatia around border transit).',
+              body: 'Under Abdullah Al Rakib’s editorial mandate, EduExpress content strictly prohibits "100 percent visa guarantee" language, fake cash-salary study gap schemes, borrowed bank "show-money" loans, or unrecognized territorial claims (such as promoting Northern Cyprus as the EU or selling Croatia around border transit).',
             },
             {
               title: '4. On-Campus Reality & Quarterly Re-Verification Cycle',

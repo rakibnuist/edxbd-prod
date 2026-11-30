@@ -1,0 +1,861 @@
+[
+  {
+    "slug": "alfa-university-college",
+    "name": "ALFA University College",
+    "location": "Jalan Subang 1, Subang Jaya, 47500 Selangor, Malaysia",
+    "country": "Malaysia",
+    "city": "Subang Jaya",
+    "province": "Selangor",
+    "intake": "January, March, May, July, September, November",
+    "degree": "Diploma, Bachelor, Master, PhD",
+    "taught": "English",
+    "rankingCountry": 25,
+    "rankingWorld": 1100,
+    "rankingNational": 25,
+    "majors": "Interior Architecture, Architecture (LAM Part 1), Computer Science & Cybersecurity, Business Administration, Information Technology, Human Resource Management, E-Business",
+    "tuition": "RM 18,000 \u2013 RM 26,000 / yr (~BDT 4.8L \u2013 7.0L)",
+    "tuitionDetails": [
+      "Pioneer design and architecture academy established in 1998 in Subang Jaya.",
+      "Architecture programmes recognized by Lembaga Arkitek Malaysia (Board of Architects Malaysia - LAM).",
+      "MQA accredited Bachelor's, Master's, and Doctorate degrees in Computing, Business, and Built Environment.",
+      "Specialist creative studio environment with direct industry project attachments.",
+      "EduExpress charges BDT 0 service fees."
+    ],
+    "documents": [
+      "Valid Passport info page with min. 18 months validity",
+      "Academic Transcripts & Certificates (SSC & HSC / O & A Level)",
+      "English Language Certificate (IELTS 5.0-5.5 or verified English MOI letter)",
+      "Creative portfolio (for Architecture and Design applicants)",
+      "Passport size photos (white background)"
+    ],
+    "deadlines": {
+      "application": "Rolling / 6 weeks before intake",
+      "startDate": "May & September"
+    },
+    "notes": [
+      "Over 25 years of heritage in creative arts, built environment, and commercial design.",
+      "Dedicated computer labs, 3D printing suites, and design studios.",
+      "High graduate employability in Malaysian architectural and design firms."
+    ],
+    "badges": [
+      "LAM Recognized Architecture",
+      "Creative Pioneer Estd 1998",
+      "MQA Accredited",
+      "Zero Service Charge BDT 0"
+    ],
+    "logo": "/images/universities/logos/alfa-university-college.webp",
+    "officialUrl": "https://alfa.edu.my",
+    "aliases": [
+      "ALFA",
+      "ALFA University",
+      "ALFA College"
+    ],
+    "programs": [
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Arts (Hons) in Interior Architecture",
+        "subject": "Arts & design",
+        "languages": "English",
+        "duration": "3.5 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 22,000 / yr (~BDT 5.9L)",
+        "tuitionAfterScholarship": "RM 17,600 / yr (With 20% Creative Waiver)",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.5+",
+          "Design portfolio / drawing test",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor in Computer Science (Cyber Security and Networks)",
+        "subject": "Computer science & AI",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 20,500 / yr (~BDT 5.5L)",
+        "tuitionAfterScholarship": "RM 16,400 / yr",
+        "eligibility": [
+          "HSC / A-Level with Math (GPA 2.8+)",
+          "IELTS 5.0 or MOI English"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Information Technology (Hons)",
+        "subject": "Computer science & AI",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 19,500 / yr (~BDT 5.3L)",
+        "tuitionAfterScholarship": "RM 15,600 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.8+",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Arts (Hons) Business Administration",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 18,500 / yr (~BDT 5.0L)",
+        "tuitionAfterScholarship": "RM 14,800 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.5+",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "Master",
+        "name": "Master of Business Administration (MBA)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "1 Year (Full-time)",
+        "intakes": "January, May, September",
+        "tuition": "RM 24,000 total (~BDT 6.5L)",
+        "tuitionAfterScholarship": "RM 19,200 total",
+        "eligibility": [
+          "Bachelor's degree with CGPA 2.5+",
+          "IELTS 6.0 or MOI English"
+        ]
+      },
+      {
+        "level": "PhD",
+        "name": "Doctor of Philosophy (PhD) in Business / Design Management",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "Rolling / January, May, September",
+        "tuition": "RM 18,000 / yr (~BDT 4.8L)",
+        "tuitionAfterScholarship": "RM 14,400 / yr",
+        "eligibility": [
+          "Master's degree in relevant field",
+          "Research Proposal"
+        ]
+      }
+    ],
+    "fees": [
+      {
+        "item": "Annual Tuition Fee",
+        "cost": "RM 18,000 \u2013 RM 26,000",
+        "notes": "Payable in semester instalments",
+        "recipient": "ALFA University College",
+        "refundable": "conditional"
+      },
+      {
+        "item": "EMGS Visa & Processing Fee",
+        "cost": "RM 2,800 \u2013 RM 3,200",
+        "notes": "Malaysian government visa charges",
+        "recipient": "EMGS",
+        "refundable": "no"
+      },
+      {
+        "item": "International Student Registration Fee",
+        "cost": "RM 2,000",
+        "notes": "One-time initial enrolment charge",
+        "recipient": "ALFA University College",
+        "refundable": "no"
+      },
+      {
+        "item": "EduExpress Counseling & Application Processing",
+        "cost": "BDT 0",
+        "notes": "100% Free Service: zero file-opening fee",
+        "recipient": "EduExpress International",
+        "refundable": "yes"
+      }
+    ],
+    "scholarships": [
+      {
+        "title": "ALFA Creative Pioneer Waiver",
+        "type": "Merit Waiver",
+        "details": [
+          "Up to 20% tuition fee reduction for applicants with creative design portfolios or high school GPA 3.8+."
+        ],
+        "amount": "20% Tuition Waiver",
+        "condition": "Portfolio or GPA 3.8+",
+        "coverage": "Tuition deduction throughout study",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "slug": "asia-metropolitan-university",
+    "name": "Asia Metropolitan University (AMU)",
+    "location": "No. 6, Jalan Lembah, Bandar Baru Seri Alam, 81750 Masai, Johor Bahru, Malaysia",
+    "country": "Malaysia",
+    "city": "Johor Bahru",
+    "province": "Johor",
+    "intake": "January, March, May, July, September, November",
+    "degree": "Foundation, Diploma, Bachelor, Master, PhD",
+    "taught": "English",
+    "rankingCountry": 26,
+    "rankingWorld": 1150,
+    "rankingNational": 26,
+    "majors": "Pharmacy, Physiotherapy, Healthcare Management, Nursing, Business Administration, Accounting & Finance, Information Technology, Biomedical Science",
+    "tuition": "RM 16,000 \u2013 RM 26,000 / yr (~BDT 4.3L \u2013 7.0L)",
+    "tuitionDetails": [
+      "Specialized healthcare, nursing, pharmacy and business university located in Johor Bahru.",
+      "Accredited by MQA, Nursing Board Malaysia, and Malaysian Pharmacy Board.",
+      "Very affordable healthcare degree programs compared to Kuala Lumpur institutions.",
+      "Close proximity to Singapore (just 30 minutes from the Singapore-Johor Causeway).",
+      "Zero EduExpress service charge (BDT 0)."
+    ],
+    "documents": [
+      "Valid Passport with min. 18 months validity",
+      "Academic Transcripts & Certificates (attested)",
+      "English Language Certificate (IELTS 5.0-5.5 or MOI English letter)",
+      "Passport size photos (white background)",
+      "Medical check-up report"
+    ],
+    "deadlines": {
+      "application": "Rolling / 6 weeks before intake",
+      "startDate": "May & September"
+    },
+    "notes": [
+      "Clinical training conducted at accredited government and private hospitals across Johor.",
+      "Purpose-built campus with specialized nursing simulation labs and anatomy models.",
+      "Affordable living costs in Johor Bahru compared to the Klang Valley."
+    ],
+    "badges": [
+      "Specialized Healthcare University",
+      "MQA Accredited",
+      "Affordable Tuition",
+      "Zero Service Charge BDT 0"
+    ],
+    "logo": "/images/universities/logos/asia-metropolitan-university.webp",
+    "officialUrl": "https://amu.edu.my",
+    "aliases": [
+      "AMU",
+      "Asia Metropolitan University Malaysia"
+    ],
+    "programs": [
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Pharmacy (Hons)",
+        "subject": "Medicine & health",
+        "languages": "English",
+        "duration": "4 Years",
+        "intakes": "September",
+        "tuition": "RM 28,000 / yr (~BDT 7.5L)",
+        "tuitionAfterScholarship": "RM 22,400 / yr (With 20% Healthcare Waiver)",
+        "eligibility": [
+          "HSC / A-Level with Chemistry, Biology & Math",
+          "IELTS 5.5"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Physiotherapy (Hons)",
+        "subject": "Medicine & health",
+        "languages": "English",
+        "duration": "4 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 21,000 / yr (~BDT 5.7L)",
+        "tuitionAfterScholarship": "RM 16,800 / yr",
+        "eligibility": [
+          "HSC / A-Level Science stream with Biology",
+          "IELTS 5.0 or MOI English"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Science (Hons) in Healthcare Management",
+        "subject": "Medicine & health",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 18,500 / yr (~BDT 5.0L)",
+        "tuitionAfterScholarship": "RM 14,800 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.5+",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Business Administration (Hons)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 16,500 / yr (~BDT 4.5L)",
+        "tuitionAfterScholarship": "RM 13,200 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.5+",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "Diploma",
+        "name": "Diploma in Nursing",
+        "subject": "Medicine & health",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, July, September",
+        "tuition": "RM 15,000 / yr (~BDT 4.0L)",
+        "tuitionAfterScholarship": "RM 12,000 / yr",
+        "eligibility": [
+          "SSC / O-Level with minimum 5 credits including Science & Math",
+          "Basic English"
+        ]
+      },
+      {
+        "level": "Master",
+        "name": "Master of Business Administration (Healthcare Management)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "1 Year (Full-time)",
+        "intakes": "January, May, September",
+        "tuition": "RM 22,000 total (~BDT 5.9L)",
+        "tuitionAfterScholarship": "RM 17,600 total",
+        "eligibility": [
+          "Bachelor's degree with CGPA 2.5+",
+          "IELTS 6.0 or MOI English"
+        ]
+      }
+    ],
+    "fees": [
+      {
+        "item": "Annual Tuition Fee",
+        "cost": "RM 16,000 \u2013 RM 26,000",
+        "notes": "Payable in semester instalments",
+        "recipient": "Asia Metropolitan University",
+        "refundable": "conditional"
+      },
+      {
+        "item": "EMGS Visa & Processing Fee",
+        "cost": "RM 2,800 \u2013 RM 3,200",
+        "notes": "Government immigration charges",
+        "recipient": "EMGS",
+        "refundable": "no"
+      },
+      {
+        "item": "Enrolment & International Admin Fee",
+        "cost": "RM 2,000",
+        "notes": "One-time initial international enrolment charge",
+        "recipient": "AMU",
+        "refundable": "no"
+      },
+      {
+        "item": "EduExpress Counseling & Application Processing",
+        "cost": "BDT 0",
+        "notes": "100% Free Service: zero file-opening fee",
+        "recipient": "EduExpress International",
+        "refundable": "yes"
+      }
+    ],
+    "scholarships": [
+      {
+        "title": "AMU Healthcare Future Leader Scholarship",
+        "type": "Merit Waiver",
+        "details": [
+          "20% to 35% tuition fee waiver for pharmacy and physiotherapy students with good academic standing."
+        ],
+        "amount": "20% - 35% Tuition Waiver",
+        "condition": "High school GPA 3.8+",
+        "coverage": "Tuition deduction throughout study",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "slug": "london-school-of-business-and-finance-malaysia",
+    "name": "London School of Business & Finance (LSBF) Malaysia",
+    "location": "Level 13, Menara Sentral Vista, 150 Jalan Sultan Abdul Samad, Brickfields, 50470 Kuala Lumpur, Malaysia",
+    "country": "Malaysia",
+    "city": "Kuala Lumpur",
+    "province": "Kuala Lumpur",
+    "intake": "January, March, May, July, September, November",
+    "degree": "Foundation, Diploma, Bachelor, Professional ACCA",
+    "taught": "English",
+    "rankingCountry": 27,
+    "rankingWorld": 1200,
+    "rankingNational": 27,
+    "majors": "ACCA Professional Qualification, Accounting and Finance, Digital Marketing, Business Administration, Information Technology, International Business",
+    "tuition": "RM 15,000 \u2013 RM 22,000 / yr (~BDT 4.0L \u2013 5.9L)",
+    "tuitionDetails": [
+      "Part of Global University Systems (GUS) \u2014 international education network across UK, Canada, and Singapore.",
+      "ACCA Gold Approved Learning Partner with exceptional exam passing rates.",
+      "Specialized business, finance, accounting, and digital marketing degrees in central KL (KL Sentral transportation hub).",
+      "Very economical international student fee structure in Malaysian Ringgit.",
+      "Zero EduExpress service charge (BDT 0)."
+    ],
+    "documents": [
+      "Valid Passport info page with min. 18 months validity",
+      "Academic Transcripts & Certificates (SSC & HSC / O & A Level)",
+      "English Language Certificate (IELTS 5.0-5.5 or verified English MOI letter)",
+      "Passport size photos (white background)",
+      "Health Declaration"
+    ],
+    "deadlines": {
+      "application": "Rolling / 4-6 weeks before intake",
+      "startDate": "May & September"
+    },
+    "notes": [
+      "Located at KL Sentral with direct connections to KLIA Express, MRT, LRT, and KTM.",
+      "Direct progression pathways to UK universities within the Global University Systems group.",
+      "High employability in Kuala Lumpur's financial district."
+    ],
+    "badges": [
+      "GUS UK Network",
+      "ACCA Gold Partner",
+      "Central KL Location",
+      "MQA Accredited",
+      "Zero Service Charge BDT 0"
+    ],
+    "logo": "/images/universities/logos/london-school-of-business-and-finance-malaysia.webp",
+    "officialUrl": "https://www.lsbf.edu.my",
+    "aliases": [
+      "LSBF Malaysia",
+      "LSBF KL"
+    ],
+    "programs": [
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Arts (Hons) Accounting and Finance",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 18,500 / yr (~BDT 5.0L)",
+        "tuitionAfterScholarship": "RM 14,800 / yr (With 20% GUS Scholarship)",
+        "eligibility": [
+          "HSC / A-Level with Math or Business (GPA 2.8+)",
+          "IELTS 5.0 or MOI English"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Science (Hons) Digital Marketing",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 18,000 / yr (~BDT 4.8L)",
+        "tuitionAfterScholarship": "RM 14,400 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.5+",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "Diploma",
+        "name": "Diploma in Business Administration",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "2 Years",
+        "intakes": "January, March, May, July, September",
+        "tuition": "RM 13,500 / yr (~BDT 3.6L)",
+        "tuitionAfterScholarship": "RM 10,800 / yr",
+        "eligibility": [
+          "SSC / O-Level with minimum 3 credits",
+          "Basic English"
+        ]
+      },
+      {
+        "level": "Diploma",
+        "name": "Diploma in Information Technology",
+        "subject": "Computer science & AI",
+        "languages": "English",
+        "duration": "2 Years",
+        "intakes": "January, March, May, July, September",
+        "tuition": "RM 14,000 / yr (~BDT 3.8L)",
+        "tuitionAfterScholarship": "RM 11,200 / yr",
+        "eligibility": [
+          "SSC / O-Level with Math credit",
+          "Basic English"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "ACCA Professional Qualification (Applied Skills & Strategic Professional)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "2.5 - 3 Years",
+        "intakes": "January, July",
+        "tuition": "RM 14,000 / yr (~BDT 3.8L)",
+        "tuitionAfterScholarship": "RM 11,200 / yr",
+        "eligibility": [
+          "HSC / A-Level with Math or Bachelor's degree for paper exemptions"
+        ]
+      }
+    ],
+    "fees": [
+      {
+        "item": "Annual Tuition Fee",
+        "cost": "RM 15,000 \u2013 RM 22,000",
+        "notes": "Payable in semester instalments",
+        "recipient": "LSBF Malaysia",
+        "refundable": "conditional"
+      },
+      {
+        "item": "EMGS Visa & Processing Fee",
+        "cost": "RM 2,800 \u2013 RM 3,200",
+        "notes": "Malaysian government visa charges",
+        "recipient": "EMGS",
+        "refundable": "no"
+      },
+      {
+        "item": "International Student Enrolment Fee",
+        "cost": "RM 2,000",
+        "notes": "One-time registration fee",
+        "recipient": "LSBF Malaysia",
+        "refundable": "no"
+      },
+      {
+        "item": "EduExpress Counseling & Application Processing",
+        "cost": "BDT 0",
+        "notes": "100% Free Service: zero file-opening fee",
+        "recipient": "EduExpress International",
+        "refundable": "yes"
+      }
+    ],
+    "scholarships": [
+      {
+        "title": "GUS Global Merit Scholarship",
+        "type": "Merit Waiver",
+        "details": [
+          "Direct 20% to 30% tuition fee reduction for international students enrolling in degree tracks."
+        ],
+        "amount": "20% - 30% Tuition Waiver",
+        "condition": "High school GPA 3.5+",
+        "coverage": "Tuition deduction throughout study",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "slug": "intec-education-college",
+    "name": "INTEC Education College",
+    "location": "Jalan Senangin Satu 17/2A, Seksyen 17, 40200 Shah Alam, Selangor, Malaysia",
+    "country": "Malaysia",
+    "city": "Shah Alam",
+    "province": "Selangor",
+    "intake": "January, March, May, July, September",
+    "degree": "Foundation, Diploma, Professional ACCA",
+    "taught": "English",
+    "rankingCountry": 28,
+    "rankingWorld": 1250,
+    "rankingNational": 28,
+    "majors": "ACCA & CAT, Diploma in Business Management, Diploma in Accounting, Diploma in Islamic Finance, American Degree Transfer Program (ADTP), A-Level Pre-University",
+    "tuition": "RM 14,000 \u2013 RM 20,000 / yr (~BDT 3.8L \u2013 5.4L)",
+    "tuitionDetails": [
+      "Pioneer pre-university and professional accounting college founded in 1983 by Universiti Teknologi MARA (UiTM).",
+      "ACCA Platinum Approved Learning Partner (highest tier awarded by ACCA UK).",
+      "Over 40 years of grooming Malaysian and international students for top UK, US, and Australian universities.",
+      "Very affordable college fees with transparent first-year instalment schedule.",
+      "BDT 0 EduExpress service charge."
+    ],
+    "documents": [
+      "Valid Passport with min. 18 months validity",
+      "Academic Transcripts & Certificates (SSC & HSC / O & A Level)",
+      "English Language Certificate (IELTS 5.0 or MOI English letter)",
+      "Passport size photos (white background)",
+      "Health Declaration"
+    ],
+    "deadlines": {
+      "application": "Rolling / 6 weeks before intake",
+      "startDate": "May & September"
+    },
+    "notes": [
+      "Premier government-linked foundation and ACCA training college in Malaysia.",
+      "High ACCA paper passing rates consistently exceeding worldwide averages.",
+      "Lush residential campus in Section 17, Shah Alam."
+    ],
+    "badges": [
+      "ACCA Platinum Partner",
+      "Founded 1983 by UiTM",
+      "Top Pre-University Hub",
+      "MQA Accredited",
+      "Zero Service Charge BDT 0"
+    ],
+    "logo": "/images/universities/logos/intec-education-college.webp",
+    "officialUrl": "https://intec.edu.my",
+    "aliases": [
+      "INTEC",
+      "INTEC Shah Alam"
+    ],
+    "programs": [
+      {
+        "level": "Bachelor",
+        "name": "ACCA Professional Qualification (Platinum ALP)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "2.5 - 3 Years",
+        "intakes": "January, July",
+        "tuition": "RM 14,000 / yr (~BDT 3.8L)",
+        "tuitionAfterScholarship": "RM 11,200 / yr (With High Achiever Bursary)",
+        "eligibility": [
+          "HSC / A-Level with Math or Accounting background"
+        ]
+      },
+      {
+        "level": "Diploma",
+        "name": "Diploma in Business Management",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "2.5 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 14,500 / yr (~BDT 3.9L)",
+        "tuitionAfterScholarship": "RM 11,600 / yr",
+        "eligibility": [
+          "SSC / O-Level with minimum 3 credits",
+          "Basic English"
+        ]
+      },
+      {
+        "level": "Diploma",
+        "name": "Diploma in Accounting",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "2.5 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 14,500 / yr (~BDT 3.9L)",
+        "tuitionAfterScholarship": "RM 11,600 / yr",
+        "eligibility": [
+          "SSC / O-Level with Math credit",
+          "Basic English"
+        ]
+      },
+      {
+        "level": "Diploma",
+        "name": "Diploma in Islamic Finance",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "2.5 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 14,500 / yr (~BDT 3.9L)",
+        "tuitionAfterScholarship": "RM 11,600 / yr",
+        "eligibility": [
+          "SSC / O-Level with minimum 3 credits",
+          "Basic English"
+        ]
+      },
+      {
+        "level": "Foundation",
+        "name": "American Degree Transfer Program (ADTP)",
+        "subject": "Foundation & pathway",
+        "languages": "English",
+        "duration": "2 Years",
+        "intakes": "January, May, September",
+        "tuition": "RM 18,000 / yr (~BDT 4.8L)",
+        "tuitionAfterScholarship": "RM 14,400 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 3.0+"
+        ]
+      }
+    ],
+    "fees": [
+      {
+        "item": "Annual Tuition Fee",
+        "cost": "RM 14,000 \u2013 RM 20,000",
+        "notes": "Payable in semester instalments",
+        "recipient": "INTEC Education College",
+        "refundable": "conditional"
+      },
+      {
+        "item": "EMGS Visa & Processing Fee",
+        "cost": "RM 2,800 \u2013 RM 3,200",
+        "notes": "Government immigration charges",
+        "recipient": "EMGS",
+        "refundable": "no"
+      },
+      {
+        "item": "International Student Registration Fee",
+        "cost": "RM 1,800",
+        "notes": "One-time initial enrolment fee",
+        "recipient": "INTEC Education College",
+        "refundable": "no"
+      },
+      {
+        "item": "EduExpress Counseling & Application Processing",
+        "cost": "BDT 0",
+        "notes": "100% Free Service: zero file-opening fee",
+        "recipient": "EduExpress International",
+        "refundable": "yes"
+      }
+    ],
+    "scholarships": [
+      {
+        "title": "INTEC High Achiever Bursary",
+        "type": "Merit Waiver",
+        "details": [
+          "Tuition fee waiver up to 20% for students with top academic results in SSC/HSC."
+        ],
+        "amount": "15% - 20% Tuition Waiver",
+        "condition": "High school GPA 4.0+",
+        "coverage": "Tuition deduction",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "slug": "kuala-lumpur-university-of-science-and-technology",
+    "name": "Kuala Lumpur University of Science and Technology (KLUST)",
+    "location": "Wisma KLUST, Jalan Dang Wangi, 50100 Kuala Lumpur, Malaysia",
+    "country": "Malaysia",
+    "city": "Kuala Lumpur",
+    "province": "Kuala Lumpur",
+    "intake": "January, March, May, July, September, November",
+    "degree": "Diploma, Bachelor, Master, PhD",
+    "taught": "English",
+    "rankingCountry": 29,
+    "rankingWorld": 1300,
+    "rankingNational": 29,
+    "majors": "Master of Business Administration (MBA), Water Resources Engineering, Computer Science, Information Technology, Business Administration, Environmental Engineering",
+    "tuition": "RM 16,000 \u2013 RM 24,000 / yr (~BDT 4.3L \u2013 6.5L)",
+    "tuitionDetails": [
+      "Specialized industry-focused STEM, computing, water resources and management college in Kuala Lumpur.",
+      "Postgraduate MBA with special AES 20% discount package (Total fee RM 13,000 \u2013 RM 18,000).",
+      "MQA accredited programmes with flexible full-time, part-time and online learning (ODL) modes.",
+      "Located in downtown Kuala Lumpur (Dang Wangi area, near Monorail and LRT).",
+      "Zero EduExpress service charge (BDT 0)."
+    ],
+    "documents": [
+      "Valid Passport info page with min. 18 months validity",
+      "Academic Transcripts & Certificates (SSC & HSC / O & A Level / Bachelor)",
+      "English Language Certificate (IELTS 5.5-6.0 or verified English MOI letter)",
+      "Passport size photos (white background)",
+      "Health Declaration"
+    ],
+    "deadlines": {
+      "application": "Rolling / 4-6 weeks before intake",
+      "startDate": "July & November"
+    },
+    "notes": [
+      "High flexibility for working adults and international postgraduate researchers.",
+      "Master of Science in Water Resources recognized for environmental and civil careers.",
+      "Affordable urban study with convenient transit connectivity."
+    ],
+    "badges": [
+      "Specialized STEM & MBA",
+      "MQA Accredited",
+      "Downtown KL Location",
+      "Zero Service Charge BDT 0"
+    ],
+    "logo": "/images/universities/logos/kuala-lumpur-university-of-science-and-technology.webp",
+    "officialUrl": "https://www.klust.edu.my",
+    "aliases": [
+      "KLUST",
+      "KLUST Malaysia"
+    ],
+    "programs": [
+      {
+        "level": "Master",
+        "name": "Master of Business Administration (MBA - ODL & Full-time)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "1 Year",
+        "intakes": "July, November",
+        "tuition": "RM 16,500 total (~BDT 4.5L)",
+        "tuitionAfterScholarship": "RM 13,200 total (With 20% Special AES Discount)",
+        "eligibility": [
+          "Bachelor's degree with CGPA 2.5+",
+          "IELTS 6.0 or MOI English"
+        ]
+      },
+      {
+        "level": "Master",
+        "name": "Master of Science in Water Resources",
+        "subject": "Engineering",
+        "languages": "English",
+        "duration": "1.5 Years",
+        "intakes": "July, November",
+        "tuition": "RM 22,000 total (~BDT 5.9L)",
+        "tuitionAfterScholarship": "RM 17,600 total",
+        "eligibility": [
+          "Bachelor's in Engineering or Science with CGPA 2.75+",
+          "IELTS 6.0"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Information Technology (Hons)",
+        "subject": "Computer science & AI",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "March, July, November",
+        "tuition": "RM 18,500 / yr (~BDT 5.0L)",
+        "tuitionAfterScholarship": "RM 14,800 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.8+ with Math",
+          "IELTS 5.5 or MOI English"
+        ]
+      },
+      {
+        "level": "Bachelor",
+        "name": "Bachelor of Business Administration (Hons)",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "March, July, November",
+        "tuition": "RM 17,500 / yr (~BDT 4.7L)",
+        "tuitionAfterScholarship": "RM 14,000 / yr",
+        "eligibility": [
+          "HSC / A-Level minimum GPA 2.5+",
+          "IELTS 5.0 or MOI"
+        ]
+      },
+      {
+        "level": "PhD",
+        "name": "Doctor of Philosophy (PhD) in Management",
+        "subject": "Business, finance & economics",
+        "languages": "English",
+        "duration": "3 Years",
+        "intakes": "Rolling / July, November",
+        "tuition": "RM 18,000 / yr (~BDT 4.8L)",
+        "tuitionAfterScholarship": "RM 14,400 / yr",
+        "eligibility": [
+          "Master's degree in relevant discipline",
+          "Research Proposal"
+        ]
+      }
+    ],
+    "fees": [
+      {
+        "item": "Annual Tuition Fee",
+        "cost": "RM 16,000 \u2013 RM 24,000",
+        "notes": "Subject to programme choice",
+        "recipient": "KLUST",
+        "refundable": "conditional"
+      },
+      {
+        "item": "EMGS Visa & Processing Fee",
+        "cost": "RM 2,800 \u2013 RM 3,200",
+        "notes": "Malaysian government visa charges",
+        "recipient": "EMGS",
+        "refundable": "no"
+      },
+      {
+        "item": "International Student Administration Fee",
+        "cost": "RM 2,000",
+        "notes": "One-time initial international enrolment charge",
+        "recipient": "KLUST",
+        "refundable": "no"
+      },
+      {
+        "item": "EduExpress Counseling & Application Processing",
+        "cost": "BDT 0",
+        "notes": "100% Free Service: zero file-opening fee",
+        "recipient": "EduExpress International",
+        "refundable": "yes"
+      }
+    ],
+    "scholarships": [
+      {
+        "title": "KLUST Postgraduate Rebate",
+        "type": "Tuition Discount",
+        "details": [
+          "Direct 20% discount on MBA and Master's tuition for international applicants under the AES agreement."
+        ],
+        "amount": "20% Tuition Discount",
+        "condition": "Confirmed admission to postgraduate track",
+        "coverage": "Tuition fee reduction",
+        "status": "active"
+      }
+    ]
+  }
+]

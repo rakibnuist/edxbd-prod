@@ -91,6 +91,10 @@ const nextConfig: NextConfig = {
         source: '/s/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
+      {
+        source: '/updates/feed.xml',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
     ];
 
     if (process.env.NODE_ENV !== 'production') {
@@ -307,6 +311,32 @@ const nextConfig: NextConfig = {
       {
         source: '/best-study-abroad-agency-in-bangladesh',
         destination: '/education-consultant-dhaka',
+        permanent: true,
+      },
+      // GSC 404 remediation: legacy links and typos to canonical targets
+      {
+        source: '/scholarship-assessment',
+        destination: '/education-fit-assessment',
+        permanent: true,
+      },
+      {
+        source: '/yr',
+        destination: '/your-study-journey',
+        permanent: true,
+      },
+      {
+        source: '/bn',
+        destination: '/bn/study-in-china',
+        permanent: true,
+      },
+      {
+        source: '/&',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/$',
+        destination: '/',
         permanent: true,
       },
     ];
