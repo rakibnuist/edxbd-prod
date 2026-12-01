@@ -360,6 +360,19 @@ export function formatFollowupDisplay(followup: string | null | undefined, nowMs
   }
 }
 
+/**
+ * Extracts the latest follow-up reason / agenda from counselor notes or activity entries
+ */
+export function extractLatestFollowupAgenda(notes?: string | null): string | null {
+  if (!notes) return null;
+  // Match `Agenda: ...` or `Outcome: ...` before closing bracket or line end
+  const agendaMatch = notes.match(/Agenda:\s*([^\]\r\n]+)/i);
+  if (agendaMatch?.[1]?.trim()) return agendaMatch[1].trim();
+  const outcomeMatch = notes.match(/Outcome:\s*([^\]\r\n]+)/i);
+  if (outcomeMatch?.[1]?.trim()) return outcomeMatch[1].trim();
+  return null;
+}
+
 export function getFollowupClassification(followup: string | null | undefined, nowMs = Date.now()): {
   classification: FollowupClassification;
   isOverdue: boolean;

@@ -50,6 +50,7 @@ import { categorizeLeadSource, formatFriendlySource, getSourceCategoryDef } from
 import type { FitResponseLanguage } from '@/lib/fit-matcher';
 import type { LeadCopilotResult } from '@/lib/lead-copilot';
 import {
+  extractLatestFollowupAgenda,
   filterLeads,
   formatFollowupDisplay,
   getFollowupClassification,
@@ -310,7 +311,7 @@ function LeadDetailDrawer({
   if ((lead.notes || '') !== prevLeadNotes) {
     const incoming = lead.notes || '';
     setPrevLeadNotes(incoming);
-    if (notes === prevLeadNotes) setNotes(incoming);
+    setNotes(incoming);
   }
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -677,7 +678,16 @@ function LeadDetailDrawer({
                   </h3>
                   <span className="text-[11px] font-medium text-slate-500">Dhaka GMT+6</span>
                 </div>
-                <FollowupScheduler lead={lead} saving={saving} onUpdate={onUpdate} />
+                <FollowupScheduler
+                  lead={lead}
+                  currentNotes={notes}
+                  onNotesUpdated={(newNotes) => {
+                    setNotes(newNotes);
+                    setPrevLeadNotes(newNotes);
+                  }}
+                  saving={saving}
+                  onUpdate={onUpdate}
+                />
               </section>
 
               <QuickInteractionLogger
@@ -1678,18 +1688,24 @@ export default function LeadWorkspace({
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <WaTemplateButton lead={lead} compact onEnsureToken={onEnsureToken} />
-                        <button
-                          type="button"
-                          onClick={() => setSchedulingLead(lead)}
-                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold ${
-                            lead.nextFollowup
-                              ? getFollowupClassification(lead.nextFollowup).badgeClass
-                              : 'border-slate-200 bg-white text-slate-600'
-                          }`}
-                        >
-                          <CalendarClock size={11} />
-                          {lead.nextFollowup ? formatFollowupDisplay(lead.nextFollowup) : 'Follow-up'}
-                        </button>
+                        {(() => {
+                          const followupAgenda = extractLatestFollowupAgenda(lead.notes);
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => setSchedulingLead(lead)}
+                              title={followupAgenda ? `Follow-up: ${formatFollowupDisplay(lead.nextFollowup)} · ${followupAgenda}` : undefined}
+                              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold ${
+                                lead.nextFollowup
+                                  ? getFollowupClassification(lead.nextFollowup).badgeClass
+                                  : 'border-slate-200 bg-white text-slate-600'
+                              }`}
+                            >
+                              <CalendarClock size={11} />
+                              {lead.nextFollowup ? formatFollowupDisplay(lead.nextFollowup) : 'Follow-up'}
+                            </button>
+                          );
+                        })()}
                       </div>
                       <button
                         type="button"
@@ -1911,20 +1927,32 @@ export default function LeadWorkspace({
                           </div>
                           <div className="mt-1">
                             {lead.nextFollowup ? (
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSchedulingLead(lead);
-                                }}
-                                className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold transition hover:shadow-xs ${getFollowupClassification(lead.nextFollowup).badgeClass}`}
-                                title="Click to update re-contact schedule"
-                              >
-                                <CalendarClock size={10} className="shrink-0" />
-                                <span className="truncate max-w-[110px]">
-                                  {formatFollowupDisplay(lead.nextFollowup)}
-                                </span>
-                              </button>
+                              (() => {
+                                const followupAgenda = extractLatestFollowupAgenda(lead.notes);
+                                return (
+                                  <div className="space-y-0.5">
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setSchedulingLead(lead);
+                                      }}
+                                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold transition hover:shadow-xs ${getFollowupClassification(lead.nextFollowup).badgeClass}`}
+                                      title={followupAgenda ? `Follow-up: ${formatFollowupDisplay(lead.nextFollowup)} · ${followupAgenda}` : 'Click to update re-contact schedule'}
+                                    >
+                                      <CalendarClock size={10} className="shrink-0" />
+                                      <span className="truncate max-w-[110px]">
+                                        {formatFollowupDisplay(lead.nextFollowup)}
+                                      </span>
+                                    </button>
+                                    {followupAgenda && (
+                                      <p className="truncate text-[10px] font-medium text-slate-500 max-w-[125px]" title={followupAgenda}>
+                                        {followupAgenda}
+                                      </p>
+                                    )}
+                                  </div>
+                                );
+                              })()
                             ) : (
                               <button
                                 type="button"

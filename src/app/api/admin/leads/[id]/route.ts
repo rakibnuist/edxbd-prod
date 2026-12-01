@@ -257,6 +257,9 @@ async function applyLeadUpdateAndLog(
     }));
   }
   if ('nextFollowup' in updatePayload && lead.nextFollowup !== before.nextFollowup) {
+    const agendaText = typeof updatePayload.notes === 'string'
+      ? (updatePayload.notes.match(/Agenda:\s*([^\]\r\n]+)/i)?.[1]?.trim() || null)
+      : null;
     after(() => logActivityEvent({
       type: 'followup_scheduled',
       actorName: actorDisplay,
@@ -266,7 +269,9 @@ async function applyLeadUpdateAndLog(
       leadName: lead.name,
       fromValue: before.nextFollowup || 'None',
       toValue: lead.nextFollowup || 'Cleared',
-      details: lead.nextFollowup ? `Scheduled re-contact for ${lead.nextFollowup}` : 'Follow-up cleared',
+      details: lead.nextFollowup
+        ? `Scheduled re-contact for ${lead.nextFollowup}${agendaText ? ` · Agenda: ${agendaText}` : ''}`
+        : 'Follow-up cleared',
     }));
   }
 

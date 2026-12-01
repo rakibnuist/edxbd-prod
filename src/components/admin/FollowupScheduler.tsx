@@ -8,11 +8,13 @@ import {
   CalendarClock,
   CheckCircle2,
   Clock,
+  FileText,
   RefreshCw,
   Sparkles,
   X,
 } from 'lucide-react';
 import {
+  extractLatestFollowupAgenda,
   formatFollowupDisplay,
   getFollowupClassification,
   type LeadRecord,
@@ -20,6 +22,8 @@ import {
 
 type Props = {
   lead: LeadRecord;
+  currentNotes?: string;
+  onNotesUpdated?: (newNotes: string) => void;
   saving: boolean;
   onUpdate: (id: string, data: Record<string, unknown>) => Promise<boolean>;
   onClose?: () => void;
@@ -63,6 +67,8 @@ function getDhakaLocalIso(
 
 export default function FollowupScheduler({
   lead,
+  currentNotes,
+  onNotesUpdated,
   saving,
   onUpdate,
   onClose,
@@ -76,13 +82,23 @@ export default function FollowupScheduler({
       : lead.nextFollowup.slice(0, 16)
     : '';
 
+  const activeNotes = currentNotes !== undefined ? currentNotes : (lead.notes || '');
+  const existingAgenda = extractLatestFollowupAgenda(activeNotes) || '';
+
   const [datetime, setDatetime] = useState(initialVal);
   const [prevInitialVal, setPrevInitialVal] = useState(initialVal);
   if (initialVal !== prevInitialVal) {
     setPrevInitialVal(initialVal);
     setDatetime(initialVal);
   }
-  const [reason, setReason] = useState('');
+
+  const [reason, setReason] = useState(existingAgenda);
+  const [prevLeadId, setPrevLeadId] = useState(lead.id);
+  if (lead.id !== prevLeadId) {
+    setPrevLeadId(lead.id);
+    setReason(existingAgenda);
+  }
+
   const [appendNote, setAppendNote] = useState(true);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [localSaving, setLocalSaving] = useState(false);
@@ -130,13 +146,17 @@ export default function FollowupScheduler({
     if (appendNote) {
       const scheduledDisplay = formatFollowupDisplay(datetime) || datetime;
       const noteEntry = `[Follow-up scheduled for ${scheduledDisplay}${reason ? ` · Agenda: ${reason.trim()}` : ''}]`;
-      const prevNotes = (lead.notes || '').trim();
-      updatePayload.notes = prevNotes ? `${prevNotes}\n\n${noteEntry}` : noteEntry;
+      const baseNotes = (currentNotes !== undefined ? currentNotes : lead.notes || '').trim();
+      // Prepend newest follow-up note to the top so it is immediately visible in table previews and never overwritten
+      updatePayload.notes = baseNotes ? `${noteEntry}\n---\n${baseNotes}` : noteEntry;
     }
 
     const success = await onUpdate(lead.id, updatePayload);
     setLocalSaving(false);
     if (success) {
+      if (typeof updatePayload.notes === 'string' && onNotesUpdated) {
+        onNotesUpdated(updatePayload.notes);
+      }
       setFeedback('Follow-up scheduled successfully!');
       scheduleClose(1200);
     } else {
@@ -160,13 +180,16 @@ export default function FollowupScheduler({
     if (appendNote) {
       const nowDhakaStr = formatFollowupDisplay(getDhakaLocalIso(0)) || 'Today';
       const noteEntry = `[Re-contact completed on ${nowDhakaStr}${reason ? ` · Outcome: ${reason.trim()}` : ''}]`;
-      const prevNotes = (lead.notes || '').trim();
-      updatePayload.notes = prevNotes ? `${prevNotes}\n\n${noteEntry}` : noteEntry;
+      const baseNotes = (currentNotes !== undefined ? currentNotes : lead.notes || '').trim();
+      updatePayload.notes = baseNotes ? `${noteEntry}\n---\n${baseNotes}` : noteEntry;
     }
 
     const success = await onUpdate(lead.id, updatePayload);
     setLocalSaving(false);
     if (success) {
+      if (typeof updatePayload.notes === 'string' && onNotesUpdated) {
+        onNotesUpdated(updatePayload.notes);
+      }
       setFeedback('Re-contact marked as completed!');
       scheduleClose(1000);
     } else {
@@ -218,6 +241,12 @@ export default function FollowupScheduler({
                 ? `Follow-up: ${formatFollowupDisplay(lead.nextFollowup)}`
                 : 'No Follow-up Scheduled'}
             </p>
+            {isScheduled && existingAgenda && (
+              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-800 bg-white/80 rounded px-2 py-0.5 border border-slate-200">
+                <FileText size={11} className="text-slate-500 shrink-0" />
+                <span className="truncate max-w-[260px]">Agenda: {existingAgenda}</span>
+              </p>
+            )}
             <p className="text-[11px] opacity-80">
               {isScheduled
                 ? currentInfo.isOverdue
