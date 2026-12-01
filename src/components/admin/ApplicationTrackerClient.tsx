@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
+  ArrowUpDown,
   BarChart3,
   Building2,
   Calendar,
@@ -42,6 +45,7 @@ import { canAccessFinanceRole, isAdminRole } from '@/lib/roles';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import { categorizeLeadSource, getSourceCategoryDef } from '@/lib/lead-sources';
 import {
+  APPLICATION_SORT_OPTIONS,
   APPLICATION_TRACKER_STAGES,
   EMBASSY_STATUSES,
   INTAKE_SESSION_OPTIONS,
@@ -50,7 +54,9 @@ import {
   getIntakeSortValue,
   getStageBucket,
   getStageDef,
+  sortApplicationRows,
   type ApplicationRowDto,
+  type ApplicationSortOption,
   type ApplicationStageDef,
   type IntakeSessionKey,
 } from '@/lib/application-tracker';
@@ -140,6 +146,7 @@ export default function ApplicationTrackerClient() {
   const [degreeFilter, setDegreeFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState(() => urlSearch);
   const [hideWithdrawn, setHideWithdrawn] = useState(false);
+  const [sortBy, setSortBy] = useState<ApplicationSortOption>('default');
 
   // Pagination
   const [pageSize, setPageSize] = useState<number>(25);
@@ -466,10 +473,10 @@ export default function ApplicationTrackerClient() {
     return counts;
   }, [scopedRows]);
 
-  // Full filtered rows for Register Table
+  // Full filtered & sorted rows for Register Table
   const filteredRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return scopedRows.filter((row) => {
+    const matched = scopedRows.filter((row) => {
       const bucket = getStageBucket(row.applicationStage);
       if (hideWithdrawn && bucket === 'withdrawn' && bucketFilter !== 'withdrawn') return false;
       if (bucketFilter !== 'all' && bucket !== bucketFilter) return false;
@@ -496,6 +503,7 @@ export default function ApplicationTrackerClient() {
       }
       return true;
     });
+    return sortApplicationRows(matched, sortBy);
   }, [
     scopedRows,
     hideWithdrawn,
@@ -504,6 +512,7 @@ export default function ApplicationTrackerClient() {
     embassyFilter,
     degreeFilter,
     searchQuery,
+    sortBy,
   ]);
 
   const totalPages = pageSize >= 9999 ? 1 : Math.max(1, Math.ceil(filteredRows.length / pageSize));
@@ -527,7 +536,8 @@ export default function ApplicationTrackerClient() {
     embassyFilter !== 'all' ||
     degreeFilter !== 'all' ||
     searchQuery.trim().length > 0 ||
-    hideWithdrawn;
+    hideWithdrawn ||
+    sortBy !== 'default';
 
   const resetFilters = () => {
     setYearFilter('2027');
@@ -543,7 +553,23 @@ export default function ApplicationTrackerClient() {
     setDegreeFilter('all');
     setSearchQuery('');
     setHideWithdrawn(false);
+    setSortBy('default');
     setPage(1);
+  };
+
+  const toggleColumnSort = (asc: ApplicationSortOption, desc: ApplicationSortOption, defaultToDesc = false) => {
+    setSortBy((prev) => {
+      if (prev === desc) return asc;
+      if (prev === asc) return desc;
+      return defaultToDesc ? desc : asc;
+    });
+    setPage(1);
+  };
+
+  const renderSortIcon = (asc: ApplicationSortOption, desc?: ApplicationSortOption) => {
+    if (sortBy === asc) return <ArrowUp size={11} className="inline-block text-[#0f3a5c]" />;
+    if (desc && sortBy === desc) return <ArrowDown size={11} className="inline-block text-[#0f3a5c]" />;
+    return <ArrowUpDown size={11} className="inline-block text-slate-400 opacity-70" />;
   };
 
   const handleInlinePatch = async (
@@ -1636,7 +1662,28 @@ export default function ApplicationTrackerClient() {
             </button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Sort By Control */}
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/70 px-2.5 py-1 text-xs font-semibold text-slate-600">
+              <ArrowUpDown size={12} className="shrink-0 text-[#0f3a5c]" />
+              <span className="text-[11px] font-bold text-slate-500">Sort by:</span>
+              <select
+                aria-label="Sort applications by"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value as ApplicationSortOption);
+                  setPage(1);
+                }}
+                className="bg-transparent pr-1 text-xs font-bold text-slate-900 focus:outline-none"
+              >
+                {APPLICATION_SORT_OPTIONS.filter((opt) => !opt.financeOnly || canAccessFinance).map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             {canAccessFinance && bucketCounts.financeReceived > 0 && (
               <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-900">
                 Linked Cash In: {formatBdt(bucketCounts.financeReceived)}
@@ -1859,14 +1906,78 @@ export default function ApplicationTrackerClient() {
                       />
                     </th>
                   )}
-                  <th className="px-3 py-3">Ref / Student &amp; Passport</th>
-                  <th className="px-3 py-3">Year · Intake &amp; Corridor</th>
-                  <th className="px-3 py-3">University &amp; Program</th>
-                  <th className="px-3 py-3">{isAdmin ? 'Channel & Counselor' : 'Source & Desk'}</th>
-                  <th className="px-3 py-3">Stage</th>
+                  <th className="px-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleColumnSort('name_asc', 'name_desc')}
+                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                    >
+                      Ref / Student &amp; Passport {renderSortIcon('name_asc', 'name_desc')}
+                    </button>
+                  </th>
+                  <th className="px-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleColumnSort('intake_asc', 'intake_desc', true)}
+                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                    >
+                      Year · Intake &amp; Corridor {renderSortIcon('intake_asc', 'intake_desc')}
+                    </button>
+                  </th>
+                  <th className="px-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSortBy((prev) => (prev === 'university_asc' ? 'default' : 'university_asc'));
+                        setPage(1);
+                      }}
+                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                    >
+                      University &amp; Program {renderSortIcon('university_asc')}
+                    </button>
+                  </th>
+                  <th className="px-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSortBy((prev) => (prev === 'counselor_asc' ? 'default' : 'counselor_asc'));
+                        setPage(1);
+                      }}
+                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                    >
+                      {isAdmin ? 'Channel & Counselor' : 'Source & Desk'} {renderSortIcon('counselor_asc')}
+                    </button>
+                  </th>
+                  <th className="px-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleColumnSort('stage_asc', 'stage_desc', true)}
+                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                    >
+                      Stage {renderSortIcon('stage_asc', 'stage_desc')}
+                    </button>
+                  </th>
                   <th className="px-3 py-3">Embassy / Visa</th>
-                  <th className="px-3 py-3">Docs</th>
-                  {canAccessFinance && <th className="px-3 py-3 text-right">Paid (৳)</th>}
+                  <th className="px-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleColumnSort('docs_asc', 'docs_desc', true)}
+                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                    >
+                      Docs {renderSortIcon('docs_asc', 'docs_desc')}
+                    </button>
+                  </th>
+                  {canAccessFinance && (
+                    <th className="px-3 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => toggleColumnSort('paid_asc', 'paid_desc', true)}
+                        className="inline-flex items-center justify-end gap-1 uppercase tracking-wider hover:text-slate-900"
+                      >
+                        Paid (৳) {renderSortIcon('paid_asc', 'paid_desc')}
+                      </button>
+                    </th>
+                  )}
                   <th className="px-3 py-3 text-right print:hidden">Dossier</th>
                 </tr>
               </thead>

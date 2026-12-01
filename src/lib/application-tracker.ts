@@ -673,3 +673,152 @@ export interface ApplicationRowDto {
   createdAt: string;
   updatedAt: string;
 }
+
+export type ApplicationSortOption =
+  | 'default'
+  | 'updated_desc'
+  | 'created_desc'
+  | 'created_asc'
+  | 'name_asc'
+  | 'name_desc'
+  | 'ref_desc'
+  | 'ref_asc'
+  | 'intake_desc'
+  | 'intake_asc'
+  | 'stage_desc'
+  | 'stage_asc'
+  | 'docs_desc'
+  | 'docs_asc'
+  | 'university_asc'
+  | 'counselor_asc'
+  | 'paid_desc'
+  | 'paid_asc';
+
+export const APPLICATION_SORT_OPTIONS: ReadonlyArray<{
+  value: ApplicationSortOption;
+  label: string;
+  financeOnly?: boolean;
+}> = [
+  { value: 'default', label: 'Intake & Recently Updated' },
+  { value: 'updated_desc', label: 'Recently Updated' },
+  { value: 'created_desc', label: 'Newest Files First' },
+  { value: 'created_asc', label: 'Oldest Files First' },
+  { value: 'name_asc', label: 'Student Name (A → Z)' },
+  { value: 'name_desc', label: 'Student Name (Z → A)' },
+  { value: 'ref_desc', label: 'Ref ID (High → Low)' },
+  { value: 'ref_asc', label: 'Ref ID (Low → High)' },
+  { value: 'intake_desc', label: 'Intake (Latest First)' },
+  { value: 'intake_asc', label: 'Intake (Earliest First)' },
+  { value: 'stage_desc', label: 'Stage Progress (Furthest First)' },
+  { value: 'stage_asc', label: 'Stage Progress (Earliest First)' },
+  { value: 'docs_desc', label: 'Docs Completion (High → Low)' },
+  { value: 'docs_asc', label: 'Docs Completion (Low → High)' },
+  { value: 'university_asc', label: 'University (A → Z)' },
+  { value: 'counselor_asc', label: 'Counselor (A → Z)' },
+  { value: 'paid_desc', label: 'Paid Amount (High → Low)', financeOnly: true },
+  { value: 'paid_asc', label: 'Paid Amount (Low → High)', financeOnly: true },
+];
+
+function getDocsCompletionRatio(row: ApplicationRowDto): number {
+  return row.docsTotal > 0 ? row.docsReceived / row.docsTotal : -1;
+}
+
+function getEffectivePaidAmount(row: ApplicationRowDto): number {
+  return Math.max(row.paidAmount || 0, row.financeReceivedTotal || 0);
+}
+
+function compareTextAsc(a: string | null | undefined, b: string | null | undefined): number {
+  const sa = (a || '').trim();
+  const sb = (b || '').trim();
+  if (!sa && !sb) return 0;
+  if (!sa) return 1; // push blanks to bottom
+  if (!sb) return -1;
+  return sa.localeCompare(sb, undefined, { numeric: true, sensitivity: 'base' });
+}
+
+export function sortApplicationRows(
+  rows: readonly ApplicationRowDto[],
+  sortBy: ApplicationSortOption,
+): ApplicationRowDto[] {
+  const copy = [...rows];
+  copy.sort((a, b) => {
+    const tieBreak = () => Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
+
+    switch (sortBy) {
+      case 'updated_desc':
+        return Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
+      case 'created_desc':
+        return Date.parse(b.createdAt) - Date.parse(a.createdAt) || tieBreak();
+      case 'created_asc':
+        return Date.parse(a.createdAt) - Date.parse(b.createdAt) || tieBreak();
+      case 'name_asc':
+        return compareTextAsc(a.name, b.name) || tieBreak();
+      case 'name_desc':
+        return compareTextAsc(b.name, a.name) || tieBreak();
+      case 'ref_asc':
+        return compareTextAsc(a.leadRef, b.leadRef) || tieBreak();
+      case 'ref_desc': {
+        const ra = (a.leadRef || '').trim();
+        const rb = (b.leadRef || '').trim();
+        if (!ra && !rb) return tieBreak();
+        if (!ra) return 1;
+        if (!rb) return -1;
+        return rb.localeCompare(ra, undefined, { numeric: true, sensitivity: 'base' }) || tieBreak();
+      }
+      case 'intake_desc': {
+        const ia = getIntakeSortValue(a.assessIntake);
+        const ib = getIntakeSortValue(b.assessIntake);
+        return ib - ia || tieBreak();
+      }
+      case 'intake_asc': {
+        const ia = getIntakeSortValue(a.assessIntake);
+        const ib = getIntakeSortValue(b.assessIntake);
+        // Push unscheduled (0) to bottom in ascending intake view
+        if (ia === 0 && ib === 0) return tieBreak();
+        if (ia === 0) return 1;
+        if (ib === 0) return -1;
+        return ia - ib || tieBreak();
+      }
+      case 'stage_desc': {
+        const sa = getStageDef(a.applicationStage).order;
+        const sb = getStageDef(b.applicationStage).order;
+        return sb - sa || tieBreak();
+      }
+      case 'stage_asc': {
+        const sa = getStageDef(a.applicationStage).order;
+        const sb = getStageDef(b.applicationStage).order;
+        return sa - sb || tieBreak();
+      }
+      case 'docs_desc':
+        return (
+          getDocsCompletionRatio(b) - getDocsCompletionRatio(a) ||
+          b.docsReceived - a.docsReceived ||
+          tieBreak()
+        );
+      case 'docs_asc': {
+        const da = getDocsCompletionRatio(a);
+        const db = getDocsCompletionRatio(b);
+        if (da < 0 && db < 0) return tieBreak();
+        if (da < 0) return 1;
+        if (db < 0) return -1;
+        return da - db || a.docsReceived - b.docsReceived || tieBreak();
+      }
+      case 'university_asc':
+        return compareTextAsc(a.university || a.uniList, b.university || b.uniList) || tieBreak();
+      case 'counselor_asc':
+        return compareTextAsc(a.employeeName || a.assignedTo, b.employeeName || b.assignedTo) || tieBreak();
+      case 'paid_desc':
+        return getEffectivePaidAmount(b) - getEffectivePaidAmount(a) || tieBreak();
+      case 'paid_asc':
+        return getEffectivePaidAmount(a) - getEffectivePaidAmount(b) || tieBreak();
+      case 'default':
+      default: {
+        const intakeA = getIntakeSortValue(a.assessIntake);
+        const intakeB = getIntakeSortValue(b.assessIntake);
+        if (intakeA !== intakeB) return intakeB - intakeA;
+        return tieBreak();
+      }
+    }
+  });
+  return copy;
+}
