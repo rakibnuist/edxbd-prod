@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  Activity, AlertTriangle, Award, BarChart3, Calendar, CheckCircle2, ChevronDown, ChevronUp, Clock,
+  Activity, AlertTriangle, Award, BarChart3, Calendar, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock,
   Download, ExternalLink, FileText, Flame, FolderCheck, HelpCircle, ListChecks, LogIn, LogOut,
   MapPin, Navigation, PhoneCall, Plus, RefreshCw, Smartphone, Sparkles, Target, Trash2, TrendingUp, Users, X,
 } from 'lucide-react';
@@ -75,6 +75,7 @@ type ApiKpiPayload = KpiReportResult & {
 
 type TraceDetailPayload = {
   kpi: ComputedEmployeeKpi | null;
+  selectedDate?: string;
   employee: {
     id: string;
     empId: string;
@@ -96,6 +97,7 @@ type TraceDetailPayload = {
   dailyLogs: DailyLogItem[];
   tasks: TaskItem[];
   activities: RecentActivity[];
+  dailyActivities?: RecentActivity[];
 };
 
 const WORKFLOW_BADGES: Record<WorkflowStageKey, { label: string; cls: string }> = {
@@ -108,6 +110,29 @@ const WORKFLOW_BADGES: Record<WorkflowStageKey, { label: string; cls: string }> 
 
 function currentMonthIso(): string {
   return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 7);
+}
+
+function currentDateIso(): string {
+  return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function shiftDateIso(isoDate: string, deltaDays: number): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return currentDateIso();
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
+}
+
+function formatReadableDate(isoDate: string): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  return new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d);
 }
 
 function escapeCsvCell(value: unknown): string {
@@ -128,7 +153,9 @@ export default function KpiWorkflowClient() {
   const isCounselor = user?.role === 'counselor';
   const [tab, setTab] = useState<'overview' | 'analytics' | 'workspace' | 'manage'>('overview');
   const effectiveTab = isCounselor && (tab === 'manage' || tab === 'analytics') ? 'overview' : tab;
+  const [viewMode, setViewMode] = useState<'monthly' | 'daily'>('monthly');
   const [month, setMonth] = useState<string>(currentMonthIso);
+  const [selectedDate, setSelectedDate] = useState<string>(currentDateIso);
   const [report, setReport] = useState<ApiKpiPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -172,6 +199,7 @@ export default function KpiWorkflowClient() {
 
   // Trace drawer
   const [traceEmpId, setTraceEmpId] = useState<string | null>(null);
+  const [tracePeriod, setTracePeriod] = useState<'daily' | 'monthly'>('monthly');
 
   // Individual Meta Ads analysis state
   const [metaAdsPeriod, setMetaAdsPeriod] = useState<'auto' | 'month' | 'all'>('auto');
@@ -206,12 +234,23 @@ export default function KpiWorkflowClient() {
     setRefreshTick((t) => t + 1);
   }, []);
 
+  const selectCalendarDate = useCallback((nextDate: string, switchToDaily = true) => {
+    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(nextDate)) return;
+    setSelectedDate(nextDate);
+    const nextMonth = nextDate.slice(0, 7);
+    setMonth((prev) => (prev === nextMonth ? prev : nextMonth));
+    if (switchToDaily) setViewMode('daily');
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
-    authenticatedFetch(`/api/admin/kpi?month=${encodeURIComponent(month)}`, {
-      cache: 'no-store',
-      signal: controller.signal,
-    })
+    authenticatedFetch(
+      `/api/admin/kpi?month=${encodeURIComponent(month)}&date=${encodeURIComponent(selectedDate)}`,
+      {
+        cache: 'no-store',
+        signal: controller.signal,
+      },
+    )
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || data.message || 'Failed to load KPI report');
@@ -237,19 +276,23 @@ export default function KpiWorkflowClient() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [authenticatedFetch, month, refreshTick, findSelfEmployee]);
+  }, [authenticatedFetch, month, selectedDate, refreshTick, findSelfEmployee]);
 
   const loadReport = async () => triggerReload(false);
 
-  const openTraceDrawer = async (empId: string) => {
+  const openTraceDrawer = async (empId: string, overrideDate?: string) => {
+    const targetDate = overrideDate || selectedDate;
+    const targetMonth = targetDate.slice(0, 7);
     setTraceEmpId(empId);
+    setTracePeriod(overrideDate || viewMode === 'daily' ? 'daily' : 'monthly');
     setTraceData(null);
     setTraceError(null);
     setTraceLoading(true);
     try {
-      const res = await authenticatedFetch(`/api/admin/kpi/${encodeURIComponent(empId)}?month=${encodeURIComponent(month)}`, {
-        cache: 'no-store',
-      });
+      const res = await authenticatedFetch(
+        `/api/admin/kpi/${encodeURIComponent(empId)}?month=${encodeURIComponent(targetMonth)}&date=${encodeURIComponent(targetDate)}`,
+        { cache: 'no-store' },
+      );
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setTraceError(data.error || data.message || 'Could not load employee workflow trace.');
@@ -630,6 +673,137 @@ export default function KpiWorkflowClient() {
     URL.revokeObjectURL(url);
   };
 
+  const handleExportEmployeeKpiCsv = () => {
+    if (!report) return;
+    const lines: string[] = [];
+    if (viewMode === 'daily') {
+      lines.push(
+        [
+          'Date',
+          'Emp ID',
+          'Name',
+          'Role',
+          'Team',
+          'Daily KPI Score',
+          'Attendance (25)',
+          'Daily Log (15)',
+          'CRM Activity (35)',
+          'Execution (25)',
+          'Check In',
+          'Check Out',
+          'Hours',
+          'Attendance Status',
+          'CRM Actions',
+          'Weighted Score',
+          'Daily Target',
+          'Calls Logged',
+          'Students Touched',
+          'Files Opened',
+          'Tasks Done',
+          'EOD Submitted',
+          'EOD Accomplishments',
+        ].join(','),
+      );
+      [...report.employees]
+        .sort((a, b) => b.daily.score - a.daily.score || b.daily.activity.weightedScore - a.daily.activity.weightedScore)
+        .forEach((row) => {
+          const d = row.daily;
+          lines.push(
+            [
+              escapeCsvCell(d.date),
+              escapeCsvCell(row.employee.empId),
+              escapeCsvCell(row.employee.name),
+              escapeCsvCell(row.employee.role),
+              escapeCsvCell(row.employee.team),
+              d.score,
+              d.pillars.attendance,
+              d.pillars.discipline,
+              d.pillars.activity,
+              d.pillars.execution,
+              escapeCsvCell(d.attendance.checkIn || ''),
+              escapeCsvCell(d.attendance.checkOut || ''),
+              d.attendance.hoursWorked,
+              escapeCsvCell(d.attendance.status || (d.attendance.checkedIn ? 'present' : 'not_checked_in')),
+              d.activity.totalEvents,
+              d.activity.weightedScore,
+              d.activity.targetDailyActions,
+              d.activity.callsLogged,
+              d.activity.touchedLeads,
+              d.activity.filesOpened,
+              d.activity.tasksDone,
+              d.log.submitted ? 'Yes' : 'No',
+              escapeCsvCell(d.log.accomplishments || ''),
+            ].join(','),
+          );
+        });
+    } else {
+      lines.push(
+        [
+          'Month',
+          'Emp ID',
+          'Name',
+          'Role',
+          'Team',
+          'Monthly KPI Score',
+          'Attendance (25)',
+          'Daily Log (15)',
+          'CRM Activity (35)',
+          'Execution (25)',
+          'Present Days',
+          'Late Days',
+          'Absent Days',
+          'Hours Worked',
+          'Logs Submitted',
+          'CRM Actions (Mo)',
+          'Daily Avg Actions',
+          'Calls Logged',
+          'Students Touched',
+          'Files Opened',
+          'SLA Compliance %',
+          'Tasks Done (Mo)',
+        ].join(','),
+      );
+      report.employees.forEach((row) => {
+        lines.push(
+          [
+            escapeCsvCell(report.month),
+            escapeCsvCell(row.employee.empId),
+            escapeCsvCell(row.employee.name),
+            escapeCsvCell(row.employee.role),
+            escapeCsvCell(row.employee.team),
+            row.score,
+            row.pillars.attendance,
+            row.pillars.discipline,
+            row.pillars.activity,
+            row.pillars.execution,
+            row.attendance.present,
+            row.attendance.late,
+            row.attendance.absent,
+            row.attendance.hours,
+            row.discipline.logsSubmitted,
+            row.activity.totalEvents,
+            row.activity.dailyAvg,
+            row.funnel.callsLogged,
+            row.activity.touchedLeadsMonth,
+            row.funnel.filesOpened,
+            `${row.sla.compliancePct}%`,
+            row.tasks.doneMonth,
+          ].join(','),
+        );
+      });
+    }
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download =
+      viewMode === 'daily'
+        ? `eduexpress-employee-daily-kpi-${report.selectedDate}.csv`
+        : `eduexpress-employee-monthly-kpi-${report.month}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleCreateTask = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!taskTitle.trim()) return;
@@ -785,18 +959,109 @@ export default function KpiWorkflowClient() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm">
-            <Calendar size={14} className="text-slate-400" />
-            <input
-              type="month"
-              value={month}
-              onChange={(e) => {
-                const v = e.target.value;
-                if (/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) setMonth(v);
-              }}
-              className="bg-transparent text-xs font-bold text-slate-900 outline-none"
-            />
-          </label>
+          {/* Monthly / Daily Period Switcher */}
+          <div
+            role="group"
+            aria-label="KPI time period"
+            className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 shadow-xs"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('monthly')}
+              className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
+                viewMode === 'monthly'
+                  ? 'bg-[#0f3a5c] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('daily')}
+              className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
+                viewMode === 'daily'
+                  ? 'bg-[#0f3a5c] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Daily
+            </button>
+          </div>
+
+          {viewMode === 'monthly' ? (
+            <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm">
+              <Calendar size={14} className="text-slate-400" />
+              <input
+                type="month"
+                value={month}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) {
+                    setMonth(v);
+                    if (!selectedDate.startsWith(v)) {
+                      const todayIso = currentDateIso();
+                      setSelectedDate(todayIso.startsWith(v) ? todayIso : `${v}-01`);
+                    }
+                  }
+                }}
+                className="bg-transparent text-xs font-bold text-slate-900 outline-none"
+              />
+            </label>
+          ) : (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => selectCalendarDate(shiftDateIso(selectedDate, -1), true)}
+                  aria-label="Previous day"
+                  className="px-2 py-2 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-l-lg"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <label className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-slate-700">
+                  <Calendar size={14} className="text-slate-400" />
+                  <input
+                    type="date"
+                    value={selectedDate}
+                    onChange={(e) => selectCalendarDate(e.target.value, true)}
+                    className="bg-transparent text-xs font-bold text-slate-900 outline-none"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => selectCalendarDate(shiftDateIso(selectedDate, 1), true)}
+                  aria-label="Next day"
+                  className="px-2 py-2 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-r-lg"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => selectCalendarDate(currentDateIso(), true)}
+                className={`rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                  selectedDate === currentDateIso()
+                    ? 'border-[#0f3a5c] bg-blue-50 text-[#0f3a5c]'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                onClick={() => selectCalendarDate(shiftDateIso(currentDateIso(), -1), true)}
+                className={`rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                  selectedDate === shiftDateIso(currentDateIso(), -1)
+                    ? 'border-[#0f3a5c] bg-blue-50 text-[#0f3a5c]'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                Yesterday
+              </button>
+            </div>
+          )}
+
           <button
             type="button"
             onClick={loadReport}
@@ -1055,17 +1320,61 @@ export default function KpiWorkflowClient() {
       {/* KPI Summary Cards */}
       {report && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-          {[
-            { label: 'Team Avg KPI', value: `${report.summary.avgScore}/100`, tone: 'text-[#0f3a5c]' },
-            { label: 'Checked In Today', value: `${report.summary.checkedInToday}/${report.summary.activeEmployees}`, tone: 'text-emerald-700' },
-            { label: 'Logs Today', value: `${report.summary.logsSubmittedToday}/${report.summary.activeEmployees}`, tone: 'text-blue-700' },
-            { label: 'CRM Actions (Mo)', value: String(report.summary.totalEventsMonth), tone: 'text-indigo-700' },
-            { label: 'Untouched SLA', value: String(report.summary.totalUntouchedOverdue), tone: report.summary.totalUntouchedOverdue > 0 ? 'text-red-700' : 'text-slate-900' },
-            { label: 'Overdue Follow-ups', value: String(report.summary.totalOverdueFollowups), tone: report.summary.totalOverdueFollowups > 0 ? 'text-amber-700' : 'text-slate-900' },
-          ].map((card) => (
+          {(viewMode === 'daily'
+            ? [
+                {
+                  label: `Daily Avg KPI`,
+                  value: `${report.dailySummary.avgScore}/100`,
+                  sub: report.dailySummary.isWorkingDay ? formatReadableDate(report.selectedDate) : 'Friday (Off Day)',
+                  tone: 'text-[#0f3a5c]',
+                },
+                {
+                  label: 'Checked In (Day)',
+                  value: `${report.dailySummary.checkedIn}/${report.summary.activeEmployees}`,
+                  sub:
+                    report.dailySummary.lateCount > 0
+                      ? `${report.dailySummary.lateCount} late · ${report.dailySummary.checkedOut} out`
+                      : `${report.dailySummary.checkedOut} checked out`,
+                  tone: 'text-emerald-700',
+                },
+                {
+                  label: 'EOD Logs (Day)',
+                  value: `${report.dailySummary.logsSubmitted}/${report.summary.activeEmployees}`,
+                  sub: report.selectedDate === report.today ? 'Today EOD status' : `Date ${report.selectedDate}`,
+                  tone: 'text-blue-700',
+                },
+                {
+                  label: 'CRM Actions (Day)',
+                  value: String(report.dailySummary.totalActions),
+                  sub: `${report.dailySummary.totalCalls} calls logged`,
+                  tone: 'text-indigo-700',
+                },
+                {
+                  label: 'Students & Files',
+                  value: `${report.dailySummary.totalTouchedLeads}`,
+                  sub: `${report.dailySummary.totalFilesOpened} files opened`,
+                  tone: 'text-emerald-700',
+                },
+                {
+                  label: 'Tasks & Hours',
+                  value: `${report.dailySummary.totalTasksDone} done`,
+                  sub: `${report.dailySummary.totalHoursWorked}h logged`,
+                  tone: 'text-slate-900',
+                },
+              ]
+            : [
+                { label: 'Team Avg KPI', value: `${report.summary.avgScore}/100`, sub: `Month ${report.month}`, tone: 'text-[#0f3a5c]' },
+                { label: 'Checked In Today', value: `${report.summary.checkedInToday}/${report.summary.activeEmployees}`, sub: `Today ${report.today}`, tone: 'text-emerald-700' },
+                { label: 'Logs Today', value: `${report.summary.logsSubmittedToday}/${report.summary.activeEmployees}`, sub: 'EOD submissions', tone: 'text-blue-700' },
+                { label: 'CRM Actions (Mo)', value: String(report.summary.totalEventsMonth), sub: `${report.dailySummary.totalActions} on ${report.selectedDate.slice(5)}`, tone: 'text-indigo-700' },
+                { label: 'Untouched SLA', value: String(report.summary.totalUntouchedOverdue), sub: 'Needs first contact', tone: report.summary.totalUntouchedOverdue > 0 ? 'text-red-700' : 'text-slate-900' },
+                { label: 'Overdue Follow-ups', value: String(report.summary.totalOverdueFollowups), sub: 'Past scheduled date', tone: report.summary.totalOverdueFollowups > 0 ? 'text-amber-700' : 'text-slate-900' },
+              ]
+          ).map((card) => (
             <div key={card.label} className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-sm">
               <p className="text-[11px] font-semibold text-slate-500">{card.label}</p>
               <p className={`mt-1 text-2xl font-extrabold tabular-nums ${card.tone}`}>{card.value}</p>
+              <p className="mt-0.5 truncate text-[10px] font-medium text-slate-400">{card.sub}</p>
             </div>
           ))}
         </div>
@@ -1078,32 +1387,54 @@ export default function KpiWorkflowClient() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Daily Team Workflow Throughput ({month})</h2>
-                <p className="text-xs text-slate-500">Tracked CRM actions, follow-up updates, logs, and attendance events per Dhaka calendar day</p>
+                <p className="text-xs text-slate-500">
+                  Tracked CRM actions, follow-up updates, logs, and attendance per Dhaka day ·{' '}
+                  <span className="font-semibold text-[#0f3a5c]">Click any day bar to inspect daily employee KPIs</span>
+                </p>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">
-                Eff. working days: {report.effWorkingDays}/{report.workingDays}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {viewMode === 'daily' && (
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                    Viewing: {formatReadableDate(selectedDate)}
+                  </span>
+                )}
+                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+                  Eff. working days: {report.effWorkingDays}/{report.workingDays}
+                </span>
+              </div>
             </div>
             <div className="flex h-32 items-end gap-1 pt-2">
               {teamDailyBars.map((bar) => {
                 const heightPct = Math.max(bar.total > 0 ? 12 : 4, Math.round((bar.total / maxDailyTotal) * 100));
+                const isSelectedBar = viewMode === 'daily' && bar.date === selectedDate;
                 return (
-                  <div key={bar.date} className="group relative flex flex-1 flex-col items-center justify-end h-full">
+                  <button
+                    key={bar.date}
+                    type="button"
+                    onClick={() => selectCalendarDate(bar.date, true)}
+                    title={`${bar.date}: ${bar.total} CRM actions — click to view daily KPI`}
+                    className="group relative flex flex-1 flex-col items-center justify-end h-full focus:outline-none"
+                  >
                     <div
-                      title={`${bar.date}: ${bar.total} CRM actions`}
                       style={{ height: `${heightPct}%` }}
                       className={`w-full rounded-t transition-all ${
-                        bar.isWeekend
-                          ? 'bg-slate-200'
-                          : bar.total > 0
-                            ? 'bg-gradient-to-t from-[#0f3a5c] to-blue-500 group-hover:from-blue-700 group-hover:to-cyan-500'
-                            : 'bg-slate-100'
+                        isSelectedBar
+                          ? 'bg-gradient-to-t from-emerald-600 to-emerald-400 ring-2 ring-emerald-500/70 ring-offset-1'
+                          : bar.isWeekend
+                            ? 'bg-slate-200 group-hover:bg-slate-300'
+                            : bar.total > 0
+                              ? 'bg-gradient-to-t from-[#0f3a5c] to-blue-500 group-hover:from-blue-700 group-hover:to-cyan-500'
+                              : 'bg-slate-100 group-hover:bg-slate-200'
                       }`}
                     />
-                    <span className="mt-1 hidden text-[9px] text-slate-400 md:block tabular-nums">
+                    <span
+                      className={`mt-1 hidden text-[9px] md:block tabular-nums ${
+                        isSelectedBar ? 'font-extrabold text-emerald-700' : 'text-slate-400 group-hover:text-slate-700'
+                      }`}
+                    >
                       {bar.date.slice(8)}
                     </span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -1111,125 +1442,407 @@ export default function KpiWorkflowClient() {
 
           {/* Employee KPI & Live Matrix */}
           <div className="rounded-xl border border-slate-200/80 bg-white shadow-sm overflow-hidden">
-            <div className="border-b border-slate-100 px-5 py-4">
-              <h2 className="text-sm font-bold text-slate-900">Counselor & Staff KPI Scorecard</h2>
-              <p className="text-xs text-slate-500">Click any row to open Deep Workflow Trace & Activity Timeline.</p>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-bold text-slate-900">
+                    {viewMode === 'daily'
+                      ? `Daily Employee KPI Scorecard — ${formatReadableDate(report.selectedDate)}`
+                      : `Monthly Employee KPI Scorecard (${report.month})`}
+                  </h2>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      viewMode === 'daily'
+                        ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+                        : 'border border-blue-200 bg-blue-50 text-blue-800'
+                    }`}
+                  >
+                    {viewMode === 'daily'
+                      ? report.isWorkingDaySelectedDate
+                        ? 'Daily View'
+                        : 'Daily View · Friday Off'
+                      : 'Monthly View'}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  {viewMode === 'daily'
+                    ? 'Single-day 4-pillar KPI (Attendance 25 + EOD Log 15 + Daily CRM Activity 35 + Daily Execution 25). Click Deep Trace for full day-by-day history.'
+                    : 'Monthly 4-pillar KPI with live today indicators. Switch to Daily for exact day-by-day performance or click Deep Trace.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('monthly')}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      viewMode === 'monthly' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Month
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('daily')}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      viewMode === 'daily' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Daily
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleExportEmployeeKpiCsv}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                >
+                  <Download size={13} />
+                  Export {viewMode === 'daily' ? 'Daily' : 'Monthly'} CSV
+                </button>
+              </div>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[700px] text-left text-xs">
-                <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <tr>
-                    <th className="px-4 py-3">Employee</th>
-                    <th className="px-3 py-3">Live Status</th>
-                    <th className="px-3 py-3">Composite Score</th>
-                    <th className="px-3 py-3">Pillars (A/D/C/S)</th>
-                    <th className="px-3 py-3">Today Actions</th>
-                    <th className="px-3 py-3">Leads & SLA</th>
-                    <th className="px-3 py-3">Tasks / Streak</th>
-                    <th className="px-4 py-3 text-right">Trace</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {report.employees.map((row) => {
-                    const wf = WORKFLOW_BADGES[row.workflowStage];
-                    return (
-                      <tr key={row.employee.id} className="hover:bg-slate-50/80 transition">
-                        <td className="px-4 py-3">
-                          <div className="font-bold text-slate-900">{row.employee.name}</div>
-                          <div className="text-[11px] text-slate-500">
-                            {row.employee.empId} · {row.employee.role} · <span className="uppercase">{row.employee.team}</span>
-                          </div>
-                        </td>
-                        <td className="px-3 py-3">
-                          <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold ${wf.cls}`}>
-                            {wf.label}
-                          </span>
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
-                            <span>{row.attendance.todayCheckIn ? `In: ${row.attendance.todayCheckIn}` : 'No check-in'}</span>
-                            {row.attendance.todayLocationType === 'office_location' && (
-                              <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700 ring-1 ring-emerald-200">
-                                {row.attendance.todayLocationLabel || 'Office Zone'}
-                              </span>
-                            )}
-                            {row.attendance.todayLocationType === 'remote_location' && (
-                              <span className="rounded bg-amber-50 px-1.5 py-0.5 font-bold text-amber-800 ring-1 ring-amber-200">
-                                {row.attendance.todayLocationLabel || 'Remote'}
-                              </span>
-                            )}
-                            {(row.attendance.todayLocationType === 'location_denied' ||
-                              row.attendance.todayLocationType === 'location_unavailable') && (
-                              <span className="rounded bg-rose-50 px-1.5 py-0.5 font-bold text-rose-700 ring-1 ring-rose-200">
-                                {row.attendance.todayLocationLabel}
-                              </span>
-                            )}
-                            {row.attendance.todayMapsUrl && (
-                              <a
-                                href={row.attendance.todayMapsUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-0.5 font-bold text-[#0f3a5c] hover:underline"
+
+            {viewMode === 'daily' ? (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[780px] text-left text-xs">
+                  <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th className="px-4 py-3">Employee</th>
+                      <th className="px-3 py-3">Attendance &amp; GPS ({report.selectedDate.slice(5)})</th>
+                      <th className="px-3 py-3">Daily KPI Score</th>
+                      <th className="px-3 py-3">Daily Pillars (A/D/C/S)</th>
+                      <th className="px-3 py-3">Actions &amp; Calls</th>
+                      <th className="px-3 py-3">Students &amp; Files</th>
+                      <th className="px-3 py-3">Tasks &amp; EOD Log</th>
+                      <th className="px-4 py-3 text-right">Trace</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {[...report.employees]
+                      .sort(
+                        (a, b) =>
+                          b.daily.score - a.daily.score ||
+                          b.daily.activity.weightedScore - a.daily.activity.weightedScore ||
+                          b.daily.activity.totalEvents - a.daily.activity.totalEvents,
+                      )
+                      .map((row) => {
+                        const d = row.daily;
+                        const wf = WORKFLOW_BADGES[d.workflowStage];
+                        return (
+                          <tr key={row.employee.id} className="hover:bg-slate-50/80 transition">
+                            <td className="px-4 py-3">
+                              <div className="font-bold text-slate-900">{row.employee.name}</div>
+                              <div className="text-[11px] text-slate-500">
+                                {row.employee.empId} · {row.employee.role} · <span className="uppercase">{row.employee.team}</span>
+                              </div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold ${wf.cls}`}>
+                                  {d.attendance.checkedIn
+                                    ? d.attendance.status || 'Checked In'
+                                    : d.isWeekend
+                                      ? 'Friday Off'
+                                      : wf.label}
+                                </span>
+                                {d.attendance.hoursWorked > 0 && (
+                                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-700">
+                                    {d.attendance.hoursWorked}h
+                                  </span>
+                                )}
+                              </div>
+                              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+                                <span>
+                                  {d.attendance.checkIn
+                                    ? `In ${d.attendance.checkIn}${d.attendance.checkOut ? ` · Out ${d.attendance.checkOut}` : ''}`
+                                    : 'No check-in'}
+                                </span>
+                                {d.attendance.locationType === 'office_location' && (
+                                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700 ring-1 ring-emerald-200">
+                                    {d.attendance.locationLabel || 'Office Zone'}
+                                  </span>
+                                )}
+                                {d.attendance.locationType === 'remote_location' && (
+                                  <span className="rounded bg-amber-50 px-1.5 py-0.5 font-bold text-amber-800 ring-1 ring-amber-200">
+                                    {d.attendance.locationLabel || 'Remote'}
+                                  </span>
+                                )}
+                                {d.attendance.mapsUrl && (
+                                  <a
+                                    href={d.attendance.mapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-0.5 font-bold text-[#0f3a5c] hover:underline"
+                                  >
+                                    <MapPin size={10} /> Map
+                                  </a>
+                                )}
+                              </div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className={`text-base font-extrabold tabular-nums ${
+                                    d.score >= 80
+                                      ? 'text-emerald-700'
+                                      : d.score >= 55
+                                        ? 'text-blue-700'
+                                        : 'text-amber-700'
+                                  }`}
+                                >
+                                  {d.score}
+                                </span>
+                                <div className="h-2 w-20 overflow-hidden rounded-full bg-slate-100">
+                                  <div
+                                    style={{ width: `${Math.min(100, d.score)}%` }}
+                                    className={`h-full rounded-full ${
+                                      d.score >= 80
+                                        ? 'bg-emerald-500'
+                                        : d.score >= 55
+                                          ? 'bg-blue-600'
+                                          : 'bg-amber-500'
+                                    }`}
+                                  />
+                                </div>
+                              </div>
+                              <div className="mt-0.5 text-[10px] text-slate-400">
+                                Month avg: {row.score}/100
+                              </div>
+                            </td>
+                            <td className="px-3 py-3 font-mono text-[11px] text-slate-700">
+                              {d.pillars.attendance}/25 · {d.pillars.discipline}/15 · {d.pillars.activity}/35 · {d.pillars.execution}/25
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="font-bold text-slate-900 tabular-nums">
+                                {d.activity.totalEvents} actions{' '}
+                                <span className="text-[10px] font-semibold text-blue-700">
+                                  ({d.activity.targetPct}% goal)
+                                </span>
+                              </div>
+                              <div className="text-[10px] text-slate-500 tabular-nums">
+                                <span className="inline-flex items-center gap-0.5 font-semibold text-slate-700">
+                                  <PhoneCall size={10} /> {d.activity.callsLogged} calls
+                                </span>{' '}
+                                · {d.activity.discussionsLogged} notes · {d.activity.weightedScore}/{d.activity.targetDailyActions} pts
+                              </div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="font-semibold text-slate-800 tabular-nums">
+                                {d.activity.touchedLeads} touched ·{' '}
+                                <span className="text-emerald-700 font-bold">{d.activity.filesOpened} files</span>
+                              </div>
+                              <div className="text-[10px] text-slate-500 tabular-nums">
+                                {d.activity.newLeadsAssigned} new leads · {row.funnel.activeLeads} active total
+                              </div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-semibold text-slate-800 tabular-nums">
+                                  {d.activity.tasksDone} done
+                                </span>
+                                <span
+                                  title={d.log.accomplishments || 'No EOD daily log submitted for this date'}
+                                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                    d.log.submitted
+                                      ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+                                      : 'border border-slate-200 bg-slate-100 text-slate-600'
+                                  }`}
+                                >
+                                  {d.log.submitted ? 'EOD Logged' : 'No EOD'}
+                                </span>
+                              </div>
+                              {d.log.accomplishments && (
+                                <p className="mt-1 max-w-[200px] truncate text-[10px] text-slate-500" title={d.log.accomplishments}>
+                                  {d.log.accomplishments}
+                                </p>
+                              )}
+                            </td>
+                            <td className="px-4 py-3 text-right">
+                              <button
+                                type="button"
+                                onClick={() => openTraceDrawer(row.employee.id, report.selectedDate)}
+                                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0f3a5c] hover:bg-slate-50"
                               >
-                                <MapPin size={10} /> Map
-                              </a>
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-3 py-3">
-                          <div className="flex items-center gap-2">
-                            <span className={`text-base font-extrabold tabular-nums ${
-                              row.score >= 80 ? 'text-emerald-700' : row.score >= 55 ? 'text-blue-700' : 'text-amber-700'
-                            }`}>
-                              {row.score}
-                            </span>
-                            <div className="h-2 w-20 overflow-hidden rounded-full bg-slate-100">
-                              <div
-                                style={{ width: `${Math.min(100, row.score)}%` }}
-                                className={`h-full rounded-full ${
-                                  row.score >= 80 ? 'bg-emerald-500' : row.score >= 55 ? 'bg-blue-600' : 'bg-amber-500'
-                                }`}
-                              />
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-3 py-3 font-mono text-[11px] text-slate-700">
-                          {row.pillars.attendance}/25 · {row.pillars.discipline}/15 · {row.pillars.activity}/35 · {row.pillars.execution}/25
-                        </td>
-                        <td className="px-3 py-3">
-                          <div className="font-bold text-slate-900 tabular-nums">{row.activity.todayEvents} today</div>
-                          <div className="text-[10px] text-slate-500">{row.activity.totalEvents} month (avg {row.activity.dailyAvg}/d)</div>
-                        </td>
-                        <td className="px-3 py-3">
-                          <div className="font-semibold text-slate-800">{row.funnel.activeLeads} active / {row.funnel.enrolledCount} won</div>
-                          <div className={`text-[10px] font-bold ${row.sla.uncontactedOverdue + row.sla.followupsOverdue > 0 ? 'text-red-600' : 'text-emerald-700'}`}>
-                            {row.sla.compliancePct}% SLA ({row.sla.uncontactedOverdue} new, {row.sla.followupsOverdue} due)
-                          </div>
-                        </td>
-                        <td className="px-3 py-3">
-                          <div className="font-semibold text-slate-800">{row.tasks.open + row.tasks.inProgress + row.tasks.blocked} open / {row.tasks.doneMonth} done</div>
-                          <div className="text-[10px] text-slate-500">Log streak: {row.discipline.streak}d</div>
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          <button
-                            type="button"
-                            onClick={() => openTraceDrawer(row.employee.id)}
-                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0f3a5c] hover:bg-slate-50"
-                          >
-                            Deep Trace
-                          </button>
+                                Deep Trace
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    {report.employees.length === 0 && (
+                      <tr>
+                        <td colSpan={8} className="px-4 py-8 text-center text-sm text-slate-500">
+                          No active employees found yet. Add team members under Team &amp; Users.
                         </td>
                       </tr>
-                    );
-                  })}
-                  {report.employees.length === 0 && (
+                    )}
+                  </tbody>
+                </table>
+
+                {/* Daily EOD Log Highlights for Selected Date */}
+                {(() => {
+                  const submittedLogs = report.employees.filter((e) => e.daily.log.submitted);
+                  if (submittedLogs.length === 0) return null;
+                  return (
+                    <div className="border-t border-slate-100 bg-slate-50/60 px-5 py-4">
+                      <p className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        <FileText size={13} className="text-[#0f3a5c]" />
+                        EOD Daily Logs for {report.selectedDate} ({submittedLogs.length}/{report.employees.length})
+                      </p>
+                      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                        {submittedLogs.map((e) => (
+                          <div key={e.employee.id} className="rounded-xl border border-slate-200/80 bg-white p-3 text-xs shadow-2xs">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-slate-900">{e.employee.name}</span>
+                              <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                                {e.daily.score}/100
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-slate-700 leading-relaxed">{e.daily.log.accomplishments}</p>
+                            {e.daily.log.challenges && (
+                              <p className="mt-1 text-[11px] text-amber-800">
+                                <strong>Blockers:</strong> {e.daily.log.challenges}
+                              </p>
+                            )}
+                            {e.daily.log.tomorrowPlan && (
+                              <p className="mt-0.5 text-[11px] text-slate-500">
+                                <strong>Next:</strong> {e.daily.log.tomorrowPlan}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[700px] text-left text-xs">
+                  <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <tr>
-                      <td colSpan={8} className="px-4 py-8 text-center text-sm text-slate-500">
-                        No active employees found yet. Add team members under Team &amp; Users.
-                      </td>
+                      <th className="px-4 py-3">Employee</th>
+                      <th className="px-3 py-3">Live Status</th>
+                      <th className="px-3 py-3">Composite Score</th>
+                      <th className="px-3 py-3">Pillars (A/D/C/S)</th>
+                      <th className="px-3 py-3">Today / Daily KPI</th>
+                      <th className="px-3 py-3">Leads &amp; SLA</th>
+                      <th className="px-3 py-3">Tasks / Streak</th>
+                      <th className="px-4 py-3 text-right">Trace</th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {report.employees.map((row) => {
+                      const wf = WORKFLOW_BADGES[row.workflowStage];
+                      return (
+                        <tr key={row.employee.id} className="hover:bg-slate-50/80 transition">
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-slate-900">{row.employee.name}</div>
+                            <div className="text-[11px] text-slate-500">
+                              {row.employee.empId} · {row.employee.role} · <span className="uppercase">{row.employee.team}</span>
+                            </div>
+                          </td>
+                          <td className="px-3 py-3">
+                            <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold ${wf.cls}`}>
+                              {wf.label}
+                            </span>
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+                              <span>{row.attendance.todayCheckIn ? `In: ${row.attendance.todayCheckIn}` : 'No check-in'}</span>
+                              {row.attendance.todayLocationType === 'office_location' && (
+                                <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700 ring-1 ring-emerald-200">
+                                  {row.attendance.todayLocationLabel || 'Office Zone'}
+                                </span>
+                              )}
+                              {row.attendance.todayLocationType === 'remote_location' && (
+                                <span className="rounded bg-amber-50 px-1.5 py-0.5 font-bold text-amber-800 ring-1 ring-amber-200">
+                                  {row.attendance.todayLocationLabel || 'Remote'}
+                                </span>
+                              )}
+                              {(row.attendance.todayLocationType === 'location_denied' ||
+                                row.attendance.todayLocationType === 'location_unavailable') && (
+                                <span className="rounded bg-rose-50 px-1.5 py-0.5 font-bold text-rose-700 ring-1 ring-rose-200">
+                                  {row.attendance.todayLocationLabel}
+                                </span>
+                              )}
+                              {row.attendance.todayMapsUrl && (
+                                <a
+                                  href={row.attendance.todayMapsUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-0.5 font-bold text-[#0f3a5c] hover:underline"
+                                >
+                                  <MapPin size={10} /> Map
+                                </a>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="flex items-center gap-2">
+                              <span className={`text-base font-extrabold tabular-nums ${
+                                row.score >= 80 ? 'text-emerald-700' : row.score >= 55 ? 'text-blue-700' : 'text-amber-700'
+                              }`}>
+                                {row.score}
+                              </span>
+                              <div className="h-2 w-20 overflow-hidden rounded-full bg-slate-100">
+                                <div
+                                  style={{ width: `${Math.min(100, row.score)}%` }}
+                                  className={`h-full rounded-full ${
+                                    row.score >= 80 ? 'bg-emerald-500' : row.score >= 55 ? 'bg-blue-600' : 'bg-amber-500'
+                                  }`}
+                                />
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-3 py-3 font-mono text-[11px] text-slate-700">
+                            {row.pillars.attendance}/25 · {row.pillars.discipline}/15 · {row.pillars.activity}/35 · {row.pillars.execution}/25
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-bold text-slate-900 tabular-nums">{row.activity.todayEvents} today</span>
+                              <button
+                                type="button"
+                                onClick={() => setViewMode('daily')}
+                                title={`Daily KPI score on ${report.selectedDate}`}
+                                className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-[#0f3a5c] hover:bg-blue-100"
+                              >
+                                Day {row.daily.score}/100
+                              </button>
+                            </div>
+                            <div className="text-[10px] text-slate-500">{row.activity.totalEvents} month (avg {row.activity.dailyAvg}/d)</div>
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="font-semibold text-slate-800">{row.funnel.activeLeads} active / {row.funnel.enrolledCount} won</div>
+                            <div className={`text-[10px] font-bold ${row.sla.uncontactedOverdue + row.sla.followupsOverdue > 0 ? 'text-red-600' : 'text-emerald-700'}`}>
+                              {row.sla.compliancePct}% SLA ({row.sla.uncontactedOverdue} new, {row.sla.followupsOverdue} due)
+                            </div>
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="font-semibold text-slate-800">{row.tasks.open + row.tasks.inProgress + row.tasks.blocked} open / {row.tasks.doneMonth} done</div>
+                            <div className="text-[10px] text-slate-500">Log streak: {row.discipline.streak}d</div>
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => openTraceDrawer(row.employee.id)}
+                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0f3a5c] hover:bg-slate-50"
+                            >
+                              Deep Trace
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {report.employees.length === 0 && (
+                      <tr>
+                        <td colSpan={8} className="px-4 py-8 text-center text-sm text-slate-500">
+                          No active employees found yet. Add team members under Team &amp; Users.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
 
           {/* SLA Bottleneck Queue */}
@@ -1688,14 +2301,38 @@ export default function KpiWorkflowClient() {
 
           {/* Section 2: Counselor Performance Leaderboard */}
           <div className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-sm">
-            <div className="mb-4">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                <Award size={16} className="text-amber-500" />
-                Counselor Conversion &amp; Outreach Leaderboard
-              </h3>
-              <p className="text-xs text-slate-500">
-                Ranked by files opened, conversion rate and logged calls.
-              </p>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                  <Award size={16} className="text-amber-500" />
+                  Counselor Conversion &amp; Outreach Leaderboard ({viewMode === 'daily' ? `Daily: ${report.selectedDate}` : `Month: ${report.month}`})
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {viewMode === 'daily'
+                    ? `Ranked by daily files opened, students touched, logged calls, and daily KPI score for ${formatReadableDate(report.selectedDate)}.`
+                    : 'Ranked by files opened, conversion rate and logged calls.'}
+                </p>
+              </div>
+              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('monthly')}
+                  className={`rounded-md px-2.5 py-1 transition ${
+                    viewMode === 'monthly' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('daily')}
+                  className={`rounded-md px-2.5 py-1 transition ${
+                    viewMode === 'daily' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Daily
+                </button>
+              </div>
             </div>
 
             <div className="overflow-x-auto">
@@ -1706,24 +2343,34 @@ export default function KpiWorkflowClient() {
                     <th className="py-2.5 px-3">Counselor</th>
                     <th className="py-2.5 px-3 text-center">Calls Logged</th>
                     <th className="py-2.5 px-3 text-center">Students Touched</th>
-                    <th className="py-2.5 px-3 text-center">Assigned Leads</th>
+                    <th className="py-2.5 px-3 text-center">
+                      {viewMode === 'daily' ? 'CRM Actions' : 'Assigned Leads'}
+                    </th>
                     <th className="py-2.5 px-3 text-center">Files Opened</th>
-                    <th className="py-2.5 px-3 text-center">Conversion %</th>
+                    <th className="py-2.5 px-3 text-center">
+                      {viewMode === 'daily' ? 'Hours / EOD' : 'Conversion %'}
+                    </th>
                     <th className="py-2.5 px-3 text-center">SLA Compliance</th>
-                    <th className="py-2.5 px-3 text-right">KPI Score</th>
+                    <th className="py-2.5 px-3 text-right">
+                      {viewMode === 'daily' ? 'Daily KPI' : 'KPI Score'}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {[...report.employees]
-                    .sort(
-                      (a, b) =>
-                        (b.funnel.filesOpened || 0) - (a.funnel.filesOpened || 0) ||
-                        (b.funnel.conversionRatePct || 0) - (a.funnel.conversionRatePct || 0) ||
-                        b.score - a.score,
+                    .sort((a, b) =>
+                      viewMode === 'daily'
+                        ? b.daily.activity.filesOpened - a.daily.activity.filesOpened ||
+                          b.daily.activity.touchedLeads - a.daily.activity.touchedLeads ||
+                          b.daily.score - a.daily.score
+                        : (b.funnel.filesOpened || 0) - (a.funnel.filesOpened || 0) ||
+                          (b.funnel.conversionRatePct || 0) - (a.funnel.conversionRatePct || 0) ||
+                          b.score - a.score,
                     )
                     .map((emp, idx) => {
                       const medal =
                         idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                      const d = emp.daily;
                       return (
                         <tr key={emp.employee.id} className="hover:bg-slate-50/60 transition">
                           <td className="py-3 px-3 font-bold text-slate-700">{medal}</td>
@@ -1734,21 +2381,24 @@ export default function KpiWorkflowClient() {
                             </div>
                           </td>
                           <td className="py-3 px-3 text-center font-bold tabular-nums text-slate-800">
-                            {emp.funnel.callsLogged || 0}
+                            {viewMode === 'daily' ? d.activity.callsLogged : emp.funnel.callsLogged || 0}
                           </td>
                           <td className="py-3 px-3 text-center font-bold tabular-nums text-indigo-700">
-                            {emp.activity.touchedLeadsMonth}
+                            {viewMode === 'daily' ? d.activity.touchedLeads : emp.activity.touchedLeadsMonth}
                           </td>
                           <td className="py-3 px-3 text-center font-medium tabular-nums text-slate-600">
-                            {emp.funnel.totalAssigned}
+                            {viewMode === 'daily' ? d.activity.totalEvents : emp.funnel.totalAssigned}
                           </td>
                           <td className="py-3 px-3 text-center">
                             <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 tabular-nums">
-                              <FolderCheck size={11} /> {emp.funnel.filesOpened || 0}
+                              <FolderCheck size={11} />{' '}
+                              {viewMode === 'daily' ? d.activity.filesOpened : emp.funnel.filesOpened || 0}
                             </span>
                           </td>
                           <td className="py-3 px-3 text-center font-bold tabular-nums text-[#0f3a5c]">
-                            {emp.funnel.conversionRatePct || 0}%
+                            {viewMode === 'daily'
+                              ? `${d.attendance.hoursWorked}h · ${d.log.submitted ? 'EOD ✓' : 'No EOD'}`
+                              : `${emp.funnel.conversionRatePct || 0}%`}
                           </td>
                           <td className="py-3 px-3 text-center font-medium tabular-nums">
                             <span
@@ -1762,7 +2412,7 @@ export default function KpiWorkflowClient() {
                             </span>
                           </td>
                           <td className="py-3 px-3 text-right font-extrabold tabular-nums text-[#0f3a5c]">
-                            {emp.score}/100
+                            {viewMode === 'daily' ? `${d.score}/100` : `${emp.score}/100`}
                           </td>
                         </tr>
                       );
@@ -2390,70 +3040,225 @@ export default function KpiWorkflowClient() {
               <div className="py-12 text-center text-sm text-slate-500">Loading employee activity stream…</div>
             ) : (
               <div className="mt-5 space-y-6">
-                {traceData.kpi && (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-[11px] text-slate-500">Total Score</p>
-                      <p className="text-xl font-extrabold text-[#0f3a5c]">{traceData.kpi.score}/100</p>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-[11px] text-slate-500">Attendance</p>
-                      <p className="text-xl font-extrabold text-emerald-700">{traceData.kpi.pillars.attendance}/25</p>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-[11px] text-slate-500">Daily Log</p>
-                      <p className="text-xl font-extrabold text-amber-700">{traceData.kpi.pillars.discipline}/15</p>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-[11px] text-slate-500">CRM Activity</p>
-                      <p className="text-xl font-extrabold text-blue-700">{traceData.kpi.pillars.activity}/35</p>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-[11px] text-slate-500">SLA & Execution</p>
-                      <p className="text-xl font-extrabold text-indigo-700">{traceData.kpi.pillars.execution}/25</p>
-                    </div>
-                  </div>
-                )}
+                {traceData.kpi && (() => {
+                  const activeTraceDate = traceData.selectedDate || selectedDate;
+                  const traceDaily = traceData.kpi.daily;
+                  const shownScore = tracePeriod === 'daily' ? traceDaily.score : traceData.kpi.score;
+                  const shownPillars = tracePeriod === 'daily' ? traceDaily.pillars : traceData.kpi.pillars;
+                  const shownActivities =
+                    tracePeriod === 'daily'
+                      ? traceData.dailyActivities || []
+                      : traceData.activities;
 
-                <div>
-                  <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <Clock size={13} /> Recent Activity Timeline ({traceData.activities.length})
-                  </h3>
-                  <div className="mt-2 space-y-2 max-h-80 overflow-y-auto pr-1">
-                    {traceData.activities.map((act) => (
-                      <div key={act.id} className="rounded-lg border border-slate-200 p-3 text-xs">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-slate-900">{act.type.replaceAll('_', ' ')}</span>
-                          <span className="text-[11px] text-slate-400">
-                            {new Date(act.createdAt).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' })}
-                          </span>
+                  return (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
+                          <button
+                            type="button"
+                            onClick={() => setTracePeriod('daily')}
+                            className={`rounded-md px-3 py-1 transition ${
+                              tracePeriod === 'daily' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Daily ({activeTraceDate})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setTracePeriod('monthly')}
+                            className={`rounded-md px-3 py-1 transition ${
+                              tracePeriod === 'monthly' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            Monthly ({month})
+                          </button>
                         </div>
-                        {act.leadName && (
-                          <div className="mt-1 flex items-center gap-1.5">
-                            <span className="font-semibold text-blue-700">{act.leadName}</span>
-                            {act.leadId && (
-                              <Link
-                                href={`/admin/leads?lead=${encodeURIComponent(act.leadId)}`}
-                                className="inline-flex items-center gap-0.5 text-[10px] text-slate-500 hover:underline"
-                              >
-                                <ExternalLink size={10} /> Open
-                              </Link>
-                            )}
-                          </div>
-                        )}
-                        {(act.fromValue || act.toValue) && (
-                          <p className="mt-1 text-slate-600">
-                            {act.fromValue ? `${act.fromValue} → ` : ''}{act.toValue}
-                          </p>
-                        )}
-                        {act.details && <p className="mt-1 text-slate-700">{act.details}</p>}
+                        <span className="text-[11px] font-semibold text-slate-500">
+                          {tracePeriod === 'daily'
+                            ? `${traceDaily.activity.totalEvents} actions · ${traceDaily.activity.callsLogged} calls · ${traceDaily.activity.touchedLeads} touched · ${traceDaily.activity.filesOpened} files`
+                            : `${traceData.kpi.activity.totalEvents} actions · ${traceData.kpi.funnel.callsLogged} calls · ${traceData.kpi.funnel.filesOpened} files`}
+                        </span>
                       </div>
-                    ))}
-                    {traceData.activities.length === 0 && (
-                      <p className="text-xs text-slate-400">No tracked CRM actions in {month}.</p>
-                    )}
-                  </div>
-                </div>
+
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <p className="text-[11px] text-slate-500">
+                            {tracePeriod === 'daily' ? 'Daily Score' : 'Month Score'}
+                          </p>
+                          <p className="text-xl font-extrabold text-[#0f3a5c]">{shownScore}/100</p>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <p className="text-[11px] text-slate-500">Attendance</p>
+                          <p className="text-xl font-extrabold text-emerald-700">{shownPillars.attendance}/25</p>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <p className="text-[11px] text-slate-500">Daily Log</p>
+                          <p className="text-xl font-extrabold text-amber-700">{shownPillars.discipline}/15</p>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <p className="text-[11px] text-slate-500">CRM Activity</p>
+                          <p className="text-xl font-extrabold text-blue-700">{shownPillars.activity}/35</p>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <p className="text-[11px] text-slate-500">SLA &amp; Execution</p>
+                          <p className="text-xl font-extrabold text-indigo-700">{shownPillars.execution}/25</p>
+                        </div>
+                      </div>
+
+                      {tracePeriod === 'daily' && (
+                        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-bold text-slate-900">
+                              Daily Snapshot · {formatReadableDate(activeTraceDate)}
+                            </span>
+                            <span className="text-[11px] font-semibold text-slate-600">
+                              {traceDaily.attendance.checkIn
+                                ? `In ${traceDaily.attendance.checkIn}${traceDaily.attendance.checkOut ? ` · Out ${traceDaily.attendance.checkOut}` : ''} (${traceDaily.attendance.hoursWorked}h)`
+                                : 'No check-in recorded'}
+                            </span>
+                          </div>
+                          {traceDaily.log.submitted ? (
+                            <div className="rounded-lg border border-emerald-200 bg-white p-2.5 space-y-1">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                                EOD Daily Log Submitted
+                              </p>
+                              <p className="text-slate-800">{traceDaily.log.accomplishments}</p>
+                              {traceDaily.log.challenges && (
+                                <p className="text-[11px] text-amber-800">
+                                  <strong>Challenges:</strong> {traceDaily.log.challenges}
+                                </p>
+                              )}
+                              {traceDaily.log.tomorrowPlan && (
+                                <p className="text-[11px] text-slate-500">
+                                  <strong>Next Plan:</strong> {traceDaily.log.tomorrowPlan}
+                                </p>
+                              )}
+                            </div>
+                          ) : (
+                            <p className="text-[11px] text-slate-500">No EOD reflection submitted for {activeTraceDate}.</p>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Day-by-Day Breakdown Table for the Month */}
+                      {traceData.kpi.dailySeries.length > 0 && (
+                        <div>
+                          <h3 className="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <span>Day-by-Day KPI Breakdown ({month})</span>
+                            <span className="font-normal normal-case text-[11px] text-slate-400">
+                              Click any day to inspect
+                            </span>
+                          </h3>
+                          <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200">
+                            <table className="w-full text-left text-[11px]">
+                              <thead className="sticky top-0 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                <tr>
+                                  <th className="px-3 py-2">Date</th>
+                                  <th className="px-2 py-2">In / Out</th>
+                                  <th className="px-2 py-2 text-center">Actions</th>
+                                  <th className="px-2 py-2 text-center">Calls</th>
+                                  <th className="px-2 py-2 text-center">Touched</th>
+                                  <th className="px-2 py-2 text-center">Files</th>
+                                  <th className="px-2 py-2 text-center">EOD</th>
+                                  <th className="px-3 py-2 text-right">Score</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-100 bg-white">
+                                {[...traceData.kpi.dailySeries].reverse().map((pt) => {
+                                  const isSelectedRow = pt.date === activeTraceDate;
+                                  return (
+                                    <tr
+                                      key={pt.date}
+                                      onClick={() => {
+                                        selectCalendarDate(pt.date, viewMode === 'daily');
+                                        void openTraceDrawer(traceData.employee.id, pt.date);
+                                      }}
+                                      className={`cursor-pointer transition ${
+                                        isSelectedRow
+                                          ? 'bg-blue-50/80 font-semibold'
+                                          : pt.isWeekend
+                                            ? 'bg-slate-50/70 text-slate-400 hover:bg-slate-100/70'
+                                            : 'hover:bg-slate-50'
+                                      }`}
+                                    >
+                                      <td className="px-3 py-1.5 font-mono text-[11px] text-slate-800 whitespace-nowrap">
+                                        {pt.date} {pt.isWeekend ? <span className="text-[9px] text-slate-400">(Fri)</span> : null}
+                                      </td>
+                                      <td className="px-2 py-1.5 text-slate-600 whitespace-nowrap">
+                                        {pt.checkIn ? `${pt.checkIn}${pt.checkOut ? `–${pt.checkOut}` : ''}` : '—'}
+                                      </td>
+                                      <td className="px-2 py-1.5 text-center tabular-nums font-bold text-slate-800">{pt.actions}</td>
+                                      <td className="px-2 py-1.5 text-center tabular-nums text-slate-700">{pt.calls}</td>
+                                      <td className="px-2 py-1.5 text-center tabular-nums text-indigo-700">{pt.touchedLeads}</td>
+                                      <td className="px-2 py-1.5 text-center tabular-nums text-emerald-700 font-bold">{pt.filesOpened}</td>
+                                      <td className="px-2 py-1.5 text-center">
+                                        {pt.hasLog ? (
+                                          <span className="text-emerald-700 font-bold">✓</span>
+                                        ) : (
+                                          <span className="text-slate-300">—</span>
+                                        )}
+                                      </td>
+                                      <td className="px-3 py-1.5 text-right font-extrabold tabular-nums text-[#0f3a5c]">
+                                        {pt.dailyScore}/100
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      <div>
+                        <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                          <Clock size={13} />{' '}
+                          {tracePeriod === 'daily'
+                            ? `Activity Timeline on ${activeTraceDate} (${shownActivities.length})`
+                            : `Recent Activity Timeline in ${month} (${shownActivities.length})`}
+                        </h3>
+                        <div className="mt-2 space-y-2 max-h-80 overflow-y-auto pr-1">
+                          {shownActivities.map((act) => (
+                            <div key={act.id} className="rounded-lg border border-slate-200 p-3 text-xs">
+                              <div className="flex items-center justify-between">
+                                <span className="font-bold text-slate-900">{act.type.replaceAll('_', ' ')}</span>
+                                <span className="text-[11px] text-slate-400">
+                                  {new Date(act.createdAt).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' })}
+                                </span>
+                              </div>
+                              {act.leadName && (
+                                <div className="mt-1 flex items-center gap-1.5">
+                                  <span className="font-semibold text-blue-700">{act.leadName}</span>
+                                  {act.leadId && (
+                                    <Link
+                                      href={`/admin/leads?lead=${encodeURIComponent(act.leadId)}`}
+                                      className="inline-flex items-center gap-0.5 text-[10px] text-slate-500 hover:underline"
+                                    >
+                                      <ExternalLink size={10} /> Open
+                                    </Link>
+                                  )}
+                                </div>
+                              )}
+                              {(act.fromValue || act.toValue) && (
+                                <p className="mt-1 text-slate-600">
+                                  {act.fromValue ? `${act.fromValue} → ` : ''}{act.toValue}
+                                </p>
+                              )}
+                              {act.details && <p className="mt-1 text-slate-700">{act.details}</p>}
+                            </div>
+                          ))}
+                          {shownActivities.length === 0 && (
+                            <p className="text-xs text-slate-400">
+                              {tracePeriod === 'daily'
+                                ? `No tracked CRM actions on ${activeTraceDate}.`
+                                : `No tracked CRM actions in ${month}.`}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             )}
           </div>

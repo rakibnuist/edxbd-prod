@@ -79,6 +79,22 @@ export function normalizeMonthParam(rawMonth?: string | null, nowMs = Date.now()
   return dhakaTodayIso(nowMs).slice(0, 7);
 }
 
+export function normalizeDateParam(rawDate?: string | null, nowMs = Date.now()): string {
+  const trimmed = rawDate?.trim() || '';
+  if (/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(trimmed)) {
+    const [y, m, d] = trimmed.split('-').map(Number);
+    const probe = new Date(Date.UTC(y, m - 1, d));
+    if (
+      probe.getUTCFullYear() === y &&
+      probe.getUTCMonth() === m - 1 &&
+      probe.getUTCDate() === d
+    ) {
+      return trimmed;
+    }
+  }
+  return dhakaTodayIso(nowMs);
+}
+
 export function computeHoursWorked(checkIn?: string | null, checkOut?: string | null): number {
   if (!checkIn || !checkOut) return 0;
   const parseMinutes = (hhmm: string) => {
@@ -251,9 +267,81 @@ export type WorkflowStageKey = 'on_track' | 'needs_attention' | 'not_checked_in'
 export interface DailySeriesPoint {
   date: string;
   actions: number;
+  weightedScore: number;
+  calls: number;
+  touchedLeads: number;
+  filesOpened: number;
+  tasksDone: number;
   hasAttendance: boolean;
+  checkIn: string | null;
+  checkOut: string | null;
+  hoursWorked: number;
+  attendanceStatus: string | null;
   hasLog: boolean;
   isWeekend: boolean;
+  dailyScore: number;
+}
+
+export interface EmployeeDailyKpi {
+  date: string;
+  isWeekend: boolean;
+  score: number;
+  pillars: {
+    attendance: number;
+    discipline: number;
+    activity: number;
+    execution: number;
+  };
+  attendance: {
+    checkedIn: boolean;
+    checkedOut: boolean;
+    checkIn: string | null;
+    checkOut: string | null;
+    hoursWorked: number;
+    status: string | null;
+    locationType?: OfficeLocationStatus;
+    locationLabel?: string | null;
+    distanceMeters?: number | null;
+    mapsUrl?: string | null;
+  };
+  log: {
+    submitted: boolean;
+    accomplishments: string | null;
+    challenges: string | null;
+    tomorrowPlan: string | null;
+    submittedAt: string | null;
+  };
+  activity: {
+    totalEvents: number;
+    weightedScore: number;
+    targetDailyActions: number;
+    targetPct: number;
+    callsLogged: number;
+    discussionsLogged: number;
+    touchedLeads: number;
+    newLeadsAssigned: number;
+    filesOpened: number;
+    tasksDone: number;
+    breakdown: Record<string, number>;
+    groups: Record<string, number>;
+  };
+  workflowStage: WorkflowStageKey;
+}
+
+export interface KpiDailySummary {
+  date: string;
+  isWorkingDay: boolean;
+  avgScore: number;
+  checkedIn: number;
+  checkedOut: number;
+  lateCount: number;
+  logsSubmitted: number;
+  totalActions: number;
+  totalCalls: number;
+  totalTouchedLeads: number;
+  totalFilesOpened: number;
+  totalTasksDone: number;
+  totalHoursWorked: number;
 }
 
 export interface ComputedEmployeeKpi {
@@ -327,6 +415,7 @@ export interface ComputedEmployeeKpi {
     completionPct: number;
   };
   workflowStage: WorkflowStageKey;
+  daily: EmployeeDailyKpi;
   dailySeries: DailySeriesPoint[];
 }
 
@@ -348,9 +437,11 @@ export interface SlaBottleneckLead {
 export interface KpiReportResult {
   month: string;
   today: string;
+  selectedDate: string;
   workingDays: number;
   effWorkingDays: number;
   isWorkingDayToday: boolean;
+  isWorkingDaySelectedDate: boolean;
   summary: {
     activeEmployees: number;
     avgScore: number;
@@ -361,6 +452,7 @@ export interface KpiReportResult {
     totalUntouchedOverdue: number;
     totalOpenTasks: number;
   };
+  dailySummary: KpiDailySummary;
   employees: ComputedEmployeeKpi[];
   slaBottlenecks: SlaBottleneckLead[];
   sourceMetrics: KpiSourceMetric[];
@@ -440,6 +532,7 @@ function isAttendanceLateStatus(status: string | null | undefined): boolean {
 
 export function computeEmployeeKpiReport(input: {
   month?: string | null;
+  date?: string | null;
   nowMs?: number;
   employees: KpiEmployeeRow[];
   attendances: KpiAttendanceRow[];
@@ -456,6 +549,15 @@ export function computeEmployeeKpiReport(input: {
   const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const end = `${month}-${String(daysInMonth).padStart(2, '0')}`;
   const today = dhakaTodayIso(nowMs);
+  const selectedDate = normalizeDateParam(input.date, nowMs);
+  const selectedDateDow = new Date(
+    Date.UTC(
+      Number(selectedDate.slice(0, 4)),
+      Number(selectedDate.slice(5, 7)) - 1,
+      Number(selectedDate.slice(8, 10)),
+    ),
+  ).getUTCDay();
+  const isWorkingDaySelectedDate = !isDhakaWeekend(selectedDateDow);
 
   let workingDays = 0;
   for (let d = 1; d <= daysInMonth; d++) {
@@ -516,7 +618,6 @@ export function computeEmployeeKpiReport(input: {
     const attendancePct = effWorking > 0 ? Math.min(100, Math.round(((present + late) / effWorking) * 100)) : 0;
     const todayAtt = empAllAtt.find((a) => a.date === today) || null;
     const todayLocation = todayAtt?.checkIn ? resolveAttendanceLocationStatus(todayAtt.source, todayAtt.notes) : null;
-    const attDates = new Set(attLogs.filter((a) => Boolean(a.checkIn)).map((a) => a.date));
 
     // Daily logs (selected month + today's live log status)
     const empAllLogs = input.dailyLogs.filter((l) => l.employeeId === emp.id || l.empId === emp.empId);
@@ -543,17 +644,20 @@ export function computeEmployeeKpiReport(input: {
     }
     const logPct = effWorking > 0 ? Math.min(100, Math.round((logsSubmitted / effWorking) * 100)) : 0;
 
-    // Activities this month (Dhaka date) — strict FK precedence avoids multi-employee double counting
-    const empActs = input.activities.filter((a) => {
-      const d = toDhakaDate(a.createdAt);
-      if (!d || d < start || d > end) return false;
+    // Activities matching this employee (strict FK precedence avoids multi-employee double counting)
+    const empAllActs = input.activities.filter((a) => {
       if (a.employeeId) return a.employeeId === emp.id;
       if (emp.userId && a.actorUserId) return a.actorUserId === emp.userId;
       return matchesEmployeeName(a.actorName, aliases);
     });
 
+    const empActs = empAllActs.filter((a) => {
+      const d = toDhakaDate(a.createdAt);
+      return Boolean(d && d >= start && d <= end);
+    });
+
     const actByType: Record<string, number> = {};
-    const actionsByDay = new Map<string, number>();
+    const actsByDay = new Map<string, KpiActivityRow[]>();
     const touchedLeadIds = new Set<string>();
     const todayTouchedLeadIds = new Set<string>();
     let todayCallsLogged = 0;
@@ -562,25 +666,31 @@ export function computeEmployeeKpiReport(input: {
     let todayEvents = 0;
     let todayWeighted = 0;
 
+    for (const a of empAllActs) {
+      const d = toDhakaDate(a.createdAt);
+      if (d) {
+        const list = actsByDay.get(d);
+        if (list) list.push(a);
+        else actsByDay.set(d, [a]);
+      }
+    }
+
     for (const a of empActs) {
       actByType[a.type] = (actByType[a.type] || 0) + 1;
       const w = KPI_ACT_WEIGHTS[a.type] || 1;
       actScore += w;
       const d = toDhakaDate(a.createdAt);
-      if (d) {
-        actionsByDay.set(d, (actionsByDay.get(d) || 0) + 1);
-        if (d === today) {
-          todayEvents++;
-          todayWeighted += w;
-          if (a.type === 'call_logged') {
-            todayCallsLogged++;
-          }
-          if (a.type === 'application_opened') {
-            todayFilesOpenedEvents++;
-          }
-          if (a.leadId && a.type !== 'student_message') {
-            todayTouchedLeadIds.add(a.leadId);
-          }
+      if (d && d === today) {
+        todayEvents++;
+        todayWeighted += w;
+        if (a.type === 'call_logged') {
+          todayCallsLogged++;
+        }
+        if (a.type === 'application_opened') {
+          todayFilesOpenedEvents++;
+        }
+        if (a.leadId && a.type !== 'student_message') {
+          todayTouchedLeadIds.add(a.leadId);
         }
       }
       if (a.leadId && a.type !== 'student_message') {
@@ -595,21 +705,6 @@ export function computeEmployeeKpiReport(input: {
       ]),
     );
     const totalEvents = Object.values(actByType).reduce((sum, n) => sum + n, 0);
-
-    const dailySeries: DailySeriesPoint[] = [];
-    if (today >= start) {
-      for (let d = 1; d <= cutoffDayNum; d++) {
-        const ds = `${month}-${String(d).padStart(2, '0')}`;
-        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-        dailySeries.push({
-          date: ds,
-          actions: actionsByDay.get(ds) || 0,
-          hasAttendance: attDates.has(ds),
-          hasLog: logDates.has(ds),
-          isWeekend: isDhakaWeekend(dow),
-        });
-      }
-    }
 
     // Assigned leads & SLA check — strict FK precedence
     const empLeads = input.leads.filter((l) => {
@@ -853,6 +948,186 @@ export function computeEmployeeKpiReport(input: {
       workflowStage = 'idle';
     }
 
+    // Compute rich per-day KPI metrics (shared between `daily` for selectedDate and `dailySeries` across month)
+    const attByDate = new Map<string, KpiAttendanceRow>();
+    for (const a of empAllAtt) {
+      if (!attByDate.has(a.date)) attByDate.set(a.date, a);
+    }
+    const logByDate = new Map<string, KpiDailyLogRow>();
+    for (const l of empAllLogs) {
+      if (!logByDate.has(l.date)) logByDate.set(l.date, l);
+    }
+
+    const computeSingleDayKpi = (ds: string): EmployeeDailyKpi => {
+      const [dy, dm, dd] = ds.split('-').map(Number);
+      const dow = new Date(Date.UTC(dy, dm - 1, dd)).getUTCDay();
+      const isWeekend = isDhakaWeekend(dow);
+      const dayAtt = attByDate.get(ds) || null;
+      const dayLog = logByDate.get(ds) || null;
+      const dayLoc = dayAtt?.checkIn ? resolveAttendanceLocationStatus(dayAtt.source, dayAtt.notes) : null;
+      const dayActs = actsByDay.get(ds) || [];
+
+      const dayBreakdown: Record<string, number> = {};
+      const dayTouchedIds = new Set<string>();
+      let dayWeighted = 0;
+      let dayCalls = 0;
+      let dayDiscussions = 0;
+      let dayFilesEvents = 0;
+
+      for (const a of dayActs) {
+        dayBreakdown[a.type] = (dayBreakdown[a.type] || 0) + 1;
+        dayWeighted += KPI_ACT_WEIGHTS[a.type] || 1;
+        if (a.type === 'call_logged') dayCalls++;
+        if (a.type === 'discussion_logged' || a.type === 'reply_to_student' || a.type === 'note') {
+          dayDiscussions++;
+        }
+        if (a.type === 'application_opened') dayFilesEvents++;
+        if (a.leadId && a.type !== 'student_message') dayTouchedIds.add(a.leadId);
+      }
+
+      const dayGroups = Object.fromEntries(
+        Object.entries(KPI_ACT_GROUPS).map(([g, types]) => [
+          g,
+          types.reduce((sum, t) => sum + (dayBreakdown[t] || 0), 0),
+        ]),
+      );
+
+      const dayNewLeadsAssigned = empLeads.filter((l) => toDhakaDate(l.createdAt) === ds).length;
+      const dayFilesOpened =
+        dayFilesEvents > 0
+          ? dayFilesEvents
+          : empLeads.filter(
+              (l) =>
+                (l.isApplication ||
+                  [
+                    'application_started',
+                    'application_submitted',
+                    'admission_received',
+                    'visa_applied',
+                    'visa_approved',
+                  ].includes(l.status)) && toDhakaDate(l.createdAt) === ds,
+            ).length;
+
+      const dayTasksDone = empTasks.filter((t) => {
+        if (t.status !== 'done') return false;
+        const doneDate = toDhakaDate(t.completedAt || t.updatedAt || t.createdAt);
+        return doneDate === ds;
+      }).length;
+
+      const checkedIn = Boolean(dayAtt?.checkIn);
+      const checkedOut = Boolean(dayAtt?.checkOut);
+      const dayAttScore = checkedIn ? (isAttendanceLateStatus(dayAtt?.status) ? 20 : 25) : 0;
+      const dayDiscScore = dayLog ? 15 : 0;
+      const dayActScore = Math.min(35, (dayWeighted / targetDailyActions) * 35);
+
+      let dayExecScore = 0;
+      if (empLeads.length > 0) {
+        const slaPart =
+          dayTouchedIds.size > 0 || (ds === today && uncontactedOverdue === 0 && dayActs.length > 0)
+            ? (slaCompliancePct / 100) * 10
+            : dayActs.length > 0
+              ? (slaCompliancePct / 100) * 5
+              : 0;
+        const outreachTaskPart = Math.min(10, dayTasksDone * 4 + dayTouchedIds.size * 2);
+        const outcomePart = Math.min(5, dayFilesOpened * 5 + (dayCalls >= 3 ? 2 : 0));
+        dayExecScore = slaPart + outreachTaskPart + outcomePart;
+      } else {
+        const taskPart = Math.min(15, dayTasksDone * 5);
+        const throughputPart = Math.min(10, (dayWeighted / targetDailyActions) * 10);
+        dayExecScore = taskPart + throughputPart;
+      }
+
+      const dayScore = Math.min(100, Math.round(dayAttScore + dayDiscScore + dayActScore + dayExecScore));
+
+      let dayStage: WorkflowStageKey = 'on_track';
+      if (isWeekend) {
+        dayStage = dayActs.length > 0 || checkedIn ? 'on_track' : 'weekend';
+      } else if (!checkedIn) {
+        dayStage = 'not_checked_in';
+      } else if (ds === today && (uncontactedOverdue > 0 || followupsOverdue > 0 || tasksOverdue > 0)) {
+        dayStage = 'needs_attention';
+      } else if (dayActs.length === 0 && !dayLog) {
+        dayStage = 'idle';
+      }
+
+      return {
+        date: ds,
+        isWeekend,
+        score: dayScore,
+        pillars: {
+          attendance: Math.round(dayAttScore),
+          discipline: Math.round(dayDiscScore),
+          activity: Math.round(dayActScore),
+          execution: Math.round(dayExecScore),
+        },
+        attendance: {
+          checkedIn,
+          checkedOut,
+          checkIn: dayAtt?.checkIn || null,
+          checkOut: dayAtt?.checkOut || null,
+          hoursWorked: Number((Number(dayAtt?.hoursWorked) || 0).toFixed(1)),
+          status: dayAtt?.status || null,
+          ...(dayLoc
+            ? {
+                locationType: dayLoc.locationType,
+                locationLabel: dayLoc.locationLabel,
+                distanceMeters: dayLoc.distanceMeters,
+                mapsUrl: dayLoc.mapsUrl,
+              }
+            : {}),
+        },
+        log: {
+          submitted: Boolean(dayLog),
+          accomplishments: dayLog?.accomplishments || null,
+          challenges: dayLog?.challenges || null,
+          tomorrowPlan: dayLog?.tomorrowPlan || null,
+          submittedAt: dayLog?.submittedAt ? new Date(dayLog.submittedAt).toISOString() : null,
+        },
+        activity: {
+          totalEvents: dayActs.length,
+          weightedScore: dayWeighted,
+          targetDailyActions,
+          targetPct: Math.min(100, Math.round((dayWeighted / targetDailyActions) * 100)),
+          callsLogged: dayCalls,
+          discussionsLogged: dayDiscussions,
+          touchedLeads: dayTouchedIds.size,
+          newLeadsAssigned: dayNewLeadsAssigned,
+          filesOpened: dayFilesOpened,
+          tasksDone: dayTasksDone,
+          breakdown: dayBreakdown,
+          groups: dayGroups,
+        },
+        workflowStage: dayStage,
+      };
+    };
+
+    const daily = computeSingleDayKpi(selectedDate);
+
+    const dailySeries: DailySeriesPoint[] = [];
+    if (today >= start) {
+      for (let d = 1; d <= cutoffDayNum; d++) {
+        const ds = `${month}-${String(d).padStart(2, '0')}`;
+        const dayKpi = ds === selectedDate ? daily : computeSingleDayKpi(ds);
+        dailySeries.push({
+          date: ds,
+          actions: dayKpi.activity.totalEvents,
+          weightedScore: dayKpi.activity.weightedScore,
+          calls: dayKpi.activity.callsLogged,
+          touchedLeads: dayKpi.activity.touchedLeads,
+          filesOpened: dayKpi.activity.filesOpened,
+          tasksDone: dayKpi.activity.tasksDone,
+          hasAttendance: dayKpi.attendance.checkedIn,
+          checkIn: dayKpi.attendance.checkIn,
+          checkOut: dayKpi.attendance.checkOut,
+          hoursWorked: dayKpi.attendance.hoursWorked,
+          attendanceStatus: dayKpi.attendance.status,
+          hasLog: dayKpi.log.submitted,
+          isWeekend: dayKpi.isWeekend,
+          dailyScore: dayKpi.score,
+        });
+      }
+    }
+
     return {
       employee: emp,
       score,
@@ -928,6 +1203,7 @@ export function computeEmployeeKpiReport(input: {
         completionPct: taskCompletionPct,
       },
       workflowStage,
+      daily,
       dailySeries,
     };
   });
@@ -1026,12 +1302,35 @@ export function computeEmployeeKpiReport(input: {
   const metaAdMetrics = computeMetaAdMetrics(monthLeadsForSource);
   const metaAdMetricsAllTime = computeMetaAdMetrics(input.leads);
 
+  const dailyAvgScore = activeCount
+    ? Math.round(computedEmployees.reduce((sum, e) => sum + e.daily.score, 0) / activeCount)
+    : 0;
+  const dailySummary: KpiDailySummary = {
+    date: selectedDate,
+    isWorkingDay: isWorkingDaySelectedDate,
+    avgScore: dailyAvgScore,
+    checkedIn: computedEmployees.filter((e) => e.daily.attendance.checkedIn).length,
+    checkedOut: computedEmployees.filter((e) => e.daily.attendance.checkedOut).length,
+    lateCount: computedEmployees.filter((e) => isAttendanceLateStatus(e.daily.attendance.status)).length,
+    logsSubmitted: computedEmployees.filter((e) => e.daily.log.submitted).length,
+    totalActions: computedEmployees.reduce((sum, e) => sum + e.daily.activity.totalEvents, 0),
+    totalCalls: computedEmployees.reduce((sum, e) => sum + e.daily.activity.callsLogged, 0),
+    totalTouchedLeads: computedEmployees.reduce((sum, e) => sum + e.daily.activity.touchedLeads, 0),
+    totalFilesOpened: computedEmployees.reduce((sum, e) => sum + e.daily.activity.filesOpened, 0),
+    totalTasksDone: computedEmployees.reduce((sum, e) => sum + e.daily.activity.tasksDone, 0),
+    totalHoursWorked: Number(
+      computedEmployees.reduce((sum, e) => sum + e.daily.attendance.hoursWorked, 0).toFixed(1),
+    ),
+  };
+
   return {
     month,
     today,
+    selectedDate,
     workingDays,
     effWorkingDays: effWorking,
     isWorkingDayToday,
+    isWorkingDaySelectedDate,
     summary: {
       activeEmployees: activeCount,
       avgScore,
@@ -1042,6 +1341,7 @@ export function computeEmployeeKpiReport(input: {
       totalUntouchedOverdue: computedEmployees.reduce((sum, e) => sum + e.sla.uncontactedOverdue, 0),
       totalOpenTasks: computedEmployees.reduce((sum, e) => sum + e.tasks.open + e.tasks.inProgress + e.tasks.blocked, 0),
     },
+    dailySummary,
     employees: computedEmployees,
     slaBottlenecks: slaBottlenecks.slice(0, 100),
     sourceMetrics,

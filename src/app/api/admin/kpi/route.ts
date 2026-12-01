@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { FINANCE_ACTIVITY_TYPES, canAccessFinanceRole, isAdminRole } from '@/lib/auth';
 import { NON_B2B_LEAD_WHERE, verifyLiveAdminUser, verifyLiveStaffUser } from '@/lib/auth-user';
 import { seedDefaultMonthlyTargets } from '@/lib/crm-operations';
-import { computeEmployeeKpiReport, dhakaTodayIso, normalizeMonthParam, shiftIsoDays } from '@/lib/kpi-workflow';
+import {
+  computeEmployeeKpiReport,
+  dhakaTodayIso,
+  normalizeDateParam,
+  normalizeMonthParam,
+  shiftIsoDays,
+} from '@/lib/kpi-workflow';
 import { jsonBodyErrorResponse, readLimitedJson } from '@/lib/request-body';
 import { getMetaConfig } from '@/lib/settings';
 import prisma from '@/lib/prisma';
@@ -22,15 +28,21 @@ export async function GET(request: NextRequest) {
     const selfEmpId = selfEmp?.id || '__none__';
 
     const { searchParams } = new URL(request.url);
-    const month = normalizeMonthParam(searchParams.get('month'));
+    const rawDate = searchParams.get('date');
+    const selectedDate = normalizeDateParam(rawDate);
+    const month = normalizeMonthParam(searchParams.get('month') || (rawDate ? selectedDate.slice(0, 7) : null));
     const todayIso = dhakaTodayIso();
     const [y, m] = month.split('-').map(Number);
     const start = `${month}-01`;
     const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
     const end = `${month}-${String(daysInMonth).padStart(2, '0')}`;
-    const winStartDate = new Date(`${shiftIsoDays(start, -1)}T00:00:00.000Z`);
-    const winEndDate = new Date(`${shiftIsoDays(end, 1)}T23:59:59.999Z`);
-    const dateRangeOrToday = { OR: [{ date: { gte: start, lte: end } }, { date: todayIso }] };
+    const earliestDate = selectedDate < start ? selectedDate : start;
+    const latestDate = selectedDate > end ? selectedDate : end;
+    const winStartDate = new Date(`${shiftIsoDays(earliestDate, -1)}T00:00:00.000Z`);
+    const winEndDate = new Date(`${shiftIsoDays(latestDate, 1)}T23:59:59.999Z`);
+    const dateRangeOrToday = {
+      OR: [{ date: { gte: start, lte: end } }, { date: todayIso }, { date: selectedDate }],
+    };
 
     const [employees, attendances, dailyLogs, targets, tasks, leads, activities] = await Promise.all([
       prisma.employee.findMany({
@@ -136,6 +148,7 @@ export async function GET(request: NextRequest) {
 
     const report = computeEmployeeKpiReport({
       month,
+      date: selectedDate,
       employees,
       attendances,
       dailyLogs,
