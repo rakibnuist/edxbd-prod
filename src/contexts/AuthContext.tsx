@@ -17,7 +17,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<{ success: boolean; user?: User }>;
+  login: (email: string, password: string) => Promise<{ success: boolean; user?: User; error?: string }>;
   logout: () => void;
   isAuthenticated: boolean;
   getAuthHeaders: () => Record<string, string>;
@@ -40,26 +40,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const login = useCallback(async (email: string, password: string): Promise<{ success: boolean; user?: User }> => {
+  const login = useCallback(async (email: string, password: string): Promise<{ success: boolean; user?: User; error?: string }> => {
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
-      if (response.ok) {
+      if (response.ok && data?.user) {
         setUser(data.user);
         return { success: true, user: data.user };
       } else {
-        return { success: false };
+        return {
+          success: false,
+          error:
+            data?.error ||
+            data?.message ||
+            (response.status === 429
+              ? 'Too many login attempts. Please wait a few minutes and try again.'
+              : 'Invalid email or password. Please try again.'),
+        };
       }
     } catch {
-      return { success: false };
+      return { success: false, error: 'Network error while signing in. Please try again.' };
     }
   }, []);
 
@@ -67,12 +77,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await fetch('/api/auth/logout', {
         method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
       });
     } catch {
       // Ignore logout API errors
     } finally {
       setUser(null);
-      router.push('/login');
+      router.replace('/login');
     }
   }, [router]);
 
@@ -118,7 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (response.status === 401) {
       setUser(null);
-      router.push('/login');
+      router.replace('/login');
     } else if (response.status === 403) {
       // 403 can mean either an authenticated RBAC denial OR an expired session on legacy routes.
       // Verify live session state via /api/auth/me before logging the user out.
@@ -130,7 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
         if (sessionCheck.status === 401) {
           setUser(null);
-          router.push('/login');
+          router.replace('/login');
         }
       } catch {
         // Keep current session on transient network failure during session probe

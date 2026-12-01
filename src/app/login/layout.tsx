@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 const base = pageMetadata({
   title: 'Staff Login | EduExpress International',
   description:

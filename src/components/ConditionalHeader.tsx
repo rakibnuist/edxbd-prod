@@ -14,6 +14,7 @@ const ConditionalHeader = ({ office }: { office?: ConditionalHeaderOffice }) => 
   // This logic is safe for SSR as usePathname works on initial render
   const shouldHideHeader = pathname.startsWith('/admin')
     || pathname.startsWith('/dashboard')
+    || pathname.startsWith('/login')
     || pathname.startsWith('/track')
     || isStandaloneCampaignRoute(pathname);
 

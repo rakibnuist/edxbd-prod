@@ -586,11 +586,23 @@ test('Step 15 built HTML checks — single FAQPage on Malaysia guides, clean Mal
     );
   }
 
-  const loginHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'login.html'), 'utf8');
-  assert.ok(
-    loginHtml.includes('noindex') && loginHtml.includes('rel="canonical"'),
-    'login.html must emit noindex meta robots and canonical URL',
-  );
+  const loginHtmlPath = path.join(BUILD_APP_DIR, 'login.html');
+  if (fs.existsSync(loginHtmlPath)) {
+    const loginHtml = fs.readFileSync(loginHtmlPath, 'utf8');
+    assert.ok(
+      loginHtml.includes('noindex') && loginHtml.includes('rel="canonical"'),
+      'login.html must emit noindex meta robots and canonical URL',
+    );
+  } else {
+    const loginLayout = fs.readFileSync(path.join(process.cwd(), 'src/app/login/layout.tsx'), 'utf8');
+    assert.ok(
+      loginLayout.includes("dynamic = 'force-dynamic'") &&
+        loginLayout.includes('noindex: true') &&
+        loginLayout.includes('index: false') &&
+        loginLayout.includes("path: '/login'"),
+      'dynamic /login layout must enforce force-dynamic, noindex robots, and canonical /login metadata',
+    );
+  }
 });
 
 test('Step 16 built HTML checks — bn visa SERP bounds, homepage WebPage schema, Dhaka NAP/links & mainEntityOfPage parity', () => {

@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
 import ConditionalHeader from "@/components/ConditionalHeader";
+import ConditionalMain from "@/components/ConditionalMain";
 import EducationTracking from "@/components/EducationTracking";
 import Footer from "@/components/Footer";
 import ConditionalFooter from "@/components/ConditionalFooter";
@@ -385,7 +386,7 @@ export default async function RootLayout({
             Skip to content
           </a>
           <ConditionalHeader office={office ? { phonePrimary: office.phonePrimary, phoneSecondary: office.phoneSecondary, hours: office.hours } : undefined} />
-          <main id="main-content" tabIndex={-1} className="pb-[calc(76px+env(safe-area-inset-bottom,0px))] lg:pb-0">{children}</main>
+          <ConditionalMain>{children}</ConditionalMain>
           <StickyDishaChat phoneNumber={office?.phonePrimary || '+8801983333566'} />
           <MobileLeadBar />
           <CookieConsent />

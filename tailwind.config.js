@@ -189,6 +189,7 @@ module.exports = {
           700: '#12436b',
           800: '#0f3a5c',
           900: '#0b2b45',
+          950: '#071c2e',
         },
         amber: {
           50: '#e3f0f9',
@@ -201,6 +202,7 @@ module.exports = {
           700: '#256994',
           800: '#1b5075',
           900: '#12436b',
+          950: '#071c2e',
         },
       },
       fontFamily: {
@@ -226,6 +228,7 @@ module.exports = {
         pill: '999px',
       },
       boxShadow: {
+        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
         plate: '0 1px 2px rgba(66, 45, 24, 0.05)',
         lift: '0 22px 48px -26px rgba(69, 48, 26, 0.32)',
         deep: '0 34px 80px -34px rgba(69, 48, 26, 0.4)',

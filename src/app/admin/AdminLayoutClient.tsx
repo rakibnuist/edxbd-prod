@@ -450,7 +450,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                 onOpenSidebar={() => setSidebarOpen(true)}
               />
 
-              <main className="min-w-0 flex-1 overflow-auto bg-slate-50/70 p-3 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8 print:overflow-visible print:bg-white print:p-0">
+              <div className="min-w-0 flex-1 overflow-auto bg-slate-50/70 p-3 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8 print:overflow-visible print:bg-white print:p-0">
                 {routeAllowed ? (
                   children
                 ) : blockedFinance && !isCounselor ? (
@@ -496,7 +496,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                     </div>
                   </div>
                 )}
-              </main>
+              </div>
 
               {/* Mobile Bottom Navigation Dock */}
               <MobileBottomNav

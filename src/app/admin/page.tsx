@@ -419,7 +419,7 @@ export default function AdminDashboardPage() {
 
       {/* Counselor 1-Tap Daily Check-In & On-Duty Status Hero */}
       {isCounselor && stats.counselorDesk && (
-        <section className="animate-in fade-in duration-300">
+        <section className="animate-fade-in">
           <CounselorDashboardCheckInCard
             desk={stats.counselorDesk}
             onCheckInSuccess={() => void fetchDashboard(true)}

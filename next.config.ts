@@ -3,6 +3,7 @@ import {
   buildAdminSecurityHeaders,
   buildEmbedSecurityHeaders,
   buildGlobalSecurityHeaders,
+  buildNoStoreHeaders,
   IMAGE_REMOTE_PATTERNS,
 } from "./src/lib/security-headers";
 
@@ -68,12 +69,25 @@ const nextConfig: NextConfig = {
         headers: buildAdminSecurityHeaders(),
       },
       {
+        source: '/dashboard',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          ...buildNoStoreHeaders(),
+        ],
+      },
+      {
         source: '/dashboard/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          ...buildNoStoreHeaders(),
+        ],
       },
       {
         source: '/login',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          ...buildNoStoreHeaders(),
+        ],
       },
       {
         source: '/sitemap-submission',
@@ -82,6 +96,14 @@ const nextConfig: NextConfig = {
       {
         source: '/api/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/api/auth/:path*',
+        headers: buildNoStoreHeaders(),
+      },
+      {
+        source: '/api/admin/:path*',
+        headers: buildNoStoreHeaders(),
       },
       {
         source: '/track/:path*',

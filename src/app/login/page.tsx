@@ -1,55 +1,94 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import { useAuth, AuthProvider } from '@/contexts/AuthContext';
 
 function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const { login } = useAuth();
-  const router = useRouter();
+  const { login, user, isAuthenticated, loading: authLoading } = useAuth();
+
+  useEffect(() => {
+    if (!authLoading && isAuthenticated && user) {
+      const target = user.role === 'counselor' ? '/admin/leads' : '/admin';
+      window.location.replace(target);
+    }
+  }, [authLoading, isAuthenticated, user]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setSubmitting(true);
     setError('');
 
     const result = await login(email, password);
-    
+
     if (result.success && result.user) {
-      router.push(result.user.role === 'counselor' ? '/admin/leads' : '/admin');
-    } else {
-      setError('Invalid credentials. Please try again.');
+      const target = result.user.role === 'counselor' ? '/admin/leads' : '/admin';
+      // Hard navigation ensures the newly issued HttpOnly session cookie and fresh admin assets
+      // are used without hitting any cached client-side router state from an unauthenticated redirect.
+      window.location.assign(target);
+      return;
     }
-    
-    setLoading(false);
+
+    setError(result.error || 'Invalid credentials. Please try again.');
+    setSubmitting(false);
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 animate-fade-in">
-        <div>
-          <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-100">
-            <svg className="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <h1 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Staff Login — EduExpress International
-          </h1>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            EduExpress International Dashboard
+  if (authLoading || isAuthenticated) {
+    return (
+      <div className="flex min-h-[100dvh] items-center justify-center bg-[#081c2e] px-4 text-white">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <div className="size-8 animate-spin rounded-full border-4 border-sky-400 border-t-transparent" />
+          <p className="text-sm font-medium text-slate-300">
+            {isAuthenticated ? 'Opening Operations Console...' : 'Checking active session...'}
           </p>
         </div>
-        
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm -space-y-px">
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#071c2e] via-[#0b2b45] to-[#12436b] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+
+      <div className="relative z-10 w-full max-w-md animate-fade-in space-y-6">
+        <div className="flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            <ArrowLeft size={14} />
+            Back to website
+          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
+            <ShieldCheck size={13} />
+            Staff Portal
+          </span>
+        </div>
+
+        <div className="rounded-3xl border border-white/15 bg-white p-7 shadow-2xl sm:p-8">
+          <div className="text-center">
+            <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#0f3a5c] text-white shadow-sm">
+              <Lock size={20} />
+            </div>
+            <h1 className="mt-4 font-heading text-2xl font-bold tracking-tight text-slate-900">
+              Staff Login
+            </h1>
+            <p className="mt-1 text-xs font-medium text-slate-500">
+              EduExpress International · Operations Console
+            </p>
+          </div>
+
+          <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="email" className="sr-only">
-                Email address
+              <label htmlFor="email" className="mb-1.5 block text-xs font-bold text-slate-700">
+                Staff Email
               </label>
               <input
                 id="email"
@@ -59,52 +98,67 @@ function LoginForm() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                placeholder="Email address"
+                className="block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#0f3a5c] focus:outline-none focus:ring-2 focus:ring-[#0f3a5c]/20"
+                placeholder="name@eduexpressint.com"
               />
             </div>
+
             <div>
-              <label htmlFor="password" className="sr-only">
+              <label htmlFor="password" className="mb-1.5 block text-xs font-bold text-slate-700">
                 Password
               </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                placeholder="Password"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="block w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#0f3a5c] focus:outline-none focus:ring-2 focus:ring-[#0f3a5c]/20"
+                  placeholder="Enter your password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition hover:text-slate-700"
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
             </div>
-          </div>
 
-          {error && (
-            <div className="rounded-md bg-red-50 p-4">
-              <div className="text-sm text-red-700">{error}</div>
-            </div>
-          )}
+            {error && (
+              <div
+                role="alert"
+                className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800"
+              >
+                {error}
+              </div>
+            )}
 
-          <div>
             <button
               type="submit"
-              disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={submitting}
+              className="mt-2 flex w-full items-center justify-center rounded-xl bg-[#0f3a5c] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#124b7a] focus:outline-none focus:ring-2 focus:ring-[#0f3a5c] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? (
-                <div className="flex items-center">
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+              {submitting ? (
+                <span className="inline-flex items-center gap-2">
+                  <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                   Signing in...
-                </div>
+                </span>
               ) : (
-                'Sign in'
+                'Sign in to Console'
               )}
             </button>
-          </div>
+          </form>
+        </div>
 
-        </form>
+        <p className="text-center text-[11px] text-slate-300/80">
+          Authorized EduExpress International staff only · Dhaka Office GMT+6
+        </p>
       </div>
     </div>
   );

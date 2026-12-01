@@ -1129,6 +1129,10 @@ body.dashboard-mode .site-footer {
   display: none;
 }
 
+body.dashboard-mode #main-content {
+  padding-bottom: 0;
+}
+
 @keyframes cookie-in {
   from {
     opacity: 0;

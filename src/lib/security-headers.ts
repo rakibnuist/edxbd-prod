@@ -70,9 +70,20 @@ export function buildEmbedSecurityHeaders(options: { isProduction: boolean }) {
   ];
 }
 
+export const NO_STORE_CACHE_CONTROL = 'no-store, no-cache, must-revalidate, max-age=0';
+
+export function buildNoStoreHeaders() {
+  return [
+    { key: 'Cache-Control', value: NO_STORE_CACHE_CONTROL },
+    { key: 'Pragma', value: 'no-cache' },
+    { key: 'Expires', value: '0' },
+  ];
+}
+
 export function buildAdminSecurityHeaders() {
   return [
     { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
     { key: 'Permissions-Policy', value: ADMIN_PERMISSIONS_POLICY },
+    ...buildNoStoreHeaders(),
   ];
 }
