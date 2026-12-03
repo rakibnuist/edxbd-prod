@@ -373,7 +373,7 @@ export default async function StudyGapAcceptableCountriesPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <AlertTriangle size={18} className="mt-1 shrink-0 text-amber-700" />
-                <span><strong>BMDC Medical Licensing Gap Limit (MBBS Abroad):</strong> Even if a Chinese or Georgian medical university admits you with a 3-year HSC gap, the <strong>Bangladesh Medical &amp; Dental Council (BMDC)</strong> strictly requires your HSC passing year to be within the current or immediate preceding 1–2 academic years to issue an Eligibility Certificate for practicing medicine in Bangladesh!</span>
+                <span><strong>BMDC Medical Licensing Gap Limit (MBBS Abroad):</strong> Even though no pre-departure BMDC Eligibility Certificate is required anymore to start MBBS abroad, verify the active <strong>Bangladesh Medical &amp; Dental Council (BMDC)</strong> passing-year and Science/Biology ≥ 3.50 rules before enrolling if you plan to sit the BMDC RQE licensing exam in Bangladesh.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <AlertTriangle size={18} className="mt-1 shrink-0 text-amber-700" />

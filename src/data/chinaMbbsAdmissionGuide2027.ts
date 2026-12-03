@@ -57,7 +57,7 @@ export const CHINA_MBBS_ADMISSION_2027_DATA: GuideData = {
     <tr><th>Approved Institutions</th><td><strong>45 Designated Public Universities</strong> authorized by the Ministry of Education of China (MOE) for English-medium undergraduate medical instruction</td></tr>
     <tr><th>Annual Tuition Range</th><td><strong>CNY 25,000 to CNY 45,000 / year</strong> (approx. 4.25 Lakh to 7.65 Lakh BDT at 1 CNY &asymp; 17 BDT)</td></tr>
     <tr><th>Average Monthly Living Cost</th><td><strong>CNY 1,200 to CNY 2,000 / month</strong> in Tier-2/Tier-3 provincial capitals (approx. 20,400 to 34,000 BDT/month)</td></tr>
-    <tr><th>BMDC Eligibility Baseline</th><td>SSC + HSC Combined GPA &ge; 7.00 (min 3.00 in each) with <strong>HSC Biology GPA &ge; 3.50</strong> &middot; Mandatory pre-departure BMDC Eligibility Certificate</td></tr>
+    <tr><th>BMDC Academic Baseline</th><td>SSC + HSC Combined GPA &ge; 7.00 (min 3.00 in each) with <strong>HSC Biology GPA &ge; 3.50</strong> &middot; No pre-departure BMDC Eligibility Certificate required; pass BMDC RQE upon return</td></tr>
     <tr><th>International Accreditation</th><td>WHO / WDOMS, ECFMG (eligible for USMLE - USA), GMC (PLAB/UKMLA - UK), AMC (Australia), and BMDC (Bangladesh RQE)</td></tr>
     <tr><th>Intake Windows</th><td><strong>Autumn Intake (Primary):</strong> September 2027 &middot; Select spring preparatory foundation cohorts in March 2027</td></tr>
   </tbody></table>
@@ -162,7 +162,7 @@ export const CHINA_MBBS_ADMISSION_2027_DATA: GuideData = {
   <li><strong>Combined Academic GPA Threshold:</strong> Minimum combined GPA of <strong>7.00 or higher</strong> across Secondary School Certificate (SSC) and Higher Secondary Certificate (HSC) (or international O-Level / A-Level equivalents).</li>
   <li><strong>Individual Examination Floor:</strong> No individual GPA below <strong>3.00</strong> in either SSC or HSC.</li>
   <li><strong>HSC Biology Mandate:</strong> Minimum individual GPA of <strong>3.50 in Biology</strong> at the HSC level. Candidates who took elective biology or lack mandatory laboratory science cannot qualify for BMDC eligibility.</li>
-  <li><strong>Mandatory Pre-Departure BMDC Eligibility Certificate:</strong> Prior to departing Bangladesh, students must apply for and receive an official BMDC Eligibility Certificate. BMDC will flatly refuse domestic registration to graduates who travel to China without this statutory clearance certificate.</li>
+  <li><strong>No Pre-Departure BMDC Eligibility Certificate Needed:</strong> Under current rules, Bangladeshi students do not need to obtain a pre-departure BMDC Eligibility Certificate in Dhaka to start MBBS abroad. However, you must still enroll in an MOE-approved, WDOMS-listed medical university and satisfy BMDC&rsquo;s Science/Biology GPA baseline so your degree is accepted for the RQE upon return.</li>
   <li><strong>Degree Duration &amp; Structure:</strong> The curriculum must consist of at least 5 years of full-time institutional preclinical and clinical instruction followed by 1 year of compulsory rotating hospital internship (total 6 years).</li>
   <li><strong>Post-Graduation Registration Exam (RQE):</strong> Upon successful graduation from China, candidates return to Dhaka to sit for the BMDC Registration Qualifying Examination (RQE). Passing the RQE and completing 1 year of clinical internship in a BMDC-accredited hospital in Bangladesh grants the graduate full, permanent medical registration (BMDC number) to practice independently.</li>
 </ul>
@@ -214,7 +214,7 @@ export const CHINA_MBBS_ADMISSION_2027_DATA: GuideData = {
 
 <div class="faq-item">
   <h3>Is an MBBS degree from China recognized by the BMDC in Bangladesh?</h3>
-  <p>Yes. All 45 MOE-approved Chinese medical universities are recognized by the World Health Organization (WHO), listed in the World Directory of Medical Schools (WDOMS), and acknowledged by the Bangladesh Medical and Dental Council (BMDC). To practice in Bangladesh, candidates must satisfy BMDC minimum GPA criteria before departure (GPA 7.00+ combined, HSC Biology 3.50+), obtain a pre-departure BMDC Eligibility Certificate, and pass the BMDC Registration Qualifying Examination (RQE) upon return.</p>
+  <p>Yes. All 45 MOE-approved Chinese medical universities are recognized by the World Health Organization (WHO), listed in the World Directory of Medical Schools (WDOMS), and acknowledged by the Bangladesh Medical and Dental Council (BMDC). No pre-departure BMDC Eligibility Certificate is required anymore to start MBBS abroad; to practice in Bangladesh after graduating, candidates must meet BMDC minimum Science/Biology criteria (HSC Biology 3.50+, combined GPA floor) and pass the BMDC Registration Qualifying Examination (RQE) upon return.</p>
 </div>
 
 <div class="faq-item">

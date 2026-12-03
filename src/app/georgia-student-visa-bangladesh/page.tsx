@@ -45,7 +45,7 @@ const GEORGIA_VISA_SOURCES = [
   {
     label: 'Bangladesh Medical and Dental Council (BMDC) — Foreign MBBS/MD Eligibility & RQE Rules',
     href: 'https://bmdc.org.bd/',
-    note: 'Statutory medical council in Dhaka requiring a pre-departure Eligibility Certificate (SSC+HSC GPA 7.00+, Biology 3.50+, 1–2 yr HSC gap limit) and post-graduation RQE licensing exam.',
+    note: 'Statutory medical council in Dhaka governing foreign medical degree recognition (no pre-departure Eligibility Certificate required anymore; verify SSC+HSC Science GPA & Biology ≥ 3.50) and the post-graduation RQE licensing exam.',
   },
   {
     label: 'Public Service Development Agency (House of Justice / Public Service Hall — Georgia)',
@@ -84,7 +84,7 @@ const GEORGIA_VISA_FAQS = [
   {
     question: 'What BMDC rules must Bangladeshi medical (MD/MBBS) students complete before flying to Georgia?',
     answer:
-      'If you are enrolling in a 6-year English-taught Medical Doctor (MD — equivalent to MBBS) program at a WFME/WDOMS-listed Georgian university (such as Tbilisi State Medical University, Tbilisi State University, Ilia State University, or The University of Georgia) and intend to return to Bangladesh to practice medicine, you MUST obtain a pre-departure Foreign Medical Eligibility Certificate from the Bangladesh Medical & Dental Council (BMDC) in Dhaka. BMDC requires a minimum combined SSC+HSC GPA of 7.00 (at least 3.00 in each), HSC Biology GPA of at least 3.50 (B grade), and an HSC passing year within the current or immediate preceding 1–2 academic years.',
+      'Under updated rules, Bangladeshi students do NOT need a pre-departure BMDC Eligibility Certificate to start a 6-year English-taught Medical Doctor (MD — equivalent to MBBS) program in Georgia. However, if you intend to return to Bangladesh to practice medicine, you should still choose a WFME/WDOMS-listed Georgian university (such as TSMU, TSU, Ilia State University, or The University of Georgia), verify your SSC+HSC Science GPA (minimum combined 7.00, Biology ≥ 3.50, active passing-year window), and plan to pass the BMDC Registration Qualifying Examination (RQE) upon graduation.',
   },
   {
     question: 'What happens after arriving in Tbilisi on a D3 Study Visa?',
@@ -153,7 +153,7 @@ export default async function GeorgiaStudentVisaPage() {
         ]}
         eyebrow="National Category D3 Study Visa · NCEQE & MES Ministerial Order · BMDC MD/MBBS Compliance"
         title="Georgia Student Visa from Bangladesh 2027."
-        lead="A complete regulatory roadmap to obtaining the Georgian Category D3 Study Visa from Bangladesh: securing NCEQE academic recognition and the Ministry of Education Enrollment Order in Tbilisi, BMDC pre-departure medical eligibility certification, USD 3,500–5,000 bank solvency, and Public Service Hall TRC issuance."
+        lead="A complete regulatory roadmap to obtaining the Georgian Category D3 Study Visa from Bangladesh: securing NCEQE academic recognition and the Ministry of Education Enrollment Order in Tbilisi, WDOMS/BMDC academic verification for MD/MBBS students (no pre-departure Eligibility Certificate needed), USD 3,500–5,000 bank solvency, and Public Service Hall TRC issuance."
         actions={
           <>
             <Link href="/apply?country=Georgia" className="ed-btn ed-btn-signal min-h-[52px] px-7">
@@ -215,7 +215,7 @@ export default async function GeorgiaStudentVisaPage() {
                 <Stethoscope size={16} className="text-emerald-700" /> Medical Guardrail
               </div>
               <p className="mt-2 text-base font-bold text-petrol-800">WFME + BMDC RQE</p>
-              <p className="mt-1 text-xs text-slate-600">Pre-departure BMDC Eligibility Certificate required for MD students.</p>
+              <p className="mt-1 text-xs text-slate-600">No pre-departure BMDC Eligibility Certificate needed; pass RQE on return.</p>
             </div>
           </div>
         </div>
@@ -244,9 +244,9 @@ export default async function GeorgiaStudentVisaPage() {
             },
             {
               step: 'Stage 03',
-              title: 'BMDC Certificate & Student File SWIFT Wire',
+              title: 'WDOMS Check & Student File SWIFT Wire',
               timeline: '6–9 Weeks Before Intake',
-              body: 'Medical students obtain their BMDC Eligibility Certificate in Dhaka. Open a Student File at an Authorized Dealer bank in Bangladesh and wire 1st-semester/year tuition in USD.',
+              body: 'Medical students verify WDOMS/WFME recognition and Science/Biology GPA for future BMDC RQE (no pre-departure BMDC Eligibility Certificate needed). Open a Student File at an Authorized Dealer bank in Bangladesh and wire 1st-semester/year tuition in USD.',
             },
             {
               step: 'Stage 04',
@@ -298,7 +298,7 @@ export default async function GeorgiaStudentVisaPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 size={18} className="mt-1 shrink-0 text-emerald-700" />
-                <span><strong>Mandatory Pre-Departure BMDC Eligibility Certificate:</strong> Under Bangladesh Medical &amp; Dental Council law, you must secure your BMDC Eligibility Certificate BEFORE departing Dhaka (requires SSC+HSC GPA ≥ 7.00, Biology GPA ≥ 3.50, and ≤1–2 year HSC gap).</span>
+                <span><strong>BMDC Academic &amp; RQE Readiness (No Pre-Departure Certificate Needed):</strong> No pre-departure BMDC Eligibility Certificate is required anymore to start MD/MBBS in Georgia, but confirm SSC+HSC Science GPA ≥ 7.00, Biology GPA ≥ 3.50, and WDOMS listing so you qualify for the BMDC RQE exam upon return.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 size={18} className="mt-1 shrink-0 text-emerald-700" />
@@ -426,7 +426,7 @@ export default async function GeorgiaStudentVisaPage() {
             <strong>Editorial &amp; Compliance Review:</strong> Reviewed by <Link href="/author/abdullah-al-rakib" className="font-bold text-petrol-800 underline underline-offset-4 hover:text-emerald-700">Abdullah Al Rakib</Link> (Founder &amp; CEO, EduExpress International) and the Senior Counseling Desk at Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209. Verified against Ministry of Foreign Affairs of Georgia (Geoconsul) D3 rules, NCEQE accreditation standards, and BMDC foreign medical regulations on <time dateTime="2026-11-27" className="font-bold text-petrol-800">27 November 2026</time>.
           </p>
           <p className="mt-2 text-amber-900">
-            <strong>Mandatory Standard Disclaimer:</strong> EduExpress International provides admission and visa-application guidance under written service terms. Final NCEQE recognition, Ministerial Enrollment Orders, BMDC eligibility certification, and D3 visa or TRC decisions rest solely with the respective Georgian and Bangladeshi statutory authorities.
+            <strong>Mandatory Standard Disclaimer:</strong> EduExpress International provides admission and visa-application guidance under written service terms. Final NCEQE recognition, Ministerial Enrollment Orders, BMDC RQE licensing, and D3 visa or TRC decisions rest solely with the respective Georgian and Bangladeshi statutory authorities.
           </p>
         </div>
       </Section>

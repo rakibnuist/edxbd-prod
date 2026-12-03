@@ -100,7 +100,7 @@ const PAGE_INDEX: SearchHit[] = [
     kind: 'guide',
     title: 'BMDC Recognized Medical Colleges Abroad & 45 China MOE List',
     href: '/bmdc-recognized-medical-colleges-abroad',
-    context: 'BMDC Eligibility Certificate rules (SSC+HSC GPA 7.00, Biology 3.50), WDOMS/WFME, 45 Chinese MOE universities vs Georgia, Croatia & BD private MBBS',
+    context: 'BMDC foreign medical recognition (no pre-departure Eligibility Certificate needed), SSC+HSC GPA & Biology 3.50, WDOMS/WFME, 45 Chinese MOE universities vs Georgia, Croatia & BD private MBBS',
   },
   {
     kind: 'guide',

@@ -35,9 +35,9 @@ export const revalidate = 3600;
 
 const BMDC_GUIDE_SOURCES = [
   {
-    label: 'Bangladesh Medical and Dental Council (BMDC) — Official Foreign Medical Eligibility & RQE Portal',
+    label: 'Bangladesh Medical and Dental Council (BMDC) — Official Foreign Medical Recognition & RQE Portal',
     href: 'https://www.bmdc.org.bd/',
-    note: 'Statutory regulatory council in Dhaka (203 Shaheed Syed Nazrul Islam Sarani, Bijoy Nagar) administering pre-departure Foreign Medical Eligibility Certificates and the biannual Registration Qualifying Examination (RQE) under the BMDC Act, 2010.',
+    note: 'Statutory regulatory council in Dhaka (203 Shaheed Syed Nazrul Islam Sarani, Bijoy Nagar) administering foreign medical degree verification and the biannual Registration Qualifying Examination (RQE) under the BMDC Act, 2010.',
   },
   {
     label: 'Directorate General of Medical Education (DGME) & Ministry of Health and Family Welfare (MOHFW Bangladesh)',
@@ -77,17 +77,17 @@ const BMDC_ABROAD_FAQS = [
   {
     question: 'Does BMDC publish a fixed "approved list" of foreign medical colleges, or how does BMDC recognition work?',
     answer:
-      'Under the Bangladesh Medical and Dental Council (BMDC) Act, 2010, BMDC does not rely on commercial agency lists. Instead, for a foreign MBBS or 6-year Medical Doctor (MD) degree to be accepted for the BMDC Registration Qualifying Examination (RQE) in Dhaka, three statutory conditions must be met: (1) the foreign medical university must be officially recognized by the Ministry of Education / Ministry of Health of its home country AND listed in the World Directory of Medical Schools (WDOMS); (2) for China specifically, the university must be one of the 45 public universities officially authorized by China’s Ministry of Education (MOE) to teach Clinical Medicine (MBBS) in English (unauthorized "bilingual" programs are not accepted); and (3) the Bangladeshi student must meet BMDC’s pre-departure academic eligibility criteria (SSC/HSC GPA, Biology ≥ 3.50, and study-gap rules) and hold a valid BMDC Eligibility Certificate.',
+      'Under the Bangladesh Medical and Dental Council (BMDC) Act, 2010, BMDC does not rely on commercial agency lists. Instead, for a foreign MBBS or 6-year Medical Doctor (MD) degree to be accepted for the BMDC Registration Qualifying Examination (RQE) in Dhaka, three core conditions must be met: (1) the foreign medical university must be officially recognized by the Ministry of Education / Ministry of Health of its home country AND listed in the World Directory of Medical Schools (WDOMS); (2) for China specifically, the university must be one of the 45 public universities officially authorized by China’s Ministry of Education (MOE) to teach Clinical Medicine (MBBS) in English (unauthorized "bilingual" programs are not accepted); and (3) the Bangladeshi student must satisfy BMDC’s Science academic baseline (SSC/HSC Science GPA, Biology ≥ 3.50, and study-gap rules) and complete full in-person clinical training. No pre-departure BMDC Eligibility Certificate is required anymore to start MBBS abroad.',
   },
   {
-    question: 'What are the exact SSC and HSC GPA requirements for a BMDC Eligibility Certificate to study MBBS abroad?',
+    question: 'Do Bangladeshi students still need a BMDC Eligibility Certificate to start MBBS abroad?',
     answer:
-      'To obtain a pre-departure Eligibility Certificate from BMDC (Bijoy Nagar, Dhaka) for studying MBBS/MD abroad, you must have passed SSC and HSC (or O-Level and A-Level with a DGHS Mohakhali Equivalence Certificate) in the Science group with Physics, Chemistry, and Biology. Crucially, you must hold a minimum GP of 3.50 in HSC Biology (Grade B or higher). The required combined SSC + HSC GPA follows the active admission-year BMDC/DGME circular (historically a statutory floor of combined GPA 7.00 with at least 3.00 in each for foreign medical eligibility, though DGME domestic circulars set 8.00–8.50; always verify the active session notice at bmdc.org.bd before paying any foreign deposit). Furthermore, your HSC passing year must be within the current or immediate preceding 1–2 academic years.',
+      'No. You do NOT need a pre-departure BMDC Eligibility Certificate anymore to start an MBBS or 6-year MD degree in China, Georgia, Croatia, or another country. However, if you plan to return to Bangladesh to sit the BMDC Registration Qualifying Examination (RQE) and practice as a licensed doctor, you should still make sure your SSC and HSC Science grades (Physics, Chemistry, Biology with HSC Biology GP ≥ 3.50, or O/A-Level with DGME equivalence) and chosen WDOMS/MOE-listed university meet active bmdc.org.bd rules before paying any deposit.',
   },
   {
-    question: 'Can I get a China X1 Visa or Georgia D3 Visa without a BMDC Eligibility Certificate?',
+    question: 'What academic qualifications should I verify before starting MBBS abroad if no Eligibility Certificate is required?',
     answer:
-      'Yes, foreign universities and the Chinese or Georgian embassies do not ask for a BMDC certificate to issue your admission offer or student visa—and that is the exact trap unscrupulous agencies use to mislead students! If you fly abroad and spend 6 years completing an MBBS with HSC Biology below 3.50 or a 3-year HSC study gap, you will graduate with a degree, but BMDC will reject your application to sit for the Registration Qualifying Examination (RQE) in Dhaka (where Item 6 and Item 12c of the RQE form require your BMDC Eligibility Certificate Serial Number and original certificate). You would never be allowed to practice as a licensed doctor in Bangladesh.',
+      'Even though foreign universities and embassies do not require a pre-departure BMDC Eligibility Certificate, graduating from an unaccredited medical school or enrolling with a weak Science/Biology record can still block you from sitting the BMDC Registration Qualifying Examination (RQE) in Dhaka after 6 years. Verify three things before enrolling: (1) SSC & HSC Science with Physics, Chemistry, and Biology (HSC Biology ≥ 3.50 and combined GPA ≥ 7.00–8.00 per current session circular); (2) WDOMS listing plus home-government authorization (China’s 45 MOE English MBBS list, or NCEQE/WFME in Georgia, or EU/ASHE in Croatia); and (3) keep all original passports and visa stamps proving 5–6 years of physical on-campus study.',
   },
   {
     question: 'How do the 45 Chinese MOE medical universities compare with Georgia, Croatia, and Bangladesh private medical colleges?',
@@ -116,11 +116,11 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
         url: canonical,
         mainEntityOfPage: canonical,
         datePublished: '2026-11-27T00:00:00Z',
-        dateModified: '2026-11-27T00:00:00Z',
-        headline: 'BMDC Recognized Medical Colleges Abroad (2027): Eligibility Certificate, RQE Rules & 45 Chinese MOE List',
-        name: 'BMDC Recognized Medical Colleges Abroad 2027: Eligibility Certificate, RQE & 45 Chinese MOE List',
+        dateModified: '2026-12-03T00:00:00Z',
+        headline: 'BMDC Recognized Medical Colleges Abroad (2027): RQE Rules, WDOMS & 45 Chinese MOE List',
+        name: 'BMDC Recognized Medical Colleges Abroad 2027: RQE Licensing, WDOMS & 45 Chinese MOE List',
         description:
-          'BMDC foreign medical eligibility rules, RQE licensing exam, WDOMS/WFME checklist, and 45 Chinese MOE vs Georgia, Croatia & BD private medical colleges.',
+          'BMDC foreign medical recognition rules (no pre-departure Eligibility Certificate needed), RQE exam, WDOMS/WFME checklist, and 45 Chinese MOE vs Georgia & Croatia.',
         inLanguage: 'en-BD',
         isPartOf: { '@id': `${SITE}/#website` },
         publisher: { '@id': `${SITE}/#organization` },
@@ -156,10 +156,10 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
           { name: 'Find Education', path: '/find-education' },
           { name: 'BMDC Recognized Medical Colleges Abroad' },
         ]}
-        eyebrow="BMDC Act 2010 Compliance · Eligibility Certificate & RQE Exam · 45 Chinese MOE & WFME Medical List"
+        eyebrow="BMDC Act 2010 Compliance · No Pre-Departure Eligibility Certificate Needed · 45 Chinese MOE & WFME Medical List"
         title="BMDC Recognized Medical Colleges Abroad 2027."
-        lead="Before paying a single taka for an overseas MBBS or MD degree, verify the statutory Bangladesh Medical & Dental Council (BMDC) rules required to return and practice as a licensed doctor in Bangladesh: pre-departure Eligibility Certificate requirements (HSC Biology ≥ 3.50, study-gap caps), WDOMS/WFME verification, and the complete directory of 45 Chinese MOE public medical universities compared with Georgia, Croatia, and Bangladesh private colleges."
-        reviewed="27 November 2026"
+        lead="No pre-departure BMDC Eligibility Certificate is required anymore to start an MBBS or MD degree in another country. Before paying a deposit, verify what still matters for returning to practice as a licensed doctor in Bangladesh: WDOMS/WFME recognition, China’s 45 MOE English-medium public medical universities, Science/Biology GPA readiness, and the BMDC Registration Qualifying Examination (RQE)."
+        reviewed="3 December 2026"
         actions={
           <>
             <Link href="/apply?subject=MBBS" className="ed-btn ed-btn-signal min-h-[52px] px-7">
@@ -197,10 +197,10 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-500">
-                <FileCheck2 size={16} className="text-emerald-700" /> Pre-Departure Gate
+                <FileCheck2 size={16} className="text-emerald-700" /> Pre-Departure Rule (Updated)
               </div>
-              <p className="mt-2 text-base font-bold text-petrol-800">Eligibility Certificate</p>
-              <p className="mt-1 text-xs text-slate-600">HSC Biology ≥ 3.50, Science stream &amp; ≤1–2 yr HSC passing window.</p>
+              <p className="mt-2 text-base font-bold text-petrol-800">No Eligibility Certificate Needed</p>
+              <p className="mt-1 text-xs text-slate-600">No pre-departure BMDC certificate required to start MBBS abroad; verify Science GPA &amp; Biology ≥ 3.50 for RQE.</p>
             </div>
 
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
@@ -230,12 +230,12 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
         </div>
       </section>
 
-      {/* Interactive BMDC Pre-Departure Eligibility Checker */}
+      {/* Interactive BMDC Academic & RQE Readiness Checker */}
       <Section
         id="bmdc-eligibility-checker"
         tone="sage"
-        title="Check your BMDC Foreign Medical Eligibility Certificate readiness."
-        intro="Enter your SSC and HSC Science GPAs, HSC Biology grade point, and passing year to test whether you qualify for a pre-departure BMDC Eligibility Certificate and the 45 Chinese MOE medical universities."
+        title="Check your MBBS abroad academic &amp; BMDC RQE readiness."
+        intro="No pre-departure BMDC Eligibility Certificate is needed to begin MBBS abroad—enter your SSC and HSC Science GPAs, HSC Biology grade point, and passing year to verify your academic eligibility for the 45 Chinese MOE medical universities and future BMDC RQE licensing."
       >
         <BmdcEligibilityChecker />
       </Section>
@@ -276,7 +276,7 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
                 <td className="px-5 py-4 font-semibold text-emerald-800">USD 5,300 – 8,000/yr (~6.5L–9.8L BDT)</td>
                 <td className="px-5 py-4">1st-Semester/Year Tuition (~3.5L–6.5L BDT)</td>
                 <td className="px-5 py-4">WFME-recognized NCEQE + WDOMS (TSMU, TSU, Iliauni, UG)</td>
-                <td className="px-5 py-4">Eligible for BMDC RQE (with pre-departure BMDC cert), USMLE &amp; PLAB</td>
+                <td className="px-5 py-4">Eligible for BMDC RQE (no pre-departure certificate needed), USMLE &amp; PLAB</td>
               </tr>
               <tr>
                 <td className="px-5 py-4 font-bold text-petrol-800">
@@ -301,12 +301,12 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
         </div>
       </Section>
 
-      {/* Module 2: BMDC Pre-Departure Eligibility Certificate Fact-Check */}
+      {/* Module 2: BMDC Updated Rules vs Common Myths */}
       <Section
         id="bmdc-eligibility-rules"
         tone="sage"
-        title="BMDC pre-departure Eligibility Certificate rules vs agency myths."
-        intro="Read the three statutory compliance rules that protect Bangladeshi medical students from graduating with an unusable degree."
+        title="Updated BMDC foreign medical rules vs. outdated myths."
+        intro="No pre-departure BMDC Eligibility Certificate is required anymore to start MBBS abroad—read the three rules that still protect Bangladeshi medical students for RQE licensing."
       >
         <div className="grid gap-6 lg:grid-cols-3">
           {BMDC_ELIGIBILITY_FACT_CHECK.map((item) => (
@@ -415,10 +415,10 @@ export default function BmdcRecognizedMedicalCollegesAbroadPage() {
             <Link href="/author/abdullah-al-rakib" className="font-bold text-petrol-800 underline underline-offset-4 hover:text-emerald-700">
               Abdullah Al Rakib
             </Link>{' '}
-            (Founder &amp; CEO, EduExpress International) and <strong>Afsana Meme</strong> (Senior Consultant — China Admissions &amp; MBBS Guidance) at Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209. Verified against the Bangladesh Medical and Dental Council (BMDC) Act 2010, China MOE English-medium MBBS authorization circulars, and WDOMS/WFME directories on <time dateTime="2026-11-27" className="font-bold text-petrol-800">27 November 2026</time>.
+            (Founder &amp; CEO, EduExpress International) and <strong>Afsana Meme</strong> (Senior Consultant — China Admissions &amp; MBBS Guidance) at Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209. Verified against Bangladesh Medical and Dental Council (BMDC) RQE rules, China MOE English-medium MBBS authorization circulars, and WDOMS/WFME directories on <time dateTime="2026-12-03" className="font-bold text-petrol-800">3 December 2026</time>.
           </p>
           <p className="mt-2 text-amber-900">
-            <strong>Mandatory Standard Disclaimer:</strong> EduExpress International provides admission and visa-application guidance under written service terms. Foreign medical eligibility certification, RQE examination admission, and medical licensing decisions rest solely with the Bangladesh Medical and Dental Council (BMDC) and the respective national medical authorities.
+            <strong>Mandatory Standard Disclaimer:</strong> EduExpress International provides admission and visa-application guidance under written service terms. Foreign medical degree recognition, RQE examination admission, and medical licensing decisions rest solely with the Bangladesh Medical and Dental Council (BMDC) and the respective national medical authorities.
           </p>
         </div>
       </Section>

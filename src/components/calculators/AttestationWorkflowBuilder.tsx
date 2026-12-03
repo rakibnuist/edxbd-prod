@@ -127,7 +127,7 @@ const COUNTRY_FLOWS: CountryAttestationFlow[] = [
     apostilleOrLegalization:
       'Education Board / UGC → MoE → MoFA e-Apostille + notarized Georgian language translation for NCEQE Ministry Recognition & D3 Visa.',
     pccRule: 'MoFA e-Apostille Police Clearance recommended for residence permit card in Tbilisi.',
-    medicalRule: 'Travel & health insurance covering Georgia study period (+ BMDC Eligibility Certificate if studying 6-Yr MD!).',
+    medicalRule: 'Travel & health insurance covering Georgia study period (no pre-departure BMDC Eligibility Certificate needed for 6-Yr MD).',
     translationRule: 'Passport & academic certificates require certified Georgian translation during NCEQE EQE process.',
     estimatedDays: '14 – 20 Working Days',
     visaGuideHref: '/georgia-student-visa-bangladesh',
@@ -212,7 +212,7 @@ const BG_STEPS: Record<QualificationBg, { title: string; authority: string; deta
       title: 'Step 2: Ministry of Education / DGHS Equivalence (If Medical)',
       authority: 'Ministry of Education (or DGME Mohakhali for MBBS applicants)',
       detail:
-        'For MBBS/MD abroad, convert O/A-Level grades into a DGME Equivalence Certificate before applying for a BMDC Eligibility Certificate.',
+        'For MBBS/MD abroad, convert O/A-Level grades into a DGME Equivalence Certificate if needed for future BMDC RQE verification (no pre-departure BMDC Eligibility Certificate is required anymore).',
     },
   ],
   bd_bachelor: [

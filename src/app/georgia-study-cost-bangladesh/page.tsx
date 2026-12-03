@@ -67,7 +67,7 @@ const GEORGIA_COST_SOURCES = [
   {
     label: 'Bangladesh Medical and Dental Council (BMDC)',
     href: 'https://bmdc.org.bd/',
-    note: 'Statutory body governing foreign medical qualifications, mandatory pre-departure Eligibility Certificates, and the Registration Qualifying Examination (RQE).',
+    note: 'Statutory body governing foreign medical qualifications and the post-graduation Registration Qualifying Examination (RQE); no pre-departure Eligibility Certificate is required to start MBBS/MD abroad.',
   },
   {
     label: 'Bangladesh Bank — Foreign Exchange Policy (Student File Guidelines)',
@@ -96,7 +96,7 @@ const faqs = [
   {
     question: 'Is a Georgian MD degree recognized as MBBS by the Bangladesh Medical and Dental Council (BMDC)?',
     answer:
-      'Yes, provided the student follows statutory protocols. The European single-cycle MD program is a 6-year, 360 ECTS credit qualification identical in clinical scope to an MBBS. All partner institutions (TSMU, TSU, Iliauni, UG) are accredited by NCEQE under WFME standards and listed in WDOMS. Under BMDC foreign medical rules, Bangladeshi students must obtain a formal BMDC Eligibility Certificate prior to departure (requiring SSC+HSC combined GPA 7.00+ with minimum 3.00 in each, and HSC Biology GPA 3.50+). Upon graduating from Georgia, students must pass the BMDC Registration Qualifying Examination (RQE) and complete a clinical internship in Bangladesh to obtain their full practicing license.',
+      'Yes, provided the university and academic record meet statutory standards. The European single-cycle MD program is a 6-year, 360 ECTS credit qualification identical in clinical scope to an MBBS. Leading institutions (TSMU, TSU, Iliauni, UG) are accredited by NCEQE under WFME standards and listed in WDOMS. Under updated rules, Bangladeshi students do NOT need a pre-departure BMDC Eligibility Certificate to start MD/MBBS in Georgia—however, you should still satisfy Science/Biology GPA benchmarks (HSC Biology ≥ 3.50, combined GPA ≥ 7.00+) and pass the BMDC Registration Qualifying Examination (RQE) plus internship upon returning to Bangladesh.',
   },
   {
     question: 'What is the National D3 Study Visa bank solvency requirement for Georgia?',
@@ -333,9 +333,9 @@ export default async function GeorgiaStudyCostPage() {
                 <td className="p-4 text-slate-500">NCEQE state service portal (Official fee)</td>
               </tr>
               <tr>
-                <td className="p-4 font-semibold text-petrol-800">BMDC Eligibility Certificate</td>
-                <td className="p-4">Mandatory pre-departure eligibility clearance for medical applicants</td>
-                <td className="p-4">BDT 2,000 (Govt fee)</td>
+                <td className="p-4 font-semibold text-petrol-800">Pre-Departure BMDC Eligibility Certificate</td>
+                <td className="p-4">No longer required to start MBBS/MD abroad (verify GPA/WDOMS for return RQE)</td>
+                <td className="p-4">BDT 0 (Not required)</td>
                 <td className="p-4">2,000 BDT</td>
                 <td className="p-4 text-slate-500">Bangladesh Medical &amp; Dental Council</td>
               </tr>
@@ -594,9 +594,9 @@ export default async function GeorgiaStudyCostPage() {
               </div>
 
               <div className="rounded-2xl border border-rule bg-canvas-soft p-3.5">
-                <strong className="text-petrol-800">2. BMDC Pre-Departure Eligibility Certificate:</strong>
+                <strong className="text-petrol-800">2. BMDC Academic Check (No Pre-Departure Certificate Needed):</strong>
                 <p className="mt-1 text-slate-600">
-                  You must obtain a formal BMDC Eligibility Certificate before traveling to Georgia. BMDC will not register graduates who depart without this statutory clearance.
+                  No pre-departure BMDC Eligibility Certificate is required anymore to start MBBS/MD in Georgia. Simply confirm your university is WDOMS-listed and NCEQE/WFME accredited, and verify your Science/Biology GPA meets BMDC RQE standards before enrolling.
                 </p>
               </div>
 

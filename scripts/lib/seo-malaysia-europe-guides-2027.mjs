@@ -424,8 +424,8 @@ export const MALAYSIA_EUROPE_2027_GUIDE_SPECS = [
     <tr><td><strong><a href="/universities/university-of-georgia-tbilisi">The University of Georgia (UG)</a></strong></td><td>Medicine (MD), Nursing, Pharmacy, IT, Engineering, BBA</td><td>USD 4,500 &ndash; 6,500 / yr</td><td>~BDT 5.5 &ndash; 7.9 Lakh</td></tr>
   </tbody></table>
 </aside>
-<h2>1. Critical BMDC Eligibility Check Before Applying for MBBS/MD in Georgia</h2>
-<p>Before paying any deposit to a Georgian medical university, Bangladeshi students MUST obtain their <strong>BMDC Foreign Medical College Eligibility Certificate</strong> in Dhaka (requiring minimum combined SSC+HSC GPA 8.00, minimum GPA 3.50 in each, and Biology GP 3.50 in HSC). Verify your score immediately using our <a href="/bmdc-recognized-medical-colleges-abroad">Interactive BMDC Medical Eligibility Checker</a> and review visa steps on <a href="/georgia-student-visa-bangladesh">Georgia Student Visa Guide</a> and <a href="/georgia-study-cost-bangladesh">Georgia Study Cost Guide</a>.</p>`
+<h2>1. Critical BMDC Academic &amp; University Recognition Check Before Applying for MBBS/MD in Georgia</h2>
+<p>While Bangladeshi students no longer need a pre-departure <strong>BMDC Eligibility Certificate</strong> to start MBBS/MD in Georgia or another country, you should still confirm your chosen university is WDOMS/NCEQE accredited and verify your SSC+HSC Science GPA and Biology GP &ge; 3.50 for future BMDC RQE licensing. Check your readiness immediately using our <a href="/bmdc-recognized-medical-colleges-abroad">Interactive BMDC Medical Eligibility Checker</a> and review visa steps on <a href="/georgia-student-visa-bangladesh">Georgia Student Visa Guide</a> and <a href="/georgia-study-cost-bangladesh">Georgia Study Cost Guide</a>.</p>`
   }),
 
   // 12. Cyprus EU Universities (UCY, UNIC, EUC, CUT)

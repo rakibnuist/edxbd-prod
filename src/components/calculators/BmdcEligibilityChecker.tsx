@@ -168,7 +168,7 @@ export default function BmdcEligibilityChecker() {
           {/* Checklist of 4 Statutory Gates */}
           <div className="rounded-2xl border border-petrol-800/10 bg-canvas-soft p-4">
             <span className="block text-xs font-bold uppercase tracking-wider text-petrol-800">
-              BMDC Pre-Departure Gate Breakdown
+              BMDC Academic &amp; RQE Readiness Breakdown (No Pre-Departure Certificate Needed)
             </span>
             <ul className="mt-3 space-y-2 text-xs">
               <li className="flex items-center justify-between">
@@ -235,11 +235,11 @@ export default function BmdcEligibilityChecker() {
                 <div className="flex items-center gap-2 text-lime">
                   <CheckCircle2 size={20} />
                   <h4 className="font-display text-lg font-bold">
-                    Eligible for BMDC Pre-Departure Certificate
+                    Academically Eligible for MBBS Abroad &amp; BMDC RQE Track
                   </h4>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-white/90">
-                  Your Combined GPA ({combinedGpa.toFixed(2)}), Biology GP ({biologyGpa.toFixed(2)}), and HSC passing year ({hscYear}) satisfy the Bangladesh Medical &amp; Dental Council (BMDC) requirements for an official Foreign Medical Study Eligibility Certificate.
+                  Your Combined GPA ({combinedGpa.toFixed(2)}), Biology GP ({biologyGpa.toFixed(2)}), and HSC passing year ({hscYear}) meet BMDC academic benchmarks for overseas MBBS/MD study and future RQE licensing. <strong>No pre-departure BMDC Eligibility Certificate is required anymore</strong> to begin MBBS abroad—focus on choosing a WDOMS-listed, MOE-authorized medical university.
                 </p>
               </div>
             ) : isConditional ? (
@@ -247,11 +247,11 @@ export default function BmdcEligibilityChecker() {
                 <div className="flex items-center gap-2 text-amber-300">
                   <AlertTriangle size={20} />
                   <h4 className="font-display text-lg font-bold">
-                    GPA Eligible · Verify 2024 HSC Cutoff at BMDC Desk
+                    GPA Eligible · Verify 2024 HSC Window Before Enrolling
                   </h4>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-white/90">
-                  Your GPA ({combinedGpa.toFixed(2)}) and Biology GP ({biologyGpa.toFixed(2)}) meet statutory thresholds, but BMDC restricts Eligibility Certificates to the current and immediate preceding HSC passing years. Confirm whether the active BMDC circular covers the 2024 batch before paying any overseas medical deposit.
+                  Your GPA ({combinedGpa.toFixed(2)}) and Biology GP ({biologyGpa.toFixed(2)}) meet statutory thresholds. Although no pre-departure BMDC Eligibility Certificate is needed anymore to start MBBS abroad, confirm the active BMDC RQE circular at bmdc.org.bd covers the 2024 HSC batch before paying any overseas medical deposit.
                 </p>
               </div>
             ) : (
@@ -263,7 +263,7 @@ export default function BmdcEligibilityChecker() {
                   </h4>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-white/90">
-                  Under BMDC rules, graduating from a foreign MBBS/MD program without meeting the Combined GPA ≥ 7.00, Biology ≥ 3.50, and HSC passing-year window means <strong>you will be barred from sitting the BMDC RQE licensing exam</strong> in Bangladesh. Do NOT pay any agent claiming &ldquo;BMDC can be managed later.&rdquo;
+                  Even though no pre-departure BMDC Eligibility Certificate is required to start MBBS abroad, graduating from a foreign MBBS/MD program without meeting the Combined GPA ≥ 7.00, Biology ≥ 3.50, and HSC passing-year baseline means <strong>you risk being barred from sitting the BMDC RQE licensing exam</strong> upon returning to Bangladesh.
                 </p>
               </div>
             )}
@@ -287,7 +287,7 @@ export default function BmdcEligibilityChecker() {
                       2. Georgia (WFME 6-Year MD) &amp; Croatia (EU 6-Year MD):
                     </strong>
                     <p className="mt-1 text-white/85">
-                      Both offer WDOMS-listed 6-year English MD degrees (Georgia USD 5,300–8,000/yr; Croatia EUR 12,000/yr) eligible for USMLE, UKMLA/PLAB, and BMDC RQE (provided you obtain your BMDC Eligibility Certificate prior to departure).
+                      Both offer WDOMS-listed 6-year English MD degrees (Georgia USD 5,300–8,000/yr; Croatia EUR 12,000/yr) eligible for USMLE, UKMLA/PLAB, and BMDC RQE (no pre-departure BMDC Eligibility Certificate needed).
                     </p>
                   </div>
                 </>

@@ -395,7 +395,7 @@ export default async function StudyInCroatiaPage() {
             <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Medical Doctor (6-Year MD)</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-slate-700">
               <li>• <strong>Academic Background:</strong> Higher Secondary Certificate (HSC) in Science with Biology, Chemistry, and Physics (minimum Biology GPA 3.50).</li>
-              <li>• <strong>BMDC Criteria:</strong> Combined SSC+HSC minimum GPA 7.00 with mandatory BMDC Eligibility Certificate prior to departure.</li>
+              <li>• <strong>BMDC Criteria:</strong> Combined SSC+HSC minimum GPA 7.00 with Biology ≥ 3.50 for future RQE licensing (no pre-departure BMDC Eligibility Certificate required anymore).</li>
               <li>• <strong>Entrance Assessment:</strong> Passing mark in university entrance examination (multiple-choice Biology, Chemistry, Physics) or accepted SAT/MCAT score.</li>
               <li>• <strong>Oral Screening:</strong> Structured online interview evaluating academic motivation and English comprehension.</li>
             </ul>

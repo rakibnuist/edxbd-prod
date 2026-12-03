@@ -75,7 +75,7 @@ const GEORGIA_FAQS = [
   {
     question: 'What is the BMDC eligibility rule for studying medicine in Georgia?',
     answer:
-      'Under BMDC regulations, students seeking medical education abroad must meet specific pre-requisites: passing SSC and HSC (Science) with minimum combined GPA 7.00 (with no GPA below 3.00), a minimum GPA of 3.50 in Biology at HSC, and having studied Physics, Chemistry, and Biology. Students must obtain a formal BMDC Eligibility Certificate prior to departure. We strongly advise all prospective medical students to audit their qualifications against the latest BMDC foreign medical circular before paying university deposits.',
+      'Under updated rules, Bangladeshi students no longer need a pre-departure BMDC Eligibility Certificate to start an MBBS/MD program in Georgia or another country. However, if you intend to return and practice medicine in Bangladesh, you should still satisfy BMDC academic standards (SSC and HSC Science with Physics, Chemistry, and Biology; Biology GP ≥ 3.50; combined GPA ≥ 7.00), choose a WDOMS/WFME-accredited university, and pass the BMDC RQE exam after graduation.',
   },
   {
     question: 'How do Bangladeshi students obtain a Georgia D3 Student Visa?',
@@ -394,7 +394,7 @@ export default async function StudyInGeorgiaPage() {
             <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Medical Doctor (MD / MBBS)</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-slate-700">
               <li>• <strong>Academic:</strong> HSC Science with Biology, Physics, and Chemistry. Minimum GPA 3.50 in Biology.</li>
-              <li>• <strong>BMDC Eligibility:</strong> Combined SSC+HSC minimum GPA 7.00 with BMDC Eligibility Certificate.</li>
+              <li>• <strong>BMDC Readiness:</strong> Combined SSC+HSC minimum GPA 7.00 &amp; Biology ≥ 3.50 for return RQE (no pre-departure BMDC Eligibility Certificate required).</li>
               <li>• <strong>Attestation:</strong> Board certificates, marksheets, and clean police clearance attested by Education Board, MOE, and MOFA Dhaka.</li>
               <li>• <strong>Interview:</strong> Online oral screening interview in basic English and natural sciences.</li>
             </ul>

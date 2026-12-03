@@ -184,7 +184,7 @@ export const GEORGIA_MBBS_FEES_2027_DATA: GuideData = {
 <ul>
   <li><strong>Secondary &amp; Higher Secondary Scores:</strong> Combined minimum GPA of <strong>7.00</strong> across SSC and HSC (Science background with Physics, Chemistry, and Biology).</li>
   <li><strong>Mandatory Biology Threshold:</strong> Minimum Grade Point of <strong>3.50 in Biology</strong> in the HSC examination.</li>
-  <li><strong>BMDC Eligibility Certificate:</strong> Students must obtain the official BMDC Eligibility Certificate prior to departure or enrollment abroad. Medical degrees obtained without prior BMDC verification cannot be registered for the national licensing examination.</li>
+  <li><strong>No Pre-Departure BMDC Eligibility Certificate Required:</strong> Under current rules, students do not need a pre-departure BMDC Eligibility Certificate to start MBBS/MD in Georgia or another country. However, ensure your university is WDOMS-listed and NCEQE/WFME-accredited and that your Science/Biology GPA meets BMDC standards for sitting the RQE upon returning to Bangladesh.</li>
   <li><strong>Degree Duration:</strong> BMDC mandates a minimum course duration of 5 years of academic study plus 1 year of compulsory rotatory clinical internship (which Georgia's 6-year MD program fulfills).</li>
 </ul>
 
@@ -203,7 +203,7 @@ export const GEORGIA_MBBS_FEES_2027_DATA: GuideData = {
   <dd>Yes. In the European higher education framework (Bologna process), the primary medical qualification is awarded as Medical Doctor (MD). Under BMDC, WHO, and ECFMG standards, this 6-year, 360-ECTS degree is equivalent to the Bachelor of Medicine, Bachelor of Surgery (MBBS).</dd>
 
   <dt>Are Georgian medical universities recognized by BMDC, WHO, and WFME?</dt>
-  <dd>Leading institutions including Tbilisi State Medical University (TSMU), University of Georgia (UG), and European University are accredited by NCEQE (a WFME-recognized agency) and listed in the World Directory of Medical Schools (WDOMS). Bangladeshi students must secure an official BMDC Eligibility Certificate before joining.</dd>
+  <dd>Leading institutions including Tbilisi State Medical University (TSMU), University of Georgia (UG), and European University are accredited by NCEQE (a WFME-recognized agency) and listed in the World Directory of Medical Schools (WDOMS). No pre-departure BMDC Eligibility Certificate is needed anymore to start MBBS/MD in Georgia; returning graduates pass the BMDC RQE licensing exam in Dhaka to practice in Bangladesh.</dd>
 
   <dt>Can international students work part-time while studying MBBS in Georgia?</dt>
   <dd>While Georgian residence permits grant certain legal working rights, the demanding medical curriculum (mandatory clinical rotations, anatomy dissections, and semester exams) makes external employment unfeasible. Students should possess fully secured family funding covering tuition and living expenses.</dd>

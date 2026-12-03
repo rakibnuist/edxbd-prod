@@ -94,7 +94,7 @@ const authoredClusters = [
       { label: 'China Study Data & Cost Benchmark Report', href: '/china-study-report-bangladesh', note: 'Open dataset across 354+ Chinese universities (306+ CSC-designated) & 2,000+ programs' },
       { label: 'CSC Scholarship Bangladesh Guide (Type A & Type B)', href: '/csc-scholarship-bangladesh', note: 'Stipends, age caps, agency numbers & pre-admission rules' },
       { label: 'MBBS in China for Bangladeshi Students (45 MOE List)', href: '/mbbs-in-china-bangladesh', note: 'MOE English-medium universities & BMDC RQE rules' },
-      { label: 'BMDC Recognized Medical Colleges Abroad (RQE & 45 MOE Guide)', href: '/bmdc-recognized-medical-colleges-abroad', note: 'Eligibility Certificate, WDOMS/WFME & 4-country medical comparison' },
+      { label: 'BMDC Recognized Medical Colleges Abroad (RQE & 45 MOE Guide)', href: '/bmdc-recognized-medical-colleges-abroad', note: 'Updated BMDC rules (no pre-departure certificate needed), WDOMS/WFME & 4-country comparison' },
       { label: 'Bangladesh Private Medical vs China MBBS Comparison', href: '/bangladesh-vs-china-mbbs', note: 'MOHFW gazetted fees vs Chinese public medical universities' },
       { label: 'China March 2027 Intake (Language, Foundation & Degree)', href: '/china-march-2027-intake', note: 'Spring intake deadlines & fast-track foundation pathways' },
     ],

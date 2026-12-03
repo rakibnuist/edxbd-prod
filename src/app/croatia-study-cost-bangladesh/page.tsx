@@ -584,9 +584,9 @@ export default async function CroatiaStudyCostPage() {
               </div>
 
               <div className="rounded-2xl border border-rule bg-canvas-soft p-3.5">
-                <strong className="text-petrol-800">2. Pre-Departure BMDC Eligibility Clearance:</strong>
+                <strong className="text-petrol-800">2. BMDC Academic &amp; WDOMS Check (No Pre-Departure Certificate Needed):</strong>
                 <p className="mt-1 text-slate-600">
-                  Students must secure a formal BMDC Eligibility Certificate before departing Bangladesh. BMDC will refuse registration to graduates who travel without this prior certificate.
+                  No pre-departure BMDC Eligibility Certificate is required anymore to start MBBS/MD in Croatia. Verify your university’s WDOMS/EU accreditation and ensure your SSC/HSC Science &amp; Biology ≥ 3.50 record satisfies BMDC RQE requirements upon return.
                 </p>
               </div>
 

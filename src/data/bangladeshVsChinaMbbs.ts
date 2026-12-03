@@ -250,22 +250,22 @@ export interface BmdcFactCheckItem {
 
 export const BMDC_ELIGIBILITY_FACT_CHECK: BmdcFactCheckItem[] = [
   {
-    aspect: 'China Visa vs. BMDC Doctor Registration',
+    aspect: 'Pre-Departure BMDC Eligibility Certificate Rule (Updated)',
     agencyMyth:
-      'Unverified sub-agents claim "No BMDC Eligibility Certificate is needed" because the Chinese university and Chinese Embassy in Dhaka do not ask for it to issue an Offer Letter, JW202, or X1 Visa.',
+      'Outdated brochures and agents still tell families they must apply for a pre-departure BMDC Eligibility Certificate in Dhaka before flying abroad for MBBS/MD.',
     legalReality:
-      'Flying to China without a BMDC document does NOT waive Bangladesh law. The official BMDC Registration Qualifying Examination (RQE) Application Form explicitly lists Item 6 ("Eligibility Certificate Sl. No. & Date of Issue") and Item 12(c) ("Original Eligibility Certificate from BM&DC with photocopy"). Always check the active cohort circular on bmdc.org.bd before enrolment.',
+      'No pre-departure BMDC Eligibility Certificate is required anymore to start an MBBS/MD program in China, Georgia, Croatia, or another country. Foreign medical universities and embassies do not require it, and students can begin their degree abroad directly once admitted to a recognized university.',
     eduExpressPolicy:
-      'Never confuse "not needed for China X1 Visa" with "not needed for Bangladesh doctor registration." EduExpress audits every MBBS applicant against current BMDC/DGME circulars before any deposit is paid.',
+      'We keep families updated with the current rule—no unnecessary pre-departure BMDC certificate paperwork—while still auditing your academic scores and university recognition before you pay any deposit.',
   },
   {
-    aspect: 'Post-Return Certificate & Admission-Year GPA Audit',
+    aspect: 'Admission-Year Academic Baseline & Return RQE Audit',
     agencyMyth:
-      'Some agents promise students can easily obtain the Eligibility Certificate years later during vacation or after returning from China regardless of their HSC scores.',
+      'Some brokers claim that because no pre-departure Eligibility Certificate is needed, any GPA or non-Biology background will automatically be accepted for doctor licensing in Bangladesh.',
     legalReality:
-      'Whether verified pre-departure or during later BMDC processing under cohort circulars, BMDC strictly audits original SSC & HSC (or O/A-Level DGHS equivalence) marksheets against the admission-year national medical criteria—including Science stream, Biology GPA ≥ 3.50, combined GPA floor, and study-gap rules.',
+      'Removing the pre-departure certificate does NOT waive Bangladesh medical licensing standards. When you return after graduation to sit the BMDC Registration Qualifying Examination (RQE), BMDC verifies your original SSC & HSC (or O/A-Level DGME equivalence) Science marksheets, HSC Biology ≥ 3.50, study-gap rules, physical passport study stamps, and WDOMS/MOE university recognition.',
     eduExpressPolicy:
-      'If a candidate has HSC Biology below 3.50 or falls short of the admission-year BMDC baseline, we tell the family upfront in writing—never allowing a student to spend 6 years abroad only to be blocked from RQE.',
+      'If a candidate has HSC Biology below 3.50 or falls short of the active BMDC/DGME academic criteria, we tell the family upfront in writing—never allowing a student to spend 6 years abroad only to face RQE hurdles.',
   },
   {
     aspect: 'Options When a Student Does Not Meet BMDC MBBS Criteria',
@@ -337,8 +337,8 @@ export const BMDC_RQE_CHECKLIST_DOSSIER: { title: string; detail: string; critic
     critical: true,
   },
   {
-    title: 'Original SSC & HSC (or O/A-Level DGHS Equivalence) + BMDC Eligibility Certificate',
-    detail: 'Original academic certificates, board marksheets, and BMDC Eligibility Certificate (per applicable cohort circular).',
+    title: 'Original SSC & HSC (or O/A-Level DGME Equivalence) Certificates & Marksheets',
+    detail: 'Original Science-stream academic certificates and board marksheets verifying Biology ≥ 3.50 and admission-year GPA criteria (no pre-departure BMDC Eligibility Certificate is required to start MBBS abroad under updated rules).',
   },
   {
     title: 'University Testimonial, Dean Contact & Prescribed BMDC Fee',
@@ -610,9 +610,9 @@ export const MBBS_COMPARISON_FAQS = [
       'Under Bangladesh Ministry of Health & Family Welfare (MOHFW) and DGME gazettes, local private medical colleges carry a statutory ceiling of BDT 19,44,000 admission fee + BDT 1,80,000 internship fee (BDT 21,24,000 total, with 60% = BDT 12,74,400 due immediately at admission) plus BDT 10,000/month tuition for 60 months (BDT 6,00,000), making the statutory academic core BDT 27,24,000 before university registration, Prof exams, books, hostel, and meals (realistic residential total ~BDT 36–45+ Lakh). In China, MOE-authorized public medical universities charge BDT 0 upfront capitation; annual tuition starts from CNY 24,000–34,000/year (~BDT 4.5–6.4 Lakh/year) plus CNY 3,600–4,900/year dorm, paid year by year with merit scholarships available.',
   },
   {
-    question: 'Do I really need a BMDC Eligibility Certificate before going to China for MBBS?',
+    question: 'Do I need a BMDC Eligibility Certificate before going to China or another country for MBBS?',
     answer:
-      'Do not listen to sub-agents who confuse the China visa checklist with Bangladesh medical registration law. While Chinese universities and the Chinese Embassy in Dhaka do NOT ask for a BMDC Eligibility Certificate to issue an offer letter or X1 visa, the official BMDC Registration Qualifying Examination (RQE) application form explicitly asks for the Eligibility Certificate serial number and original copy (Item 6 & Item 12c). Even where BMDC updates cohort procedures by circular, BMDC ALWAYS audits your original SSC/HSC marksheets against the admission-year national medical criteria (Science stream, Biology GPA ≥ 3.50, combined GPA floor). Always verify your eligibility and active BMDC circular at bmdc.org.bd before enrolling.',
+      'No. Under current rules, Bangladeshi students do NOT need a pre-departure BMDC Eligibility Certificate to start an MBBS or MD program in China or any other country. However, to sit for the BMDC Registration Qualifying Examination (RQE) and practice medicine in Bangladesh after graduation, you must still choose a WDOMS-listed, MOE-authorized English-medium medical university (one of China’s 45 MOE-approved public medical schools), complete physical on-campus study with full passport/visa records, and satisfy BMDC’s Science academic baseline (SSC/HSC Science with HSC Biology ≥ 3.50 and applicable GPA/gap rules). Always verify the active RQE notice on bmdc.org.bd.',
   },
   {
     question: 'How does a China MBBS graduate get registered to practice as a doctor in Bangladesh?',
@@ -656,8 +656,8 @@ export const MBBS_OFFICIAL_SOURCES: OfficialSource[] = [
     href: 'https://www.bmdc.org.bd/upl/doc/form/QSPRfvjJ5NtF.pdf',
   },
   {
-    label: 'BMDC Eligibility Certificate Official Application & Guidelines',
-    href: 'https://www.bmdc.org.bd/docs/ELIGIBILITY_CERTIFICATE.pdf',
+    label: 'Bangladesh Medical & Dental Council (BMDC) — Official Foreign Medical & RQE Portal',
+    href: 'https://www.bmdc.org.bd/',
   },
   {
     label: 'Ministry of Health & Family Welfare (MOHFW / MEFWD) Bangladesh',

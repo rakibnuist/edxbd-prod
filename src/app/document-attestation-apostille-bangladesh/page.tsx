@@ -243,7 +243,7 @@ export default function DocumentAttestationApostilleBangladeshPage() {
                 </td>
                 <td className="px-5 py-4">Notarized Georgian Translation for NCEQE</td>
                 <td className="px-5 py-4">NCEQE Order + MES Ministerial Decree + MoFA Attestation</td>
-                <td className="px-5 py-4">Pre-departure BMDC Eligibility Certificate (mandatory for MD/MBBS)</td>
+                <td className="px-5 py-4">WDOMS/WFME verification for MD/MBBS (no pre-departure BMDC Eligibility Certificate needed)</td>
               </tr>
               <tr className="bg-canvas-soft/50">
                 <td className="px-5 py-4 font-bold text-petrol-800">
@@ -310,8 +310,8 @@ export default function DocumentAttestationApostilleBangladeshPage() {
             },
             {
               step: 'Step 06',
-              title: 'BMDC Eligibility Certificate (For Medical Students)',
-              body: 'If studying MBBS/MD in China, Georgia, or Europe, submit your SSC & HSC certificates (Biology ≥ 3.50) at the BMDC Office in Bijoy Nagar, Dhaka to obtain your pre-departure Foreign Medical Eligibility Certificate.',
+              title: 'DGME Equivalence & WDOMS Check (For Medical Students)',
+              body: 'No pre-departure BMDC Eligibility Certificate is required anymore to start MBBS/MD abroad. If you completed O/A-Levels, arrange DGME equivalence where needed and confirm your foreign medical university is WDOMS/MOE listed (with HSC Biology ≥ 3.50) for future BMDC RQE licensing.',
             },
           ].map((item) => (
             <div key={item.step} className="flex flex-col justify-between rounded-3xl border border-petrol-800/10 bg-white p-6 shadow-xs">
