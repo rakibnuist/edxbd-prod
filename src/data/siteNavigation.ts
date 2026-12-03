@@ -71,6 +71,7 @@ export const chinaNavigation: SiteLink[] = [
   { name: 'China universities', href: '/china-universities', note: 'Compare university and program records' },
   { name: 'Programs by budget', href: '/programs', note: 'Find programs within your yearly tuition' },
   { name: 'China scholarships', href: '/china-scholarships-bangladesh', note: 'Explore documented scholarship routes' },
+  { name: 'Aerospace Engineering in China', href: '/aeronautical-aerospace-engineering-in-china', note: 'NUAA, Beihang, SAU, NPU & 5 more aerospace universities' },
   { name: 'After O-Level, SSC & Dakhil (3+2)', href: '/study-in-china-after-o-level-ssc', note: '5-year Diploma-to-Bachelor pathway' },
   { name: 'Bangladesh vs China Bachelor', href: '/bangladesh-vs-china-bachelor-study', note: 'Compare Dhaka private uni vs China 4-year costs' },
   { name: 'Bangladesh vs China MBBS', href: '/bangladesh-vs-china-mbbs', note: 'Private medical in BD vs China MOE MBBS comparison' },

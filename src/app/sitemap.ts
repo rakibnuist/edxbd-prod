@@ -28,6 +28,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
   '/success-stories': ['/images/students/success-banner.webp'],
   '/china-universities': ['/images/students/campus-nuist.webp'],
   '/study-in-china-from-bangladesh': ['/images/real/china_campus/cie_campus_visit.webp'],
+  '/aeronautical-aerospace-engineering-in-china': ['/images/real/china_campus/nanjing_university_campus.webp'],
   '/china-march-2027-intake': ['/images/home/consultation-family.webp'],
   '/bangladesh-study-abroad-market': ['/images/home/consultation-family.webp'],
 };
@@ -64,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/for-parents',
     '/proof-library',
     '/csc-scholarship-bangladesh',
+    '/aeronautical-aerospace-engineering-in-china',
     '/china-study-report-bangladesh',
     '/bangladesh-study-abroad-market',
     '/bn/bangladesh-study-abroad-market',
@@ -222,6 +224,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : undefined
         : slug in chinaGuidePages
           ? undefined
+          : route === '/aeronautical-aerospace-engineering-in-china'
+            ? new Date('2026-12-03')
           : route === '/study-in-malaysia-after-o-level' ||
               route === '/study-in-china-after-o-level-ssc' ||
               route === '/compare-bachelor-china-abroad-bangladesh' ||

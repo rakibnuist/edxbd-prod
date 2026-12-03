@@ -14,6 +14,7 @@ export const revalidate = 300;
 //   - evidencePages        : slugs rendered via app/[slug] as an evidence page
 const handbuiltStaticGuides = new Set([
   'csc-scholarship-bangladesh',
+  'aeronautical-aerospace-engineering-in-china',
   'china-march-2027-intake',
   'malaysia-study-cost-bangladesh',
   'malaysia-student-visa-bangladesh',
@@ -65,6 +66,7 @@ const handbuiltStaticGuides = new Set([
 
 const handbuiltLastmod: Record<string, string> = {
   'csc-scholarship-bangladesh': '2026-11-15',
+  'aeronautical-aerospace-engineering-in-china': '2026-12-03',
   'china-march-2027-intake': '2026-11-15',
   'malaysia-study-cost-bangladesh': '2026-11-15',
   'malaysia-student-visa-bangladesh': '2026-11-15',
@@ -122,6 +124,7 @@ const guideSlugs = [
   'study-in-china-cost-bangladesh',
   'study-in-china-without-ielts',
   'mbbs-in-china-bangladesh',
+  'aeronautical-aerospace-engineering-in-china',
   'china-intakes-deadlines',
   'life-in-china-bangladeshi-students',
   'china-visa-first-policy',

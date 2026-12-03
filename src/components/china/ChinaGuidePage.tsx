@@ -53,6 +53,7 @@ const topics = [
   { label: 'Student visa', href: '/china-student-visa-bangladesh' },
   { label: 'China K Visa (STEM)', href: '/updates/china-k-visa' },
   { label: 'MBBS in China', href: '/mbbs-in-china-bangladesh' },
+  { label: 'Aerospace & Aeronautical Engineering', href: '/aeronautical-aerospace-engineering-in-china' },
   { label: 'China March 2027 intake', href: '/china-march-2027-intake' },
   { label: 'Intakes & deadlines', href: '/china-intakes-deadlines' },
   { label: 'English & IELTS', href: '/study-in-china-without-ielts' },

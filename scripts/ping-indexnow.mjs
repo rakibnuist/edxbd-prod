@@ -37,6 +37,7 @@ const EXTRA_PRIORITY_URLS = [
   `${BASE_URL}/education-consultant-dhaka`,
   `${BASE_URL}/study-in-china-from-bangladesh`,
   `${BASE_URL}/mbbs-in-china-bangladesh`,
+  `${BASE_URL}/aeronautical-aerospace-engineering-in-china`,
   `${BASE_URL}/csc-scholarship-bangladesh`,
   `${BASE_URL}/index.html`,
   `${BASE_URL}/study-in-china`,
