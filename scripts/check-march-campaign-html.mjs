@@ -19,10 +19,10 @@ const entities=scripts.flatMap(item=>item['@graph']||[item]);
 assert.ok(entities.some(item=>item['@type']==='WebPage'&&item.url==='https://eduexpressint.com/china-march-2027-intake'));
 assert.ok(entities.some(item=>item['@type']==='BreadcrumbList'));
 const faqs=entities.find(item=>item['@type']==='FAQPage').mainEntity;
-assert.equal(faqs.length,6);
+assert.equal(faqs.length,7);
 for(const item of faqs) { assert.ok(html.includes(item.name)); assert.ok(html.includes(item.acceptedAnswer.text)); }
-assert.equal((html.match(/<article/g)||[]).length,22);
-assert.equal(entities.find(item=>item['@type']==='ItemList'&&item.numberOfItems===20).itemListElement.length,20);
+assert.equal((html.match(/<article/g)||[]).length,24);
+assert.equal(entities.find(item=>item['@type']==='ItemList'&&item.numberOfItems===22).itemListElement.length,22);
 assert.ok(html.includes('ভিসার আগে এক টাকাও না।'));
 assert.ok(html.includes('Complete China Support Package'));
 assert.ok(!html.includes('Partial Scholarship Service Package'));
@@ -33,6 +33,9 @@ console.log('Campaign SSR, form, costs, source privacy, metadata, canonical and 
 assert.ok(!html.includes('CNY 12,300'));
 assert.ok(!html.includes('Preparation does not guarantee medical-degree admission'));
 assert.ok(html.includes('Shandong University of Technology'));
+assert.ok(html.includes('Shandong University of Traditional Chinese Medicine'));
+assert.ok(html.includes('Panzhihua University'));
+assert.ok(html.includes('Seat Finished'));
 assert.ok(html.includes('Chongqing Medical University'));
 assert.ok(html.includes('Sort by'));
 assert.ok(html.includes('Bachelor scholarship'));

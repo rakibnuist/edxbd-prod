@@ -89,7 +89,7 @@ export default async function Page() {
         name: title,
         description,
         inLanguage: 'en',
-        dateModified: '2026-11-15',
+        dateModified: '2026-12-07',
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#organization` },
         publisher: { '@id': `${SITE}/#organization` },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, Award, BookOpen, Check, GraduationCap, MapPin, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { AlertCircle, ArrowRight, Award, BookOpen, Check, GraduationCap, MapPin, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import {
   filterMarchCatalogue,
   sortMarchCatalogue,
@@ -98,7 +98,7 @@ export default function MarchUniversityCatalogue({ universities, onChoose }: Pro
           </div>
           <span className="inline-flex items-center gap-2 rounded-2xl border border-[#cfe7f5] bg-white px-4 py-2.5 text-xs font-bold text-[#12436b] shadow-sm">
             <BookOpen size={16} className="text-[#2c6a97]" />
-            {universities.length} universities · {universities.reduce((n, u) => n + u.programmes.length, 0)} routes
+            {universities.filter(u => u.seatStatus !== 'closed').length} open · {universities.filter(u => u.seatStatus === 'closed').length} seat finished · {universities.reduce((n, u) => n + u.programmes.length, 0)} routes
           </span>
         </div>
 
@@ -187,11 +187,28 @@ export default function MarchUniversityCatalogue({ universities, onChoose }: Pro
             const programmes = university.programmes;
             const first = programmes[0];
             const subjects = [...new Set(programmes.flatMap(programme => programme.majors))];
+            const isSeatFinished = university.seatStatus === 'closed';
             return (
               <article
                 key={university.id}
-                className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#12436b]/35 hover:shadow-[0_18px_40px_rgba(15,58,92,.10)]"
+                className={`group flex min-w-0 flex-col overflow-hidden rounded-3xl border shadow-sm transition-all duration-200 ${
+                  isSeatFinished
+                    ? 'border-rose-200/90 bg-slate-50/70'
+                    : 'border-slate-200/90 bg-white hover:-translate-y-0.5 hover:border-[#12436b]/35 hover:shadow-[0_18px_40px_rgba(15,58,92,.10)]'
+                }`}
               >
+                {isSeatFinished && (
+                  <div className="flex items-center justify-between gap-2 border-b border-rose-200 bg-rose-50 px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-rose-800">
+                    <span className="inline-flex items-center gap-1.5">
+                      <AlertCircle size={14} className="shrink-0 text-rose-600" />
+                      {university.seatStatusLabel || 'Seat Finished'} · March 2027
+                    </span>
+                    <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                      Closed
+                    </span>
+                  </div>
+                )}
+
                 {/* Card Header */}
                 <div className="flex items-start gap-3.5 border-b border-slate-100 p-5">
                   <Logo university={university} />
@@ -311,14 +328,25 @@ export default function MarchUniversityCatalogue({ universities, onChoose }: Pro
                       View details
                       <ArrowRight size={14} />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => choose(university, first)}
-                      aria-label={`Get a study plan for ${university.name}`}
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#12436b] px-3 text-xs font-bold text-white transition hover:bg-[#0b2b45]"
-                    >
-                      Get my plan
-                    </button>
+                    {isSeatFinished ? (
+                      <button
+                        type="button"
+                        disabled
+                        aria-label={`March 2027 seats finished for ${university.name}`}
+                        className="inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-700"
+                      >
+                        Seat Finished
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => choose(university, first)}
+                        aria-label={`Get a study plan for ${university.name}`}
+                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#12436b] px-3 text-xs font-bold text-white transition hover:bg-[#0b2b45]"
+                      >
+                        Get my plan
+                      </button>
+                    )}
                   </div>
                 </div>
               </article>
@@ -377,6 +405,18 @@ export default function MarchUniversityCatalogue({ universities, onChoose }: Pro
               </div>
 
               <div className="p-5 sm:p-6">
+                {detail.seatStatus === 'closed' && (
+                  <div className="mb-4 flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-xs leading-5 text-rose-900">
+                    <AlertCircle size={17} className="mt-0.5 shrink-0 text-rose-600" />
+                    <div>
+                      <p className="font-bold text-rose-950">March 2027 Seats Finished</p>
+                      <p className="mt-0.5 text-rose-800">
+                        All seats for the March 2027 intake at {detail.name} are now closed. You can request an open March 2027 alternative or plan for the September 2027 intake below.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 {detail.ranking && (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-slate-200/80 bg-[#f8fafc] px-4 py-3">
                     <strong className="inline-flex items-center gap-2 text-sm font-bold text-[#12436b]">
@@ -562,9 +602,15 @@ export default function MarchUniversityCatalogue({ universities, onChoose }: Pro
                         <button
                           type="button"
                           onClick={() => choose(detail, programme)}
-                          className="ed-btn ed-btn-signal inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold text-petrol-800 shadow-sm"
+                          className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold shadow-sm ${
+                            detail.seatStatus === 'closed'
+                              ? 'border border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100'
+                              : 'ed-btn ed-btn-signal text-petrol-800'
+                          }`}
                         >
-                          Get my plan for this programme
+                          {detail.seatStatus === 'closed'
+                            ? 'March Seats Finished · Request Alternative / Sept 2027'
+                            : 'Get my plan for this programme'}
                           <ArrowRight size={16} />
                         </button>
                       </div>

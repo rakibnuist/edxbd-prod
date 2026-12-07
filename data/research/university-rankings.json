@@ -4157,9 +4157,9 @@
           "publisher": "ShanghaiRanking",
           "rankingName": "Best Chinese Universities Ranking",
           "year": 2026,
-          "rank": "350+",
+          "rank": "394",
           "scope": "national",
-          "sourceUrl": "https://www.shanghairanking.com/institution/panzhihua-university"
+          "sourceUrl": "https://www.shanghairanking.com/universities/panzhihua-university"
         }
       ]
     },
@@ -4544,6 +4544,19 @@
           "rank": "350+",
           "scope": "national",
           "sourceUrl": "https://www.shanghairanking.com/institution/shandong-university-of-technology"
+        }
+      ]
+    },
+    {
+      "slug": "shandong-university-of-traditional-chinese-medicine",
+      "rankings": [
+        {
+          "publisher": "ShanghaiRanking",
+          "rankingName": "Best Chinese Universities Ranking (TCM #8)",
+          "year": 2026,
+          "rank": "169",
+          "scope": "national",
+          "sourceUrl": "https://www.shanghairanking.com/universities/shandong-university-of-traditional-chinese-medicine"
         }
       ]
     },

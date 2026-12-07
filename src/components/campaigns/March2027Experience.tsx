@@ -19,13 +19,6 @@ import March2027LeadForm from './March2027LeadForm';
 import MarchUniversityCatalogue from './MarchUniversityCatalogue';
 import type { MarchCatalogueUniversity, MarchCatalogueProgramme } from '@/lib/march-campaign-catalogue';
 
-const quickRoutes = [
-  { label: 'Foundation → Bachelor', value: 'Foundation → Bachelor', badge: '13 Universities' },
-  { label: 'Direct Bachelor', value: 'Direct Bachelor', badge: '5 Universities' },
-  { label: 'Chinese Language', value: 'Chinese language', badge: '5 Institutions' },
-  { label: 'Master’s Degree', value: 'Master’s', badge: 'Postgraduate' },
-];
-
 export default function March2027Experience({
   universities,
   whatsappNumber,
@@ -36,7 +29,16 @@ export default function March2027Experience({
   const [route, setRoute] = useState('');
   const [selection, setSelection] = useState<{ university: string; program: string } | null>(null);
 
+  const openUniversities = universities.filter(uni => uni.seatStatus !== 'closed');
   const totalRoutes = universities.reduce((sum, uni) => sum + uni.programmes.length, 0);
+  const countOpenByRoute = (key: string) =>
+    openUniversities.filter(uni => uni.programmes.some(p => p.route === key)).length;
+  const quickRoutes = [
+    { label: 'Foundation → Bachelor', value: 'Foundation → Bachelor', badge: `${countOpenByRoute('foundation')} Open` },
+    { label: 'Direct Bachelor', value: 'Direct Bachelor', badge: `${countOpenByRoute('bachelor')} Open` },
+    { label: 'Chinese Language', value: 'Chinese language', badge: `${countOpenByRoute('language')} Open` },
+    { label: 'Master’s Degree', value: 'Master’s', badge: countOpenByRoute('masters') > 0 ? `${countOpenByRoute('masters')} Open` : 'Sept 2027' },
+  ];
 
   useEffect(() => {
     let active = true;
@@ -80,7 +82,11 @@ export default function March2027Experience({
   }, []);
 
   const choose = (university: MarchCatalogueUniversity, programme: MarchCatalogueProgramme, major?: string) => {
-    setSelection({ university: university.name, program: [programme.name, major].filter(Boolean).join(' · ') });
+    const suffix = university.seatStatus === 'closed' ? 'Alternative / Sept 2027 Enquiry (March Seats Finished)' : undefined;
+    setSelection({
+      university: university.name,
+      program: [programme.name, major, suffix].filter(Boolean).join(' · '),
+    });
     setRoute(
       (
         {
@@ -307,14 +313,14 @@ export default function March2027Experience({
         <div className="mx-auto mb-2 flex max-w-[1180px] flex-wrap items-center justify-between gap-2 px-5 text-xs sm:px-8">
           <span className="inline-flex items-center gap-2 font-bold uppercase tracking-wider text-lime">
             <Sparkles size={13} aria-hidden="true" />
-            {universities.length} Verified Chinese Universities · Direct March 2027 Intakes
+            {openUniversities.length} Open Chinese Universities · Direct March 2027 Intakes
           </span>
-          <span className="hidden text-white/60 sm:inline">Tap any university to inspect tuition and scholarship options</span>
+          <span className="hidden text-white/60 sm:inline">Tap any open university to inspect tuition and scholarship options</span>
         </div>
         <div className="home-ticker">
           <div
             className="home-ticker-track items-center"
-            style={{ ['--ticker-duration' as string]: `${Math.max(48, Math.round(universities.length * 2.8))}s` }}
+            style={{ ['--ticker-duration' as string]: `${Math.max(48, Math.round(openUniversities.length * 2.8))}s` }}
           >
             {[0, 1].map(copy => (
               <ul
@@ -323,7 +329,7 @@ export default function March2027Experience({
                 aria-hidden={copy === 1 ? true : undefined}
                 inert={copy === 1 ? true : undefined}
               >
-                {universities.map(item => (
+                {openUniversities.map(item => (
                   <li key={`${item.id}-${copy}`} className="shrink-0">
                     <button
                       type="button"

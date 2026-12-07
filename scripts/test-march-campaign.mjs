@@ -59,11 +59,11 @@ test('researched costs retain correct billing periods and do not republish preli
   assert.equal(data.examples.some(item=>item.route==='degree'),false);
 });
 
-test('all twenty institutions have real logos and only researched ranking numbers are published', async () => {
+test('all twenty-two institutions have real logos and only researched ranking numbers are published', async () => {
  const data=JSON.parse(await readFile(new URL('../data/research/china-march-2027-landing.json',import.meta.url),'utf8'));
  const catalogue=publicMarchCatalogue(data.universities);
- assert.equal(catalogue.length,20);
- assert.equal(catalogue.reduce((n,u)=>n+u.programmes.length,0),25);
+ assert.equal(catalogue.length,22);
+ assert.equal(catalogue.reduce((n,u)=>n+u.programmes.length,0),27);
  for(const university of catalogue){
    assert.ok((await readFile(new URL('../public'+university.logo,import.meta.url))).length>100);
    if (university.ranking) assert.ok(university.ranking.value.startsWith(university.ranking.scope) || university.ranking.value.includes('China') || university.ranking.value.includes('National'));
@@ -72,13 +72,17 @@ test('all twenty institutions have real logos and only researched ranking number
    for(const programme of university.programmes) assert.ok(programme.majors.length&&programme.tuition&&programme.scholarship&&programme.feeBasis);
  }
  assert.match(catalogue.find(u=>u.acronym==='CSTU').ranking.value,/private/);
+ assert.equal(catalogue.find(u=>u.acronym==='NJIT').seatStatus,'closed');
+ assert.equal(catalogue.find(u=>u.acronym==='SDUT').seatStatus,'closed');
+ assert.equal(catalogue.find(u=>u.acronym==='SDUTCM').city,'Jinan, Shandong');
+ assert.equal(catalogue.find(u=>u.acronym==='PZHU').city,'Panzhihua, Sichuan');
 });
 test('search and programme category must match the same course route', async () => {
  const data=JSON.parse(await readFile(new URL('../data/research/china-march-2027-landing.json',import.meta.url),'utf8'));
  const catalogue=publicMarchCatalogue(data.universities);
- assert.equal(filterMarchCatalogue(catalogue,'','all').length,20);
- assert.equal(filterMarchCatalogue(catalogue,'','foundation').length,13);
- assert.equal(filterMarchCatalogue(catalogue,'','bachelor').length,4);
+ assert.equal(filterMarchCatalogue(catalogue,'','all').length,22);
+ assert.equal(filterMarchCatalogue(catalogue,'','foundation').length,14);
+ assert.equal(filterMarchCatalogue(catalogue,'','bachelor').length,5);
  assert.equal(filterMarchCatalogue(catalogue,'','masters').length,1);
  assert.equal(filterMarchCatalogue(catalogue,'','language').length,6);
  assert.equal(filterMarchCatalogue(catalogue,'petroleum','foundation')[0].acronym,'XSYU');
@@ -124,4 +128,8 @@ test('PDF costs preserve bundled amounts, distinct preparation courses and post-
  assert.ok(find('SDUT').costItems.some(item=>item.amount==='CNY 5,200 / year'));
  assert.match(find('CQMU').scholarshipConditions,/30%/);
  assert.equal(data.universities.find(u=>u.acronym==='CQMU').programmes.length,2);
+ assert.match(find('SDUTCM').csca,/without CSCA/i);
+ assert.equal(find('SDUTCM').tuition,'CNY 7,500');
+ assert.equal(find('PZHU').tuition,'CNY 9,000');
+ assert.equal(find('PZHU').scholarshipTiers.length,5);
  });

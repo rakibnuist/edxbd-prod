@@ -36,10 +36,16 @@
         "facts": "One-semester foundation CNY8,400 in FAQ; includes insurance; hostel from CNY2,000/semester. Bachelor progression subject to CSCA. Page has inconsistent fee summary and application currency, so no computed application total. Degree one-off CNY10,000 award, cannot combine."
       },
       {
-        "id": "pzhu-fee-reference",
+        "id": "pzhu-march-2027",
         "url": "https://gjjy.pzhu.edu.cn/info/1251/3682.htm",
-        "title": "Panzhihua international brochure",
-        "facts": "Historical March2026 admission context retained internally; published CS/InternationalTrade first-year tuition9000 less PresidentScholarship3000, hostel3000/year. Used as fee reference, not a 2027 opening claim."
+        "title": "Panzhihua University March 2027 Direct Major Bachelor Scholarship",
+        "facts": "March 2027 direct major English-taught 4-year bachelor in International Economics & Trade and Computer Science. No nationality restriction; no CSCA. After scholarship: Tuition + Hostel CNY 9,000/year. Merit scholarships: 1st Prize CNY 5,000/yr, 2nd Prize CNY 3,000/yr, 3rd Prize CNY 1,000/yr, Individual CNY 500. Deposit CNY 9,500 (tuition + hostel + registration) within 10 days after JW202 issuance. Bank statement USD 7,500 equivalent; 60% high school English; 2–3 min intro video."
+      },
+      {
+        "id": "sdutcm-march-2027",
+        "url": "https://www.sdutcm.edu.cn",
+        "title": "Shandong University of Traditional Chinese Medicine March 2027 Language + Bachelor Pathway (No CSCA)",
+        "facts": "Jinan, Shandong. Chinese Language March–July 2027 (1 semester): Tuition CNY 7,500/semester, Hostel CNY 750/semester (Twin Room), Application fee CNY 400. Bachelor progression September 2027 without CSCA: Computer Science and Technology, Tuition + Hostel after scholarship CNY 10,000/year (60% score required). ShanghaiRanking 2026: China TCM #8 (China #169 reference)."
       },
       {
         "id": "owner-catalogue",
@@ -1098,6 +1104,8 @@
       "acronym": "SDUT",
       "city": "Zibo, Shandong",
       "logo": "/images/universities/logos/shandong-university-of-technology.webp",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "World #801–900",
         "scope": "World",
@@ -1277,6 +1285,85 @@
       ]
     },
     {
+      "id": "shandong-university-of-traditional-chinese-medicine",
+      "slug": "shandong-university-of-traditional-chinese-medicine",
+      "name": "Shandong University of Traditional Chinese Medicine",
+      "acronym": "SDUTCM",
+      "city": "Jinan, Shandong",
+      "logo": "/images/universities/logos/shandong-university-of-traditional-chinese-medicine.webp",
+      "ranking": {
+        "value": "China #169 (TCM #8)",
+        "scope": "China",
+        "publisher": "ShanghaiRanking",
+        "rankingName": "Best Chinese Universities Ranking (TCM #8)",
+        "year": 2026,
+        "sourceUrl": "https://www.shanghairanking.com/universities/shandong-university-of-traditional-chinese-medicine"
+      },
+      "programmes": [
+        {
+          "id": "sdutcm-language-bachelor-2027",
+          "route": "foundation",
+          "name": "Chinese Language (March 2027) → Bachelor without CSCA (Sept 2027)",
+          "tuition": "CNY 7,500",
+          "period": "semester",
+          "feeBasis": "University March 2027 language + September 2027 bachelor pathway",
+          "extra": "March–July 2027 language semester: Tuition CNY 7,500/semester + Twin Room Hostel CNY 750/semester + Application fee CNY 400. September 2027 Bachelor after scholarship: Tuition + Hostel = CNY 10,000/year.",
+          "awardTitle": "Bachelor Scholarship (No CSCA)",
+          "scholarship": "Combined Bachelor Tuition + Hostel after scholarship is CNY 10,000/year for eligible students with a minimum 60% score. No CSCA exam is required for progression.",
+          "majors": [
+            "Computer Science and Technology"
+          ],
+          "eligibility": "High school completion with minimum 60% score required for the Bachelor scholarship; no CSCA exam required. Study plan (minimum 400 words) and language proficiency certificate required.",
+          "duration": "1 semester language (March–July 2027) + 4-year bachelor (from Sept 2027)",
+          "entry": "March 2027 Chinese Language → September 2027 Bachelor",
+          "tuitionLabel": "Language tuition (March 2027)",
+          "teachingLanguage": "Chinese Language → Bachelor progression",
+          "costItems": [
+            {
+              "item": "Chinese Language Tuition (March – July 2027)",
+              "amount": "CNY 7,500 / semester",
+              "note": "1-semester Chinese Language program (March 2027 intake)."
+            },
+            {
+              "item": "Language Hostel Fee (Twin Room)",
+              "amount": "CNY 750 / semester",
+              "note": "Twin room accommodation for March – July 2027."
+            },
+            {
+              "item": "Application Fee",
+              "amount": "CNY 400",
+              "note": "One-off application fee."
+            },
+            {
+              "item": "Bachelor Tuition + Hostel (After Scholarship)",
+              "amount": "CNY 10,000 / year",
+              "note": "September 2027 Bachelor intake (60% score required)."
+            }
+          ],
+          "scholarshipTiers": [
+            {
+              "name": "Bachelor Combined Scholarship (Sept 2027)",
+              "coverage": "Tuition + Hostel bundled at CNY 10,000/year after scholarship (60% academic score required)."
+            }
+          ],
+          "documentChecklist": [
+            "Valid passport and digital photograph",
+            "High school certificate and academic transcripts",
+            "Study plan (minimum 400 words)",
+            "Foreigner Physical Examination Form",
+            "Non-criminal record (police clearance certificate)",
+            "Language proficiency certificate"
+          ],
+          "scholarshipConditions": "Minimum 60% academic score required for the CNY 10,000/year Tuition + Hostel Bachelor scholarship package. Progression from the March 2027 Chinese language semester into September 2027 Computer Science and Technology without CSCA.",
+          "professionalNote": "",
+          "csca": "Not required — Language with Bachelor pathway without CSCA for March 2027.",
+          "majorGroups": [],
+          "fundingStage": "Bachelor scholarship · No CSCA",
+          "fundingHighlight": "Bachelor Tuition + Hostel: CNY 10,000/yr (No CSCA)"
+        }
+      ]
+    },
+    {
       "id": "xian-shiyou-university",
       "name": "Xi’an Shiyou University",
       "acronym": "XSYU",
@@ -1394,6 +1481,8 @@
       "acronym": "NJIT",
       "city": "Nanjing",
       "logo": "/images/campaigns/march-2027/nanjing-institute-of-technology.png",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "China #273",
         "scope": "China",
@@ -1651,6 +1740,100 @@
           "majorGroups": [],
           "fundingStage": "Bachelor scholarship",
           "fundingHighlight": "Up to 100% tuition waiver"
+        }
+      ]
+    },
+    {
+      "id": "panzhihua-university",
+      "slug": "panzhihua-university",
+      "name": "Panzhihua University",
+      "acronym": "PZHU",
+      "city": "Panzhihua, Sichuan",
+      "logo": "/images/universities/logos/panzhihua-university.webp",
+      "ranking": {
+        "value": "China #394",
+        "scope": "China",
+        "publisher": "ShanghaiRanking",
+        "rankingName": "Best Chinese Universities Ranking",
+        "year": 2026,
+        "sourceUrl": "https://www.shanghairanking.com/universities/panzhihua-university"
+      },
+      "programmes": [
+        {
+          "id": "panzhihua-university-bachelor",
+          "route": "bachelor",
+          "name": "Direct Major Bachelor Degree (4-Year Scholarship)",
+          "tuition": "CNY 9,000",
+          "period": "year (tuition + hostel)",
+          "feeBasis": "University March 2027 direct major scholarship package",
+          "extra": "Tuition + Hostel: CNY 9,000/year after scholarship. After JW202 issuance, students deposit CNY 9,500 (1st-year tuition + hostel + registration fee) directly to the university account within 10 days. Additional merit prizes CNY 500–5,000/year.",
+          "awardTitle": "Bachelor Scholarship + Merit Prizes",
+          "scholarship": "After scholarship, Tuition + Hostel is CNY 9,000/year. Students can also earn annual merit-based scholarships: 1st Prize CNY 5,000/year, 2nd Prize CNY 3,000/year, 3rd Prize CNY 1,000/year, and Individual Scholarship CNY 500.",
+          "majors": [
+            "International Economics and Trade",
+            "Computer Science and Technology"
+          ],
+          "eligibility": "No nationality restriction. High school certificate and transcripts with minimum 60% marks in high school English. Bank statement showing USD 7,500 equivalent and a 2–3 minute English introduction video required.",
+          "duration": "4 years (Direct Major)",
+          "entry": "March 2027 (Direct Major, English-taught)",
+          "tuitionLabel": "Tuition + Hostel after scholarship",
+          "teachingLanguage": "English",
+          "costItems": [
+            {
+              "item": "Tuition + Hostel (After Scholarship)",
+              "amount": "CNY 9,000 / year",
+              "note": "Combined annual tuition and on-campus hostel after scholarship."
+            },
+            {
+              "item": "1st-Year Deposit after JW202 (Tuition + Hostel + Registration)",
+              "amount": "CNY 9,500",
+              "note": "Must be deposited directly to the university account within 10 days after JW202 issuance."
+            },
+            {
+              "item": "Proof of Funds (Bank Statement)",
+              "amount": "USD 7,500 equivalent",
+              "note": "Required financial proof for application; not a university fee."
+            }
+          ],
+          "scholarshipTiers": [
+            {
+              "name": "Base Bachelor Scholarship",
+              "coverage": "Reduces combined Tuition + Hostel to CNY 9,000/year."
+            },
+            {
+              "name": "Merit 1st Prize",
+              "coverage": "CNY 5,000 / year merit award."
+            },
+            {
+              "name": "Merit 2nd Prize",
+              "coverage": "CNY 3,000 / year merit award."
+            },
+            {
+              "name": "Merit 3rd Prize",
+              "coverage": "CNY 1,000 / year merit award."
+            },
+            {
+              "name": "Individual Scholarship",
+              "coverage": "CNY 500 award."
+            }
+          ],
+          "documentChecklist": [
+            "Application form",
+            "Valid passport",
+            "Recent digital photograph",
+            "High school certificate and academic transcripts",
+            "Police clearance certificate (non-criminal record)",
+            "Foreigner Physical Examination report",
+            "Bank statement (USD 7,500 equivalent)",
+            "English proficiency evidence (minimum 60% marks in high school English)",
+            "Self-introduction video (2–3 minutes)"
+          ],
+          "scholarshipConditions": "No nationality restriction. After JW202 issuance, students must deposit CNY 9,500 (1st-year tuition + hostel + registration fee) directly to the university account within 10 days. Merit prizes are awarded annually based on academic performance.",
+          "professionalNote": "",
+          "csca": "Not required",
+          "majorGroups": [],
+          "fundingStage": "Direct Bachelor scholarship",
+          "fundingHighlight": "Tuition + Hostel CNY 9,000/yr · Merit prizes up to CNY 5,000/yr"
         }
       ]
     },

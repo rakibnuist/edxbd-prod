@@ -89,6 +89,9 @@ try {
   console.log('Running 2027 WeChat Batch 7 admissions sync (HEBUT, SWUFE, NJUST)...');
   execSync('node scripts/sync-wechat-batch7-universities.mjs', { stdio: 'inherit' });
 
+  console.log('Running March 2027 SDUTCM, Panzhihua & Seat Finished updates...');
+  execSync('node scripts/seed-march-2027-sdutcm-pzhu-seats.mjs', { stdio: 'inherit' });
+
   console.log('Syncing private Tier-2 InternalSourceWatch vault...');
   execSync('node scripts/seed-hidden-sources.mjs', { stdio: 'inherit' });
 
