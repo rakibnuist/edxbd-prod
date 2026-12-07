@@ -286,6 +286,8 @@
       "acronym": "SJTU",
       "city": "Shanghai",
       "logo": "/images/campaigns/march-2027/shanghai-jiao-tong-university.png",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "World #27",
         "scope": "World",
@@ -342,6 +344,8 @@
       "acronym": "HUST",
       "city": "Wuhan",
       "logo": "/images/campaigns/march-2027/huazhong-university-of-science-and-technology.png",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "World #72",
         "scope": "World",
@@ -1004,6 +1008,8 @@
       "acronym": "HDU",
       "city": "Hangzhou",
       "logo": "/images/campaigns/march-2027/hangzhou-dianzi-university.png",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "World #501–600",
         "scope": "World",
@@ -1213,6 +1219,8 @@
       "acronym": "GZU",
       "city": "Guiyang",
       "logo": "/images/universities/logos/gzu.webp",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "National #124",
         "scope": "National",
@@ -1562,6 +1570,8 @@
       "acronym": "CAUC",
       "city": "Tianjin",
       "logo": "/images/universities/logos/civil-aviation-university-of-china.webp",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "China #295",
         "scope": "China",
@@ -1638,6 +1648,8 @@
       "acronym": "LYU",
       "city": "Linyi",
       "logo": "/images/campaigns/march-2027/linyi-university.png",
+      "seatStatus": "closed",
+      "seatStatusLabel": "Seat Finished",
       "ranking": {
         "value": "China #299",
         "scope": "China",

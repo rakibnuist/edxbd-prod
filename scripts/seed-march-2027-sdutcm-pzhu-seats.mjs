@@ -523,19 +523,38 @@ async function markSeatsFinished() {
     console.log('✓ SDUT marked as March 2027 Seat Finished.');
   }
 
-  const njit = await prisma.university.findUnique({ where: { slug: 'njit' } });
-  if (njit) {
-    const existingNotes = JSON.parse(njit.notes || '[]');
-    const seatNote = 'March 2027 Intake Status: Seat Finished. Applications remain open for September 2027 Master’s intake.';
-    const updatedNotes = [seatNote, ...existingNotes.filter(n => !String(n).includes('Seat Finished'))];
+  const closedMarchSlugs = [
+    { slug: 'njit', name: 'NJIT', deadlineUpdate: null },
+    { slug: 'shanghai-jiao-tong-university', name: 'SJTU', deadlineUpdate: null },
+    { slug: 'huazhong-university-of-science-and-technology', name: 'HUST', deadlineUpdate: null },
+    { slug: 'gzu', name: 'Guizhou University', deadlineUpdate: 'March 2027 Spring Language: Closed · 15 June 2027 (Fall Degree)' },
+    { slug: 'hdu', name: 'Hangzhou Dianzi University', deadlineUpdate: null },
+    { slug: 'civil-aviation-university-of-china', name: 'CAUC', deadlineUpdate: 'March 2027 Intake: Closed · September 2027 intake per university calendar' },
+    { slug: 'lyu', name: 'Linyi University', deadlineUpdate: null },
+  ];
+
+  for (const item of closedMarchSlugs) {
+    const uni = await prisma.university.findUnique({ where: { slug: item.slug } });
+    if (!uni) continue;
+    const existingNotes = JSON.parse(uni.notes || '[]');
+    const seatNote = 'March 2027 Intake Status: Closed / Seat Finished. Applications remain open for September 2027 intake.';
+    const updatedNotes = [
+      seatNote,
+      ...existingNotes.filter(n => !String(n).includes('Seat Finished') && !String(n).includes('March 2027 Intake Status')),
+    ];
     await prisma.university.update({
-      where: { id: njit.id },
+      where: { id: uni.id },
       data: {
+        ...(item.deadlineUpdate ? { deadlineApplication: item.deadlineUpdate } : {}),
         notes: JSON.stringify(updatedNotes),
         lastVerifiedAt: now(),
       },
     });
-    console.log('✓ NJIT marked as March 2027 Seat Finished.');
+    await prisma.program.updateMany({
+      where: { universityId: uni.id, intakes: { contains: 'March 2027' } },
+      data: { applicationDeadline: 'March 2027: Closed (Seat Finished)' },
+    });
+    console.log(`✓ ${item.name} marked as March 2027 Closed / Seat Finished.`);
   }
 }
 

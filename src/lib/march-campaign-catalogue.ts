@@ -35,7 +35,14 @@ export function marchCatalogueRankingScore(university: MarchCatalogueUniversity)
 }
 
 export function sortMarchCatalogue(universities: MarchCatalogueUniversity[], order: MarchCatalogueSort) {
-  if (order === 'recommended' || order === 'ranking') {
+  if (order === 'recommended') {
+    return [...universities].sort((a, b) => {
+      const aClosed = a.seatStatus === 'closed' ? 1 : 0;
+      const bClosed = b.seatStatus === 'closed' ? 1 : 0;
+      return aClosed - bClosed || marchCatalogueRankingScore(a) - marchCatalogueRankingScore(b) || a.name.localeCompare(b.name);
+    });
+  }
+  if (order === 'ranking') {
     return [...universities].sort(
       (a, b) => marchCatalogueRankingScore(a) - marchCatalogueRankingScore(b) || a.name.localeCompare(b.name)
     );

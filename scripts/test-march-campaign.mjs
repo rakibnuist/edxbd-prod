@@ -72,8 +72,10 @@ test('all twenty-two institutions have real logos and only researched ranking nu
    for(const programme of university.programmes) assert.ok(programme.majors.length&&programme.tuition&&programme.scholarship&&programme.feeBasis);
  }
  assert.match(catalogue.find(u=>u.acronym==='CSTU').ranking.value,/private/);
- assert.equal(catalogue.find(u=>u.acronym==='NJIT').seatStatus,'closed');
- assert.equal(catalogue.find(u=>u.acronym==='SDUT').seatStatus,'closed');
+ for (const code of ['NJIT', 'SDUT', 'SJTU', 'HUST', 'GZU', 'HDU', 'CAUC', 'LYU']) {
+   assert.equal(catalogue.find(u=>u.acronym===code).seatStatus,'closed',code);
+ }
+ assert.equal(catalogue.filter(u=>u.seatStatus!=='closed').length,14);
  assert.equal(catalogue.find(u=>u.acronym==='SDUTCM').city,'Jinan, Shandong');
  assert.equal(catalogue.find(u=>u.acronym==='PZHU').city,'Panzhihua, Sichuan');
 });
@@ -109,6 +111,7 @@ test('PDF costs preserve bundled amounts, distinct preparation courses and post-
  const catalogue=publicMarchCatalogue(data.universities);
  const original=catalogue.map(u=>u.id);
  assert.equal(sortMarchCatalogue(catalogue,'world-ranking')[0].acronym,'SJTU');
+ assert.equal(sortMarchCatalogue(catalogue,'recommended')[0].acronym,'HIT');
  assert.equal(sortMarchCatalogue(catalogue,'china-ranking')[0].acronym,'SYCU');
  assert.equal(sortMarchCatalogue(catalogue,'fees-low')[0].acronym,'XSYU');
  assert.equal(sortMarchCatalogue(catalogue,'fees-high')[0].acronym,'NJIT');
