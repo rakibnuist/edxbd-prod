@@ -240,6 +240,7 @@ export async function getStudentFinancialHistory(rawQuery: string) {
   const qLower = q.toLowerCase();
   const [allIncome, allExpenses, matchingLead] = await Promise.all([
     prisma.financeIncome.findMany({
+      where: { excludeFromCash: false },
       include: { employee: { select: { name: true } } },
       orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
     }),

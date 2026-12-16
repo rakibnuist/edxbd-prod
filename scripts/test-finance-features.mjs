@@ -337,3 +337,11 @@ test('Asset Management enforces >= 1 year useful life and computes straight-line
   assert.equal(portfolio.summary.warrantyExpiringCount, 1);
   assert.equal(generateNextAssetCode(['AST-0001', 'AST-0009']), 'AST-0010');
 });
+
+test('getStudentFinancialHistory excludes excludeFromCash income rows to stay consistent with Cashflow and P&L', () => {
+  const svcSrc = fs.readFileSync('src/lib/finance-service.ts', 'utf8');
+  const fnIdx = svcSrc.indexOf('export async function getStudentFinancialHistory');
+  assert.ok(fnIdx > -1, 'getStudentFinancialHistory must exist');
+  const fnSlice = svcSrc.slice(fnIdx, fnIdx + 600);
+  assert.match(fnSlice, /excludeFromCash:\s*false/, 'Student Ledger query must filter out excludeFromCash rows');
+});
