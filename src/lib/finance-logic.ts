@@ -30,8 +30,100 @@ export const DEFAULT_EXPENSE_CATEGORIES = [
   'Mata Support',
   'Refund Out',
   'Student Referral',
+  'Asset Purchase',
   'Other Expense',
 ] as const;
+
+export const DEFAULT_ASSET_CATEGORIES = [
+  'Computers & IT',
+  'Office Furniture',
+  'Studio & Media Gear',
+  'Electronics & Appliances',
+  'Interior & Fixtures',
+  'Software & Licenses',
+  'Security Deposits',
+  'Vehicles & Transport',
+  'Other Long-Term Asset',
+] as const;
+
+export const ASSET_CONDITIONS = ['excellent', 'good', 'fair', 'needs_repair'] as const;
+export type AssetCondition = (typeof ASSET_CONDITIONS)[number];
+
+export const ASSET_STATUSES = ['active', 'in_repair', 'disposed', 'retired'] as const;
+export type AssetStatus = (typeof ASSET_STATUSES)[number];
+
+export const ASSET_DEPRECIATION_METHODS = ['straight_line', 'none'] as const;
+export type AssetDepreciationMethod = (typeof ASSET_DEPRECIATION_METHODS)[number];
+
+export const MIN_ASSET_USEFUL_LIFE_MONTHS = 12;
+
+export interface FinanceAssetDto {
+  id: string;
+  assetCode: string | null;
+  name: string;
+  category: string;
+  purchaseDate: string;
+  vendor: string | null;
+  purchaseCost: number;
+  salvageValue: number;
+  usefulLifeMonths: number;
+  depreciationMethod: AssetDepreciationMethod;
+  quantity: number;
+  location: string | null;
+  assignedTo: string | null;
+  employeeId: string | null;
+  employeeName?: string | null;
+  serialNumber: string | null;
+  warrantyUntil: string | null;
+  condition: AssetCondition;
+  status: AssetStatus;
+  disposedOn: string | null;
+  disposalValue: number | null;
+  notes: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface FinanceAssetValuation {
+  totalOriginalCost: number;
+  totalSalvageValue: number;
+  monthsElapsed: number;
+  monthsRemaining: number;
+  monthlyDepreciation: number;
+  annualDepreciation: number;
+  accumulatedDepreciation: number;
+  currentBookValue: number;
+  depreciationPct: number;
+  endOfLifeDate: string;
+  warrantyStatus: 'active' | 'expiring_soon' | 'expired' | 'none';
+  warrantyDaysLeft: number | null;
+}
+
+export type FinanceAssetEnrichedDto = FinanceAssetDto & {
+  valuation: FinanceAssetValuation;
+};
+
+export interface FinanceAssetsPortfolioSummary {
+  totalItems: number;
+  activeItems: number;
+  totalUnits: number;
+  inRepairItems: number;
+  disposedOrRetiredItems: number;
+  totalOriginalCost: number;
+  activeOriginalCost: number;
+  totalBookValue: number;
+  totalAccumulatedDepreciation: number;
+  monthlyDepreciationRunRate: number;
+  annualDepreciationRunRate: number;
+  warrantyExpiringCount: number;
+  byCategory: Array<{
+    name: string;
+    count: number;
+    units: number;
+    originalCost: number;
+    bookValue: number;
+  }>;
+}
 
 export const STUDENT_FINANCE_KEYWORDS = [
   'visa',
@@ -582,5 +674,304 @@ export function computeInvestorsFromRows(incomes: FinanceIncomeDto[]): {
     total: contributions.reduce((s, r) => s + (Number(r.amount) || 0), 0),
     contributions,
     byPerson,
+  };
+}
+
+export function generateNextAssetCode(existingCodes: Array<string | null | undefined>): string {
+  let maxNum = 0;
+  for (const code of existingCodes) {
+    if (!code) continue;
+    const m = String(code).match(/AST-(\d+)/i);
+    if (m) {
+      const n = Number.parseInt(m[1], 10);
+      if (Number.isFinite(n) && n > maxNum) maxNum = n;
+    }
+  }
+  return `AST-${String(maxNum + 1).padStart(4, '0')}`;
+}
+
+export function validateAssetPayload(body: Record<string, unknown>): {
+  data?: {
+    assetCode: string | null;
+    name: string;
+    category: string;
+    purchaseDate: string;
+    vendor: string | null;
+    purchaseCost: number;
+    salvageValue: number;
+    usefulLifeMonths: number;
+    depreciationMethod: AssetDepreciationMethod;
+    quantity: number;
+    location: string | null;
+    assignedTo: string | null;
+    employeeId: string | null;
+    serialNumber: string | null;
+    warrantyUntil: string | null;
+    condition: AssetCondition;
+    status: AssetStatus;
+    disposedOn: string | null;
+    disposalValue: number | null;
+    notes: string | null;
+  };
+  recordAsExpense?: boolean;
+  error?: string;
+} {
+  const name = cleanOptionalText(body.name, 160);
+  if (!name) return { error: 'Asset name is required.' };
+
+  const category = cleanOptionalText(body.category, 80) || 'Computers & IT';
+
+  const purchaseDate = typeof body.purchaseDate === 'string' ? body.purchaseDate.trim().slice(0, 10) : '';
+  if (!isValidIsoDate(purchaseDate)) {
+    return { error: 'A valid purchase date (YYYY-MM-DD) is required.' };
+  }
+
+  const purchaseCost = Number(body.purchaseCost);
+  if (!Number.isFinite(purchaseCost) || purchaseCost < 0 || purchaseCost > 1_000_000_000) {
+    return { error: 'Purchase cost must be a valid non-negative number.' };
+  }
+
+  const rawSalvage = body.salvageValue === undefined || body.salvageValue === null || body.salvageValue === '' ? 0 : Number(body.salvageValue);
+  if (!Number.isFinite(rawSalvage) || rawSalvage < 0 || rawSalvage > purchaseCost) {
+    return { error: 'Salvage value must be between 0 and purchase cost.' };
+  }
+
+  const rawLifeMonths =
+    body.usefulLifeMonths !== undefined && body.usefulLifeMonths !== null && body.usefulLifeMonths !== ''
+      ? Math.round(Number(body.usefulLifeMonths))
+      : body.usefulLifeYears !== undefined && body.usefulLifeYears !== null && body.usefulLifeYears !== ''
+        ? Math.round(Number(body.usefulLifeYears) * 12)
+        : 36;
+  if (!Number.isFinite(rawLifeMonths) || rawLifeMonths < MIN_ASSET_USEFUL_LIFE_MONTHS || rawLifeMonths > 600) {
+    return {
+      error: `Useful life must be at least ${MIN_ASSET_USEFUL_LIFE_MONTHS} months (1 year) and at most 600 months (50 years).`,
+    };
+  }
+
+  const rawQty = body.quantity === undefined || body.quantity === null || body.quantity === '' ? 1 : Math.round(Number(body.quantity));
+  if (!Number.isFinite(rawQty) || rawQty < 1 || rawQty > 10_000) {
+    return { error: 'Quantity must be an integer between 1 and 10,000.' };
+  }
+
+  const rawMethod = String(body.depreciationMethod || 'straight_line').trim().toLowerCase();
+  const depreciationMethod: AssetDepreciationMethod = rawMethod === 'none' ? 'none' : 'straight_line';
+
+  const rawCondition = String(body.condition || 'good').trim().toLowerCase();
+  const condition: AssetCondition = (ASSET_CONDITIONS as readonly string[]).includes(rawCondition)
+    ? (rawCondition as AssetCondition)
+    : 'good';
+
+  const rawStatus = String(body.status || 'active').trim().toLowerCase();
+  const status: AssetStatus = (ASSET_STATUSES as readonly string[]).includes(rawStatus)
+    ? (rawStatus as AssetStatus)
+    : 'active';
+
+  const warrantyRaw = cleanOptionalText(body.warrantyUntil, 10);
+  if (warrantyRaw && !isValidIsoDate(warrantyRaw)) {
+    return { error: 'Warranty date must be YYYY-MM-DD.' };
+  }
+
+  const disposedRaw = cleanOptionalText(body.disposedOn, 10);
+  if (disposedRaw && !isValidIsoDate(disposedRaw)) {
+    return { error: 'Disposal date must be YYYY-MM-DD.' };
+  }
+
+  let disposalValue: number | null = null;
+  if (body.disposalValue !== undefined && body.disposalValue !== null && body.disposalValue !== '') {
+    const dv = Number(body.disposalValue);
+    if (!Number.isFinite(dv) || dv < 0 || dv > 1_000_000_000) {
+      return { error: 'Disposal value must be a valid non-negative number.' };
+    }
+    disposalValue = dv;
+  }
+
+  const rawCode = cleanOptionalText(body.assetCode, 40);
+
+  return {
+    data: {
+      assetCode: rawCode ? rawCode.toUpperCase() : null,
+      name,
+      category,
+      purchaseDate,
+      vendor: cleanOptionalText(body.vendor, 160),
+      purchaseCost,
+      salvageValue: rawSalvage,
+      usefulLifeMonths: rawLifeMonths,
+      depreciationMethod,
+      quantity: rawQty,
+      location: cleanOptionalText(body.location, 120) || 'Dhanmondi HQ',
+      assignedTo: cleanOptionalText(body.assignedTo, 120),
+      employeeId: cleanOptionalText(body.employeeId, 60),
+      serialNumber: cleanOptionalText(body.serialNumber, 120),
+      warrantyUntil: warrantyRaw,
+      condition,
+      status,
+      disposedOn: status === 'disposed' || status === 'retired' ? disposedRaw : null,
+      disposalValue: status === 'disposed' || status === 'retired' ? disposalValue : null,
+      notes: cleanOptionalText(body.notes, 2000),
+    },
+    recordAsExpense: Boolean(body.recordAsExpense),
+  };
+}
+
+function addMonthsIso(isoDate: string, months: number): string {
+  if (!isValidIsoDate(isoDate)) return isoDate;
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1 + months, d));
+  return dt.toISOString().slice(0, 10);
+}
+
+function diffMonths(fromIso: string, toIso: string): number {
+  if (!isValidIsoDate(fromIso) || !isValidIsoDate(toIso)) return 0;
+  const [y1, m1, d1] = fromIso.split('-').map(Number);
+  const [y2, m2, d2] = toIso.split('-').map(Number);
+  let months = (y2 - y1) * 12 + (m2 - m1);
+  if (d2 < d1) months -= 1;
+  return Math.max(0, months);
+}
+
+export function computeAssetValuation(
+  asset: Pick<
+    FinanceAssetDto,
+    | 'purchaseDate'
+    | 'purchaseCost'
+    | 'salvageValue'
+    | 'usefulLifeMonths'
+    | 'depreciationMethod'
+    | 'quantity'
+    | 'status'
+    | 'disposedOn'
+    | 'warrantyUntil'
+  >,
+  asOfDateIso = dhakaCurrentDate(),
+): FinanceAssetValuation {
+  const qty = Math.max(1, Math.round(Number(asset.quantity) || 1));
+  const totalOriginalCost = Math.max(0, Number(asset.purchaseCost) || 0) * qty;
+  const totalSalvageValue = Math.min(totalOriginalCost, Math.max(0, Number(asset.salvageValue) || 0) * qty);
+  const lifeMonths = Math.max(MIN_ASSET_USEFUL_LIFE_MONTHS, Math.round(Number(asset.usefulLifeMonths) || 36));
+  const endOfLifeDate = addMonthsIso(asset.purchaseDate, lifeMonths);
+
+  const isClosed = asset.status === 'disposed' || asset.status === 'retired';
+  const effectiveEnd = isClosed && asset.disposedOn && isValidIsoDate(asset.disposedOn) ? asset.disposedOn : asOfDateIso;
+  const monthsElapsed = Math.min(lifeMonths, diffMonths(asset.purchaseDate, effectiveEnd));
+  const monthsRemaining = isClosed ? 0 : Math.max(0, lifeMonths - monthsElapsed);
+
+  const depreciableBase = Math.max(0, totalOriginalCost - totalSalvageValue);
+  const isDepreciating = asset.depreciationMethod !== 'none' && depreciableBase > 0;
+
+  const monthlyDepreciation = isDepreciating ? depreciableBase / lifeMonths : 0;
+  const annualDepreciation = isDepreciating ? monthlyDepreciation * 12 : 0;
+  const accumulatedDepreciation = isDepreciating
+    ? Math.min(depreciableBase, monthlyDepreciation * monthsElapsed)
+    : 0;
+
+  const currentBookValue = isClosed ? 0 : Math.max(totalSalvageValue, totalOriginalCost - accumulatedDepreciation);
+  const depreciationPct =
+    depreciableBase > 0 ? Math.min(100, Math.round((accumulatedDepreciation / depreciableBase) * 100)) : 0;
+
+  let warrantyStatus: FinanceAssetValuation['warrantyStatus'] = 'none';
+  let warrantyDaysLeft: number | null = null;
+  if (asset.warrantyUntil && isValidIsoDate(asset.warrantyUntil)) {
+    const todayMs = Date.parse(`${asOfDateIso}T00:00:00Z`);
+    const warMs = Date.parse(`${asset.warrantyUntil}T00:00:00Z`);
+    warrantyDaysLeft = Math.round((warMs - todayMs) / (24 * 3600 * 1000));
+    if (warrantyDaysLeft < 0) warrantyStatus = 'expired';
+    else if (warrantyDaysLeft <= 60) warrantyStatus = 'expiring_soon';
+    else warrantyStatus = 'active';
+  }
+
+  return {
+    totalOriginalCost: Math.round(totalOriginalCost),
+    totalSalvageValue: Math.round(totalSalvageValue),
+    monthsElapsed,
+    monthsRemaining,
+    monthlyDepreciation: Math.round(monthlyDepreciation),
+    annualDepreciation: Math.round(annualDepreciation),
+    accumulatedDepreciation: Math.round(accumulatedDepreciation),
+    currentBookValue: Math.round(currentBookValue),
+    depreciationPct,
+    endOfLifeDate,
+    warrantyStatus,
+    warrantyDaysLeft,
+  };
+}
+
+export function computeAssetsPortfolio(
+  assets: FinanceAssetDto[],
+  asOfDateIso = dhakaCurrentDate(),
+): {
+  rows: FinanceAssetEnrichedDto[];
+  summary: FinanceAssetsPortfolioSummary;
+} {
+  const rows: FinanceAssetEnrichedDto[] = assets.map((asset) => ({
+    ...asset,
+    valuation: computeAssetValuation(asset, asOfDateIso),
+  }));
+
+  const catMap = new Map<string, { count: number; units: number; originalCost: number; bookValue: number }>();
+
+  let activeItems = 0;
+  let totalUnits = 0;
+  let inRepairItems = 0;
+  let disposedOrRetiredItems = 0;
+  let totalOriginalCost = 0;
+  let activeOriginalCost = 0;
+  let totalBookValue = 0;
+  let totalAccumulatedDepreciation = 0;
+  let monthlyDepreciationRunRate = 0;
+  let annualDepreciationRunRate = 0;
+  let warrantyExpiringCount = 0;
+
+  for (const row of rows) {
+    const v = row.valuation;
+    const isClosed = row.status === 'disposed' || row.status === 'retired';
+    totalOriginalCost += v.totalOriginalCost;
+    totalAccumulatedDepreciation += v.accumulatedDepreciation;
+
+    if (isClosed) {
+      disposedOrRetiredItems += 1;
+    } else {
+      activeItems += 1;
+      totalUnits += Math.max(1, row.quantity || 1);
+      activeOriginalCost += v.totalOriginalCost;
+      totalBookValue += v.currentBookValue;
+      if (row.status === 'in_repair' || row.condition === 'needs_repair') inRepairItems += 1;
+      if (v.monthsRemaining > 0) {
+        monthlyDepreciationRunRate += v.monthlyDepreciation;
+        annualDepreciationRunRate += v.annualDepreciation;
+      }
+      if (v.warrantyStatus === 'expiring_soon') warrantyExpiringCount += 1;
+
+      const catKey = (row.category || '').trim() || 'Other Long-Term Asset';
+      const prev = catMap.get(catKey) || { count: 0, units: 0, originalCost: 0, bookValue: 0 };
+      prev.count += 1;
+      prev.units += Math.max(1, row.quantity || 1);
+      prev.originalCost += v.totalOriginalCost;
+      prev.bookValue += v.currentBookValue;
+      catMap.set(catKey, prev);
+    }
+  }
+
+  const byCategory = Array.from(catMap.entries())
+    .map(([name, stats]) => ({ name, ...stats }))
+    .sort((a, b) => b.bookValue - a.bookValue || b.originalCost - a.originalCost);
+
+  return {
+    rows,
+    summary: {
+      totalItems: rows.length,
+      activeItems,
+      totalUnits,
+      inRepairItems,
+      disposedOrRetiredItems,
+      totalOriginalCost,
+      activeOriginalCost,
+      totalBookValue,
+      totalAccumulatedDepreciation,
+      monthlyDepreciationRunRate,
+      annualDepreciationRunRate,
+      warrantyExpiringCount,
+      byCategory,
+    },
   };
 }

@@ -39,7 +39,7 @@ export function isStaffRole(role: unknown): role is StaffRole {
 }
 
 /** ActivityEvent types containing financial figures that must be hidden from non-finance roles. */
-export const FINANCE_ACTIVITY_TYPES = ['expense_recorded', 'payment_recorded'] as const;
+export const FINANCE_ACTIVITY_TYPES = ['expense_recorded', 'payment_recorded', 'asset_recorded'] as const;
 
 export function formatRoleLabel(role: unknown): string {
   switch (role) {

@@ -6,6 +6,7 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Banknote,
+  Boxes,
   Building2,
   Calendar,
   CheckCircle2,
@@ -68,6 +69,7 @@ import {
   type FinanceEmployeeOption,
   type FinanceStudentOption,
 } from '@/components/admin/FinanceEntryModal';
+import FinanceAssetsTab, { type FinanceAssetsResponse } from '@/components/admin/FinanceAssetsTab';
 
 type FinanceTab =
   | 'overview'
@@ -77,7 +79,8 @@ type FinanceTab =
   | 'student'
   | 'year'
   | 'investors'
-  | 'payroll';
+  | 'payroll'
+  | 'assets';
 
 type SortOption = 'date_desc' | 'date_asc' | 'amount_desc' | 'amount_asc';
 
@@ -92,6 +95,7 @@ interface SummaryResponse {
   investorCount?: number;
   payrollPendingCount?: number;
   payrollPendingAmount?: number;
+  activeAssetCount?: number;
   latestEntryDate?: string | null;
   cashflowClosing: number;
   income: { rows: FinanceIncomeDto[]; total: number; sum: number };
@@ -242,6 +246,9 @@ export default function FinanceWorkspaceClient() {
   // Investors sub-tab
   const [investorsData, setInvestorsData] = useState<InvestorsResponse | null>(null);
 
+  // Assets sub-tab
+  const [assetsData, setAssetsData] = useState<FinanceAssetsResponse | null>(null);
+
   // Student lookup sub-tab
   const [studentQuery, setStudentQuery] = useState('');
   const [studentResult, setStudentResult] = useState<StudentTxResponse | null>(null);
@@ -332,6 +339,11 @@ export default function FinanceWorkspaceClient() {
     if (res.ok) setInvestorsData(await res.json());
   }, [authenticatedFetch]);
 
+  const loadAssets = useCallback(async () => {
+    const res = await authenticatedFetch('/api/admin/finance/assets');
+    if (res.ok) setAssetsData(await res.json());
+  }, [authenticatedFetch]);
+
   const loadPayroll = useCallback(
     async (targetMonth = payrollMonth) => {
       setPayrollSyncing(true);
@@ -376,8 +388,9 @@ export default function FinanceWorkspaceClient() {
     if (tab === 'year') await loadYear();
     if (tab === 'investors') await loadInvestors();
     if (tab === 'payroll') await loadPayroll();
+    if (tab === 'assets') await loadAssets();
     if (tab === 'student' && studentQuery.trim()) await searchStudentLedger();
-  }, [tab, loadSummary, loadCashflow, loadYear, loadInvestors, loadPayroll, searchStudentLedger, studentQuery]);
+  }, [tab, loadSummary, loadCashflow, loadYear, loadInvestors, loadPayroll, loadAssets, searchStudentLedger, studentQuery]);
 
   useEffect(() => {
     if (!isAuthenticated || authLoading || !canAccessFinanceRole(user?.role)) return;
@@ -446,6 +459,13 @@ export default function FinanceWorkspaceClient() {
             setPayrollData(data);
             setPayrollEdits({});
           }
+        })
+        .catch(() => {});
+    } else if (tab === 'assets') {
+      authenticatedFetch('/api/admin/finance/assets')
+        .then((res) => (res.ok ? (res.json() as Promise<FinanceAssetsResponse>) : null))
+        .then((data) => {
+          if (!cancelled && data) setAssetsData(data);
         })
         .catch(() => {});
     }
@@ -846,6 +866,7 @@ export default function FinanceWorkspaceClient() {
     { id: 'year', label: 'Annual View', icon: Calendar },
     { id: 'investors', label: 'Investors & Equity', count: summary.investorCount, icon: PiggyBank },
     { id: 'payroll', label: 'Payroll', count: summary.payrollPendingCount || undefined, icon: Banknote },
+    { id: 'assets', label: 'Asset Management', count: summary.activeAssetCount || undefined, icon: Boxes },
   ];
 
   return (
@@ -2876,6 +2897,18 @@ export default function FinanceWorkspaceClient() {
             </>
           )}
         </div>
+      )}
+
+      {tab === 'assets' && (
+        <FinanceAssetsTab
+          data={assetsData}
+          employees={summary.employees}
+          authenticatedFetch={authenticatedFetch}
+          onReload={async () => {
+            await Promise.all([loadAssets(), loadSummary(true)]);
+          }}
+          onNotice={showNotice}
+        />
       )}
 
       {/* Modals */}

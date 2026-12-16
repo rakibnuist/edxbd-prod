@@ -6,12 +6,16 @@ import { register } from 'node:module';
 register(new URL('./lib/typescript-source-resolver.mjs', import.meta.url));
 
 const {
+  computeAssetValuation,
+  computeAssetsPortfolio,
   computeInvestorsFromRows,
   computePnlFromRows,
   computeRunningLedger,
   computeYearSeriesFromRows,
   formatBdt,
+  generateNextAssetCode,
   shiftMonth,
+  validateAssetPayload,
   validateExpensePayload,
   validateIncomePayload,
   validatePayrollUpdatePayload,
@@ -172,6 +176,8 @@ test('Finance & Payroll API routes strictly require verifyLiveAdminUser + canAcc
     'src/app/api/admin/finance/year/route.ts',
     'src/app/api/admin/finance/investors/route.ts',
     'src/app/api/admin/finance/student-transactions/route.ts',
+    'src/app/api/admin/finance/assets/route.ts',
+    'src/app/api/admin/finance/assets/[id]/route.ts',
     'src/app/api/admin/payroll/route.ts',
     'src/app/api/admin/payroll/[id]/route.ts',
   ];
@@ -224,4 +230,110 @@ test('getOrGenerateMonthlyPayroll aligns with active Employee roster and dedupli
   // Verify sorted order
   const sortedEmpIds = [...empIds].sort();
   assert.deepEqual(empIds, sortedEmpIds, 'Payroll rows must be ordered by empId');
+});
+
+test('Asset Management enforces >= 1 year useful life and computes straight-line depreciation & portfolio valuation', () => {
+  // Rejects useful life < 12 months
+  const tooShort = validateAssetPayload({
+    name: 'Short-lived consumable',
+    category: 'Computers & IT',
+    purchaseDate: '2026-01-01',
+    purchaseCost: 20000,
+    usefulLifeMonths: 6,
+  });
+  assert.ok(tooShort.error, 'Assets under 12 months useful life must be rejected');
+
+  // Accepts valid >= 12 month long-term asset
+  const okAsset = validateAssetPayload({
+    name: 'MacBook Air M2',
+    category: 'Computers & IT',
+    purchaseDate: '2025-12-15',
+    purchaseCost: 120000,
+    salvageValue: 0,
+    usefulLifeMonths: 36,
+    quantity: 1,
+    location: 'Dhanmondi HQ',
+  });
+  assert.equal(okAsset.error, undefined);
+  assert.equal(okAsset.data?.usefulLifeMonths, 36);
+
+  // Straight-line depreciation after 12 months on 36-month life (1/3 depreciated)
+  const val = computeAssetValuation(
+    {
+      purchaseDate: '2025-12-15',
+      purchaseCost: 120000,
+      salvageValue: 0,
+      usefulLifeMonths: 36,
+      depreciationMethod: 'straight_line',
+      quantity: 1,
+      status: 'active',
+      disposedOn: null,
+      warrantyUntil: '2027-01-15',
+    },
+    '2026-12-15',
+  );
+  assert.equal(val.monthsElapsed, 12);
+  assert.equal(val.monthsRemaining, 24);
+  assert.equal(val.accumulatedDepreciation, 40000);
+  assert.equal(val.currentBookValue, 80000);
+  assert.equal(val.annualDepreciation, 40000);
+  assert.equal(val.warrantyStatus, 'expiring_soon');
+
+  // Portfolio aggregation across depreciating + non-depreciating deposit
+  const portfolio = computeAssetsPortfolio(
+    [
+      {
+        id: 'a1',
+        assetCode: 'AST-0001',
+        name: 'MacBook Air M2',
+        category: 'Computers & IT',
+        purchaseDate: '2025-12-15',
+        vendor: 'Apple',
+        purchaseCost: 120000,
+        salvageValue: 0,
+        usefulLifeMonths: 36,
+        depreciationMethod: 'straight_line',
+        quantity: 1,
+        location: 'Dhanmondi HQ',
+        assignedTo: 'Rakib',
+        employeeId: null,
+        serialNumber: null,
+        warrantyUntil: '2027-01-15',
+        condition: 'excellent',
+        status: 'active',
+        disposedOn: null,
+        disposalValue: null,
+        notes: null,
+      },
+      {
+        id: 'a2',
+        assetCode: 'AST-0002',
+        name: 'Dhanmondi Office Security Deposit',
+        category: 'Security Deposits',
+        purchaseDate: '2025-01-01',
+        vendor: 'Evergreen Latif',
+        purchaseCost: 300000,
+        salvageValue: 300000,
+        usefulLifeMonths: 60,
+        depreciationMethod: 'none',
+        quantity: 1,
+        location: 'Dhanmondi HQ',
+        assignedTo: null,
+        employeeId: null,
+        serialNumber: null,
+        warrantyUntil: null,
+        condition: 'good',
+        status: 'active',
+        disposedOn: null,
+        disposalValue: null,
+        notes: null,
+      },
+    ],
+    '2026-12-15',
+  );
+  assert.equal(portfolio.summary.activeItems, 2);
+  assert.equal(portfolio.summary.totalOriginalCost, 420000);
+  assert.equal(portfolio.summary.totalBookValue, 380000);
+  assert.equal(portfolio.summary.warrantyExpiringCount, 1);
+  assert.equal(generateNextAssetCode(['AST-0001', 'AST-0009']), 'AST-0010');
 });

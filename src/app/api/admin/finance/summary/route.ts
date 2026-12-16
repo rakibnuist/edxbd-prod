@@ -50,6 +50,7 @@ export async function GET(request: NextRequest) {
       allTimeOut,
       investorAgg,
       pendingPayrollAgg,
+      activeAssetCount,
     ] = await Promise.all([
       prisma.financeIncome.findMany({
         where: incomeWhere,
@@ -87,6 +88,9 @@ export async function GET(request: NextRequest) {
         where: { status: 'pending', netPay: { gt: 0 }, month: { lte: dhakaCurrentMonth() } },
         _sum: { netPay: true },
         _count: { id: true },
+      }),
+      prisma.financeAsset.count({
+        where: { status: { in: ['active', 'in_repair'] } },
       }),
     ]);
 
@@ -151,6 +155,7 @@ export async function GET(request: NextRequest) {
         investorCount: investorAgg._count.id,
         payrollPendingCount: pendingPayrollAgg._count.id,
         payrollPendingAmount: pendingPayrollAgg._sum.netPay || 0,
+        activeAssetCount,
         latestEntryDate,
         cashflowClosing: cashflow.totals.closing,
         income: { rows: mappedIncome, total: mappedIncome.length, sum: incomeSum },
