@@ -1101,6 +1101,7 @@ async function main() {
         });
 
       const resolvedStage = existing ? resolveSyncedStage(existing.applicationStage, rec) : rec.stage;
+      const isWithdrawnStage = resolvedStage === 'application_withdraw' || resolvedStage === 'documents_withdraw';
       const status = deriveStatus(resolvedStage, rec.sheetStatus);
       const effectiveProgram =
         existing && rec.preserveExistingProgram && existing.program ? existing.program : rec.program;
@@ -1115,7 +1116,7 @@ async function main() {
           where: { id: existing.id },
           data: {
             leadRef,
-            isApplication: true,
+            isApplication: !isWithdrawnStage,
             name: rec.name,
             country: rec.country,
             destinationInterest: rec.country.toLowerCase(),
@@ -1140,11 +1141,11 @@ async function main() {
             embassyStatus: 'Pending',
             hardcopyStatus: 'Pending',
             publicToken: existing.publicToken || generatePublicToken(),
-            publicEnabled: true,
+            publicEnabled: !isWithdrawnStage,
           },
         });
         leadId = updated.id;
-        existing.isApplication = true;
+        existing.isApplication = !isWithdrawnStage;
         existing.leadRef = leadRef;
         existing.passport = updated.passport;
         updatedCount++;
@@ -1154,7 +1155,7 @@ async function main() {
         const created = await prisma.lead.create({
           data: {
             leadRef,
-            isApplication: true,
+            isApplication: !isWithdrawnStage,
             leadType: 'application',
             name: rec.name,
             email,
@@ -1182,7 +1183,7 @@ async function main() {
             embassyStatus: 'Pending',
             hardcopyStatus: 'Pending',
             publicToken: generatePublicToken(),
-            publicEnabled: true,
+            publicEnabled: !isWithdrawnStage,
             consentTimestamp: new Date(),
             consentPolicyVersion: 'google_sheet_2027_import',
           },
