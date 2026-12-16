@@ -112,7 +112,7 @@ interface DetailResponse {
   finance: FinanceBundle | null;
 }
 
-type DrawerTab = 'overview' | 'universities' | 'documents' | 'finance' | 'timeline';
+export type DrawerTab = 'overview' | 'universities' | 'documents' | 'finance' | 'timeline';
 
 export interface CatalogUniversityOption {
   name: string;
@@ -122,6 +122,7 @@ export interface CatalogUniversityOption {
 
 interface ApplicationDetailDrawerProps {
   applicationId: string | null;
+  initialTab?: DrawerTab;
   isAdmin: boolean;
   canAccessFinance?: boolean;
   employees: TrackerEmployeeOption[];
@@ -149,6 +150,7 @@ function formatDhakaStamp(iso: string): string {
 
 export default function ApplicationDetailDrawer({
   applicationId,
+  initialTab = 'overview',
   isAdmin,
   canAccessFinance,
   employees,
@@ -159,7 +161,7 @@ export default function ApplicationDetailDrawer({
   onMutated,
 }: ApplicationDetailDrawerProps) {
   const { authenticatedFetch } = useAuth();
-  const [tab, setTab] = useState<DrawerTab>('overview');
+  const [tab, setTab] = useState<DrawerTab>(initialTab);
   const [detail, setDetail] = useState<DetailResponse | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
   const [saving, setSaving] = useState(false);

@@ -16,7 +16,11 @@ registerHooks({
   },
 });
 
-const { sortApplicationRows } = await import('./application-tracker.ts');
+const {
+  computeDocumentSummary,
+  formatTrackerDate,
+  sortApplicationRows,
+} = await import('./application-tracker.ts');
 
 function makeRow(overrides) {
   return {
@@ -65,7 +69,10 @@ function makeRow(overrides) {
     assignedEmployeeId: 'emp-1',
     employeeName: 'Shamoyla',
     docsTotal: 10,
+    docsRequiredTotal: 10,
     docsReceived: 5,
+    docsMissingCount: 5,
+    missingDocs: ['Passport', 'Bank Solvency Statement'],
     uniTotal: 1,
     uniAdmitted: 0,
     uniList: 'Sichuan University',
@@ -145,4 +152,37 @@ test('sortApplicationRows sorts by name, ref (numeric), stage, docs, intake, cre
   assert.deepEqual(sortApplicationRows(rows, 'counselor_asc').map((r) => r.id), ['2', '1', '3']);
   assert.deepEqual(sortApplicationRows(rows, 'paid_desc').map((r) => r.id), ['1', '3', '2']);
   assert.deepEqual(sortApplicationRows(rows, 'paid_asc').map((r) => r.id), ['2', '3', '1']);
+});
+
+test('computeDocumentSummary, formatTrackerDate, and missing_desc sort work accurately', () => {
+  const summary = computeDocumentSummary([
+    { docType: 'Passport', status: 'verified' },
+    { docType: 'Passport-size Photo', status: 'received' },
+    { docType: 'Bank Solvency Statement', status: 'pending' },
+    { docType: 'Police Clearance Certificate', status: 'rejected' },
+    { docType: 'IELTS Score', status: 'not_required' },
+  ]);
+
+  assert.equal(summary.docsTotal, 4);
+  assert.equal(summary.docsRequiredTotal, 4);
+  assert.equal(summary.docsReceived, 2);
+  assert.equal(summary.docsMissingCount, 2);
+  assert.deepEqual(summary.missingDocs, [
+    'Bank Solvency Statement',
+    'Police Clearance Certificate',
+  ]);
+
+  assert.equal(formatTrackerDate('2026-12-15'), '15 Dec 2026');
+  assert.equal(formatTrackerDate(''), '—');
+  assert.equal(formatTrackerDate(null), '—');
+
+  const rows = [
+    makeRow({ id: 'a', docsMissingCount: 1, docsReceived: 9, docsTotal: 10 }),
+    makeRow({ id: 'b', docsMissingCount: 5, docsReceived: 5, docsTotal: 10 }),
+    makeRow({ id: 'c', docsMissingCount: 0, docsReceived: 10, docsTotal: 10 }),
+  ];
+  assert.deepEqual(
+    sortApplicationRows(rows, 'missing_desc').map((r) => r.id),
+    ['b', 'a', 'c'],
+  );
 });

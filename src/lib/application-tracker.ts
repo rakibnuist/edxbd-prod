@@ -664,7 +664,10 @@ export interface ApplicationRowDto {
   assignedEmployeeId: string | null;
   employeeName: string | null;
   docsTotal: number;
+  docsRequiredTotal: number;
   docsReceived: number;
+  docsMissingCount: number;
+  missingDocs: string[];
   uniTotal: number;
   uniAdmitted: number;
   uniList: string;
@@ -689,6 +692,7 @@ export type ApplicationSortOption =
   | 'stage_asc'
   | 'docs_desc'
   | 'docs_asc'
+  | 'missing_desc'
   | 'university_asc'
   | 'counselor_asc'
   | 'paid_desc'
@@ -713,11 +717,64 @@ export const APPLICATION_SORT_OPTIONS: ReadonlyArray<{
   { value: 'stage_asc', label: 'Stage Progress (Earliest First)' },
   { value: 'docs_desc', label: 'Docs Completion (High → Low)' },
   { value: 'docs_asc', label: 'Docs Completion (Low → High)' },
+  { value: 'missing_desc', label: 'Missing Docs (Most First)' },
   { value: 'university_asc', label: 'University (A → Z)' },
   { value: 'counselor_asc', label: 'Counselor (A → Z)' },
   { value: 'paid_desc', label: 'Paid Amount (High → Low)', financeOnly: true },
   { value: 'paid_asc', label: 'Paid Amount (Low → High)', financeOnly: true },
 ];
+
+export function computeDocumentSummary(
+  documents: ReadonlyArray<{ docType: string; status: string }>,
+): {
+  docsTotal: number;
+  docsRequiredTotal: number;
+  docsReceived: number;
+  docsMissingCount: number;
+  missingDocs: string[];
+} {
+  let docsReceived = 0;
+  let docsRequiredTotal = 0;
+  const missingDocs: string[] = [];
+
+  for (const doc of documents) {
+    const status = (doc.status || 'pending').trim().toLowerCase();
+    if (status === 'not_required') continue;
+    docsRequiredTotal += 1;
+    if (status === 'received' || status === 'verified') {
+      docsReceived += 1;
+    } else {
+      const label = (doc.docType || '').trim();
+      if (label) missingDocs.push(label);
+    }
+  }
+
+  return {
+    docsTotal: docsRequiredTotal,
+    docsRequiredTotal,
+    docsReceived,
+    docsMissingCount: missingDocs.length,
+    missingDocs,
+  };
+}
+
+export function formatTrackerDate(raw?: string | null): string {
+  if (!raw) return '—';
+  const s = String(raw).trim();
+  if (!s) return '—';
+  try {
+    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00Z`) : new Date(s);
+    if (Number.isNaN(parsed.getTime())) return s.slice(0, 10);
+    return new Intl.DateTimeFormat('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      timeZone: /^\d{4}-\d{2}-\d{2}$/.test(s) ? 'UTC' : 'Asia/Dhaka',
+    }).format(parsed);
+  } catch {
+    return s.slice(0, 10);
+  }
+}
 
 function getDocsCompletionRatio(row: ApplicationRowDto): number {
   return row.docsTotal > 0 ? row.docsReceived / row.docsTotal : -1;
@@ -803,6 +860,12 @@ export function sortApplicationRows(
         if (db < 0) return -1;
         return da - db || a.docsReceived - b.docsReceived || tieBreak();
       }
+      case 'missing_desc':
+        return (
+          (b.docsMissingCount || 0) - (a.docsMissingCount || 0) ||
+          getDocsCompletionRatio(a) - getDocsCompletionRatio(b) ||
+          tieBreak()
+        );
       case 'university_asc':
         return compareTextAsc(a.university || a.uniList, b.university || b.uniList) || tieBreak();
       case 'counselor_asc':

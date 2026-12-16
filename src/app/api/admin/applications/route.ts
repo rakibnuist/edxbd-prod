@@ -14,9 +14,9 @@ import {
   APPLICATION_TRACKER_STAGES,
   DESTINATION_OPTIONS,
   DEGREE_OPTIONS,
+  computeDocumentSummary,
   deriveLeadStatusFromStage,
   generateNextLeadRef,
-  getDocsTemplateForDestination,
   getDocsTemplateForProgram,
   getIntakeSortValue,
   normalizeTrackerStage,
@@ -132,7 +132,7 @@ export async function GET(request: NextRequest) {
         where: { AND: andFilters },
         include: {
           assignedEmployee: { select: { id: true, name: true, empId: true } },
-          documents: { select: { status: true } },
+          documents: { select: { docType: true, status: true }, orderBy: { createdAt: 'asc' } },
           universityApps: { select: { university: true, status: true } },
         },
         orderBy: { updatedAt: 'desc' },
@@ -268,8 +268,7 @@ export async function GET(request: NextRequest) {
     }
 
     let rows: ApplicationRowDto[] = leads.map((l) => {
-      const docsTotal = l.documents.length;
-      const docsReceived = l.documents.filter((d) => d.status === 'received' || d.status === 'verified').length;
+      const docSummary = computeDocumentSummary(l.documents);
       const uniTotal = l.universityApps.length;
       const uniAdmitted = l.universityApps.filter((u) => u.status === 'admitted').length;
       const uniList = l.universityApps.map((u) => u.university).filter(Boolean).join(', ');
@@ -320,8 +319,11 @@ export async function GET(request: NextRequest) {
         assignedTo: l.assignedTo,
         assignedEmployeeId: l.assignedEmployeeId,
         employeeName: l.assignedEmployee?.name || l.assignedTo || null,
-        docsTotal,
-        docsReceived,
+        docsTotal: docSummary.docsTotal,
+        docsRequiredTotal: docSummary.docsRequiredTotal,
+        docsReceived: docSummary.docsReceived,
+        docsMissingCount: docSummary.docsMissingCount,
+        missingDocs: docSummary.missingDocs,
         uniTotal,
         uniAdmitted,
         uniList,
@@ -348,6 +350,7 @@ export async function GET(request: NextRequest) {
           r.referrer,
           r.employeeName,
           r.nationality,
+          r.missingDocs.join(' '),
         ].some((val) => val && val.toLowerCase().includes(search)),
       );
     }

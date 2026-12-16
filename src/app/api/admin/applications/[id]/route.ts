@@ -10,6 +10,7 @@ import { logActivityEvent } from '@/lib/crm-operations';
 import { sendCrmStage } from '@/lib/meta-crm-events';
 import { jsonBodyErrorResponse, readLimitedJson } from '@/lib/request-body';
 import {
+  computeDocumentSummary,
   deriveLeadStatusFromStage,
   normalizeTrackerStage,
   validateApplicationPatchPayload,
@@ -137,8 +138,7 @@ export async function GET(
       ? financeExpenses.reduce((s, r) => s + (Number(r.amount) || 0), 0)
       : null;
 
-    const docsTotal = lead.documents.length;
-    const docsReceived = lead.documents.filter((d) => d.status === 'received' || d.status === 'verified').length;
+    const docSummary = computeDocumentSummary(lead.documents);
     const uniTotal = lead.universityApps.length;
     const uniAdmitted = lead.universityApps.filter((u) => u.status === 'admitted').length;
     const uniList = lead.universityApps.map((u) => u.university).filter(Boolean).join(', ');
@@ -188,8 +188,11 @@ export async function GET(
       assignedTo: lead.assignedTo,
       assignedEmployeeId: lead.assignedEmployeeId,
       employeeName: lead.assignedEmployee?.name || lead.assignedTo || null,
-      docsTotal,
-      docsReceived,
+      docsTotal: docSummary.docsTotal,
+      docsRequiredTotal: docSummary.docsRequiredTotal,
+      docsReceived: docSummary.docsReceived,
+      docsMissingCount: docSummary.docsMissingCount,
+      missingDocs: docSummary.missingDocs,
       uniTotal,
       uniAdmitted,
       uniList,

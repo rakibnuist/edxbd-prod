@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
+  AlertTriangle,
   ArrowDown,
   ArrowRight,
   ArrowUp,
@@ -15,6 +16,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   Copy,
   Download,
   ExternalLink,
@@ -51,6 +53,7 @@ import {
   INTAKE_SESSION_OPTIONS,
   extractIntakeSession,
   extractIntakeYear,
+  formatTrackerDate,
   getIntakeSortValue,
   getStageBucket,
   getStageDef,
@@ -64,7 +67,7 @@ import NewApplicationModal, {
   type PromotableLeadOption,
   type TrackerEmployeeOption,
 } from '@/components/admin/NewApplicationModal';
-import ApplicationDetailDrawer from '@/components/admin/ApplicationDetailDrawer';
+import ApplicationDetailDrawer, { type DrawerTab } from '@/components/admin/ApplicationDetailDrawer';
 
 interface ApplicationsApiResponse {
   isAdmin: boolean;
@@ -176,8 +179,18 @@ export default function ApplicationTrackerClient() {
   // Modals & Drawers
   const [newModalOpen, setNewModalOpen] = useState(false);
   const [activeDrawerId, setActiveDrawerId] = useState<string | null>(null);
+  const [activeDrawerTab, setActiveDrawerTab] = useState<DrawerTab>('overview');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [inlineBusyId, setInlineBusyId] = useState<string | null>(null);
+
+  // Missing Documents Table controls
+  const [missingDocTypeFilter, setMissingDocTypeFilter] = useState<string>('all');
+  const [missingIncludeWithdrawn, setMissingIncludeWithdrawn] = useState<boolean>(false);
+
+  const openDossier = useCallback((id: string, tab: DrawerTab = 'overview') => {
+    setActiveDrawerTab(tab);
+    setActiveDrawerId(id);
+  }, []);
 
   const isAdmin = data ? data.isAdmin : isAdminRole(user?.role);
   const canAccessFinance = data ? Boolean(data.canAccessFinance) : canAccessFinanceRole(user?.role);
@@ -498,6 +511,7 @@ export default function ApplicationTrackerClient() {
           row.referrer,
           row.employeeName,
           row.nationality,
+          ...(Array.isArray(row.missingDocs) ? row.missingDocs : []),
         ].some((val) => val && val.toLowerCase().includes(q));
         if (!hit) return false;
       }
@@ -517,11 +531,51 @@ export default function ApplicationTrackerClient() {
 
   const totalPages = pageSize >= 9999 ? 1 : Math.max(1, Math.ceil(filteredRows.length / pageSize));
   const safePage = Math.min(page, totalPages);
+  const pageStartIndex = pageSize >= 9999 ? 0 : (safePage - 1) * pageSize;
   const paginatedRows = useMemo(() => {
     if (pageSize >= 9999) return filteredRows;
-    const start = (safePage - 1) * pageSize;
-    return filteredRows.slice(start, start + pageSize);
-  }, [filteredRows, pageSize, safePage]);
+    return filteredRows.slice(pageStartIndex, pageStartIndex + pageSize);
+  }, [filteredRows, pageSize, pageStartIndex]);
+
+  // Missing Documents Table dataset (derived from current filtered scope)
+  const missingDocsSummary = useMemo(() => {
+    const base = filteredRows.filter((row) => {
+      if ((row.docsMissingCount || 0) <= 0) return false;
+      if (!missingIncludeWithdrawn && getStageBucket(row.applicationStage) === 'withdrawn') return false;
+      return true;
+    });
+
+    const docTypeCounts = new Map<string, number>();
+    let totalMissingItems = 0;
+    for (const row of base) {
+      const list = Array.isArray(row.missingDocs) ? row.missingDocs : [];
+      totalMissingItems += list.length;
+      for (const docName of list) {
+        docTypeCounts.set(docName, (docTypeCounts.get(docName) || 0) + 1);
+      }
+    }
+
+    const filtered =
+      missingDocTypeFilter === 'all'
+        ? base
+        : base.filter((row) => Array.isArray(row.missingDocs) && row.missingDocs.includes(missingDocTypeFilter));
+
+    const sorted = [...filtered].sort(
+      (a, b) =>
+        (b.docsMissingCount || 0) - (a.docsMissingCount || 0) ||
+        getIntakeSortValue(b.assessIntake) - getIntakeSortValue(a.assessIntake) ||
+        Date.parse(b.updatedAt) - Date.parse(a.updatedAt),
+    );
+
+    const docTypes = Array.from(docTypeCounts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    return {
+      rows: sorted,
+      totalStudents: base.length,
+      totalMissingItems,
+      docTypes,
+    };
+  }, [filteredRows, missingDocTypeFilter, missingIncludeWithdrawn]);
 
   const hasActiveFilters =
     yearFilter !== '2027' ||
@@ -662,11 +716,14 @@ export default function ApplicationTrackerClient() {
 
   const handleExportCsv = () => {
     const headers = [
+      'SL',
       'Ref ID',
       'Student Name',
-      'Intake Year',
-      'Intake Session',
-      'Full Intake',
+      'File Date',
+      'Last Updated',
+      'Intended Intake Year',
+      'Intended Intake Session',
+      'Intended Intake',
       ...(isAdmin ? ['Channel (B2C/B2B)'] : []),
       'Source Channel',
       'Acquisition Source',
@@ -686,6 +743,8 @@ export default function ApplicationTrackerClient() {
       'Nationality',
       'Docs Received',
       'Docs Total',
+      'Missing Docs Count',
+      'Missing Documents',
       'Visa Deadline',
       'Departure Date',
       ...(canAccessFinance ? ['Deposit (BDT)', 'Finance Paid (BDT)'] : []),
@@ -694,10 +753,13 @@ export default function ApplicationTrackerClient() {
     ];
 
     const lines = [headers.map(csvEscapeCell).join(',')];
-    for (const r of filteredRows) {
+    filteredRows.forEach((r, idx) => {
       const cols = [
+        idx + 1,
         r.leadRef || '',
         r.name,
+        formatTrackerDate(r.createdAt),
+        formatTrackerDate(r.updatedAt),
         extractIntakeYear(r.assessIntake),
         extractIntakeSession(r.assessIntake),
         r.assessIntake || '',
@@ -720,6 +782,8 @@ export default function ApplicationTrackerClient() {
         r.nationality || '',
         r.docsReceived,
         r.docsTotal,
+        r.docsMissingCount || 0,
+        (r.missingDocs || []).join('; '),
         r.visaDeadline || '',
         r.departureDate || '',
         ...(canAccessFinance ? [r.deposit || 0, r.financeReceivedTotal || 0] : []),
@@ -727,13 +791,69 @@ export default function ApplicationTrackerClient() {
         r.applicationNotes || '',
       ];
       lines.push(cols.map(csvEscapeCell).join(','));
-    }
+    });
 
     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `eduexpress-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportMissingDocsCsv = () => {
+    const headers = [
+      'SL',
+      'Ref ID',
+      'Student Name',
+      'Passport',
+      'Phone',
+      'File Date',
+      'Intended Intake',
+      'Destination',
+      'Degree',
+      'University',
+      'Counselor',
+      'Stage',
+      'Docs Received',
+      'Docs Total',
+      'Missing Count',
+      'Missing Documents',
+      'Notes',
+      'Drive Link',
+    ];
+
+    const lines = [headers.map(csvEscapeCell).join(',')];
+    missingDocsSummary.rows.forEach((r, idx) => {
+      const cols = [
+        idx + 1,
+        r.leadRef || '',
+        r.name,
+        r.passport || '',
+        r.phone || '',
+        formatTrackerDate(r.createdAt),
+        r.assessIntake || '',
+        r.country,
+        r.degree || '',
+        r.university || r.uniList || '',
+        r.employeeName || 'Unassigned',
+        getStageDef(r.applicationStage).label,
+        r.docsReceived,
+        r.docsTotal,
+        r.docsMissingCount || 0,
+        (r.missingDocs || []).join('; '),
+        r.applicationNotes || '',
+        r.driveLink || '',
+      ];
+      lines.push(cols.map(csvEscapeCell).join(','));
+    });
+
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `eduexpress-missing-documents-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -1660,6 +1780,18 @@ export default function ApplicationTrackerClient() {
             >
               Withdrawn Only ({bucketCounts.withdrawn})
             </button>
+
+            <a
+              href="#missing-docs-table"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition ${
+                missingDocsSummary.totalStudents > 0
+                  ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              }`}
+            >
+              <AlertTriangle size={12} />
+              Missing Docs Table ({missingDocsSummary.totalStudents})
+            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -1762,19 +1894,25 @@ export default function ApplicationTrackerClient() {
                 <p className="mt-1 text-xs">Reset filters or tap + New Application.</p>
               </div>
             ) : (
-              paginatedRows.map((row) => {
+              paginatedRows.map((row, rowIdx) => {
+                const serialNo = pageStartIndex + rowIdx + 1;
                 const stageDef = getStageDef(row.applicationStage);
                 const badgeCls = STAGE_BADGE_CLASSES[stageDef.tone];
                 const docsPct = row.docsTotal > 0 ? Math.round((row.docsReceived / row.docsTotal) * 100) : 0;
                 const safeDrive = toSafeExternalUrl(row.driveLink);
                 const isBusy = inlineBusyId === row.id;
                 const b2b = isB2BRow(row);
+                const createdLabel = formatTrackerDate(row.createdAt);
+                const missingList = Array.isArray(row.missingDocs) ? row.missingDocs : [];
 
                 return (
                   <div key={`m-${row.id}`} className="space-y-2.5 p-3.5 transition hover:bg-slate-50/60">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded bg-[#0f3a5c] px-1.5 py-0.5 font-mono text-[10px] font-extrabold tabular-nums text-white">
+                            #{serialNo}
+                          </span>
                           <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500">
                             {row.leadRef || 'FILE'}
                           </span>
@@ -1813,7 +1951,10 @@ export default function ApplicationTrackerClient() {
                         {row.university || row.uniList || 'University to confirm'}
                       </p>
                       <p className="truncate text-[11px] text-slate-600">
-                        {row.program || 'Degree track'} · {row.assessIntake || 'Intake to set'}
+                        {row.program || 'Degree track'} · Intended: <strong>{row.assessIntake || 'TBD'}</strong>
+                      </p>
+                      <p className="border-l-2 border-slate-300 pl-2 font-mono text-[10px] text-slate-500">
+                        File Date: {createdLabel}
                       </p>
                     </div>
 
@@ -1829,6 +1970,17 @@ export default function ApplicationTrackerClient() {
                             style={{ width: `${docsPct}%` }}
                           />
                         </div>
+                        {missingList.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => openDossier(row.id, 'documents')}
+                            className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 hover:underline"
+                          >
+                            <AlertTriangle size={10} />
+                            {missingList.length} missing: {missingList.slice(0, 2).join(', ')}
+                            {missingList.length > 2 ? ` +${missingList.length - 2}` : ''}
+                          </button>
+                        )}
                       </div>
 
                       <div className="shrink-0">
@@ -1875,7 +2027,7 @@ export default function ApplicationTrackerClient() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => setActiveDrawerId(row.id)}
+                        onClick={() => openDossier(row.id, 'overview')}
                         className="inline-flex items-center gap-1 rounded-lg bg-[#0f3a5c] px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#12436b]"
                       >
                         Open Dossier <ArrowRight size={11} />
@@ -1889,7 +2041,7 @@ export default function ApplicationTrackerClient() {
 
           {/* Desktop & Tablet Table (Screens >= 768px) */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full min-w-[1120px] border-collapse text-left text-xs">
+            <table className="w-full min-w-[1220px] border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/90 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                   {isAdmin && (
@@ -1906,6 +2058,7 @@ export default function ApplicationTrackerClient() {
                       />
                     </th>
                   )}
+                  <th className="w-12 px-2.5 py-3 text-center">SL</th>
                   <th className="px-3 py-3">
                     <button
                       type="button"
@@ -1916,13 +2069,25 @@ export default function ApplicationTrackerClient() {
                     </button>
                   </th>
                   <th className="px-3 py-3">
-                    <button
-                      type="button"
-                      onClick={() => toggleColumnSort('intake_asc', 'intake_desc', true)}
-                      className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
-                    >
-                      Year · Intake &amp; Corridor {renderSortIcon('intake_asc', 'intake_desc')}
-                    </button>
+                    <div className="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => toggleColumnSort('created_asc', 'created_desc', true)}
+                        className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                        title="Sort by File Date"
+                      >
+                        Date {renderSortIcon('created_asc', 'created_desc')}
+                      </button>
+                      <span className="text-slate-300">/</span>
+                      <button
+                        type="button"
+                        onClick={() => toggleColumnSort('intake_asc', 'intake_desc', true)}
+                        className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-slate-900"
+                        title="Sort by Intended Intake"
+                      >
+                        Intended {renderSortIcon('intake_asc', 'intake_desc')}
+                      </button>
+                    </div>
                   </th>
                   <th className="px-3 py-3">
                     <button
@@ -1984,7 +2149,7 @@ export default function ApplicationTrackerClient() {
               <tbody className="divide-y divide-slate-100">
                 {paginatedRows.length === 0 ? (
                   <tr>
-                    <td colSpan={8 + (isAdmin ? 1 : 0) + (canAccessFinance ? 1 : 0)} className="px-6 py-14 text-center text-slate-500">
+                    <td colSpan={9 + (isAdmin ? 1 : 0) + (canAccessFinance ? 1 : 0)} className="px-6 py-14 text-center text-slate-500">
                       <p className="font-bold text-slate-700">No application files match the current filters.</p>
                       <p className="mt-1 text-xs">
                         Reset filters or click <strong>+ New Application</strong> to open a student file.
@@ -1992,7 +2157,8 @@ export default function ApplicationTrackerClient() {
                     </td>
                   </tr>
                 ) : (
-                  paginatedRows.map((row) => {
+                  paginatedRows.map((row, rowIdx) => {
+                    const serialNo = pageStartIndex + rowIdx + 1;
                     const stageDef = getStageDef(row.applicationStage);
                     const badgeCls = STAGE_BADGE_CLASSES[stageDef.tone];
                     const docsPct = row.docsTotal > 0 ? Math.round((row.docsReceived / row.docsTotal) * 100) : 0;
@@ -2001,6 +2167,9 @@ export default function ApplicationTrackerClient() {
                     const rowYear = extractIntakeYear(row.assessIntake);
                     const rowSession = extractIntakeSession(row.assessIntake);
                     const b2b = isB2BRow(row);
+                    const createdLabel = formatTrackerDate(row.createdAt);
+                    const updatedLabel = formatTrackerDate(row.updatedAt);
+                    const missingList = Array.isArray(row.missingDocs) ? row.missingDocs : [];
 
                     return (
                       <tr
@@ -2019,11 +2188,18 @@ export default function ApplicationTrackerClient() {
                           </td>
                         )}
 
+                        {/* Separate Serial Number */}
+                        <td className="w-12 px-2.5 py-3 text-center align-top">
+                          <span className="inline-flex min-w-[26px] items-center justify-center rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-extrabold tabular-nums text-slate-700">
+                            {serialNo}
+                          </span>
+                        </td>
+
                         {/* Ref / Student & Passport */}
                         <td className="px-3 py-3 align-top">
                           <button
                             type="button"
-                            onClick={() => setActiveDrawerId(row.id)}
+                            onClick={() => openDossier(row.id, 'overview')}
                             className="text-left"
                           >
                             <div className="flex flex-wrap items-center gap-1.5">
@@ -2047,7 +2223,7 @@ export default function ApplicationTrackerClient() {
                           </button>
                         </td>
 
-                        {/* Year · Intake & Corridor */}
+                        {/* Date & Intended Intake + Corridor */}
                         <td className="px-3 py-3 align-top">
                           <div className="flex flex-wrap items-center gap-1">
                             <span
@@ -2065,10 +2241,29 @@ export default function ApplicationTrackerClient() {
                               {rowSession !== 'Other' ? rowSession : row.assessIntake || 'TBD'}
                             </span>
                           </div>
-                          <div className="mt-1 font-bold text-slate-900">{row.country}</div>
-                          {row.degree && (
-                            <div className="mt-0.5 text-[11px] font-medium text-slate-500">{row.degree}</div>
-                          )}
+                          <div className="mt-1.5 space-y-0.5 border-l-2 border-slate-200 pl-2 font-mono text-[10px] text-slate-500">
+                            <div className="whitespace-nowrap">
+                              <span className="font-sans font-semibold text-slate-400">File:</span>{' '}
+                              <span className="font-semibold text-slate-700">{createdLabel}</span>
+                            </div>
+                            {updatedLabel !== createdLabel && (
+                              <div className="whitespace-nowrap">
+                                <span className="font-sans font-semibold text-slate-400">Upd:</span>{' '}
+                                <span>{updatedLabel}</span>
+                              </div>
+                            )}
+                            {row.departureDate && (
+                              <div className="whitespace-nowrap text-emerald-700">
+                                <span className="font-sans font-semibold">Fly:</span> {formatTrackerDate(row.departureDate)}
+                              </div>
+                            )}
+                          </div>
+                          <div className="mt-1.5 flex items-center gap-1.5">
+                            <span className="font-bold text-slate-900">{row.country}</span>
+                            {row.degree && (
+                              <span className="text-[11px] font-medium text-slate-500">· {row.degree}</span>
+                            )}
+                          </div>
                         </td>
 
                         {/* University & Program */}
@@ -2211,9 +2406,9 @@ export default function ApplicationTrackerClient() {
                           )}
                         </td>
 
-                        {/* Docs Ratio */}
+                        {/* Docs Ratio & Missing Count */}
                         <td className="px-3 py-3 align-top">
-                          <div className="w-20">
+                          <div className="w-24">
                             <div className="flex items-center justify-between text-[11px] font-bold tabular-nums text-slate-700">
                               <span>
                                 {row.docsReceived}/{row.docsTotal}
@@ -2228,6 +2423,21 @@ export default function ApplicationTrackerClient() {
                                 style={{ width: `${docsPct}%` }}
                               />
                             </div>
+                            {missingList.length > 0 ? (
+                              <button
+                                type="button"
+                                onClick={() => openDossier(row.id, 'documents')}
+                                title={`Missing: ${missingList.join(', ')}`}
+                                className="mt-1 inline-flex items-center gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 hover:bg-amber-100"
+                              >
+                                <AlertTriangle size={9} />
+                                {missingList.length} missing
+                              </button>
+                            ) : row.docsTotal > 0 ? (
+                              <span className="mt-1 inline-flex items-center gap-0.5 text-[10px] font-bold text-emerald-700">
+                                <Check size={10} /> Complete
+                              </span>
+                            ) : null}
                           </div>
                         </td>
 
@@ -2288,7 +2498,7 @@ export default function ApplicationTrackerClient() {
                             )}
                             <button
                               type="button"
-                              onClick={() => setActiveDrawerId(row.id)}
+                              onClick={() => openDossier(row.id, 'overview')}
                               className="inline-flex items-center gap-1 rounded-lg bg-[#0f3a5c]/10 px-2.5 py-1.5 text-[11px] font-bold text-[#071c2e] transition hover:bg-[#0f3a5c] hover:text-white"
                             >
                               Open <ArrowRight size={11} />
@@ -2345,6 +2555,315 @@ export default function ApplicationTrackerClient() {
           </div>
       </section>
 
+      {/* MISSING DOCUMENTS FOLLOW-UP TABLE */}
+      <section
+        id="missing-docs-table"
+        className="overflow-hidden rounded-2xl border border-amber-200/90 bg-white shadow-xs"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 bg-amber-50/50 px-5 py-4">
+          <div className="space-y-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <ClipboardList size={15} className="text-amber-700" />
+              <h2 className="font-heading text-base font-bold text-[#071c2e]">
+                Missing Documents Table
+              </h2>
+              <span className="rounded-full border border-amber-300 bg-amber-100/80 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-amber-900">
+                {missingDocsSummary.rows.length} Student{missingDocsSummary.rows.length === 1 ? '' : 's'}
+              </span>
+              <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold tabular-nums text-slate-600">
+                {missingDocsSummary.totalMissingItems} Pending Doc Item{missingDocsSummary.totalMissingItems === 1 ? '' : 's'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500">
+              Live pending &amp; rejected checklist items across the current filtered cohort — click{' '}
+              <strong>Manage Docs</strong> on any row to mark documents received or verified.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <select
+              aria-label="Filter missing documents by type"
+              value={missingDocTypeFilter}
+              onChange={(e) => setMissingDocTypeFilter(e.target.value)}
+              className="rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#0f3a5c] focus:outline-none"
+            >
+              <option value="all">All Missing Doc Types ({missingDocsSummary.docTypes.length})</option>
+              {missingDocsSummary.docTypes.map(([docName, count]) => (
+                <option key={docName} value={docName}>
+                  {docName} ({count})
+                </option>
+              ))}
+            </select>
+
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600">
+              <input
+                type="checkbox"
+                checked={missingIncludeWithdrawn}
+                onChange={(e) => setMissingIncludeWithdrawn(e.target.checked)}
+                className="rounded border-slate-300 text-[#0f3a5c] focus:ring-[#0f3a5c]"
+              />
+              Include Withdrawn
+            </label>
+
+            <button
+              type="button"
+              onClick={handleExportMissingDocsCsv}
+              disabled={missingDocsSummary.rows.length === 0}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-amber-900 transition hover:bg-amber-50 disabled:opacity-50"
+            >
+              <Download size={13} />
+              Export Missing CSV
+            </button>
+          </div>
+        </div>
+
+        {missingDocsSummary.rows.length === 0 ? (
+          <div className="px-6 py-10 text-center">
+            <CheckCircle2 size={24} className="mx-auto text-emerald-600" />
+            <p className="mt-2 text-sm font-bold text-slate-800">
+              No missing documents in the current filter scope.
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Every active student file shown above has a complete document checklist.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Mobile Missing Docs Cards */}
+            <div className="divide-y divide-slate-100 md:hidden print:hidden">
+              {missingDocsSummary.rows.map((row, idx) => {
+                const missingList = Array.isArray(row.missingDocs) ? row.missingDocs : [];
+                const stageDef = getStageDef(row.applicationStage);
+                const badgeCls = STAGE_BADGE_CLASSES[stageDef.tone];
+                return (
+                  <div key={`md-m-${row.id}`} className="space-y-2 p-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded bg-amber-700 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-white">
+                            #{idx + 1}
+                          </span>
+                          {row.leadRef && (
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0f3a5c]">
+                              {row.leadRef}
+                            </span>
+                          )}
+                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}>
+                            {stageDef.shortLabel}
+                          </span>
+                        </div>
+                        <h4 className="mt-1 text-sm font-bold text-slate-900">{row.name}</h4>
+                        <p className="text-[11px] text-slate-500">
+                          {row.country} · {row.assessIntake || 'TBD'} · File: {formatTrackerDate(row.createdAt)}
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-extrabold text-rose-800">
+                        {missingList.length} missing
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1">
+                      {missingList.map((docName) => (
+                        <span
+                          key={docName}
+                          className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900"
+                        >
+                          {docName}
+                        </span>
+                      ))}
+                    </div>
+
+                    {row.applicationNotes && (
+                      <p className="text-[11px] text-slate-500">{row.applicationNotes}</p>
+                    )}
+
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        {row.employeeName || 'Unassigned'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openDossier(row.id, 'documents')}
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#0f3a5c] px-2.5 py-1 text-[11px] font-bold text-white"
+                      >
+                        Manage Docs <ArrowRight size={11} />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Missing Docs Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full min-w-[1060px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-amber-100 bg-slate-50/90 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                    <th className="w-12 px-2.5 py-3 text-center">SL</th>
+                    <th className="px-3 py-3">Ref / Student</th>
+                    <th className="px-3 py-3">Date &amp; Intended</th>
+                    <th className="px-3 py-3">Counselor &amp; Stage</th>
+                    <th className="px-3 py-3">Status</th>
+                    <th className="px-3 py-3">Missing Documents</th>
+                    <th className="px-3 py-3 text-right print:hidden">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {missingDocsSummary.rows.map((row, idx) => {
+                    const missingList = Array.isArray(row.missingDocs) ? row.missingDocs : [];
+                    const stageDef = getStageDef(row.applicationStage);
+                    const badgeCls = STAGE_BADGE_CLASSES[stageDef.tone];
+                    const safeDrive = toSafeExternalUrl(row.driveLink);
+                    const docsPct = row.docsTotal > 0 ? Math.round((row.docsReceived / row.docsTotal) * 100) : 0;
+
+                    return (
+                      <tr key={`md-${row.id}`} className="transition hover:bg-amber-50/30">
+                        {/* Separate SL */}
+                        <td className="w-12 px-2.5 py-3 text-center align-top">
+                          <span className="inline-flex min-w-[26px] items-center justify-center rounded-md bg-amber-100/80 px-1.5 py-0.5 font-mono text-[11px] font-extrabold tabular-nums text-amber-900">
+                            {idx + 1}
+                          </span>
+                        </td>
+
+                        {/* Ref & Student */}
+                        <td className="px-3 py-3 align-top">
+                          <button
+                            type="button"
+                            onClick={() => openDossier(row.id, 'documents')}
+                            className="text-left"
+                          >
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {row.leadRef && (
+                                <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0f3a5c]">
+                                  {row.leadRef}
+                                </span>
+                              )}
+                              {row.passport && (
+                                <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
+                                  PP: {row.passport}
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-1 font-bold text-slate-900 hover:text-[#0f3a5c] hover:underline">
+                              {row.name}
+                            </div>
+                            {row.phone && row.phone !== '—' && (
+                              <div className="mt-0.5 text-[11px] text-slate-500">{row.phone}</div>
+                            )}
+                          </button>
+                        </td>
+
+                        {/* Date & Intended */}
+                        <td className="px-3 py-3 align-top">
+                          <div className="font-bold text-slate-900">{row.assessIntake || 'TBD'}</div>
+                          <div className="mt-1 border-l-2 border-slate-200 pl-2 font-mono text-[10px] text-slate-500">
+                            File: <span className="font-semibold text-slate-700">{formatTrackerDate(row.createdAt)}</span>
+                          </div>
+                          <div className="mt-1 text-[11px] font-semibold text-slate-600">
+                            {row.country}
+                            {row.degree ? ` · ${row.degree}` : ''}
+                          </div>
+                        </td>
+
+                        {/* Counselor & Stage */}
+                        <td className="px-3 py-3 align-top">
+                          <div className="font-semibold text-slate-800">{row.employeeName || 'Unassigned'}</div>
+                          <span
+                            className={`mt-1 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}
+                          >
+                            {stageDef.shortLabel}
+                          </span>
+                        </td>
+
+                        {/* Docs Completion */}
+                        <td className="px-3 py-3 align-top">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-extrabold tabular-nums text-rose-800">
+                            <AlertTriangle size={10} />
+                            {missingList.length} missing
+                          </span>
+                          <div className="mt-1.5 font-mono text-[10px] font-semibold tabular-nums text-slate-500">
+                            {row.docsReceived}/{row.docsTotal} received ({docsPct}%)
+                          </div>
+                        </td>
+
+                        {/* Missing Document Chips */}
+                        <td className="max-w-[400px] px-3 py-3 align-top">
+                          <div className="flex flex-wrap gap-1">
+                            {missingList.map((docName) => {
+                              const isHighlighted = missingDocTypeFilter === docName;
+                              return (
+                                <button
+                                  key={docName}
+                                  type="button"
+                                  onClick={() =>
+                                    setMissingDocTypeFilter(isHighlighted ? 'all' : docName)
+                                  }
+                                  title="Click to filter table by this document"
+                                  className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold transition ${
+                                    isHighlighted
+                                      ? 'border-[#0f3a5c] bg-[#0f3a5c] text-white'
+                                      : 'border-amber-200 bg-amber-50/90 text-amber-950 hover:border-amber-400'
+                                  }`}
+                                >
+                                  {docName}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {row.applicationNotes && (
+                            <p className="mt-1.5 text-[11px] text-slate-500">
+                              <span className="font-semibold text-slate-600">Note:</span> {row.applicationNotes}
+                            </p>
+                          )}
+                        </td>
+
+                        {/* Quick Actions */}
+                        <td className="px-3 py-3 text-right align-top print:hidden">
+                          <div className="inline-flex items-center justify-end gap-1">
+                            {safeDrive && (
+                              <a
+                                href={safeDrive}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-1.5 text-emerald-700 hover:bg-emerald-100"
+                                title="Open Google Drive Student Folder"
+                              >
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+                            {row.publicToken && (
+                              <button
+                                type="button"
+                                onClick={() => handleCopyPortal(row)}
+                                className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100"
+                                title="Copy student live /track/ portal link"
+                              >
+                                {copiedId === row.id ? (
+                                  <Check size={13} className="text-emerald-600" />
+                                ) : (
+                                  <Copy size={13} />
+                                )}
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => openDossier(row.id, 'documents')}
+                              className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2.5 py-1.5 text-[11px] font-bold text-amber-950 transition hover:bg-[#0f3a5c] hover:text-white"
+                            >
+                              Manage Docs <ArrowRight size={11} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+
       {/* New / Promote Application Modal */}
       <NewApplicationModal
         key={newModalOpen ? 'new-app-open' : 'new-app-closed'}
@@ -2363,14 +2882,15 @@ export default function ApplicationTrackerClient() {
         onCreated={(createdId) => {
           flashNotice('ok', 'Application file opened and synced with document checklist.');
           void loadApplications(true);
-          setActiveDrawerId(createdId);
+          openDossier(createdId, 'overview');
         }}
       />
 
       {/* Slide-Over Student Dossier Drawer */}
       <ApplicationDetailDrawer
-        key={activeDrawerId || 'drawer-closed'}
+        key={`${activeDrawerId || 'drawer-closed'}:${activeDrawerTab}`}
         applicationId={activeDrawerId}
+        initialTab={activeDrawerTab}
         isAdmin={isAdmin}
         canAccessFinance={canAccessFinance}
         employees={employees}

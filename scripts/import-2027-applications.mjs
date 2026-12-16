@@ -5,13 +5,13 @@ export function normalizeDegreeCategory(degree, program) {
   const d = String(degree || '').trim().toLowerCase();
   const p = String(program || '').trim().toLowerCase();
 
-  if (p.includes('mbbs') || d.includes('mbbs') || p.includes('medicine')) return 'MBBS';
+  if (p.includes('mbbs') || d.includes('mbbs') || p.includes('medicine') || d.includes('medical')) return 'MBBS';
   if (d.includes('phd') || d.includes('ph.d') || d.includes('doctor')) return 'PhD';
   if (d.includes('master') || d.includes('mastars') || d.includes('postgrad')) return 'Masters';
+  if (d.includes('diploma')) return 'Diploma';
   if (d.includes('bachelor') || d.includes('undergrad') || d.includes('bsc') || d.includes('bba') || d.includes('ba')) return 'Bachelor';
   if (d.includes('language') || p.includes('chinese language') || d === 'language') return 'Language';
   if (d.includes('foundation') || d.includes('pathway')) return 'Foundation';
-  if (d.includes('diploma')) return 'Diploma';
   return 'Bachelor';
 }
 
@@ -25,8 +25,8 @@ export function getDocsForProgram(country, degree, program) {
       return [
         'Passport (All Pages)',
         'Passport-size Photo (Blue/White Background)',
-        'Master\'s Degree Certificate & Transcript',
-        'Bachelor\'s Degree Certificate & Transcript',
+        "Master's Degree Certificate & Transcript",
+        "Bachelor's Degree Certificate & Transcript",
         'Research Proposal',
         'Two Academic Recommendation Letters',
         'Curriculum Vitae (CV)',
@@ -38,7 +38,7 @@ export function getDocsForProgram(country, degree, program) {
       return [
         'Passport (All Pages)',
         'Passport-size Photo (Blue/White Background)',
-        'Bachelor\'s Degree Certificate & Transcript',
+        "Bachelor's Degree Certificate & Transcript",
         'SSC & HSC Certificates',
         'Two Academic Recommendation Letters',
         'Statement of Purpose (SOP)',
@@ -79,8 +79,8 @@ export function getDocsForProgram(country, degree, program) {
       return [
         'Passport',
         'Passport-size Photo',
-        'Master\'s Certificate & Transcript',
-        'Bachelor\'s Certificate & Transcript',
+        "Master's Certificate & Transcript",
+        "Bachelor's Certificate & Transcript",
         'Research Proposal / Study Plan',
         'Two Recommendation Letters',
         'Curriculum Vitae (CV)',
@@ -93,7 +93,7 @@ export function getDocsForProgram(country, degree, program) {
       return [
         'Passport',
         'Passport-size Photo',
-        'Bachelor\'s Certificate & Transcript',
+        "Bachelor's Certificate & Transcript",
         'SSC & HSC Certificates & Marksheets',
         'Two Recommendation Letters',
         'Statement of Purpose (SOP)',
@@ -122,10 +122,10 @@ export function getDocsForProgram(country, degree, program) {
     return [
       'Passport',
       'Passport-size Photo',
-      'Master\'s Degree Certificate',
-      'Master\'s Degree Transcript',
-      'Bachelor\'s Degree Certificate',
-      'Bachelor\'s Degree Transcript',
+      "Master's Degree Certificate",
+      "Master's Degree Transcript",
+      "Bachelor's Degree Certificate",
+      "Bachelor's Degree Transcript",
       'Two Recommendation Letters',
       'Research Proposal / Study Plan',
       'Curriculum Vitae (CV)',
@@ -141,8 +141,8 @@ export function getDocsForProgram(country, degree, program) {
     return [
       'Passport',
       'Passport-size Photo',
-      'Bachelor\'s Degree Certificate',
-      'Bachelor\'s Degree Transcript',
+      "Bachelor's Degree Certificate",
+      "Bachelor's Degree Transcript",
       'SSC & HSC Certificates',
       'Two Recommendation Letters',
       'Statement of Purpose (SOP)',
@@ -219,10 +219,28 @@ export function getDocsForProgram(country, degree, program) {
   ];
 }
 
-// All 36 student records extracted from the 3 tabs (CHINA, MALAYSIA, EUROPE)
-// of Google Sheet 1S4Vn0FFAcc9zFDAoc7ZmVyuAVrezjMgFAEXKJa8sqOo, including embedded Drive folder URLs.
+const STAGE_PROGRESS_ORDER = {
+  documents: 0,
+  ready: 1,
+  submitted: 2,
+  interview: 3,
+  pre_admission: 4,
+  deposit: 5,
+  admitted: 6,
+  jw202: 7,
+  visa_applied: 8,
+  visa_approved: 9,
+  partial_payment: 10,
+  air_ticket: 11,
+  complete_payment: 12,
+  pre_departure: 13,
+  fly: 14,
+};
+
+// All 43 student records synced from the 3 tabs (CHINA: 36, MALAYSIA: 4, EUROPE: 3)
+// of Google Sheet "File Updates 2027" (1S4Vn0FFAcc9zFDAoc7ZmVyuAVrezjMgFAEXKJa8sqOo) as of 2026-12-15.
 export const RECORDS_2027 = [
-  // ── TAB 1: CHINA (29 records) ──
+  // ── TAB 1: CHINA (36 records) ──
   {
     country: 'China',
     remark: 'EduExpress',
@@ -250,8 +268,9 @@ export const RECORDS_2027 = [
     program: null,
     sheetStatus: 'Documents Pending',
     stage: 'documents',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Pending docs: Recommendation letter, Picture',
+    explicitPendingDocs: ['Two Recommendation Letters', 'Passport-size Photo'],
     reference: 'BheUni',
     driveLink: 'https://drive.google.com/drive/folders/1ODSlliOBLp48lmZ-RbQ0POPuJ5Mw4iPZ?usp=sharing',
   },
@@ -266,7 +285,7 @@ export const RECORDS_2027 = [
     program: 'Accounting & Finance',
     sheetStatus: 'Offer Received',
     stage: 'admitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'NJIT (Accounting) — Offer Received',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1h9rDSuv1D6gveFnOtTGHd3XbeOxS0rKW?usp=sharing',
@@ -298,6 +317,7 @@ export const RECORDS_2027 = [
     program: 'Mechanical',
     sheetStatus: 'Enrolled',
     stage: 'fly',
+    preserveIfInStages: ['jw202', 'visa_applied', 'visa_approved', 'partial_payment', 'air_ticket', 'complete_payment', 'pre_departure'],
     university: 'Harbin Institute of Technology',
     notes: 'HIT — Enrolled (March 2027 Foundation + Mechanical)',
     reference: 'BheUni',
@@ -309,12 +329,12 @@ export const RECORDS_2027 = [
     name: 'MD EMRAN BHUIYAN',
     nationality: 'Bangladesh',
     passport: 'A03374033',
-    intake: 'March 2027',
+    intake: 'September 2027',
     degree: 'Masters',
     program: 'Resource & Environment',
     sheetStatus: 'Applied',
     stage: 'submitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Applied: NJIT (Resource & Environment)',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1XJ7mYU8gk9aHTX8xzm8czXaw8bKqumez?usp=sharing',
@@ -325,12 +345,12 @@ export const RECORDS_2027 = [
     name: 'MINHAJ AHMED',
     nationality: 'Bangladesh',
     passport: 'A22433434',
-    intake: 'March 2027',
+    intake: 'September 2027',
     degree: 'Masters',
     program: 'Social Work',
     sheetStatus: 'Rejected',
     stage: 'application_withdraw',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'NJIT (Social Work) — Application Rejected',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1MKIu5gVqBG4vmGvYRPz5YdB4LhEO9g8M?usp=sharing',
@@ -346,7 +366,7 @@ export const RECORDS_2027 = [
     program: 'Electrical Engineering',
     sheetStatus: 'Applied',
     stage: 'submitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Applied: NJIT (Electrical Engineering)',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1kF_t2J0XLPTFUOgT0sgpnMsIjo1WfDS1?usp=sharing',
@@ -380,6 +400,17 @@ export const RECORDS_2027 = [
     stage: 'documents',
     university: 'CUPB / NUIST',
     notes: 'Targets: CUPB (Petroleum), NUIST (Meteorology), Green Energy | Pending: Bank, Medical, Police, Pic, Publications, LOR, NID, Work',
+    extraDocs: ['NID / Birth Certificate', 'Work Experience Certificate'],
+    explicitPendingDocs: [
+      'Bank Solvency Statement',
+      'Foreigner Physical Examination (Medical)',
+      'Police Clearance Certificate',
+      'Passport-size Photo',
+      'Academic Publications / Papers',
+      'Two Recommendation Letters',
+      'NID / Birth Certificate',
+      'Work Experience Certificate',
+    ],
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1pDSdQ7fJRp_8b--VBfnqm2q6XTStnggo?usp=sharing',
   },
@@ -394,7 +425,7 @@ export const RECORDS_2027 = [
     program: 'Social Work',
     sheetStatus: 'Applied',
     stage: 'submitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Applied: NJIT (Social Work)',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1zIdg3Afo9kw8Pw7-IpXylJraJN-0cTgq?usp=sharing',
@@ -410,7 +441,7 @@ export const RECORDS_2027 = [
     program: 'Accounting & Finance',
     sheetStatus: 'Withdrawn',
     stage: 'application_withdraw',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Withdrawn (March 2027 · NJIT)',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1lIP0LYXUGQTXJCrRhGcGxNEsihtNmJPt?usp=sharing',
@@ -426,7 +457,7 @@ export const RECORDS_2027 = [
     program: 'Design',
     sheetStatus: 'Applied',
     stage: 'submitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Applied: NJIT (Design)',
     reference: 'SAKIB',
     driveLink: 'https://drive.google.com/drive/folders/1Ha5WC-NMYQBoY6VjiQ1lxrBrt6jp3THM?usp=sharing',
@@ -460,6 +491,13 @@ export const RECORDS_2027 = [
     stage: 'documents',
     university: null,
     notes: 'Preference: Tuition + Hostel 5000 | Pending: Pic, Passport, Medical, Bank, Police | Physical: 5.5, 57kg',
+    explicitPendingDocs: [
+      'Passport-size Photo',
+      'Passport',
+      'Foreigner Physical Examination (Medical)',
+      'Bank Solvency Statement',
+      'Police Clearance Certificate',
+    ],
     bloodGroup: 'O+',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1yvqKXzSGy9ERZyX_1oNngAQgmfULHOFY?usp=sharing',
@@ -487,12 +525,12 @@ export const RECORDS_2027 = [
     nationality: 'Bangladesh',
     passport: null,
     intake: 'March 2027',
-    degree: 'Language',
+    degree: 'L+Diploma',
     program: 'Trade and Economics',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
     university: null,
-    notes: 'Pending docs: Police clearance, Bank statement',
+    notes: 'Applied: L+Diploma (Trade and Economics)',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1Ctw6B7pMONJr0qJ4FxfDvu5QOEp-ne6N?usp=sharing',
   },
@@ -505,10 +543,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'L+Bachelor',
     program: 'Computer Science & Technology (CST)',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Ready',
+    stage: 'ready',
     university: 'Harbin Institute of Technology',
-    notes: 'Pending docs: Bank, Medical',
+    notes: 'Documents Ready — HIT (CST)',
     reference: 'Meta',
     driveLink: 'https://drive.google.com/drive/folders/1ql5sNgnX6q9h1G4OeFBrcaUMMCfbIbhQ?usp=sharing',
   },
@@ -523,7 +561,7 @@ export const RECORDS_2027 = [
     program: 'Textile / Material Engineering',
     sheetStatus: 'Applied',
     stage: 'submitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Applied: NJIT (Material / Textile)',
     reference: 'Taufiq (Agent)',
     driveLink: 'https://drive.google.com/drive/folders/1BVCG7v6dpQ9Z-LKbbd1GCpDaVCakZvSE?usp=sharing',
@@ -550,12 +588,12 @@ export const RECORDS_2027 = [
     name: 'MANIK',
     nationality: 'Bangladesh',
     passport: 'A11271221',
-    intake: 'March 2027',
+    intake: 'September 2027',
     degree: 'Masters',
     program: 'Accounting & Finance',
     sheetStatus: 'Applied',
     stage: 'submitted',
-    university: 'NJIT',
+    university: 'Nanjing Institute of Technology',
     notes: 'Applied: NJIT (Accounting & Finance)',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1lIAh3ZAnPmUVzQp0CYFicuTVXfkWThjG?usp=sharing',
@@ -569,10 +607,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'L+Bachelor',
     program: 'Logistics Management',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Ready',
+    stage: 'ready',
     university: null,
-    notes: 'L+ Major (Logistics) — Documents Pending',
+    notes: 'L+ Major (Logistics) — Documents Ready',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1B2_8p53j9Cw8CglYbfJ5gC0n344rHPJu?usp=sharing',
   },
@@ -616,12 +654,13 @@ export const RECORDS_2027 = [
     nationality: 'Bangladesh',
     passport: 'A18591286',
     intake: 'March 2027',
-    degree: 'L+Bachelor',
+    degree: 'L+Diploma',
     program: 'Tourism & Hospitality',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
     university: null,
-    notes: 'L+ Major (Tourism & Hospitality) — Documents Pending',
+    notes: 'L+Diploma (Tourism & Hospitality) — Applied | Physical: 5\'4", 50 kg, Blood: O+',
+    bloodGroup: 'O+',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1cMVdfF4SazmMmqVwB2bSQHQ8USblOfHe?usp=sharing',
   },
@@ -631,13 +670,13 @@ export const RECORDS_2027 = [
     name: 'MD RAHIM UDDIN',
     nationality: 'Bangladesh',
     passport: 'A11218540',
-    intake: 'March 2027',
+    intake: 'September 2027',
     degree: 'Masters',
     program: 'Accounting & Finance',
-    sheetStatus: 'Ready',
-    stage: 'ready',
-    university: 'NJIT',
-    notes: 'Documents Ready for NJIT (Accounting & Finance)',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
+    university: 'Nanjing Institute of Technology',
+    notes: 'Applied: NJIT (Accounting & Finance)',
     reference: 'AFSANA',
     driveLink: 'https://drive.google.com/drive/folders/1xItBQa3MiqarQ9fsd8qGNxm8QNjbSUqd?usp=sharing',
   },
@@ -650,10 +689,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'Masters',
     program: 'Social Work',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
-    university: 'NJIT',
-    notes: 'Target: NJIT (Social Work) | Pending: bank, police, LOR, MOI',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
+    university: 'Nanjing Institute of Technology',
+    notes: 'Applied: NJIT (Social Work)',
     reference: 'N/A',
     driveLink: 'https://drive.google.com/drive/folders/1PZP9IkmNtd8zs1tGKJDAMJyLLCmRwqre?usp=sharing',
   },
@@ -666,10 +705,10 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'Masters',
     program: 'Accounting & Finance',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
-    university: 'Guangzhou University',
-    notes: 'Target: Guangzhou (L+Masters, Accounting & Finance) | Pending: bank, medical, police, LOR | Physical: 5\'10", 68 kg, Blood: A+',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
+    university: 'Guangzhou City Construction College',
+    notes: 'Applied: Guangzhou (L+Masters, Accounting & Finance) | Physical: 5\'10", 68 kg, Blood: A+',
     bloodGroup: 'A+',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1DPgL234N-zQCTMoqyOQYd0SMENfXX0Tt?usp=drive_link',
@@ -683,13 +722,134 @@ export const RECORDS_2027 = [
     intake: 'March 2027',
     degree: 'Masters',
     program: 'Accounting & Finance',
-    sheetStatus: 'Documents Pending',
-    stage: 'documents',
-    university: 'Guangzhou University',
-    notes: 'Target: Guangzhou (L+Masters, Accounting & Finance) | Pending: bank, medical, police, LOR | Physical: 5\'2", 64 kg, Blood: O-',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
+    university: 'Guangzhou City Construction College',
+    notes: 'Applied: Guangzhou (L+Masters, Accounting & Finance) | Physical: 5\'2", 64 kg, Blood: O-',
     bloodGroup: 'O-',
     reference: 'MUKTA',
     driveLink: 'https://drive.google.com/drive/folders/1z4W79HWKABkFHND7jm81V-0-g3FWJ6-1?usp=drive_link',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'Sadika Islam Mini',
+    nationality: 'Bangladesh',
+    passport: 'A23526012',
+    intake: 'March 2027',
+    degree: 'Bachelor',
+    program: 'Apparel and Accessories Design',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: 'Hebei Academy of Fine Arts (HAFA)',
+    notes: 'Target: HAFA (Apparel and Accessories Design) | Pending: All documents',
+    allPending: true,
+    reference: 'AFSANA',
+    driveLink: 'https://drive.google.com/drive/folders/1Rxtl8Jck4QMVDXmPgoD_2hd1ydqcpMlR?usp=drive_link',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'UZZAL',
+    nationality: 'Bangladesh',
+    passport: null,
+    intake: 'September 2027',
+    degree: 'Masters',
+    program: 'Accounting & Finance',
+    sheetStatus: 'Applied',
+    stage: 'submitted',
+    university: 'Nanjing Institute of Technology',
+    notes: 'Applied: NJIT (Accounting & Finance)',
+    reference: 'AFSANA',
+    driveLink: 'https://drive.google.com/drive/folders/1evmXuV2SCxj4aPibHCRopVLGeQJIFUqh?usp=drive_link',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'TANJILA AKTER',
+    nationality: 'Bangladesh',
+    passport: 'A14614241',
+    intake: 'March 2027',
+    degree: 'Masters',
+    program: 'Accounting',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: 'Nanjing Institute of Technology',
+    notes: 'Pending: Work certificate (excluding language period), Bank statement, LOR (1) | Two Recommendation Letters from Professor/Associate Professor',
+    extraDocs: ['Work Experience Certificate'],
+    explicitPendingDocs: [
+      'Work Experience Certificate',
+      'Bank Solvency Statement',
+      'Two Recommendation Letters',
+    ],
+    reference: 'MUKTA',
+    driveLink: 'https://drive.google.com/drive/folders/11Y0-gF2BeIKyopwNQC-nSme0wPunS2rr?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'Agent',
+    name: 'Hadia Razin Mou',
+    nationality: 'Bangladesh',
+    passport: 'A10055755',
+    intake: 'March 2027',
+    degree: 'Masters',
+    program: 'Design',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: 'Nanjing Institute of Technology',
+    notes: 'Target: NJIT (Design) — Documents Pending',
+    reference: 'Taufiq (Agent)',
+    driveLink: 'https://drive.google.com/drive/folders/1WLhCc-SN9EBqGdubq2IwrFMVbCsHCmWK?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'MARJUK ABDULLAH',
+    nationality: 'Bangladesh',
+    passport: 'A19081233',
+    intake: 'September 2027',
+    degree: 'Diploma',
+    program: 'Trade',
+    preserveExistingProgram: true,
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: null,
+    notes: 'Diploma (Trade) — Documents Pending | Physical: 5\'8", 80 kg, Blood: B+',
+    bloodGroup: 'B+',
+    reference: 'MIM',
+    driveLink: 'https://drive.google.com/drive/folders/19jH4pVCrb5EsZ0R53n24Wdmc_Fm_6IAO?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'Imam Mahadi Hassan',
+    nationality: 'Bangladesh',
+    passport: null,
+    intake: 'March 2027',
+    degree: 'MBBS',
+    program: 'MBBS (Clinical Medicine)',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: null,
+    notes: 'Medical / MBBS — Documents Pending',
+    reference: null,
+    driveLink: 'https://drive.google.com/drive/folders/12dLPgAUNYhBubL9OsZ54ZBIWl83qvpvu?usp=sharing',
+  },
+  {
+    country: 'China',
+    remark: 'EduExpress',
+    name: 'MD SAMIUL ISLAM',
+    nationality: 'Bangladesh',
+    passport: 'A21205846',
+    intake: 'March 2027',
+    degree: 'Bachelor',
+    program: 'Artificial Intelligence',
+    sheetStatus: 'Documents Pending',
+    stage: 'documents',
+    university: null,
+    notes: "Bachelor's (AI) — Documents Pending",
+    reference: null,
+    driveLink: 'https://drive.google.com/drive/folders/1yOR50HfWP76unrFEC8WowMu9mXQyDBvn?usp=sharing',
   },
 
   // ── TAB 2: MALAYSIA (4 records) ──
@@ -815,7 +975,16 @@ function deriveStatus(stage, sheetStatus) {
     case 'fly':
       return 'enrolled';
     case 'admitted':
+    case 'jw202':
       return 'admission_received';
+    case 'visa_applied':
+      return 'visa_applied';
+    case 'visa_approved':
+    case 'partial_payment':
+    case 'air_ticket':
+    case 'complete_payment':
+    case 'pre_departure':
+      return 'visa_approved';
     case 'submitted':
       return 'application_submitted';
     case 'application_withdraw':
@@ -831,7 +1000,7 @@ function deriveStatus(stage, sheetStatus) {
 function mapUniStatus(stage, sheetStatus) {
   if (sheetStatus === 'Rejected') return 'rejected';
   if (stage === 'fly' || sheetStatus === 'Enrolled') return 'admitted';
-  if (stage === 'admitted' || sheetStatus === 'Offer Received') return 'admitted';
+  if (stage === 'admitted' || stage === 'jw202' || sheetStatus === 'Offer Received') return 'admitted';
   if (stage === 'submitted' || sheetStatus === 'Applied') return 'submitted';
   if (stage === 'ready' || sheetStatus === 'Ready') return 'ready';
   return 'documents';
@@ -845,12 +1014,33 @@ function generatePublicToken() {
   return crypto.randomBytes(12).toString('hex');
 }
 
+function resolveSyncedStage(existingStage, rec) {
+  if (!existingStage) return rec.stage;
+  if (Array.isArray(rec.preserveIfInStages) && rec.preserveIfInStages.includes(existingStage)) {
+    return existingStage;
+  }
+  // If sheet explicitly marks Withdrawn or Rejected, apply that status
+  if (rec.stage === 'application_withdraw' || rec.stage === 'documents_withdraw') {
+    return rec.stage;
+  }
+  // Do not downgrade an existing active application that staff already advanced further (e.g. admitted > submitted)
+  const existingRank = STAGE_PROGRESS_ORDER[existingStage];
+  const incomingRank = STAGE_PROGRESS_ORDER[rec.stage];
+  if (existingRank !== undefined && incomingRank !== undefined && existingRank > incomingRank) {
+    return existingStage;
+  }
+  return rec.stage;
+}
+
 async function main() {
   const prisma = new PrismaClient();
   try {
     const employees = await prisma.employee.findMany({ where: { active: true } });
+    const afsanaEmp = employees.find((e) => e.name.toLowerCase().includes('afsana')) || null;
     const empByKeyword = {
-      AFSANA: employees.find((e) => e.name.toLowerCase().includes('afsana')) || null,
+      AFSANA: afsanaEmp,
+      MIM: afsanaEmp,
+      MEME: afsanaEmp,
       MUKTA: employees.find((e) => e.name.toLowerCase().includes('mukta')) || null,
       SAKIB: employees.find((e) => e.name.toLowerCase().includes('sakib')) || null,
     };
@@ -864,12 +1054,15 @@ async function main() {
         passport: true,
         country: true,
         assessIntake: true,
+        program: true,
+        university: true,
+        applicationStage: true,
         publicToken: true,
         isApplication: true,
       },
     });
 
-    // Determine highest sequential LEAD-04XX number
+    // Determine highest sequential LEAD/APP number
     let maxRefNum = 445;
     for (const a of allLeads) {
       const m = String(a.leadRef || '').match(/(?:LEAD|APP)-(\d+)/i);
@@ -882,6 +1075,7 @@ async function main() {
     let createdCount = 0;
     let updatedCount = 0;
     let docsCreatedCount = 0;
+    let docsUpdatedCount = 0;
     let uniAppsCreatedCount = 0;
 
     for (const rec of RECORDS_2027) {
@@ -889,7 +1083,6 @@ async function main() {
       const matchedEmp = empByKeyword[refUpper] || null;
       const channelType = rec.remark === 'Agent' ? 'B2B' : 'B2C';
       const source = rec.remark === 'Agent' ? 'B2B' : 'In-House';
-      const status = deriveStatus(rec.stage, rec.sheetStatus);
 
       // Match lead by passport or normalized name + country, prioritizing existing applications
       const existing =
@@ -907,11 +1100,17 @@ async function main() {
           return normalizeName(a.name) === normalizeName(rec.name) && a.country.toLowerCase() === rec.country.toLowerCase();
         });
 
+      const resolvedStage = existing ? resolveSyncedStage(existing.applicationStage, rec) : rec.stage;
+      const status = deriveStatus(resolvedStage, rec.sheetStatus);
+      const effectiveProgram =
+        existing && rec.preserveExistingProgram && existing.program ? existing.program : rec.program;
+      const effectiveUniversity = rec.university || (existing?.university ?? null);
+
       let leadId;
       let leadRef;
 
       if (existing) {
-        leadRef = existing.leadRef || `LEAD-${String(++maxRefNum).padStart(4, '0')}`;
+        leadRef = existing.leadRef || `APP-${String(++maxRefNum).padStart(4, '0')}`;
         const updated = await prisma.lead.update({
           where: { id: existing.id },
           data: {
@@ -921,18 +1120,18 @@ async function main() {
             country: rec.country,
             destinationInterest: rec.country.toLowerCase(),
             nationality: rec.nationality,
-            passport: rec.passport,
+            passport: rec.passport || existing.passport || null,
             assessIntake: rec.intake,
             degree: rec.degree,
-            program: rec.program,
-            assessSubject: rec.program,
-            university: rec.university,
-            applicationStage: rec.stage,
+            program: effectiveProgram,
+            assessSubject: effectiveProgram,
+            university: effectiveUniversity,
+            applicationStage: resolvedStage,
             status,
             channelType,
             source,
             leadMarket: 'Bangladesh',
-            referrer: rec.reference,
+            referrer: rec.reference || undefined,
             assignedEmployeeId: matchedEmp?.id || undefined,
             assignedTo: matchedEmp?.name || undefined,
             driveLink: rec.driveLink,
@@ -945,9 +1144,12 @@ async function main() {
           },
         });
         leadId = updated.id;
+        existing.isApplication = true;
+        existing.leadRef = leadRef;
+        existing.passport = updated.passport;
         updatedCount++;
       } else {
-        leadRef = `LEAD-${String(++maxRefNum).padStart(4, '0')}`;
+        leadRef = `APP-${String(++maxRefNum).padStart(4, '0')}`;
         const email = `${leadRef.toLowerCase().replace(/[^a-z0-9]/g, '')}@student.eduexpressint.com`;
         const created = await prisma.lead.create({
           data: {
@@ -963,10 +1165,10 @@ async function main() {
             passport: rec.passport,
             assessIntake: rec.intake,
             degree: rec.degree,
-            program: rec.program,
-            assessSubject: rec.program,
-            university: rec.university,
-            applicationStage: rec.stage,
+            program: effectiveProgram,
+            assessSubject: effectiveProgram,
+            university: effectiveUniversity,
+            applicationStage: resolvedStage,
             status,
             channelType,
             source,
@@ -993,18 +1195,22 @@ async function main() {
           passport: created.passport,
           country: created.country,
           assessIntake: created.assessIntake,
+          program: created.program,
+          university: created.university,
+          applicationStage: created.applicationStage,
           publicToken: created.publicToken,
           isApplication: true,
         });
         createdCount++;
       }
 
-      // Ensure program document checklist exists
+      // Ensure program document checklist exists and reflects sheet pending docs accurately
       const existingDocs = await prisma.leadDocument.findMany({
         where: { leadId },
         select: { id: true, docType: true, status: true, fileUrl: true, studentUploadedUrl: true, notes: true, updatedBy: true },
       });
-      const templateDocs = getDocsForProgram(rec.country, rec.degree, rec.program);
+      const baseTemplateDocs = getDocsForProgram(rec.country, rec.degree, effectiveProgram);
+      const templateDocs = Array.from(new Set([...baseTemplateDocs, ...(rec.extraDocs || [])]));
       const templateSet = new Set(templateDocs.map((d) => d.toLowerCase()));
 
       // Clean up obsolete auto-generated docs not in the program template
@@ -1019,58 +1225,92 @@ async function main() {
       // Re-fetch remaining docs after cleanup
       const activeDocs = await prisma.leadDocument.findMany({
         where: { leadId },
-        select: { id: true, docType: true, status: true },
+        select: { id: true, docType: true, status: true, updatedBy: true },
       });
       const activeDocMap = new Map(activeDocs.map((d) => [d.docType.toLowerCase(), d]));
+      const explicitPendingSet = Array.isArray(rec.explicitPendingDocs)
+        ? new Set(rec.explicitPendingDocs.map((d) => d.toLowerCase()))
+        : null;
+      const isStageReadyOrBeyond =
+        resolvedStage === 'ready' ||
+        resolvedStage === 'submitted' ||
+        resolvedStage === 'interview' ||
+        resolvedStage === 'pre_admission' ||
+        resolvedStage === 'deposit' ||
+        resolvedStage === 'admitted' ||
+        resolvedStage === 'jw202' ||
+        resolvedStage === 'visa_applied' ||
+        resolvedStage === 'visa_approved' ||
+        resolvedStage === 'fly';
 
       for (const docType of templateDocs) {
-        const initialStatus =
-          docType === 'Passport' && rec.passport
-            ? 'received'
-            : rec.stage === 'ready' || rec.stage === 'submitted' || rec.stage === 'admitted' || rec.stage === 'fly'
-              ? 'received'
-              : 'pending';
-        const found = activeDocMap.get(docType.toLowerCase());
+        const docKey = docType.toLowerCase();
+        let targetStatus;
+        if (isStageReadyOrBeyond) {
+          targetStatus = 'received';
+        } else if (rec.allPending) {
+          targetStatus = 'pending';
+        } else if (explicitPendingSet) {
+          targetStatus = explicitPendingSet.has(docKey) ? 'pending' : 'received';
+        } else {
+          targetStatus = docType === 'Passport' && rec.passport ? 'received' : 'pending';
+        }
+
+        const found = activeDocMap.get(docKey);
         if (!found) {
           await prisma.leadDocument.create({
             data: {
               leadId,
               docType,
-              status: initialStatus,
+              status: targetStatus,
               updatedBy: '2027-sheet-sync',
             },
           });
           docsCreatedCount++;
-        } else if (found.status === 'pending' && initialStatus === 'received') {
-          await prisma.leadDocument.update({
-            where: { id: found.id },
-            data: { status: 'received' },
-          });
+        } else if (found.status !== 'verified' && found.status !== 'not_required') {
+          if (found.status === 'pending' && targetStatus === 'received') {
+            await prisma.leadDocument.update({
+              where: { id: found.id },
+              data: { status: 'received', updatedBy: '2027-sheet-sync' },
+            });
+            docsUpdatedCount++;
+          } else if (
+            explicitPendingSet &&
+            explicitPendingSet.has(docKey) &&
+            found.status === 'received' &&
+            found.updatedBy === '2027-sheet-sync'
+          ) {
+            await prisma.leadDocument.update({
+              where: { id: found.id },
+              data: { status: 'pending', updatedBy: '2027-sheet-sync' },
+            });
+            docsUpdatedCount++;
+          }
         }
       }
 
       // Ensure university application row exists if university specified
-      if (rec.university) {
-        const uniStatus = mapUniStatus(rec.stage, rec.sheetStatus);
+      if (effectiveUniversity) {
+        const uniStatus = mapUniStatus(resolvedStage, rec.sheetStatus);
         const existingUni = await prisma.leadUniversityApp.findFirst({
-          where: { leadId, university: rec.university },
+          where: { leadId, university: effectiveUniversity },
         });
         if (!existingUni) {
           await prisma.leadUniversityApp.create({
             data: {
               leadId,
-              university: rec.university,
-              program: rec.program,
+              university: effectiveUniversity,
+              program: effectiveProgram,
               status: uniStatus,
               notes: rec.notes,
               updatedBy: '2027-sheet-sync',
             },
           });
           uniAppsCreatedCount++;
-        } else if (existingUni.status !== uniStatus || existingUni.program !== rec.program || existingUni.notes !== rec.notes) {
+        } else if (existingUni.status !== uniStatus || existingUni.program !== effectiveProgram || existingUni.notes !== rec.notes) {
           await prisma.leadUniversityApp.update({
             where: { id: existingUni.id },
-            data: { status: uniStatus, program: rec.program, notes: rec.notes },
+            data: { status: uniStatus, program: effectiveProgram, notes: rec.notes },
           });
         }
       }
@@ -1090,6 +1330,7 @@ async function main() {
           createdCount,
           updatedCount,
           docsCreatedCount,
+          docsUpdatedCount,
           uniAppsCreatedCount,
           totalAppsNow,
           byIntake,
