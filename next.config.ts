@@ -36,7 +36,8 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60,
     remotePatterns: IMAGE_REMOTE_PATTERNS,
   },
-  compress: true,
+  // Allow reverse proxies like Traefik to negotiate Brotli/Zstd compression directly.
+  compress: process.env.DISABLE_NEXT_COMPRESS !== '1',
 
   experimental: {
     optimizePackageImports: ['framer-motion'],
