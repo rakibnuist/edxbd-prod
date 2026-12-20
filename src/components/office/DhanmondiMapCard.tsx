@@ -1,6 +1,6 @@
 import { ArrowRight, Clock, Compass, MapPin, Navigation, Phone } from 'lucide-react';
+import DhanmondiMapEmbed from '@/components/office/DhanmondiMapEmbed';
 import { formatBangladeshPhone } from '@/lib/contact-format';
-import { DEFAULT_OFFICE_LATITUDE, DEFAULT_OFFICE_LONGITUDE } from '@/lib/office-location';
 import { DEFAULT_OFFICE_RECORD } from '@/lib/office-record';
 import { toSafeSitePathOrUrl } from '@/lib/safe-url';
 
@@ -12,8 +12,6 @@ type OfficeInput = {
   phoneSecondary?: string | null;
   mapUrl?: string | null;
 };
-
-const EMBED_MAP_URL = `https://maps.google.com/maps?q=${DEFAULT_OFFICE_LATITUDE},${DEFAULT_OFFICE_LONGITUDE}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
 const DHANMONDI_DIRECTIONS = [
   'Ground Floor of Evergreen Latif (House 12/1, Road 4/A), off Satmasjid Road & Dhanmondi 4/A.',
@@ -38,12 +36,10 @@ export default function DhanmondiMapCard({
   return (
     <div className="grid gap-6 lg:grid-cols-[1.15fr_.85fr] lg:items-stretch">
       <div className="overflow-hidden rounded-3xl border border-petrol-800/10 bg-white shadow-sm">
-        <iframe
-          src={EMBED_MAP_URL}
-          title="EduExpress International Dhanmondi Office location map"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-[340px] w-full border-0 lg:h-full lg:min-h-[380px]"
+        <DhanmondiMapEmbed
+          officeName={name}
+          address={address}
+          directionsHref={directionsHref}
         />
       </div>
 

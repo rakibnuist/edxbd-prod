@@ -14,8 +14,15 @@ const GlassCard = ({ children, className = "" }: GlassCardProps) => {
             {/* Inner Glow */}
             <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/40 to-transparent opacity-50 pointer-events-none z-10"></div>
 
-            {/* Noise Texture - Optimized to use local class or consistent style */}
-            <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] pointer-events-none mix-blend-overlay z-0"></div>
+            {/* Inline SVG noise texture — zero external network dependency (China-safe) */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay z-0"
+                style={{
+                    backgroundImage:
+                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+                }}
+            />
 
             <div className="relative z-30 h-full">
                 {children}

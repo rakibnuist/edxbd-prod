@@ -7,19 +7,25 @@ import { isAnalyticsConsentAccepted } from '@/lib/tracking-consent';
 // Loads Google Tag Manager and/or GA4 at runtime using IDs from admin Settings
 // (DB) or environment. Changing them in /admin/settings takes effect on next
 // page load — no rebuild required.
+//
+// Bootstrapping is deferred until after window `load` + idle/first interaction
+// so that visitors in regions where Google domains are unreachable (such as
+// mainland China) finish loading the page cleanly without a hanging spinner.
 export default function GoogleTags() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const flag = window as unknown as { __googleTagsLoaded?: boolean };
+    let cancelled = false;
 
     const load = async () => {
+      if (cancelled) return;
       if (!isAnalyticsConsentAccepted()) return;
       if (flag.__googleTagsLoaded) return;
       try {
         const res = await fetch('/api/public-config');
-        if (!res.ok) return;
+        if (!res.ok || cancelled) return;
         const { gtmId, ga4Id } = await res.json();
-        if (!gtmId && !ga4Id) return;
+        if ((!gtmId && !ga4Id) || cancelled || flag.__googleTagsLoaded) return;
         flag.__googleTagsLoaded = true;
 
         // Google Tag Manager
@@ -31,16 +37,6 @@ export default function GoogleTags() {
           s.async = true;
           s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
           document.head.appendChild(s);
-
-          const noscript = document.createElement('noscript');
-          const iframe = document.createElement('iframe');
-          iframe.src = `https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`;
-          iframe.height = '0';
-          iframe.width = '0';
-          iframe.style.display = 'none';
-          iframe.style.visibility = 'hidden';
-          noscript.appendChild(iframe);
-          document.body.prepend(noscript);
         }
 
         // GA4 (gtag.js) — only if GTM isn't already managing GA4
@@ -60,12 +56,68 @@ export default function GoogleTags() {
       }
     };
 
-    void load();
+    let timeoutId: number | undefined;
+    let idleId: number | undefined;
+    let started = false;
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    const cleanupTriggers = () => {
+      window.removeEventListener('load', scheduleIdle);
+      window.removeEventListener('scroll', triggerLoad);
+      window.removeEventListener('pointerdown', triggerLoad);
+      window.removeEventListener('keydown', triggerLoad);
+      window.removeEventListener('touchstart', triggerLoad);
+      if (idleId !== undefined && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+        idleId = undefined;
+      }
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+        timeoutId = undefined;
+      }
+    };
+
+    function triggerLoad() {
+      if (started || cancelled) return;
+      started = true;
+      cleanupTriggers();
+      void load();
+    }
+
+    function scheduleIdle() {
+      if (started || cancelled) return;
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(triggerLoad, { timeout: 2500 });
+      } else {
+        timeoutId = window.setTimeout(triggerLoad, 1500);
+      }
+    }
+
+    if (document.readyState === 'complete') {
+      scheduleIdle();
+    } else {
+      window.addEventListener('load', scheduleIdle, { once: true });
+    }
+    window.addEventListener('scroll', triggerLoad, { passive: true, once: true });
+    window.addEventListener('pointerdown', triggerLoad, { passive: true, once: true });
+    window.addEventListener('keydown', triggerLoad, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerLoad, { passive: true, once: true });
+
     const handleConsentChange = (event: Event) => {
-      if ((event as CustomEvent<{ accepted?: boolean }>).detail?.accepted === true) void load();
+      if ((event as CustomEvent<{ accepted?: boolean }>).detail?.accepted === true) {
+        triggerLoad();
+      }
     };
     window.addEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
-    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
+
+    return () => {
+      cancelled = true;
+      cleanupTriggers();
+      window.removeEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
+    };
   }, []);
 
   return null;

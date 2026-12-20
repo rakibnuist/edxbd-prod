@@ -2,7 +2,6 @@ export const IMAGE_REMOTE_PATTERNS = [
   { protocol: 'https' as const, hostname: 'eduexpressint.com' },
   { protocol: 'https' as const, hostname: 'www.eduexpressint.com' },
   { protocol: 'https' as const, hostname: 'images.unsplash.com' },
-  { protocol: 'https' as const, hostname: 'grainy-gradients.vercel.app' },
   { protocol: 'https' as const, hostname: 'i.ibb.co.com' },
   { protocol: 'https' as const, hostname: 'subsites.chinadaily.com.cn' },
   { protocol: 'https' as const, hostname: 'www.polito.it' },

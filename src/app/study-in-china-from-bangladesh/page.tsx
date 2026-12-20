@@ -22,6 +22,7 @@ import ChinaStudyPlanner from '@/components/china/ChinaStudyPlanner';
 import CscaMasterProOfferCard from '@/components/china/CscaMasterProOfferCard';
 import { CtaBand, FaqBlock, JsonLd, Section, TrustBar, kit } from '@/components/page/PageKit';
 import StoryMarquee from '@/components/stories/StoryMarquee';
+import UniversityLogoTicker from '@/components/home/UniversityLogoTicker';
 import type { StoryCardData } from '@/components/stories/StoryCard';
 import { CHINA_REPORT_OFFICIAL_AUTHORITIES, buildChinaBenchmark } from '@/lib/china-benchmark';
 import { getChinaIntakes } from '@/lib/china-intakes';
@@ -297,43 +298,17 @@ export default async function StudyInChinaFromBangladeshPage() {
           <p className="px-5 text-center text-[15px] font-semibold text-ink-soft">
             {report.universityCount} Chinese universities in {report.cityCount} cities — fees, scholarships and entry requirements checked at source
           </p>
-          <div className="home-ticker mt-5">
-            <div
-              className="home-ticker-track items-center"
-              style={{ ['--ticker-duration' as string]: `${Math.max(52, Math.round(tickerLogos.length * 1.9))}s` }}
-            >
-              {[0, 1].map(copy => (
-                <ul
-                  key={copy}
-                  className="flex shrink-0 items-center gap-4 pr-4"
-                  aria-hidden={copy === 1 ? true : undefined}
-                  inert={copy === 1 ? true : undefined}
-                >
-                  {tickerLogos.map(item => (
-                    <li key={`${item.slug}-${copy}`} className="shrink-0">
-                      <Link
-                        href={`/universities/${item.slug}`}
-                        title={item.name}
-                        className="flex h-16 w-[148px] items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-4 py-2 shadow-[0_2px_10px_rgba(15,58,92,0.04)] transition hover:border-petrol-800/40"
-                      >
-                        <Image
-                          src={item.logo as string}
-                          alt={`${item.name} logo`}
-                          width={116}
-                          height={48}
-                          sizes="116px"
-                          unoptimized
-                          loading="lazy"
-                          decoding="async"
-                          className="max-h-11 w-auto max-w-[116px] object-contain"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
+          <UniversityLogoTicker
+            className="mt-5"
+            cardClassName="flex h-16 w-[148px] items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-4 py-2 shadow-[0_2px_10px_rgba(15,58,92,0.04)] transition hover:border-petrol-800/40"
+            rows={[
+              {
+                id: 'china-ticker',
+                items: tickerLogos.map(item => ({ slug: item.slug, name: item.name, logo: item.logo as string })),
+                durationSeconds: Math.max(52, Math.round(tickerLogos.length * 1.9)),
+              },
+            ]}
+          />
         </section>
       )}
 
