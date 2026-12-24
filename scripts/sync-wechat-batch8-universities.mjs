@@ -51,6 +51,7 @@ async function syncBatch8() {
         city: 'Guilin',
         province: 'Guangxi',
         location: 'Guilin, Guangxi, China',
+        logo: '/images/universities/logos/guangxi-normal-university.webp',
       },
     });
 
@@ -161,6 +162,7 @@ async function syncBatch8() {
         city: 'Shanghai',
         province: 'Shanghai',
         location: 'Shanghai, China',
+        logo: '/images/universities/logos/shanghai-university.webp',
       },
     });
 
@@ -217,6 +219,7 @@ async function syncBatch8() {
         city: 'Guangzhou',
         province: 'Guangdong',
         location: 'Guangzhou, Guangdong Province, China',
+        logo: '/images/universities/logos/south-china-normal-university.webp',
       },
     });
 
@@ -397,6 +400,7 @@ async function syncBatch8() {
         city: 'Dalian',
         province: 'Liaoning',
         location: 'Dalian, Liaoning Province, China',
+        logo: '/images/universities/logos/dalian-university-of-foreign-languages.webp',
       },
     });
 

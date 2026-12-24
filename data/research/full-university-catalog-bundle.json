@@ -2476,7 +2476,7 @@
       "verificationExpiresAt": 1810857600000,
       "verificationStatus": "verified",
       "createdAt": 1791713583993,
-      "updatedAt": 1798102264430
+      "updatedAt": 1798104301067
     },
     {
       "id": "69a70a296fb0e628ef2666d3",
@@ -2896,7 +2896,7 @@
       "verificationExpiresAt": 1811289600000,
       "verificationStatus": "verified",
       "createdAt": 1792384585117,
-      "updatedAt": 1798102264435
+      "updatedAt": 1798104301078
     },
     {
       "id": "cmveri55s000g1r8qk0mf97oi",
@@ -8342,7 +8342,7 @@
       "deadlineStartDate": null,
       "notes": "[\"Official CSC Designated University (Agency Number: 10280).\",\"Tuition and itemized arrival fees are kept strictly separate; confirm exact room type and intake deadline before payment.\"]",
       "badges": "[\"Double First-Class\",\"Project 211\",\"CSC Designated\"]",
-      "logo": null,
+      "logo": "/images/universities/logos/shanghai-university.webp",
       "isActive": 1,
       "officialUrl": "https://apply.shu.edu.cn/",
       "aliases": "[\"SHU\",\"Shanghai University\",\"上海大学\"]",
@@ -8356,7 +8356,7 @@
       "verificationExpiresAt": 1811289600000,
       "verificationStatus": "verified",
       "createdAt": 1795642772661,
-      "updatedAt": 1798102264419
+      "updatedAt": 1798104301043
     },
     {
       "id": "cmwwncerc0013fapypblyqyba",
@@ -8762,7 +8762,7 @@
       "deadlineStartDate": null,
       "notes": "[\"Official CSC Designated University (Agency Number: 10574).\",\"Tuition and itemized arrival fees are kept strictly separate; confirm exact room type and intake deadline before payment.\"]",
       "badges": "[\"Double First-Class\",\"Project 211\",\"CSC Designated\"]",
-      "logo": null,
+      "logo": "/images/universities/logos/south-china-normal-university.webp",
       "isActive": 1,
       "officialUrl": "https://istudy.scnu.edu.cn/",
       "aliases": "[\"SCNU\",\"South China Normal University\",\"华南师范大学\"]",
@@ -8776,7 +8776,7 @@
       "verificationExpiresAt": 1811289600000,
       "verificationStatus": "verified",
       "createdAt": 1795642772695,
-      "updatedAt": 1798102264424
+      "updatedAt": 1798104301058
     },
     {
       "id": "cmwwncesa0041fapygqej1pi2",
@@ -10652,7 +10652,7 @@
       "deadlineStartDate": null,
       "notes": "[\"Official CSC Designated University (Agency Number: 10172).\",\"Tuition and itemized arrival fees are kept strictly separate; confirm exact room type and intake deadline before payment.\"]",
       "badges": "[\"Languages Specialist\",\"CLEC Host University\",\"CSC Designated\"]",
-      "logo": null,
+      "logo": "/images/universities/logos/dalian-university-of-foreign-languages.webp",
       "isActive": 1,
       "officialUrl": "https://scs.dlufl.edu.cn/",
       "aliases": "[\"DUFL\",\"DLUFL\",\"Dalian University of Foreign Languages\",\"大连外国语大学\"]",
@@ -10666,7 +10666,7 @@
       "verificationExpiresAt": 1811289600000,
       "verificationStatus": "verified",
       "createdAt": 1795643611052,
-      "updatedAt": 1798102264440
+      "updatedAt": 1798104301088
     },
     {
       "id": "cmwwnudo40057rtq6tdzui3ix",
@@ -10988,7 +10988,7 @@
       "deadlineStartDate": null,
       "notes": "[\"Official CSC Designated University (Agency Number: 10602).\",\"Tuition and itemized arrival fees are kept strictly separate; confirm exact room type and intake deadline before payment.\"]",
       "badges": "[\"MoE Study-in-China Demonstration Base\",\"CLEC Host University\",\"CSC Designated\"]",
-      "logo": null,
+      "logo": "/images/universities/logos/guangxi-normal-university.webp",
       "isActive": 1,
       "officialUrl": "https://www.cice.gxnu.edu.cn/",
       "aliases": "[\"GXNU\",\"Guangxi Normal University\",\"广西师范大学\"]",
@@ -11002,7 +11002,7 @@
       "verificationExpiresAt": 1811289600000,
       "verificationStatus": "verified",
       "createdAt": 1795643611106,
-      "updatedAt": 1798102264414
+      "updatedAt": 1798104301010
     },
     {
       "id": "cmwwnudpl007drtq6k4k2642u",
