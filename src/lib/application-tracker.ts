@@ -460,6 +460,18 @@ export function deriveLeadStatusFromStage(stage: string, currentStatus?: string)
   }
 }
 
+export function formatFileReference(row: {
+  leadRef?: string | null;
+  legacyCrmId?: number | null;
+}): string {
+  const ref = (row.leadRef || '').trim();
+  if (ref) return ref;
+  if (typeof row.legacyCrmId === 'number' && Number.isFinite(row.legacyCrmId)) {
+    return `LEAD-${String(row.legacyCrmId).padStart(4, '0')}`;
+  }
+  return '—';
+}
+
 export function generateNextLeadRef(existingRefs: Array<string | null>): string {
   let maxNum = 445;
   for (const ref of existingRefs) {

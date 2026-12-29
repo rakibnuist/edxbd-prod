@@ -325,20 +325,31 @@ export async function PATCH(
       delete data.isApplication;
     }
 
-    // Normalize & enforce unique leadRef if changed
-    if (typeof data.leadRef === 'string') {
-      const normalizedRef = data.leadRef.trim().toUpperCase();
-      data.leadRef = normalizedRef || null;
-      if (normalizedRef && normalizedRef !== (existing.leadRef || '').toUpperCase()) {
-        const refConflict = await prisma.lead.findFirst({
-          where: { leadRef: normalizedRef, id: { not: id } },
-          select: { id: true, name: true },
-        });
-        if (refConflict) {
+    // Keep file reference number (SL) permanently locked once assigned so it always aligns with the student file
+    if ('leadRef' in data) {
+      const existingRef = (existing.leadRef || '').trim().toUpperCase();
+      const incomingRef = typeof data.leadRef === 'string' ? data.leadRef.trim().toUpperCase() : '';
+      if (existingRef) {
+        if (incomingRef !== existingRef) {
           return NextResponse.json(
-            { error: `File reference "${normalizedRef}" is already assigned to ${refConflict.name}.` },
-            { status: 409, headers: NO_STORE_HEADERS },
+            { error: `Reference number "${existing.leadRef}" is locked to this student file and cannot be changed.` },
+            { status: 400, headers: NO_STORE_HEADERS },
           );
+        }
+        delete data.leadRef;
+      } else {
+        data.leadRef = incomingRef || null;
+        if (incomingRef) {
+          const refConflict = await prisma.lead.findFirst({
+            where: { leadRef: incomingRef, id: { not: id } },
+            select: { id: true, name: true },
+          });
+          if (refConflict) {
+            return NextResponse.json(
+              { error: `File reference "${incomingRef}" is already assigned to ${refConflict.name}.` },
+              { status: 409, headers: NO_STORE_HEADERS },
+            );
+          }
         }
       }
     }

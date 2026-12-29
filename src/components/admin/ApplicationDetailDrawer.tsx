@@ -14,6 +14,7 @@ import {
   FolderOpen,
   Landmark,
   Loader2,
+  Lock,
   MessageSquare,
   Plus,
   RefreshCw,
@@ -28,7 +29,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { formatBdt } from '@/lib/finance-logic';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import QuickInteractionLogger from '@/components/admin/QuickInteractionLogger';
-import { categorizeLeadSource, formatFriendlySource, getSourceCategoryDef } from '@/lib/lead-sources';
 import {
   APPLICATION_TRACKER_STAGES,
   DEGREE_OPTIONS,
@@ -41,6 +41,7 @@ import {
   composeIntakeTerm,
   extractIntakeSession,
   extractIntakeYear,
+  formatFileReference,
   getStageDef,
   type ApplicationRowDto,
 } from '@/lib/application-tracker';
@@ -379,7 +380,7 @@ export default function ApplicationDetailDrawer({
     try {
       setSaving(true);
       const payload: Record<string, unknown> = {
-        leadRef: form.leadRef || null,
+        ...(!app.leadRef && form.leadRef?.trim() ? { leadRef: form.leadRef.trim().toUpperCase() } : {}),
         name: form.name,
         phone: form.phone,
         email: form.email,
@@ -677,67 +678,44 @@ export default function ApplicationDetailDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[1px] print:hidden">
       <div className="flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl">
-        {/* Top Institutional Dossier Bar */}
+        {/* Top Dossier Header */}
         <div className="border-b border-slate-200 bg-[#071c2e] px-5 py-4 text-white">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                {app?.leadRef && (
-                  <span className="rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-bold text-cyan-200">
-                    {app.leadRef}
+                {app && (
+                  <span
+                    className="inline-flex items-center gap-1 rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-bold text-cyan-200"
+                    title="Permanent SL / File Reference Number"
+                  >
+                    <Lock size={10} className="opacity-75" />
+                    {formatFileReference(app)}
                   </span>
                 )}
-                <span
-                  className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                    app?.channelType === 'B2B'
-                      ? 'bg-indigo-500/25 text-indigo-200'
-                      : 'bg-emerald-500/20 text-emerald-200'
-                  }`}
-                >
-                  {app?.channelType === 'B2B' ? 'Partner Agent · B2B' : 'EduExpress Direct · B2C'}
-                </span>
-                {app?.source && (() => {
-                  const cat = categorizeLeadSource(app.source, null, app.channelType);
-                  const def = getSourceCategoryDef(cat);
-                  return (
-                    <span className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${def.badgeClass}`}>
-                      {def.shortLabel}: {formatFriendlySource(app.source)}
-                    </span>
-                  );
-                })()}
+                {app?.channelType === 'B2B' && (
+                  <span className="rounded-md bg-indigo-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-100">
+                    B2B Partner
+                  </span>
+                )}
                 {app?.employeeName && (
-                  <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-200">
-                    Counselor: {app.employeeName}
+                  <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-200">
+                    {app.employeeName}
                   </span>
                 )}
-                <span className="rounded-md bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold text-amber-200">
-                  {currentStageDef.label}
-                </span>
               </div>
               <h2 className="mt-1.5 truncate font-heading text-lg font-bold tracking-tight">
-                {app?.name || 'Loading Student Dossier...'}
+                {app?.name || 'Loading Student File...'}
               </h2>
               {app && (
                 <p className="mt-0.5 text-xs text-slate-300">
                   {app.country} · {app.assessIntake || 'Intake TBD'}
                   {app.degree ? ` · ${app.degree}` : ''}
-                  {app.passport ? ` · Passport ${app.passport}` : ''}
+                  {app.passport ? ` · PP ${app.passport}` : ''}
                 </p>
               )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
-              {nextStageDef && (
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => handleStageChange(nextStageDef.key)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500 disabled:opacity-50"
-                >
-                  <span>Advance: {nextStageDef.shortLabel}</span>
-                  <ArrowRight size={13} />
-                </button>
-              )}
+            <div className="flex shrink-0 items-center gap-1.5">
               {isAdmin && app && (
                 <button
                   type="button"
@@ -759,36 +737,36 @@ export default function ApplicationDetailDrawer({
             </div>
           </div>
 
-          {/* 17-Stage Interactive Pipeline Stepper */}
+          {/* Clean Stage Selector + One-Click Next Stage */}
           {app && (
-            <div className="mt-3.5 flex flex-wrap gap-1">
-              {APPLICATION_TRACKER_STAGES.map((st) => {
-                const isActive = st.key === currentStageDef.key;
-                const isPassed = st.order < currentStageDef.order && st.bucket !== 'withdrawn' && currentStageDef.bucket !== 'withdrawn';
-                const isWithdrawn = st.bucket === 'withdrawn';
-                return (
-                  <button
-                    key={st.key}
-                    type="button"
-                    disabled={saving}
-                    onClick={() => handleStageChange(st.key)}
-                    className={`rounded-md px-2 py-1 text-[10px] font-bold transition ${
-                      isActive
-                        ? isWithdrawn
-                          ? 'bg-rose-500 text-white shadow-xs'
-                          : 'bg-white text-[#071c2e] shadow-xs'
-                        : isPassed
-                          ? 'bg-emerald-500/25 text-emerald-100 hover:bg-emerald-500/40'
-                          : isWithdrawn
-                            ? 'bg-rose-500/10 text-rose-200/80 hover:bg-rose-500/25'
-                            : 'bg-white/8 text-slate-300 hover:bg-white/15'
-                    }`}
-                    title={`Move to ${st.label}`}
-                  >
-                    {st.shortLabel}
-                  </button>
-                );
-              })}
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+              <label className="text-[11px] font-semibold text-slate-300" htmlFor="drawer-stage-select">
+                Stage:
+              </label>
+              <select
+                id="drawer-stage-select"
+                disabled={saving}
+                value={currentStageDef.key}
+                onChange={(e) => handleStageChange(e.target.value)}
+                className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white focus:border-white/50 focus:outline-none disabled:opacity-50"
+              >
+                {APPLICATION_TRACKER_STAGES.map((st) => (
+                  <option key={st.key} value={st.key} className="bg-white text-slate-900">
+                    {st.label}
+                  </option>
+                ))}
+              </select>
+              {nextStageDef && (
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => handleStageChange(nextStageDef.key)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+                >
+                  <span>Next: {nextStageDef.shortLabel}</span>
+                  <ArrowRight size={13} />
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -813,11 +791,11 @@ export default function ApplicationDetailDrawer({
         {/* Drawer Navigation Tabs */}
         <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 px-5 pt-2.5">
           {[
-            { id: 'overview' as const, label: 'Excel File & Visa', icon: FileText },
+            { id: 'overview' as const, label: 'File Details', icon: FileText },
             { id: 'universities' as const, label: `Universities (${detail?.universityApps?.length ?? 0})`, icon: Building2 },
             { id: 'documents' as const, label: `Documents (${app?.docsReceived ?? 0}/${app?.docsTotal ?? 0})`, icon: ClipboardCheck },
             ...(canSeeFinance
-              ? [{ id: 'finance' as const, label: 'Finance Ledger', icon: Landmark }]
+              ? [{ id: 'finance' as const, label: 'Finance', icon: Landmark }]
               : []),
             { id: 'timeline' as const, label: `Timeline (${detail?.activities?.length ?? 0})`, icon: MessageSquare },
           ].map((item) => {
@@ -933,13 +911,27 @@ export default function ApplicationDetailDrawer({
                         />
                       </div>
                       <div>
-                        <label className="mb-1 block text-[11px] font-semibold text-slate-600">File Ref ID</label>
+                        <label className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-slate-600">
+                          <span>SL / File Ref No.</span>
+                          {app.leadRef && <Lock size={10} className="text-slate-400" />}
+                        </label>
                         <input
                           type="text"
-                          value={form.leadRef || ''}
-                          onChange={(e) => setForm({ ...form, leadRef: e.target.value })}
-                          className="w-full rounded-lg border border-slate-200 px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+                          value={app.leadRef ? formatFileReference(app) : form.leadRef || ''}
+                          readOnly={Boolean(app.leadRef)}
+                          disabled={Boolean(app.leadRef)}
+                          onChange={(e) => setForm({ ...form, leadRef: e.target.value.toUpperCase() })}
+                          className={`w-full rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold focus:outline-none ${
+                            app.leadRef
+                              ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600'
+                              : 'border-slate-200 text-slate-900 focus:border-[#0f3a5c]'
+                          }`}
                         />
+                        {app.leadRef && (
+                          <p className="mt-0.5 text-[10px] text-slate-400">
+                            Fixed to file, finance &amp; student portal
+                          </p>
+                        )}
                       </div>
                       <div>
                         <label className="mb-1 block text-[11px] font-semibold text-slate-600">Phone / WhatsApp</label>

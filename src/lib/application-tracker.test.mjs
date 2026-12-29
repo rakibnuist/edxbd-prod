@@ -18,6 +18,7 @@ registerHooks({
 
 const {
   computeDocumentSummary,
+  formatFileReference,
   formatTrackerDate,
   sortApplicationRows,
 } = await import('./application-tracker.ts');
@@ -171,6 +172,11 @@ test('computeDocumentSummary, formatTrackerDate, and missing_desc sort work accu
     'Bank Solvency Statement',
     'Police Clearance Certificate',
   ]);
+
+  assert.equal(formatFileReference({ leadRef: 'LEAD-0446', legacyCrmId: 427 }), 'LEAD-0446');
+  assert.equal(formatFileReference({ leadRef: '  APP-0483  ', legacyCrmId: null }), 'APP-0483');
+  assert.equal(formatFileReference({ leadRef: null, legacyCrmId: 78 }), 'LEAD-0078');
+  assert.equal(formatFileReference({ leadRef: null, legacyCrmId: null }), '—');
 
   assert.equal(formatTrackerDate('2026-12-15'), '15 Dec 2026');
   assert.equal(formatTrackerDate(''), '—');

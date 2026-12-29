@@ -532,11 +532,28 @@ export async function POST(request: NextRequest) {
       }
       const nextStage = typeof patch.applicationStage === 'string' ? patch.applicationStage : normalizeTrackerStage(existing.applicationStage);
       const nextToken = existing.publicToken || generatePublicToken();
-      let nextRef = (typeof patch.leadRef === 'string' ? patch.leadRef : existing.leadRef) || null;
+      // Preserve existing file reference number unchanged; only assign one if the lead has none yet
+      const existingRef = (existing.leadRef || '').trim();
+      let nextRef =
+        existingRef ||
+        (typeof patch.leadRef === 'string' ? patch.leadRef.trim().toUpperCase() : '') ||
+        null;
       if (!nextRef) {
         const refs = await prisma.lead.findMany({ where: { leadRef: { not: null } }, select: { leadRef: true } });
         nextRef = generateNextLeadRef(refs.map((r) => r.leadRef));
+      } else if (!existingRef) {
+        const refConflict = await prisma.lead.findFirst({
+          where: { leadRef: nextRef, id: { not: existingLeadId } },
+          select: { id: true, name: true },
+        });
+        if (refConflict) {
+          return NextResponse.json(
+            { error: `Reference number "${nextRef}" is already assigned to ${refConflict.name}.` },
+            { status: 409, headers: NO_STORE_HEADERS },
+          );
+        }
       }
+      delete patch.leadRef;
 
       // Resolve assigned employee name if changed by admin; counselors always own their promoted files
       let assignedEmployeeId = existing.assignedEmployeeId;
@@ -652,8 +669,22 @@ export async function POST(request: NextRequest) {
       assignedTo = staff.employee.name;
     }
 
-    let leadRef = typeof data.leadRef === 'string' && data.leadRef ? data.leadRef : null;
-    if (!leadRef) {
+    let leadRef =
+      typeof data.leadRef === 'string' && data.leadRef.trim()
+        ? data.leadRef.trim().toUpperCase()
+        : null;
+    if (leadRef) {
+      const refConflict = await prisma.lead.findFirst({
+        where: { leadRef },
+        select: { id: true, name: true },
+      });
+      if (refConflict) {
+        return NextResponse.json(
+          { error: `Reference number "${leadRef}" is already assigned to ${refConflict.name}.` },
+          { status: 409, headers: NO_STORE_HEADERS },
+        );
+      }
+    } else {
       const refs = await prisma.lead.findMany({ where: { leadRef: { not: null } }, select: { leadRef: true } });
       leadRef = generateNextLeadRef(refs.map((r) => r.leadRef));
     }

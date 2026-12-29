@@ -386,6 +386,12 @@ test('Application Tracker API routes & UI enforce strict counselor isolation, B2
   assert.match(detailRoute, /isB2BRecord/);
   assert.match(detailRoute, /lead\.leadMarket === 'China'/);
   assert.match(detailRoute, /readLimitedJson/);
+  assert.match(detailRoute, /locked to this student file and cannot be changed/);
+
+  const trackerUi = fs.readFileSync('src/components/admin/ApplicationTrackerClient.tsx', 'utf8');
+  assert.match(trackerUi, /formatFileReference/);
+  assert.match(trackerUi, /SL \(Ref No\.\)/);
+  assert.doesNotMatch(trackerUi, /const serialNo = pageStartIndex/);
 
   const bulkRoute = fs.readFileSync('src/app/api/admin/applications/bulk/route.ts', 'utf8');
   assert.match(bulkRoute, /verifyLiveAdminUser/);

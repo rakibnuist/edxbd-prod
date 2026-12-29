@@ -91,6 +91,7 @@ export default function NewApplicationModal({
   const [selectedLeadId, setSelectedLeadId] = useState('');
 
   // Shared / New student fields
+  const [leadRef, setLeadRef] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -241,6 +242,7 @@ export default function NewApplicationModal({
               ...(isAdmin && assignedEmployeeId ? { assignedEmployeeId } : {}),
             }
           : {
+              ...(leadRef.trim() ? { leadRef: leadRef.trim().toUpperCase() } : {}),
               name: name.trim(),
               phone: phone.trim() || '—',
               email: email.trim() || undefined,
@@ -398,13 +400,14 @@ export default function NewApplicationModal({
               </div>
               {selectedLead && (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-900">
-                  Selected: <strong>{selectedLead.name}</strong> ({selectedLead.phone}) — confirm intake session, year, channel &amp; counselor below.
+                  Selected: <strong>{selectedLead.name}</strong>
+                  {selectedLead.leadRef ? ` · SL / Ref No. ${selectedLead.leadRef} (unchanged)` : ''} ({selectedLead.phone}) — confirm intake, destination &amp; counselor below.
                 </div>
               )}
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <div className="sm:col-span-2">
+              <div>
                 <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   Student Full Name *
                 </label>
@@ -415,6 +418,18 @@ export default function NewApplicationModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. MD Tanvir Rahman"
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  SL / File Ref No. (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={leadRef}
+                  onChange={(e) => setLeadRef(e.target.value.toUpperCase())}
+                  placeholder="Auto-assigned (or match file ref)"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
                 />
               </div>
               <div>
