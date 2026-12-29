@@ -9,6 +9,7 @@
     "test": "node --no-warnings=ExperimentalWarning --test test.mjs"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3"
+    "bcryptjs": "^2.4.3",
+    "sanitize-html": "^2.18.1"
   }
 }

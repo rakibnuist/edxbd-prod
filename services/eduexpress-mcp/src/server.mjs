@@ -60,7 +60,12 @@ function sendJson(res, status, data, extraHeaders = {}) {
 }
 
 export function createMcpServer(config) {
-  const websiteDb = config.websiteDb || new WebsiteDb(config.dbPath);
+  const websiteDb =
+    config.websiteDb ||
+    new WebsiteDb(config.dbPath, {
+      siteBaseUrl: config.siteBaseUrl,
+      revalidateSecret: config.revalidateSecret,
+    });
   const mailClient =
     config.mailClient ||
     new HostingerMailClient({
@@ -423,6 +428,8 @@ if (isMain) {
   const port = Number.parseInt(process.env.PORT || '3100', 10);
   const { server, websiteDb } = createMcpServer({
     publicBaseUrl: process.env.PUBLIC_BASE_URL || 'https://mcp.eduexpressint.com',
+    siteBaseUrl: process.env.SITE_BASE_URL || 'https://eduexpressint.com',
+    revalidateSecret: process.env.REVALIDATE_SECRET || '',
     dbPath: process.env.EDXBD_DB_PATH || '/edxbd-data/prod.db',
     dataDir: process.env.DATA_DIR || '/data',
     oauthSigningSecret: process.env.OAUTH_SIGNING_SECRET,

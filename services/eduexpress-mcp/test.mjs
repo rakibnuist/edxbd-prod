@@ -44,7 +44,14 @@ function createTempFixtureDb() {
       isCscDesignated INTEGER, isMoeMbbsListed INTEGER, intake TEXT, degree TEXT, taught TEXT,
       tuition TEXT, deadlineApplication TEXT, majors TEXT, isActive INTEGER
     );
-    CREATE TABLE Content (id TEXT PRIMARY KEY, isPublished INTEGER, archivedAt INTEGER);
+    CREATE TABLE Content (
+      id TEXT PRIMARY KEY, title TEXT, slug TEXT UNIQUE, content TEXT, excerpt TEXT, type TEXT,
+      category TEXT, tags TEXT, categories TEXT, featuredImage TEXT, isPublished INTEGER, isFeatured INTEGER,
+      metaTitle TEXT, metaDescription TEXT, author TEXT, reviewer TEXT, sourceUrls TEXT,
+      lastVerifiedAt INTEGER, nextReviewAt INTEGER, expiresAt INTEGER, deadlineAt INTEGER,
+      complianceApprovedAt INTEGER, seoApprovedAt INTEGER, publishedAt INTEGER, archivedAt INTEGER,
+      views INTEGER DEFAULT 0, createdAt INTEGER, updatedAt INTEGER
+    );
     CREATE TABLE TaskDirective (id TEXT PRIMARY KEY, status TEXT);
   `);
 
@@ -114,7 +121,7 @@ test('MCP Streamable HTTP enforces auth, supports OAuth 2.1 + PKCE + DCR, and ru
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
-    assert.equal(health.toolsCount, 15);
+    assert.equal(health.toolsCount, 18);
 
     const prmRes = await fetch(`${base}/.well-known/oauth-protected-resource`);
     assert.equal(prmRes.status, 200);
@@ -201,7 +208,7 @@ test('MCP Streamable HTTP enforces auth, supports OAuth 2.1 + PKCE + DCR, and ru
     assert.equal(init.result.protocolVersion, '2025-06-18');
 
     const list = await mcpCall('tools/list', {}, 2);
-    assert.equal(list.result.tools.length, 15);
+    assert.equal(list.result.tools.length, 18);
 
     const dossier = await mcpCall('tools/call', { name: 'get_application_dossier', arguments: { refOrId: 'LEAD-0446' } }, 3);
     assert.equal(dossier.result.isError, false);
@@ -223,6 +230,48 @@ test('MCP Streamable HTTP enforces auth, supports OAuth 2.1 + PKCE + DCR, and ru
     const inbox = await mcpCall('tools/call', { name: 'email_list_messages', arguments: {} }, 5, 'static-bearer-xyz');
     const inboxData = JSON.parse(inbox.result.content[0].text);
     assert.equal(inboxData.data[0].subject, 'CSC 2027 Inquiry');
+
+    // Create, list, and edit website Update (verifies Markdown conversion & XSS stripping)
+    const createdUpd = await mcpCall(
+      'tools/call',
+      {
+        name: 'create_update',
+        arguments: {
+          title: 'NUIST 2027 CSC Scholarship Alert',
+          content: '## Key Deadlines\n- Apply before **March 31, 2027**\n<script>alert(1)</script>',
+          category: 'scholarships',
+          categories: ['Scholarships', 'China'],
+          tags: ['NUIST', 'CSC 2027'],
+          sourceUrls: ['https://gjy.nuist.edu.cn'],
+          deadlineAt: '2027-03-31',
+          isPublished: true,
+        },
+      },
+      6,
+    );
+    assert.equal(createdUpd.result.isError, false);
+    const updData = JSON.parse(createdUpd.result.content[0].text);
+    assert.equal(updData.slug, 'nuist-2027-csc-scholarship-alert');
+    assert.equal(updData.status, 'published');
+
+    const listedUpds = await mcpCall('tools/call', { name: 'list_updates', arguments: { query: 'NUIST', status: 'published' } }, 7);
+    const listedData = JSON.parse(listedUpds.result.content[0].text);
+    assert.equal(listedData.count, 1);
+    assert.equal(listedData.updates[0].slug, 'nuist-2027-csc-scholarship-alert');
+
+    const editedUpd = await mcpCall(
+      'tools/call',
+      { name: 'edit_update', arguments: { slugOrId: updData.slug, isFeatured: true } },
+      8,
+    );
+    assert.equal(editedUpd.result.isError, false);
+    assert.equal(JSON.parse(editedUpd.result.content[0].text).ok, true);
+
+    // Ensure <script> was stripped from stored Content.content
+    const rawRow = serverObj.websiteDb.open().prepare('SELECT content FROM Content WHERE slug = ?').get(updData.slug);
+    assert.doesNotMatch(rawRow.content, /<script/i);
+    assert.match(rawRow.content, /<h3>Key Deadlines<\/h3>/);
+    assert.match(rawRow.content, /<strong>March 31, 2027<\/strong>/);
   } finally {
     if (serverObj) {
       await new Promise((resolve) => serverObj.server.close(resolve));

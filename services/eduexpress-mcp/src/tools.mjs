@@ -194,6 +194,88 @@ export function buildToolRegistry({ websiteDb, mailClient }) {
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
       handler: async (args) => websiteDb.searchUniversities(args),
     },
+    {
+      name: 'list_updates',
+      title: 'List Website Updates & Guides',
+      description:
+        'List or search existing posts on eduexpressint.com/updates (admissions alerts, scholarship notices, university guides, visa updates) by keyword, category, or status (published/draft/archived).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: 'Search by title, slug, excerpt, or tags' },
+          category: { type: 'string', description: 'Category filter (e.g. admissions, scholarships, China, Malaysia, Europe, guides)' },
+          status: { type: 'string', enum: ['all', 'published', 'draft', 'archived'], default: 'all' },
+          limit: { type: 'integer', minimum: 1, maximum: 50, default: 20 },
+        },
+        additionalProperties: false,
+      },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+      handler: async (args) => websiteDb.listUpdates(args),
+    },
+    {
+      name: 'create_update',
+      title: 'Publish New Website Update',
+      description:
+        'Create and publish (or save as draft) a new Update article on eduexpressint.com/updates. Accepts clean Markdown or HTML body, auto-sanitizes HTML, fills EduExpress editorial defaults, and immediately refreshes the live website cache.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          title: { type: 'string', description: 'Headline of the update (e.g. "Zhejiang University 2027 CSC Scholarship Deadline & Guide")' },
+          slug: { type: 'string', description: 'Optional lowercase hyphenated URL slug (auto-generated from title if omitted)' },
+          content: { type: 'string', description: 'Article body in Markdown (## headings, bullets, **bold**, links) or clean HTML (h2/h3, p, ul, table)' },
+          excerpt: { type: 'string', description: 'Short 1-2 sentence summary shown on /updates cards (auto-generated if omitted)' },
+          category: {
+            type: 'string',
+            default: 'admissions',
+            description: 'Primary category: admissions, scholarships, guides, announcements, China, Malaysia, Europe, Visa & Policy, Exam Guide',
+          },
+          categories: { type: 'array', items: { type: 'string' }, description: 'Category tags, e.g. ["Admissions", "China", "Scholarships"]' },
+          tags: { type: 'array', items: { type: 'string' }, description: 'SEO keyword tags' },
+          sourceUrls: { type: 'array', items: { type: 'string' }, description: 'Official university/embassy https:// verification URLs' },
+          deadlineAt: { type: 'string', description: 'Optional application deadline date (YYYY-MM-DD)' },
+          featuredImage: { type: 'string', description: 'Optional site path (/updates/covers/...) or https:// image URL' },
+          metaTitle: { type: 'string', description: 'Optional SEO title override' },
+          metaDescription: { type: 'string', description: 'Optional SEO description override' },
+          author: { type: 'string', default: 'EduExpress International Admissions Desk' },
+          isPublished: { type: 'boolean', default: true, description: 'true = publish live immediately; false = save as draft' },
+          isFeatured: { type: 'boolean', default: false, description: 'Pin as featured update' },
+        },
+        required: ['title', 'content'],
+        additionalProperties: false,
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      handler: async (args) => websiteDb.createUpdate(args),
+    },
+    {
+      name: 'edit_update',
+      title: 'Edit or Publish Existing Website Update',
+      description:
+        'Update an existing article on eduexpressint.com/updates by slug or ID (edit title/body/deadline, publish a draft, unpublish, or archive) and refresh the live website cache.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          slugOrId: { type: 'string', description: 'Existing update slug or ID' },
+          title: { type: 'string' },
+          content: { type: 'string', description: 'Updated body in Markdown or clean HTML' },
+          excerpt: { type: 'string' },
+          category: { type: 'string' },
+          categories: { type: 'array', items: { type: 'string' } },
+          tags: { type: 'array', items: { type: 'string' } },
+          sourceUrls: { type: 'array', items: { type: 'string' } },
+          deadlineAt: { type: 'string', description: 'YYYY-MM-DD or empty string to clear' },
+          featuredImage: { type: 'string' },
+          metaTitle: { type: 'string' },
+          metaDescription: { type: 'string' },
+          isPublished: { type: 'boolean' },
+          isFeatured: { type: 'boolean' },
+          archive: { type: 'boolean', description: 'true to archive closed intake update; false to unarchive' },
+        },
+        required: ['slugOrId'],
+        additionalProperties: false,
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      handler: async (args) => websiteDb.editUpdate(args),
+    },
 
     // ── OFFICIAL EMAIL TOOLS (info@eduexpressint.com via Hostinger Mail API) ──
     {

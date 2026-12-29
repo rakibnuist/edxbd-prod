@@ -8,6 +8,130 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import bcrypt from 'bcryptjs';
+import sanitizeHtml from 'sanitize-html';
+
+const ALLOWED_UPDATE_TAGS = [
+  'p', 'br', 'hr', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre',
+  'div', 'span', 'section', 'article', 'details', 'summary',
+  'a', 'strong', 'b', 'em', 'i', 'u', 'del', 'mark', 'small', 'code', 'time',
+  'ul', 'ol', 'li', 'figure', 'figcaption', 'img',
+  'table', 'caption', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+];
+
+function slugifyTitle(title) {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 110);
+}
+
+function isSafeHttpUrl(raw) {
+  try {
+    const u = new URL(String(raw || '').trim());
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function isSafeFeaturedImage(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  if (s.startsWith('/') && !s.startsWith('//')) return s;
+  return isSafeHttpUrl(s) ? s : null;
+}
+
+function inlineMarkdownToHtml(line) {
+  return line
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function markdownToBasicHtml(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let inList = false;
+
+  const closeList = () => {
+    if (inList) {
+      out.push('</ul>');
+      inList = false;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      closeList();
+      continue;
+    }
+    const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (hMatch) {
+      closeList();
+      const lvl = Math.min(Math.max(hMatch[1].length + 1, 2), 4);
+      out.push(`<h${lvl}>${inlineMarkdownToHtml(hMatch[2])}</h${lvl}>`);
+      continue;
+    }
+    const liMatch = line.match(/^[-*•]\s+(.+)$/);
+    if (liMatch) {
+      if (!inList) {
+        out.push('<ul>');
+        inList = true;
+      }
+      out.push(`<li>${inlineMarkdownToHtml(liMatch[1])}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p>${inlineMarkdownToHtml(line)}</p>`);
+  }
+  closeList();
+  return out.join('\n');
+}
+
+function prepareUpdateHtml(rawContent) {
+  const text = String(rawContent || '').trim();
+  if (!text) return '';
+  const hasHtml = /<(?:p|h[1-6]|div|section|article|ul|ol|table|blockquote)\b/i.test(text);
+  const html = hasHtml ? text : markdownToBasicHtml(text);
+  return sanitizeHtml(html, {
+    allowedTags: ALLOWED_UPDATE_TAGS,
+    allowedAttributes: {
+      '*': ['class', 'id', 'title', 'lang'],
+      a: ['href', 'target', 'rel'],
+      img: ['src', 'alt', 'width', 'height', 'loading'],
+      th: ['colspan', 'rowspan', 'scope'],
+      td: ['colspan', 'rowspan'],
+      time: ['datetime'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+    allowedSchemesByTag: { img: ['http', 'https'] },
+    allowProtocolRelative: false,
+    transformTags: {
+      h1: sanitizeHtml.simpleTransform('h2', {}, true),
+    },
+  }).trim();
+}
+
+function stripTagsToExcerpt(html, maxLen = 220) {
+  const plain = String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (plain.length <= maxLen) return plain;
+  return `${plain.slice(0, maxLen - 1).trim()}…`;
+}
+
+function parseDateToEpoch(raw) {
+  if (!raw) return null;
+  const d = new Date(String(raw));
+  return Number.isNaN(d.getTime()) ? null : d.getTime();
+}
 
 const ALLOWED_STAGES = new Set([
   'documents',
@@ -80,9 +204,25 @@ function formatSl(row) {
 }
 
 export class WebsiteDb {
-  constructor(dbPath) {
+  constructor(dbPath, { siteBaseUrl, revalidateSecret } = {}) {
     this.dbPath = dbPath;
+    this.siteBaseUrl = (siteBaseUrl || 'https://eduexpressint.com').replace(/\/+$/, '');
+    this.revalidateSecret = (revalidateSecret || '').trim();
     this.db = null;
+  }
+
+  async triggerRevalidate() {
+    if (!this.revalidateSecret) return false;
+    try {
+      const res = await fetch(`${this.siteBaseUrl}/api/revalidate`, {
+        method: 'POST',
+        headers: { 'x-revalidate-secret': this.revalidateSecret },
+        signal: AbortSignal.timeout(8_000),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
   }
 
   isAvailable() {
@@ -652,6 +792,304 @@ export class WebsiteDb {
         deadline: u.deadlineApplication || null,
         url: `https://eduexpressint.com/universities/${u.slug}`,
       })),
+    };
+  }
+
+  listUpdates({ query, category, status = 'all', limit = 20 } = {}) {
+    const db = this.open();
+    const where = ["type = 'update'"];
+    const params = [];
+
+    if (status === 'published') {
+      where.push('isPublished = 1 AND archivedAt IS NULL');
+    } else if (status === 'draft') {
+      where.push('isPublished = 0');
+    } else if (status === 'archived') {
+      where.push('archivedAt IS NOT NULL');
+    }
+
+    if (category) {
+      const c = `%${String(category).trim()}%`;
+      where.push('(lower(COALESCE(category, \'\')) LIKE lower(?) OR lower(COALESCE(categories, \'\')) LIKE lower(?))');
+      params.push(c, c);
+    }
+
+    if (query) {
+      const q = `%${String(query).trim()}%`;
+      where.push('(title LIKE ? OR slug LIKE ? OR COALESCE(excerpt, \'\') LIKE ? OR COALESCE(tags, \'\') LIKE ?)');
+      params.push(q, q, q, q);
+    }
+
+    const safeLimit = Math.min(Math.max(1, Number(limit) || 20), 50);
+    const rows = db
+      .prepare(
+        `SELECT id, slug, title, excerpt, category, categories, tags, isPublished, isFeatured,
+                author, deadlineAt, publishedAt, archivedAt, updatedAt
+         FROM Content
+         WHERE ${where.join(' AND ')}
+         ORDER BY COALESCE(publishedAt, updatedAt) DESC
+         LIMIT ?`,
+      )
+      .all(...params, safeLimit);
+
+    return {
+      count: rows.length,
+      updates: rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        title: r.title,
+        excerpt: r.excerpt || null,
+        category: r.category || null,
+        categories: (() => { try { return JSON.parse(r.categories || '[]'); } catch { return []; } })(),
+        tags: (() => { try { return JSON.parse(r.tags || '[]'); } catch { return []; } })(),
+        isPublished: Boolean(r.isPublished),
+        isFeatured: Boolean(r.isFeatured),
+        isArchived: Boolean(r.archivedAt),
+        author: r.author,
+        deadlineAt: formatEpoch(r.deadlineAt),
+        publishedAt: formatEpoch(r.publishedAt),
+        updatedAt: formatEpoch(r.updatedAt),
+        url: `${this.siteBaseUrl}/updates/${r.slug}`,
+      })),
+    };
+  }
+
+  async createUpdate({
+    title,
+    slug,
+    content,
+    excerpt,
+    category = 'admissions',
+    categories = [],
+    tags = [],
+    sourceUrls = [],
+    deadlineAt,
+    featuredImage,
+    metaTitle,
+    metaDescription,
+    author = 'EduExpress International Admissions Desk',
+    isPublished = true,
+    isFeatured = false,
+  }) {
+    const cleanTitle = String(title || '').trim().slice(0, 220);
+    if (!cleanTitle) throw new Error('Update title is required.');
+
+    const cleanHtml = prepareUpdateHtml(content);
+    if (!cleanHtml) throw new Error('Update content is required.');
+
+    let cleanSlug = slugifyTitle(slug || cleanTitle);
+    if (!cleanSlug) throw new Error('Could not derive a valid URL slug from title.');
+
+    const db = this.open();
+    const existing = db.prepare('SELECT id FROM Content WHERE slug = ? LIMIT 1').get(cleanSlug);
+    if (existing) {
+      cleanSlug = `${cleanSlug}-${Date.now().toString(36).slice(-4)}`;
+    }
+
+    const cleanSources = (Array.isArray(sourceUrls) ? sourceUrls : [])
+      .map((u) => String(u || '').trim())
+      .filter(isSafeHttpUrl);
+    const finalSources = cleanSources.length > 0 ? cleanSources : [`${this.siteBaseUrl}/updates`];
+
+    const cleanCategory = String(category || 'admissions').trim().slice(0, 80);
+    const cleanCategories = Array.isArray(categories) && categories.length > 0
+      ? categories.map((c) => String(c).trim()).filter(Boolean).slice(0, 12)
+      : [cleanCategory];
+    const cleanTags = Array.isArray(tags)
+      ? tags.map((t) => String(t).trim()).filter(Boolean).slice(0, 20)
+      : [];
+
+    const cleanExcerpt = String(excerpt || '').trim().slice(0, 400) || stripTagsToExcerpt(cleanHtml, 220);
+    const cleanMetaTitle = String(metaTitle || '').trim().slice(0, 160) || cleanTitle.slice(0, 160);
+    const cleanMetaDesc = String(metaDescription || '').trim().slice(0, 260) || stripTagsToExcerpt(cleanExcerpt, 160);
+    const cleanFeaturedImage = isSafeFeaturedImage(featuredImage);
+    const cleanAuthor = String(author || 'EduExpress International Admissions Desk').trim().slice(0, 120);
+    const publishFlag = isPublished ? 1 : 0;
+    const featuredFlag = isFeatured ? 1 : 0;
+
+    const now = Date.now();
+    const ninetyDays = 90 * 24 * 60 * 60 * 1000;
+    const deadlineEpoch = parseDateToEpoch(deadlineAt);
+    const id = makeId('upd');
+
+    db.prepare(
+      `INSERT INTO Content (
+        id, title, slug, content, excerpt, type, category, tags, categories,
+        featuredImage, isPublished, isFeatured, metaTitle, metaDescription,
+        author, reviewer, sourceUrls, lastVerifiedAt, nextReviewAt,
+        deadlineAt, complianceApprovedAt, seoApprovedAt, publishedAt,
+        views, createdAt, updatedAt
+      ) VALUES (
+        ?, ?, ?, ?, ?, 'update', ?, ?, ?,
+        ?, ?, ?, ?, ?,
+        ?, ?, ?, ?, ?,
+        ?, ?, ?, ?,
+        0, ?, ?
+      )`,
+    ).run(
+      id,
+      cleanTitle,
+      cleanSlug,
+      cleanHtml,
+      cleanExcerpt,
+      cleanCategory,
+      JSON.stringify(cleanTags),
+      JSON.stringify(cleanCategories),
+      cleanFeaturedImage,
+      publishFlag,
+      featuredFlag,
+      cleanMetaTitle,
+      cleanMetaDesc,
+      cleanAuthor,
+      publishFlag ? 'EduExpress Admissions Desk' : null,
+      JSON.stringify(finalSources),
+      publishFlag ? now : null,
+      publishFlag ? now + ninetyDays : null,
+      deadlineEpoch,
+      publishFlag ? now : null,
+      publishFlag ? now : null,
+      publishFlag ? now : null,
+      now,
+      now,
+    );
+
+    const revalidated = publishFlag ? await this.triggerRevalidate() : false;
+
+    return {
+      ok: true,
+      id,
+      slug: cleanSlug,
+      title: cleanTitle,
+      status: publishFlag ? 'published' : 'draft',
+      revalidated,
+      liveUrl: `${this.siteBaseUrl}/updates/${cleanSlug}`,
+      updatesIndexUrl: `${this.siteBaseUrl}/updates`,
+      adminUrl: `${this.siteBaseUrl}/admin/content`,
+    };
+  }
+
+  async editUpdate({
+    slugOrId,
+    title,
+    content,
+    excerpt,
+    category,
+    categories,
+    tags,
+    sourceUrls,
+    deadlineAt,
+    featuredImage,
+    metaTitle,
+    metaDescription,
+    isPublished,
+    isFeatured,
+    archive,
+  }) {
+    const key = String(slugOrId || '').trim();
+    if (!key) throw new Error('Provide slugOrId of the update to edit.');
+
+    const db = this.open();
+    const existing = db
+      .prepare("SELECT * FROM Content WHERE (slug = ? OR id = ?) AND type = 'update' LIMIT 1")
+      .get(key, key);
+    if (!existing) throw new Error(`No website update found matching "${key}".`);
+
+    const sets = [];
+    const params = [];
+    const now = Date.now();
+    const ninetyDays = 90 * 24 * 60 * 60 * 1000;
+
+    if (title !== undefined) {
+      const cleanTitle = String(title).trim().slice(0, 220);
+      if (!cleanTitle) throw new Error('Title cannot be empty.');
+      sets.push('title = ?');
+      params.push(cleanTitle);
+    }
+    if (content !== undefined) {
+      const cleanHtml = prepareUpdateHtml(content);
+      if (!cleanHtml) throw new Error('Content cannot be empty.');
+      sets.push('content = ?');
+      params.push(cleanHtml);
+    }
+    if (excerpt !== undefined) {
+      sets.push('excerpt = ?');
+      params.push(String(excerpt).trim().slice(0, 400) || null);
+    }
+    if (category !== undefined) {
+      sets.push('category = ?');
+      params.push(String(category).trim().slice(0, 80) || null);
+    }
+    if (Array.isArray(categories)) {
+      sets.push('categories = ?');
+      params.push(JSON.stringify(categories.map((c) => String(c).trim()).filter(Boolean).slice(0, 12)));
+    }
+    if (Array.isArray(tags)) {
+      sets.push('tags = ?');
+      params.push(JSON.stringify(tags.map((t) => String(t).trim()).filter(Boolean).slice(0, 20)));
+    }
+    if (Array.isArray(sourceUrls)) {
+      const cleanSources = sourceUrls.map((u) => String(u).trim()).filter(isSafeHttpUrl);
+      sets.push('sourceUrls = ?');
+      params.push(JSON.stringify(cleanSources.length > 0 ? cleanSources : [`${this.siteBaseUrl}/updates`]));
+    }
+    if (deadlineAt !== undefined) {
+      sets.push('deadlineAt = ?');
+      params.push(deadlineAt ? parseDateToEpoch(deadlineAt) : null);
+    }
+    if (featuredImage !== undefined) {
+      sets.push('featuredImage = ?');
+      params.push(featuredImage ? isSafeFeaturedImage(featuredImage) : null);
+    }
+    if (metaTitle !== undefined) {
+      sets.push('metaTitle = ?');
+      params.push(String(metaTitle).trim().slice(0, 160) || null);
+    }
+    if (metaDescription !== undefined) {
+      sets.push('metaDescription = ?');
+      params.push(String(metaDescription).trim().slice(0, 260) || null);
+    }
+    if (typeof isFeatured === 'boolean') {
+      sets.push('isFeatured = ?');
+      params.push(isFeatured ? 1 : 0);
+    }
+    if (typeof isPublished === 'boolean') {
+      sets.push('isPublished = ?');
+      params.push(isPublished ? 1 : 0);
+      if (isPublished) {
+        if (!existing.publishedAt) {
+          sets.push('publishedAt = ?');
+          params.push(now);
+        }
+        if (!existing.reviewer) {
+          sets.push('reviewer = ?');
+          params.push('EduExpress Admissions Desk');
+        }
+        sets.push('lastVerifiedAt = ?, nextReviewAt = ?, complianceApprovedAt = ?, seoApprovedAt = ?');
+        params.push(now, now + ninetyDays, existing.complianceApprovedAt || now, existing.seoApprovedAt || now);
+      }
+    }
+    if (typeof archive === 'boolean') {
+      sets.push('archivedAt = ?');
+      params.push(archive ? now : null);
+    }
+
+    if (sets.length === 0) {
+      throw new Error('Provide at least one field to update.');
+    }
+
+    sets.push('updatedAt = ?');
+    params.push(now);
+
+    db.prepare(`UPDATE Content SET ${sets.join(', ')} WHERE id = ?`).run(...params, existing.id);
+
+    const revalidated = await this.triggerRevalidate();
+
+    return {
+      ok: true,
+      id: existing.id,
+      slug: existing.slug,
+      revalidated,
+      liveUrl: `${this.siteBaseUrl}/updates/${existing.slug}`,
     };
   }
 }
