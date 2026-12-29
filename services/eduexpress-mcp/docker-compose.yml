@@ -7,12 +7,12 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
-    pids_limit: 128
     deploy:
       resources:
         limits:
           cpus: "0.5"
           memory: 256M
+          pids: 128
     env_file:
       - .env
     environment:
