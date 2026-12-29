@@ -1,0 +1,14 @@
+{
+  "name": "eduexpress-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private Streamable HTTP MCP bridge connecting Gemini Agent to eduexpressint.com and info@eduexpressint.com",
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning src/server.mjs",
+    "test": "node --no-warnings=ExperimentalWarning --test test.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
+}

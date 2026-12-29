@@ -1,0 +1,50 @@
+services:
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eduexpress_mcp
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3100"
+      PUBLIC_BASE_URL: https://mcp.eduexpressint.com
+      EDXBD_DB_PATH: /edxbd-data/prod.db
+      DATA_DIR: /data
+    volumes:
+      - /var/lib/docker/volumes/edxbd-production_app-data/_data/prisma/data:/edxbd-data:rw
+      - ./data:/data:rw
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3100/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.eduexpress-mcp.rule=Host(`mcp.eduexpressint.com`)"
+      - "traefik.http.routers.eduexpress-mcp.entrypoints=websecure"
+      - "traefik.http.routers.eduexpress-mcp.tls=true"
+      - "traefik.http.routers.eduexpress-mcp.tls.certresolver=letsencrypt"
+      - "traefik.http.services.eduexpress-mcp.loadbalancer.server.port=3100"
+      - "traefik.http.routers.eduexpress-mcp-http.rule=Host(`mcp.eduexpressint.com`)"
+      - "traefik.http.routers.eduexpress-mcp-http.entrypoints=web"
+      - "traefik.http.routers.eduexpress-mcp-http.middlewares=eduexpress-mcp-https"
+      - "traefik.http.middlewares.eduexpress-mcp-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.eduexpress-mcp-https.redirectscheme.permanent=true"
