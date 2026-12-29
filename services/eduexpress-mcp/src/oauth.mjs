@@ -162,12 +162,17 @@ export class OAuthManager {
 
     const record = {
       client_id: clientId,
-      ...(clientSecret ? { client_secret: clientSecret } : {}),
+      ...(clientSecret ? { client_secret: clientSecret, client_secret_expires_at: 0 } : {}),
       client_name: String(body?.client_name || 'MCP Client').slice(0, 120),
       redirect_uris: redirectUris,
-      grant_types: ['authorization_code', 'refresh_token'],
-      response_types: ['code'],
+      grant_types: Array.isArray(body?.grant_types) && body.grant_types.length > 0
+        ? body.grant_types
+        : ['authorization_code', 'refresh_token'],
+      response_types: Array.isArray(body?.response_types) && body.response_types.length > 0
+        ? body.response_types
+        : ['code'],
       token_endpoint_auth_method: authMethod,
+      ...(typeof body?.scope === 'string' && body.scope.trim() ? { scope: body.scope.trim() } : { scope: SCOPES.join(' ') }),
       client_id_issued_at: Math.floor(Date.now() / 1000),
     };
 
@@ -186,6 +191,9 @@ export class OAuthManager {
         client_name: 'EduExpress Gemini Agent',
         isStatic: true,
         redirect_uris: [
+          'https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-ff3260c5de3e7e902202427c',
+          'https://oauth-redirect-sandbox.googleusercontent.com/r/user_bound_custom-mcp-ff3260c5de3e7e902202427c',
+          'https://oauth-redirect-test.googleusercontent.com/r/user_bound_custom-mcp-ff3260c5de3e7e902202427c',
           'https://vertexaisearch.cloud.google.com/oauth-redirect',
           'https://gemini.google.com/oauth-redirect',
           'https://gemini.google.com/auth/callback',
@@ -360,9 +368,11 @@ export class OAuthManager {
     const params = Object.fromEntries(url.searchParams.entries());
     const client = this.getClient(params.client_id);
     if (!client) {
+      console.log('[oauth] authorize GET rejected: unknown client_id', params.client_id || '(empty)');
       return { status: 400, contentType: 'text/plain', body: 'Unknown OAuth client_id.' };
     }
     if (!params.redirect_uri || !this.isRedirectAllowedForClient(client, params.redirect_uri)) {
+      console.log('[oauth] authorize GET rejected: redirect_uri not allowed', params.redirect_uri || '(empty)');
       return { status: 400, contentType: 'text/plain', body: 'Invalid or unregistered redirect_uri.' };
     }
     if (params.response_type && params.response_type !== 'code') {
@@ -453,6 +463,7 @@ export class OAuthManager {
       const code = params.code;
       const record = code ? this.authCodes.get(code) : null;
       if (!record || record.expiresAt < Date.now()) {
+        console.log('[oauth] token rejected: invalid/expired code');
         if (code) this.authCodes.delete(code);
         return { status: 400, json: { error: 'invalid_grant', error_description: 'Authorization code is invalid or expired.' } };
       }
@@ -460,15 +471,18 @@ export class OAuthManager {
       this.authCodes.delete(code);
 
       if (clientId && clientId !== record.clientId) {
+        console.log('[oauth] token rejected: client mismatch');
         return { status: 400, json: { error: 'invalid_client', error_description: 'Client mismatch.' } };
       }
       const client = this.getClient(record.clientId);
       if (client?.client_secret) {
         if (!clientSecret || !safeEqual(clientSecret, client.client_secret)) {
+          console.log('[oauth] token rejected: invalid client_secret');
           return { status: 401, json: { error: 'invalid_client', error_description: 'Invalid client_secret.' } };
         }
       }
       if (params.redirect_uri && params.redirect_uri !== record.redirectUri) {
+        console.log('[oauth] token rejected: redirect_uri mismatch');
         return { status: 400, json: { error: 'invalid_grant', error_description: 'redirect_uri mismatch.' } };
       }
 
@@ -476,6 +490,7 @@ export class OAuthManager {
       if (record.codeChallenge) {
         const verifier = String(params.code_verifier || '');
         if (!verifier) {
+          console.log('[oauth] token rejected: missing PKCE verifier');
           return { status: 400, json: { error: 'invalid_grant', error_description: 'Missing PKCE code_verifier.' } };
         }
         const computed =
@@ -483,6 +498,7 @@ export class OAuthManager {
             ? verifier
             : crypto.createHash('sha256').update(verifier).digest('base64url');
         if (!safeEqual(computed, record.codeChallenge)) {
+          console.log('[oauth] token rejected: PKCE mismatch');
           return { status: 400, json: { error: 'invalid_grant', error_description: 'Invalid PKCE code_verifier.' } };
         }
       }

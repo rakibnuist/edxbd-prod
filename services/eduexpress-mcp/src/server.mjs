@@ -181,6 +181,27 @@ export function createMcpServer(config) {
   }
 
   const server = http.createServer(async (req, res) => {
+    const reqStart = Date.now();
+    const origWriteHead = res.writeHead.bind(res);
+    let loggedStatus = 0;
+    res.writeHead = (statusCode, ...rest) => {
+      loggedStatus = statusCode;
+      return origWriteHead(statusCode, ...rest);
+    };
+    res.on('finish', () => {
+      try {
+        const u = new URL(req.url || '/', oauth.baseUrl);
+        if (u.pathname !== '/health') {
+          const safeQueryKeys = Array.from(u.searchParams.keys()).join(',');
+          console.log(
+            `[mcp] ${req.method} ${u.pathname}${safeQueryKeys ? `?keys=${safeQueryKeys}` : ''} -> ${loggedStatus || res.statusCode} (${Date.now() - reqStart}ms)`,
+          );
+        }
+      } catch {
+        // ignore logging error
+      }
+    });
+
     try {
       const url = new URL(req.url || '/', oauth.baseUrl);
       const pathname = url.pathname.replace(/\/+$/, '') || '/';
