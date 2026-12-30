@@ -222,10 +222,10 @@ export default async function B2BPage() {
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
             {/* Left Column: Headline, Subcopy, 3 CTAs, 3-Metric Trust Strip */}
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-petrol-600/20 bg-white px-4 py-1.5 text-xs font-bold text-petrol-800 shadow-2xs">
-                <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                For education agencies &amp; sub-agents · CBCA #08 · FACD-CAB FCM-452
+            <div className="min-w-0">
+              <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-petrol-600/20 bg-white px-3.5 py-1.5 text-xs font-bold leading-snug text-petrol-800 shadow-2xs sm:rounded-full sm:px-4">
+                <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                <span>For education agencies &amp; sub-agents · CBCA #08 · FACD-CAB FCM-452</span>
               </span>
 
               <h1 className="mt-5 font-display text-[36px] font-black leading-[1.03] tracking-[-0.025em] text-petrol-900 sm:text-[48px] lg:text-[52px] [text-wrap:balance]">
@@ -240,26 +240,26 @@ export default async function B2BPage() {
               </p>
 
               {/* 3-Button CTA Row */}
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#b2b-inquiry"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0b2b45] to-[#175180] px-6 text-[14.5px] font-extrabold text-white shadow-lg shadow-petrol-900/20 transition hover:-translate-y-0.5 hover:from-[#0f3a5c] hover:to-[#1d6399]"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0b2b45] to-[#175180] px-5 text-[14px] font-extrabold text-white shadow-lg shadow-petrol-900/20 transition hover:-translate-y-0.5 hover:from-[#0f3a5c] hover:to-[#1d6399]"
                 >
-                  Become a partner — it&apos;s free <ArrowRight size={17} aria-hidden="true" />
+                  Become a partner — it&apos;s free <ArrowRight size={16} aria-hidden="true" />
                 </a>
                 <Link
                   href="/partnership"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-[14.5px] font-bold text-petrol-900 transition hover:border-petrol-600 hover:bg-slate-50"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-[14px] font-bold text-petrol-900 transition hover:border-petrol-600 hover:bg-slate-50"
                 >
-                  Global Partner Overview
+                  Partner Overview
                 </Link>
                 <a
                   href={catalog.partnerDesk.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0b7a53] px-5 text-[14.5px] font-bold text-white shadow-sm transition hover:bg-[#096845]"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#0b7a53] px-4 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#096845]"
                 >
-                  <MessageCircle size={17} aria-hidden="true" /> WhatsApp B2B
+                  <MessageCircle size={16} aria-hidden="true" /> WhatsApp
                 </a>
               </div>
 
@@ -289,7 +289,7 @@ export default async function B2BPage() {
             </div>
 
             {/* Right Column: Floating Partner Dashboard Illustration Card */}
-            <div className="relative mx-auto w-full max-w-[440px]">
+            <div className="relative mx-auto w-full min-w-0 max-w-[440px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-6 -top-6 size-44 rounded-full bg-sky-300/35 blur-3xl"
