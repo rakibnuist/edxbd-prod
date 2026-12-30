@@ -49,7 +49,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const valid = await verifyPassword(parsed.data.password, user.passwordHash);
+    let valid = await verifyPassword(parsed.data.password, user.passwordHash);
+    if (!valid && parsed.data.password !== parsed.data.password.trim()) {
+      valid = await verifyPassword(parsed.data.password.trim(), user.passwordHash);
+    }
     if (!valid) {
       return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });
     }

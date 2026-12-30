@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
   LayoutDashboard,
+  FileSignature,
   FileText,
   MessageSquareQuote,
   Users2,
@@ -46,6 +47,7 @@ const NAV: Array<{
   { name: 'KPI & Attendance', href: '/admin/kpi', icon: Activity, group: 'operations', badge: 'Live' },
   { name: 'Finance & Ledger', href: '/admin/finance', icon: Landmark, group: 'operations', badge: 'Ledger' },
   { name: 'B2B Partners', href: '/admin/partnerships', icon: Handshake, group: 'operations' },
+  { name: 'B2B Portal Desk', href: '/admin/b2b', icon: FileSignature, group: 'operations', badge: 'MOU' },
   { name: 'Team & Users', href: '/admin/users', icon: UserCog, group: 'team_controls' },
   { name: 'Settings & Flow', href: '/admin/settings', icon: SettingsIcon, group: 'team_controls' },
   { name: 'Universities', href: '/admin/universities', icon: GraduationCap, group: 'website_cms' },

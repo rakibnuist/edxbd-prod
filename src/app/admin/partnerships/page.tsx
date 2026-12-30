@@ -15,7 +15,11 @@ import {
   Mail,
   User,
   X,
-  RefreshCw
+  RefreshCw,
+  FileSignature,
+  Copy,
+  Check,
+  MessageCircle
 } from 'lucide-react';
 import { Partnership } from '@/lib/types';
 import { useAuth } from '@/contexts/AuthContext';
@@ -96,10 +100,64 @@ const AdminPartnershipsPage = () => {
   });
 
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [approvingId, setApprovingId] = useState<string | null>(null);
+  const [copiedInvite, setCopiedInvite] = useState(false);
+  const [provisionedCreds, setProvisionedCreds] = useState<{
+    companyName: string;
+    agencyCode: string;
+    email: string;
+    temporaryPassword: string | null;
+    agreementNo: string | null;
+    inviteMessage: string;
+    whatsappInviteUrl: string | null;
+  } | null>(null);
 
   const showMessage = (type: 'success' | 'error', text: string) => {
     setMessage({ type, text });
     setTimeout(() => setMessage(null), 5000);
+  };
+
+  const handleApproveAndSendMou = async (partnership: Partnership) => {
+    setApprovingId(partnership.id);
+    try {
+      const response = await authenticatedFetch('/api/admin/b2b/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          partnershipId: partnership.id,
+          action: 'APPROVE',
+          sendAgreement: true,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.ok) {
+        setProvisionedCreds(data.credentials || null);
+        setCopiedInvite(false);
+        showMessage(
+          'success',
+          `Approved ${partnership.companyName || partnership.contactPerson} & dispatched Portal MOU ${data.credentials?.agreementNo || ''}.`
+        );
+        fetchPartnerships();
+      } else {
+        showMessage('error', data.error || 'Failed to approve partner and dispatch MOU.');
+      }
+    } catch (error) {
+      console.error('Error approving partner for B2B portal:', error);
+      showMessage('error', 'Failed to approve partner and dispatch MOU. Please retry.');
+    } finally {
+      setApprovingId(null);
+    }
+  };
+
+  const handleCopyInvite = async () => {
+    if (!provisionedCreds) return;
+    try {
+      await navigator.clipboard.writeText(provisionedCreds.inviteMessage);
+      setCopiedInvite(true);
+      setTimeout(() => setCopiedInvite(false), 2500);
+    } catch {
+      showMessage('error', 'Could not copy to clipboard.');
+    }
   };
 
   const statusColors = {
@@ -361,6 +419,80 @@ const AdminPartnershipsPage = () => {
         </div>
       )}
 
+      {/* Provisioned Portal Credentials & MOU Dispatch Banner */}
+      {provisionedCreds && (
+        <div className="rounded-2xl border border-emerald-300 bg-emerald-50/90 p-5 shadow-sm">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  <FileSignature className="h-3 w-3" />
+                  Approved &amp; Portal MOU Sent
+                </span>
+                <span className="text-sm font-bold text-emerald-950">{provisionedCreds.companyName}</span>
+                <span className="rounded bg-white px-2 py-0.5 font-mono text-xs font-semibold text-emerald-900 border border-emerald-200">
+                  {provisionedCreds.agencyCode}
+                </span>
+              </div>
+              <p className="text-xs text-emerald-900">
+                Portal Login: <span className="font-mono font-semibold">{provisionedCreds.email}</span>
+                {provisionedCreds.temporaryPassword ? (
+                  <>
+                    {' · '}Temporary Password:{' '}
+                    <span className="rounded bg-white px-1.5 py-0.5 font-mono font-bold text-slate-900 border border-emerald-200">
+                      {provisionedCreds.temporaryPassword}
+                    </span>
+                  </>
+                ) : (
+                  ' · Existing portal password retained'
+                )}
+                {provisionedCreds.agreementNo ? (
+                  <>
+                    {' · '}Agreement:{' '}
+                    <span className="font-mono font-bold text-emerald-950">{provisionedCreds.agreementNo}</span>
+                  </>
+                ) : null}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyInvite}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+              >
+                {copiedInvite ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>{copiedInvite ? 'Copied Invite' : 'Copy Invite Text'}</span>
+              </button>
+              {provisionedCreds.whatsappInviteUrl && (
+                <a
+                  href={provisionedCreds.whatsappInviteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>Send via WhatsApp</span>
+                </a>
+              )}
+              <Link
+                href="/admin/b2b"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f3a5c] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0c2e49]"
+              >
+                <span>Open B2B Desk →</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setProvisionedCreds(null)}
+                className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-100"
+                title="Dismiss"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
         <div>
@@ -374,11 +506,11 @@ const AdminPartnershipsPage = () => {
         </div>
         <div className="flex items-center gap-2.5">
           <Link
-            href="/portal/admin"
+            href="/admin/b2b"
             className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
           >
-            <Building2 className="h-3.5 w-3.5" />
-            <span>B2B Portal HQ &amp; Agreements →</span>
+            <FileSignature className="h-3.5 w-3.5" />
+            <span>B2B Portal Desk &amp; MOUs →</span>
           </Link>
           <button
             onClick={fetchPartnerships}
@@ -613,6 +745,17 @@ const AdminPartnershipsPage = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <div className="flex items-center space-x-2">
+                        {(partnership.status === 'pending' || partnership.status === 'under_review') && (
+                          <button
+                            onClick={() => handleApproveAndSendMou(partnership)}
+                            disabled={approvingId === partnership.id}
+                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                            title="Approve Partner, Create Portal Login & Send B2B Agreement"
+                          >
+                            <FileSignature className="w-3.5 h-3.5" />
+                            <span>{approvingId === partnership.id ? 'Sending...' : 'Approve & Send MOU'}</span>
+                          </button>
+                        )}
                         <button
                           onClick={() => {
                             setSelectedPartnership(partnership);
@@ -848,6 +991,29 @@ const AdminPartnershipsPage = () => {
                     )}
                   </div>
                 </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-gray-200 pt-4">
+                {(selectedPartnership.status === 'pending' || selectedPartnership.status === 'under_review') && (
+                  <button
+                    type="button"
+                    disabled={approvingId === selectedPartnership.id}
+                    onClick={() => {
+                      handleApproveAndSendMou(selectedPartnership);
+                      setShowModal(false);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    <FileSignature className="h-4 w-4" />
+                    <span>Approve &amp; Send Portal MOU</span>
+                  </button>
+                )}
+                <Link
+                  href="/admin/b2b"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f3a5c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0c2e49]"
+                >
+                  <span>Manage Agreements in B2B Desk →</span>
+                </Link>
               </div>
             </div>
           </motion.div>

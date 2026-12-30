@@ -2,6 +2,8 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
+import mainPrisma from '@/lib/prisma';
+import { isAdminRole as isMainAdminRole, verifyToken as verifyMainAdminToken } from '@/lib/auth';
 
 export const SESSION_COOKIE_NAME = 'ee_b2b_portal_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
@@ -88,30 +90,61 @@ export function isAdminRole(role: string): boolean {
 export async function getSessionUser(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  if (!token) return null;
 
-  const payload = verifySessionToken(token);
-  if (!payload) return null;
+  if (token) {
+    const payload = verifySessionToken(token);
+    if (payload) {
+      const user = await prisma.user.findUnique({
+        where: { id: payload.sub },
+        include: { agency: true },
+      });
 
-  const user = await prisma.user.findUnique({
-    where: { id: payload.sub },
-    include: { agency: true },
-  });
-
-  if (!user || !user.isActive) return null;
-  if (user.agency && user.agency.status !== 'ACTIVE' && !isAdminRole(user.role)) {
-    return null;
+      if (user && user.isActive) {
+        if (!user.agency || user.agency.status === 'ACTIVE' || isAdminRole(user.role)) {
+          return {
+            id: user.id,
+            email: user.email,
+            fullName: user.fullName,
+            role: user.role as UserRole,
+            agencyId: user.agencyId,
+            agencyName: user.agency?.name ?? null,
+            agencyCode: user.agency?.code ?? null,
+            agencyTier: user.agency?.tier ?? null,
+            showUsdEstimate: user.agency?.showUsdEstimate ?? false,
+          };
+        }
+      }
+    }
   }
 
-  return {
-    id: user.id,
-    email: user.email,
-    fullName: user.fullName,
-    role: user.role as UserRole,
-    agencyId: user.agencyId,
-    agencyName: user.agency?.name ?? null,
-    agencyCode: user.agency?.code ?? null,
-    agencyTier: user.agency?.tier ?? null,
-    showUsdEstimate: user.agency?.showUsdEstimate ?? false,
-  };
+  // Seamless SSO bridge: if logged into main /admin (admin_session cookie), grant HQ SUPER_ADMIN access
+  const mainAdminCookie = cookieStore.get('admin_session')?.value;
+  if (mainAdminCookie) {
+    const decodedMain = verifyMainAdminToken(mainAdminCookie);
+    if (decodedMain) {
+      const liveMainAdmin = await mainPrisma.user.findUnique({
+        where: { id: decodedMain.userId },
+        select: { id: true, name: true, email: true, role: true, tokenVersion: true },
+      });
+      if (
+        liveMainAdmin &&
+        isMainAdminRole(liveMainAdmin.role) &&
+        liveMainAdmin.tokenVersion === decodedMain.tokenVersion
+      ) {
+        return {
+          id: liveMainAdmin.id,
+          email: liveMainAdmin.email,
+          fullName: liveMainAdmin.name || 'EduExpress HQ Admin',
+          role: 'SUPER_ADMIN',
+          agencyId: null,
+          agencyName: null,
+          agencyCode: null,
+          agencyTier: null,
+          showUsdEstimate: true,
+        };
+      }
+    }
+  }
+
+  return null;
 }
