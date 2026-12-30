@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { formatBangladeshPhone } from '@/lib/contact-format';
 import FooterCta from '@/components/FooterCta';
+import AskAiAboutUs from '@/components/AskAiAboutUs';
 import { CookieSettingsButton } from '@/components/CookieConsent';
 import {
   ArrowUpRight,
@@ -92,6 +93,9 @@ export default async function Footer() {
       <FooterCta />
 
       <div className="mx-auto max-w-[1200px] px-5 pb-32 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
+        {/* Ask AI about us widget (Ask Disha + Google AI, ChatGPT, Claude, Grok, Perplexity) */}
+        <AskAiAboutUs />
+
         {/* Main 2-Column Grid on Desktop: Brand (5 cols) + Nav (7 cols) */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Brand & Accreditations Column */}

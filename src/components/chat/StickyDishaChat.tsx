@@ -332,11 +332,16 @@ export default function StickyDishaChat({
   };
 
   // 2. Handle Text Input (Conversational or AI Inquiry)
-  const handleSendText = async () => {
-    const trimmed = input.trim();
+  const handleSendText = async (overrideText?: string, forceFreeform = false) => {
+    const trimmed = (overrideText ?? input).trim();
     if (!trimmed || isStreaming) return;
 
-    setInput('');
+    if (!overrideText) {
+      setInput('');
+    }
+    if (forceFreeform) {
+      setStage('freeform');
+    }
 
     const userMsg: ChatMessage = {
       id: `usr-${++messageIdCounter.current}`,
@@ -345,7 +350,7 @@ export default function StickyDishaChat({
     };
 
     // If currently asking for Name in the conversational flow:
-    if (stage === 'name') {
+    if (!forceFreeform && stage === 'name') {
       if (trimmed.length < 50 && !trimmed.includes('?') && !/how|what|cost|fee|visa|ielts/i.test(trimmed)) {
         setStudentName(trimmed);
         setStage('phone');
@@ -366,7 +371,7 @@ export default function StickyDishaChat({
     }
 
     // If currently asking for Phone in the conversational flow:
-    if (stage === 'phone') {
+    if (!forceFreeform && stage === 'phone') {
       const digits = trimmed.replace(/\D/g, '');
       if (digits.length >= 8) {
         setStudentPhone(trimmed);
@@ -499,6 +504,31 @@ export default function StickyDishaChat({
     }
   };
 
+  const sendTextRef = useRef(handleSendText);
+  useEffect(() => {
+    sendTextRef.current = handleSendText;
+  });
+
+  // Allow footer "Ask AI about us" widget (or any page CTA) to open Disha and ask immediately
+  useEffect(() => {
+    if (isExcluded) return;
+    const onExternalPrompt = (event: Event) => {
+      const custom = event as CustomEvent<{ prompt?: string }>;
+      const prompt = custom.detail?.prompt?.trim();
+      dismissTeaser();
+      setIsOpen(true);
+      if (prompt) {
+        setTimeout(() => {
+          void sendTextRef.current(prompt, true);
+        }, 60);
+      } else {
+        setTimeout(() => inputRef.current?.focus(), 200);
+      }
+    };
+    window.addEventListener('eduexpress:ask-disha', onExternalPrompt);
+    return () => window.removeEventListener('eduexpress:ask-disha', onExternalPrompt);
+  }, [isExcluded, dismissTeaser]);
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -516,7 +546,7 @@ export default function StickyDishaChat({
     return language === 'bn' ? 'দিশাকে প্রশ্ন করুন (যেমন: স্কলারশিপ, খরচ)...' : 'Ask Disha a question or reply...';
   };
 
-  if (isExcluded || isCampaignLanding) return null;
+  if (isExcluded || (isCampaignLanding && !isOpen)) return null;
 
   return (
     <>
