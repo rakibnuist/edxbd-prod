@@ -5,7 +5,8 @@ import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
 import { logActivity } from '@/lib/b2b-portal/activity';
 import { getClientIp } from '@/lib/b2b-portal/rate-limit';
 
-const SubmitAgreementSchema = z.object({
+const SignSentAgreementSchema = z.object({
+  agreementId: z.string().min(1, 'Missing assigned agreement ID'),
   legalName: z.string().trim().min(2).max(160),
   ownerName: z.string().trim().min(2).max(120),
   contactName: z.string().trim().min(2).max(120),
@@ -23,7 +24,6 @@ const SubmitAgreementSchema = z.object({
   swiftCode: z.string().trim().min(2).max(40),
   signedByName: z.string().trim().min(2, 'Please type your full legal name to e-sign').max(120),
   signatoryTitle: z.string().trim().max(120).optional(),
-  serviceTrack: z.string().trim().max(120).optional(),
   signatureDataUrl: z
     .string()
     .max(320_000)
@@ -42,7 +42,7 @@ export async function GET() {
   const admin = isAdminRole(user.role);
   const scope = admin ? {} : { agencyId: user.agencyId ?? '__none__' };
 
-  const [agency, agreements, certificates] = await Promise.all([
+  const [agency, agreements, certificates, agencies] = await Promise.all([
     user.agencyId ? prisma.agency.findUnique({ where: { id: user.agencyId } }) : Promise.resolve(null),
     prisma.partnerAgreement.findMany({
       where: scope,
@@ -54,18 +54,25 @@ export async function GET() {
       orderBy: { createdAt: 'desc' },
       include: { agency: { select: { code: true, name: true } } },
     }),
+    admin
+      ? prisma.agency.findMany({
+          where: { status: 'ACTIVE' },
+          orderBy: { name: 'asc' },
+          select: { id: true, code: true, name: true, country: true, city: true },
+        })
+      : Promise.resolve([]),
   ]);
 
-  return NextResponse.json({ agency, agreements, certificates });
+  return NextResponse.json({ agency, agreements, certificates, agencies });
 }
 
 export async function POST(request: NextRequest) {
   const user = await getSessionUser();
   if (!user || !user.agencyId) {
-    return NextResponse.json({ error: 'Agency account required' }, { status: 403 });
+    return NextResponse.json({ error: 'Approved agency portal account required' }, { status: 403 });
   }
 
-  const parsed = SubmitAgreementSchema.safeParse(await request.json());
+  const parsed = SignSentAgreementSchema.safeParse(await request.json());
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || 'Please complete all required agreement fields' },
@@ -74,8 +81,26 @@ export async function POST(request: NextRequest) {
   }
 
   const d = parsed.data;
-  const count = await prisma.partnerAgreement.count();
-  const agreementNo = `AGR-2027-${String(count + 101).padStart(4, '0')}`;
+
+  // Enforce gated workflow: partner can ONLY sign an agreement issued to them by EduExpress HQ
+  const existing = await prisma.partnerAgreement.findFirst({
+    where: {
+      id: d.agreementId,
+      agencyId: user.agencyId,
+      status: { in: ['SENT', 'REVISION_REQUIRED'] },
+    },
+  });
+
+  if (!existing) {
+    return NextResponse.json(
+      {
+        error:
+          'No open agreement awaiting signature was found for your agency. EduExpress HQ sends your tailored agreement through the portal after partner approval.',
+      },
+      { status: 403 },
+    );
+  }
+
   const bankSnapshot = `${d.payoutMethod} · ${d.bankAccountName} · ${d.bankName} (${d.bankAccountNumber}, SWIFT/Routing: ${d.swiftCode})`;
   const clientIp = getClientIp(request);
   const userAgent = (request.headers.get('user-agent') || '').slice(0, 220);
@@ -97,22 +122,20 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  const agreement = await prisma.partnerAgreement.create({
+  const agreement = await prisma.partnerAgreement.update({
+    where: { id: existing.id },
     data: {
-      agreementNo,
-      agencyId: user.agencyId,
       legalName: d.legalName,
       ownerName: d.ownerName,
       contactName: d.contactName,
       address: d.address,
       recruitmentCountries: d.recruitmentCountries,
-      territorialScope: d.territorialScope || 'Non-Exclusive Global',
+      territorialScope: d.territorialScope || existing.territorialScope || 'Non-Exclusive Academic Recruitment',
       annualGoal: d.annualGoal ?? null,
       tradeLicenseNumber: d.tradeLicenseNumber,
       bankSnapshot,
       signedByName: d.signedByName,
       signatoryTitle: d.signatoryTitle || 'Authorized Director / Signatory',
-      serviceTrack: d.serviceTrack || 'Multi-Destination B2B Desk',
       signatureDataUrl: d.signatureDataUrl || null,
       signedIp: clientIp,
       signedUserAgent: userAgent,
@@ -126,10 +149,10 @@ export async function POST(request: NextRequest) {
     userId: user.id,
     actorName: user.fullName,
     actorRole: user.role,
-    action: 'SUBMIT_AGREEMENT',
+    action: 'SIGN_AGREEMENT',
     entityType: 'PartnerAgreement',
     entityId: agreement.id,
-    summary: `E-signed & submitted B2B Partner Agreement ${agreementNo}`,
+    summary: `E-signed & returned B2B Partner Agreement ${agreement.agreementNo} for HQ countersignature`,
   });
 
   return NextResponse.json(
@@ -138,6 +161,6 @@ export async function POST(request: NextRequest) {
       agreement,
       pdfUrl: `/api/portal/agreement/${agreement.id}/pdf`,
     },
-    { status: 201 },
+    { status: 200 },
   );
 }

@@ -8,6 +8,7 @@ import {
   Award,
   Bell,
   BookOpen,
+  FileSignature,
   FileText,
   Plane,
   Plus,
@@ -62,6 +63,7 @@ export default async function PortalDashboardPage() {
     programCount,
     uniCount,
     pendingPartnerApps,
+    openAgreement,
   ] = await Promise.all([
     user.agencyId
       ? prisma.agency.findUnique({ where: { id: user.agencyId } })
@@ -95,6 +97,13 @@ export default async function PortalDashboardPage() {
     prisma.program.count({ where: { isActive: true, university: { destination: { status: 'ACTIVE' } } } }),
     prisma.university.count({ where: { isActive: true, destination: { status: 'ACTIVE' } } }),
     admin ? prisma.partnerApplication.count({ where: { status: 'PENDING' } }) : Promise.resolve(0),
+    !admin && user.agencyId
+      ? prisma.partnerAgreement.findFirst({
+          where: { agencyId: user.agencyId, status: { in: ['SENT', 'REVISION_REQUIRED'] } },
+          orderBy: { createdAt: 'desc' },
+          select: { agreementNo: true, status: true },
+        })
+      : Promise.resolve(null),
   ]);
 
   const offersCount = applications.filter((a) =>
@@ -154,8 +163,8 @@ export default async function PortalDashboardPage() {
             </div>
             <p className="mt-1 text-sm text-ink-soft">
               {admin
-                ? 'Live 3-market B2B network overview — China, Cyprus (EU), and North Cyprus.'
-                : `${agency?.name || user.agencyName} · Live Launch Markets: China (Service Charge) · Cyprus (EU) & North Cyprus (Commissionable)`}
+                ? 'EduExpress International B2B Operations — approve partner applications, dispatch agreements, and manage student files.'
+                : `${agency?.name || user.agencyName} · EduExpress International B2B Desk (China CNY · Malaysia MYR · Europe & Global)`}
             </p>
           </div>
 
@@ -173,6 +182,22 @@ export default async function PortalDashboardPage() {
             )}
           </div>
         </div>
+
+        {/* Pending Agreement Banner (Issued by EduExpress HQ upon Partner Approval) */}
+        {openAgreement && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-brand-600/30 bg-brand-50 px-4 py-3.5 text-sm">
+            <div className="flex items-center gap-2.5 text-brand-900">
+              <FileSignature className="h-5 w-5 shrink-0 text-brand-700" />
+              <span>
+                <strong>Action Required:</strong> EduExpress HQ has sent your B2B Partner Agreement (
+                <strong className="font-mono">{openAgreement.agreementNo}</strong>) for online e-signing.
+              </span>
+            </div>
+            <Link href="/portal/agreement" className="btn-primary py-2 text-xs">
+              Review &amp; Sign Agreement <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
 
         {/* Conditional Action Banner */}
         {docsNeededCount > 0 ? (

@@ -234,9 +234,9 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
   cursorY -= 16;
 
   const stepsList = [
-    'Step 1 (Online MOU): Sign the digital B2B Cooperation MOU at eduexpressint.com/b2b/agreement and download your stamped PDF instantly.',
-    'Step 2 (Partner Portal): Log in at eduexpressint.com/portal to submit student dossiers. 6-point audit completed within 24-48 hours.',
-    'Step 3 (Live Tracking): Receive dated university submission proofs, JW201/JW202 or EMGS eVAL updates, and transparent settlement logs.',
+    'Step 1 (Partner Application): Complete the B2B onboarding form at eduexpressint.com/b2b. HQ reviews agency credentials within 1-2 working days.',
+    'Step 2 (Portal Approval & Online MOU): Once approved, HQ sends your portal login and tailored B2B Agreement inside eduexpressint.com/portal/agreement for online e-signing.',
+    'Step 3 (File Submission & Tracking): Submit student files in the portal for 24-48h audits, dated university submission proofs, JW201/JW202 or EMGS eVAL updates, and written settlements.',
   ];
 
   for (const step of stepsList) {

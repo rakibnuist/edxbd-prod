@@ -64,37 +64,32 @@ export default function PortalLoginPage() {
 
           <div className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-brand-700 bg-brand-800/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-marigold-200">
             <Lock className="h-3 w-3 text-marigold-500" />
-            China · Cyprus (EU) · North Cyprus B2B Portal
+            EduExpress International · Integrated B2B Partner Workspace
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-white">
             Global admissions built on written costs, not guesswork.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-brand-100/90">
-            Submit students across China (official CNY + USD service charges), Republic of Cyprus
-            (EU / CYQAA · commissionable EUR), and North Cyprus (YÖDAK · commissionable EUR) from
-            one calm workspace.
+            Review &amp; e-sign your HQ-issued B2B Agreement, submit student dossiers across China (CNY), Malaysia (MYR), and global routes, and track live JW202 / EMGS milestones right inside eduexpressint.com.
           </p>
 
           <ul className="mt-8 space-y-3 text-xs text-brand-100">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-marigold-500" />
-              367+ verified universities across China (354), Republic of Cyprus (7), &amp; North
-              Cyprus (6)
+              468+ verified universities across China (355+), Malaysia (65+), UK, Europe &amp; Asia
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-marigold-500" />
-              China wholesale USD B2B Service Charges with written triggers + direct USD commissions
-              across Cyprus &amp; North Cyprus
+              Online B2B Agreement e-signing &amp; verifiable Authorized Representative Certificate issued upon HQ approval
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-marigold-500" />
-              2-bucket ClearCost bills, Prepaid USD Wallet for instant CNY app fees, and full
-              double-entry ledger
+              Dual-track ClearCost bills, Prepaid Wallet, and full double-entry partner ledger
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-marigold-500" />
-              Live stage movement feed from file submission to JW201/202 &amp; X1 visa approval
+              24–48h file audits &amp; live stage movement feed through JW201/202, EMGS eVAL &amp; visa approval
             </li>
           </ul>
         </div>
@@ -177,13 +172,10 @@ export default function PortalLoginPage() {
 
           <div className="mt-6 border-t border-rule pt-5 text-center text-xs text-ink-soft">
             Not yet an approved partner agency?{' '}
-            <Link href="/b2b/agreement" className="font-semibold text-brand-700 hover:underline">
-              Sign Online B2B Agreement (MOU)
+            <Link href="/b2b#b2b-inquiry" className="font-semibold text-brand-700 hover:underline">
+              Complete the Partner Application Form
             </Link>{' '}
-            or{' '}
-            <Link href="/b2b" className="font-semibold text-brand-700 hover:underline">
-              explore B2B Partner Desk
-            </Link>
+            — once approved, we send your B2B Agreement inside this portal.
           </div>
 
           <div className="mt-4 rounded-lg bg-surface-subtle p-3.5 text-[11.5px] leading-relaxed text-ink-mute">

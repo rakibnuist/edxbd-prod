@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Clock3,
   FileCheck2,
-  FileSignature,
   Globe2,
   GraduationCap,
   HandCoins,
@@ -68,23 +67,23 @@ const SAMPLE_PIPELINE = [
 const FOUR_STEPS = [
   {
     num: '1',
-    title: 'Sign MOU online in 2 min',
-    body: 'Execute our digital B2B Cooperation & Non-Poaching MOU directly on eduexpressint.com/b2b/agreement and download your stamped PDF copy immediately.',
+    title: 'Complete partner form',
+    body: 'Submit your agency profile, trade details, and target destinations below. Our Dhanmondi & China B2B desk vets every request in 1–2 working days.',
   },
   {
     num: '2',
-    title: 'Log in to Partner Portal',
-    body: 'Once vetted (1–2 working days), access your agency workspace at eduexpressint.com/portal to add students, upload files, and check program eligibility.',
+    title: 'HQ approves & sends MOU',
+    body: 'Once approved, we activate your eduexpressint.com/portal login and send your tailored B2B Agreement & commercial schedule directly inside the portal.',
   },
   {
     num: '3',
-    title: 'We handle audit, offer & visa',
-    body: 'Our officers run a 24–48h pre-submission audit, submit university applications, and post live JW201/JW202 or EMGS eVAL milestones in your portal.',
+    title: 'E-sign online & submit files',
+    body: 'Sign your agreement online with our handwritten signature pad inside the portal, unlock your verifiable certificate, and submit student dossiers for 24–48h audits.',
   },
   {
     num: '4',
-    title: 'Track bills & settle on time',
-    body: 'ClearCost bills, prepaid wallet fees, and partner commission claims are tracked transparently and settled strictly per your signed MOU triggers.',
+    title: 'Track offer, visa & settle',
+    body: 'Monitor live JW201/JW202 or EMGS eVAL milestones, ClearCost bills, and transparent commission/wholesale settlements per your signed MOU.',
   },
 ];
 
@@ -240,14 +239,14 @@ export default async function B2BPage() {
                 Process China ({liveCounts.china}+ universities, CNY) and Malaysia ({liveCounts.malaysia}+ universities, MYR) student files through one verified Dhanmondi B2B desk — backed by 24–48h file audits, live visa tracking, written non-poaching protection, and transparent bilateral MOU terms.
               </p>
 
-              {/* Primary Action CTA Row: Sign Online MOU + Partner Portal Login + B2B WhatsApp */}
+              {/* Primary Action CTA Row: Apply First + Partner Portal Login + B2B WhatsApp */}
               <div className="mt-7 flex flex-wrap items-center gap-2.5">
-                <Link
-                  href="/b2b/agreement"
+                <a
+                  href="#b2b-inquiry"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0b2b45] to-[#175180] px-5 text-[14px] font-extrabold text-white shadow-lg shadow-petrol-900/20 transition hover:-translate-y-0.5 hover:from-[#0f3a5c] hover:to-[#1d6399]"
                 >
-                  <FileSignature size={16} aria-hidden="true" /> Sign MOU Online <ArrowRight size={15} aria-hidden="true" />
-                </Link>
+                  Apply as a partner — it&apos;s free <ArrowRight size={15} aria-hidden="true" />
+                </a>
                 <Link
                   href="/portal/login"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-[14px] font-bold text-petrol-900 transition hover:border-petrol-600 hover:bg-slate-50"
@@ -273,10 +272,10 @@ export default async function B2BPage() {
                 >
                   {catalog.partnerDesk.b2bWhatsapp}
                 </a>{' '}
-                · Or{' '}
-                <a href="#b2b-inquiry" className="font-bold text-petrol-800 hover:underline">
-                  submit a quick inquiry below
-                </a>
+                · Approved partners receive &amp; e-sign their{' '}
+                <Link href="/b2b/agreement" className="font-bold text-petrol-800 hover:underline">
+                  B2B Agreement inside the portal
+                </Link>
               </p>
 
               {/* 3-Metric Inline Trust Strip */}
@@ -375,17 +374,17 @@ export default async function B2BPage() {
 
                 {/* Dual Action CTA inside Card */}
                 <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                  <Link
-                    href="/portal/login"
+                  <a
+                    href="#b2b-inquiry"
                     className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#fbbf24] px-3.5 text-xs font-extrabold text-[#3d2000] shadow-sm transition hover:brightness-105"
                   >
-                    Open Partner Portal <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
+                    Apply as a partner <ArrowRight size={14} aria-hidden="true" />
+                  </a>
                   <Link
-                    href="/b2b/agreement"
+                    href="/portal/login"
                     className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-petrol-800/20 bg-slate-50 px-3.5 text-xs font-extrabold text-petrol-900 transition hover:border-petrol-700 hover:bg-white"
                   >
-                    <FileSignature size={14} aria-hidden="true" /> Sign MOU Online
+                    <Lock size={14} aria-hidden="true" /> Partner Portal Login
                   </Link>
                 </div>
               </div>
@@ -665,10 +664,10 @@ export default async function B2BPage() {
                   <MessageCircle size={17} aria-hidden="true" /> WhatsApp {catalog.partnerDesk.b2bWhatsapp}
                 </a>
                 <Link
-                  href="/b2b/agreement"
+                  href="/portal/login"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-petrol-800 px-5 text-sm font-bold text-white transition hover:bg-petrol-700"
                 >
-                  <FileSignature size={17} aria-hidden="true" /> Sign B2B Agreement Online
+                  <Lock size={16} aria-hidden="true" /> Approved Partner Portal Login
                 </Link>
                 <Link
                   href="/api/b2b/partner-pack"
@@ -712,12 +711,12 @@ export default async function B2BPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/b2b/agreement"
+                <a
+                  href="#b2b-inquiry"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#fbbf24] px-7 text-[15px] font-extrabold text-[#3d2000] shadow-md transition hover:brightness-105"
                 >
-                  <FileSignature size={17} aria-hidden="true" /> Sign MOU Online <ArrowRight size={17} aria-hidden="true" />
-                </Link>
+                  Apply as a partner <ArrowRight size={17} aria-hidden="true" />
+                </a>
                 <Link
                   href="/portal/login"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-[15px] font-bold text-white backdrop-blur-xs transition hover:bg-white/15"

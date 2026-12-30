@@ -199,17 +199,17 @@ export default function B2BPortalShowcase({
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/portal/login"
+              <a
+                href="#b2b-inquiry"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#fbbf24] px-6 text-sm font-extrabold text-[#3d2000] shadow-md transition hover:brightness-105"
               >
-                Open Partner Portal <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+                Apply for partner access <ArrowRight size={16} aria-hidden="true" />
+              </a>
               <Link
-                href="/b2b/agreement"
+                href="/portal/login"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition hover:bg-white/15"
               >
-                <FileCheck2 size={16} className="text-lime" aria-hidden="true" /> Sign MOU Online
+                <FileCheck2 size={16} className="text-lime" aria-hidden="true" /> Partner Portal Login
               </Link>
             </div>
           </div>

@@ -3,16 +3,32 @@ import crypto from 'crypto';
 import { z } from 'zod';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { getSessionUser, hashPassword, isAdminRole } from '@/lib/b2b-portal/auth';
+import { logActivity } from '@/lib/b2b-portal/activity';
 
 const ActionSchema = z.object({
   action: z.enum(['APPROVE', 'REJECT']),
   tier: z.enum(['STANDARD', 'SILVER', 'GOLD']).optional(),
   reviewNotes: z.string().max(1000).optional(),
+  sendAgreement: z.boolean().optional().default(true),
+  serviceTrack: z.string().max(140).optional(),
 });
+
+function parseDestinationsList(jsonStr: string | null | undefined): string {
+  if (!jsonStr) return 'China, Malaysia';
+  try {
+    const arr = JSON.parse(jsonStr);
+    if (Array.isArray(arr) && arr.length > 0) {
+      return arr.map((x) => String(x)).join(', ');
+    }
+  } catch {
+    // ignore malformed json
+  }
+  return 'China, Malaysia';
+}
 
 export async function PATCH(
   request: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   const user = await getSessionUser();
   if (!user || !isAdminRole(user.role)) {
@@ -53,15 +69,16 @@ export async function PATCH(
   if (existingUser) {
     return NextResponse.json(
       { error: `A portal account already exists for ${application.email}` },
-      { status: 409 }
+      { status: 409 },
     );
   }
 
   const agencyCount = await prisma.agency.count();
-  const countryCode = application.country
-    .replace(/[^A-Za-z]/g, '')
-    .slice(0, 2)
-    .toUpperCase() || 'GL';
+  const countryCode =
+    application.country
+      .replace(/[^A-Za-z]/g, '')
+      .slice(0, 2)
+      .toUpperCase() || 'GL';
   const code = `EE-${countryCode}-${String(agencyCount + 101).padStart(3, '0')}`;
   const tempPassword = `EE-${crypto.randomBytes(4).toString('hex')}!`;
   const passwordHash = await hashPassword(tempPassword);
@@ -70,13 +87,14 @@ export async function PATCH(
     data: {
       code,
       name: application.companyName,
+      ownerName: application.contactName,
       country: application.country,
       city: application.city,
       website: application.website,
       registrationNumber: application.registrationNumber,
       contactEmail: application.email.toLowerCase(),
       contactPhone: application.phone,
-      whatsapp: application.whatsapp,
+      whatsapp: application.whatsapp || application.phone,
       wechat: application.wechat,
       tier: parsed.data.tier || 'STANDARD',
       status: 'ACTIVE',
@@ -98,19 +116,63 @@ export async function PATCH(
     where: { id },
     data: {
       status: 'APPROVED',
-      reviewNotes: parsed.data.reviewNotes || 'Approved and portal account provisioned.',
+      reviewNotes: parsed.data.reviewNotes || 'Approved — portal account provisioned & B2B Agreement sent.',
       reviewedAt: new Date(),
       agencyId: agency.id,
     },
   });
 
+  // Automatically send the B2B Partner Agreement through the B2B Portal upon HQ approval
+  let sentAgreement = null;
+  if (parsed.data.sendAgreement !== false) {
+    const agrCount = await prisma.partnerAgreement.count();
+    const agreementNo = `AGR-2027-${String(agrCount + 101).padStart(4, '0')}`;
+    const destinationsText = parseDestinationsList(application.targetDestinationsJson);
+
+    sentAgreement = await prisma.partnerAgreement.create({
+      data: {
+        agreementNo,
+        agencyId: agency.id,
+        version: '2027.1',
+        legalName: application.companyName,
+        ownerName: application.contactName,
+        contactName: application.contactName,
+        address: `${application.city}, ${application.country}`,
+        recruitmentCountries: destinationsText,
+        territorialScope: 'Non-Exclusive Academic Recruitment',
+        tradeLicenseNumber: application.registrationNumber || null,
+        bankSnapshot: 'To be completed by partner during e-signing',
+        serviceTrack: parsed.data.serviceTrack || application.businessType || 'Multi-Destination B2B Desk',
+        reviewNote:
+          parsed.data.reviewNotes ||
+          'Approved by EduExpress HQ. Please complete your legal & payout details and e-sign inside your Partner Portal.',
+        status: 'SENT',
+      },
+    });
+
+    await logActivity({
+      agencyId: agency.id,
+      userId: user.id,
+      actorName: user.fullName,
+      actorRole: user.role,
+      action: 'SEND_AGREEMENT',
+      entityType: 'PartnerAgreement',
+      entityId: sentAgreement.id,
+      summary: `Approved ${agency.name} (${agency.code}) and sent B2B Agreement ${agreementNo} through the Partner Portal`,
+    });
+  }
+
   return NextResponse.json({
     ok: true,
     agency,
+    agreement: sentAgreement,
     credentials: {
       email: application.email.toLowerCase(),
       temporaryPassword: tempPassword,
       agencyCode: agency.code,
+      agreementNo: sentAgreement?.agreementNo ?? null,
+      portalLoginUrl: 'https://eduexpressint.com/portal/login',
+      agreementUrl: 'https://eduexpressint.com/portal/agreement',
     },
   });
 }

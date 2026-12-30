@@ -3,9 +3,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Building2,
-  CheckCircle2,
+  Copy,
+  FileSignature,
   Globe,
   KeyRound,
+  MessageCircle,
+  Send,
   UserCheck,
   Users,
   XCircle,
@@ -82,11 +85,17 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
     email: string;
     temporaryPassword: string;
     agencyCode: string;
+    agreementNo?: string | null;
+    portalLoginUrl?: string;
+    agreementUrl?: string;
+    phone?: string;
+    companyName?: string;
   } | null>(null);
   const [actionError, setActionError] = useState('');
+  const [actionSuccess, setActionSuccess] = useState('');
+  const [copiedInvite, setCopiedInvite] = useState(false);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await fetch('/api/portal/admin/overview');
       if (!res.ok) return;
@@ -101,16 +110,36 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    fetch('/api/portal/admin/overview')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        setPartnerApps(data.partnerApplications || []);
+        setLeads(data.studentLeads || []);
+        setAgencies(data.agencies || []);
+        setDestinations(data.destinations || []);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const handlePartnerDecision = async (id: string, action: 'APPROVE' | 'REJECT') => {
+  const handlePartnerDecision = async (
+    partnerApp: PartnerAppRow,
+    action: 'APPROVE' | 'REJECT',
+  ) => {
     setActionError('');
+    setActionSuccess('');
     setProvisionedCreds(null);
-    const res = await fetch(`/api/portal/admin/partners/${id}`, {
+    setCopiedInvite(false);
+    const res = await fetch(`/api/portal/admin/partners/${partnerApp.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action }),
+      body: JSON.stringify({ action, sendAgreement: true }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -118,9 +147,58 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
       return;
     }
     if (data.credentials) {
-      setProvisionedCreds(data.credentials);
+      setProvisionedCreds({
+        ...data.credentials,
+        phone: partnerApp.phone,
+        companyName: partnerApp.companyName,
+      });
+    } else if (action === 'REJECT') {
+      setActionSuccess(`Application for ${partnerApp.companyName} marked as rejected.`);
     }
     await load();
+  };
+
+  const handleSendAgreementToAgency = async (agency: AgencyRow) => {
+    setActionError('');
+    setActionSuccess('');
+    const res = await fetch('/api/portal/admin/agreements', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ agencyId: agency.id }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setActionError(data.error || 'Could not send agreement');
+      return;
+    }
+    setActionSuccess(
+      `Agreement ${data.agreement.agreementNo} sent to ${agency.name} (${agency.code}) inside the B2B Portal.`,
+    );
+  };
+
+  const buildInviteText = () => {
+    if (!provisionedCreds) return '';
+    return [
+      `Congratulations! Your agency (${provisionedCreds.companyName || provisionedCreds.agencyCode}) has been approved as an EduExpress International B2B Partner.`,
+      '',
+      `Partner Portal Login: ${provisionedCreds.portalLoginUrl || 'https://eduexpressint.com/portal/login'}`,
+      `Agency Code: ${provisionedCreds.agencyCode}`,
+      `Email: ${provisionedCreds.email}`,
+      `Temporary Password: ${provisionedCreds.temporaryPassword}`,
+      provisionedCreds.agreementNo
+        ? `Your B2B Partner Agreement (${provisionedCreds.agreementNo}) has been sent inside your portal. Please log in and e-sign online at: ${provisionedCreds.agreementUrl || 'https://eduexpressint.com/portal/agreement'}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  };
+
+  const copyInvite = async () => {
+    const text = buildInviteText();
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
+    setCopiedInvite(true);
+    setTimeout(() => setCopiedInvite(false), 3000);
   };
 
   const handleLeadStatus = async (id: string, status: string) => {
@@ -163,12 +241,39 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
           </div>
         )}
 
+        {actionSuccess && (
+          <div className="rounded-xl border border-jade-600/30 bg-jade-50 px-4 py-3 text-xs font-semibold text-jade-700">
+            {actionSuccess}
+          </div>
+        )}
+
         {provisionedCreds && (
           <div className="card border-jade-600/40 bg-jade-50/70 p-5 text-xs">
-            <div className="flex items-center gap-2 font-display text-sm font-bold text-jade-700">
-              <KeyRound className="h-4 w-4" /> Partner Account Provisioned — Copy &amp; Send Securely
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 font-display text-sm font-bold text-jade-700">
+                <KeyRound className="h-4 w-4" /> Partner Approved &amp; Agreement Sent Through Portal
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void copyInvite()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-jade-600/30 bg-white px-3 py-1.5 text-[11px] font-bold text-jade-700 hover:bg-jade-50"
+                >
+                  <Copy className="h-3.5 w-3.5" /> {copiedInvite ? 'Copied Invite!' : 'Copy Login + MOU Invite'}
+                </button>
+                {provisionedCreds.phone && (
+                  <a
+                    href={`https://wa.me/${provisionedCreds.phone.replace(/\D/g, '')}?text=${encodeURIComponent(buildInviteText())}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-jade-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-jade-700"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" /> Send via WhatsApp
+                  </a>
+                )}
+              </div>
             </div>
-            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            <div className="mt-3 grid gap-2 sm:grid-cols-4">
               <div>
                 <span className="text-ink-mute">Agency Code:</span>{' '}
                 <strong className="font-mono text-ink">{provisionedCreds.agencyCode}</strong>
@@ -180,6 +285,12 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
               <div>
                 <span className="text-ink-mute">Temp Password:</span>{' '}
                 <strong className="font-mono text-ink">{provisionedCreds.temporaryPassword}</strong>
+              </div>
+              <div>
+                <span className="text-ink-mute">Sent MOU Ref:</span>{' '}
+                <strong className="font-mono text-brand-700">
+                  {provisionedCreds.agreementNo || 'Ready in portal'}
+                </strong>
               </div>
             </div>
           </div>
@@ -289,14 +400,14 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
                             <div className="inline-flex gap-1.5">
                               <button
                                 type="button"
-                                onClick={() => void handlePartnerDecision(p.id, 'APPROVE')}
+                                onClick={() => void handlePartnerDecision(p, 'APPROVE')}
                                 className="inline-flex items-center gap-1 rounded-md bg-jade-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-jade-700"
                               >
-                                <CheckCircle2 className="h-3.5 w-3.5" /> Approve &amp; Create Login
+                                <FileSignature className="h-3.5 w-3.5" /> Approve &amp; Send Agreement
                               </button>
                               <button
                                 type="button"
-                                onClick={() => void handlePartnerDecision(p.id, 'REJECT')}
+                                onClick={() => void handlePartnerDecision(p, 'REJECT')}
                                 className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1.5 text-[11px] font-semibold text-red-700 hover:bg-red-50"
                               >
                                 <XCircle className="h-3.5 w-3.5" /> Reject
@@ -378,6 +489,7 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
                     <th className="px-4 py-3 font-semibold">Tier</th>
                     <th className="px-4 py-3 font-semibold">Activity</th>
                     <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 text-right font-semibold">Agreement</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-rule">
@@ -401,6 +513,15 @@ export function PortalAdminClient({ user }: { user: SessionUser }) {
                         <span className="rounded-full bg-jade-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-jade-700">
                           {a.status}
                         </span>
+                      </td>
+                      <td className="px-4 py-3.5 text-right">
+                        <button
+                          type="button"
+                          onClick={() => void handleSendAgreementToAgency(a)}
+                          className="inline-flex items-center gap-1 rounded-md border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-[11px] font-bold text-brand-800 hover:bg-brand-700 hover:text-white"
+                        >
+                          <Send className="h-3 w-3" /> Send Agreement
+                        </button>
                       </td>
                     </tr>
                   ))}

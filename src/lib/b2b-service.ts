@@ -18,6 +18,7 @@ import { countries } from '@/lib/countries';
 import { logActivityEvent } from '@/lib/crm-operations';
 import { DEFAULT_OFFICE_RECORD } from '@/lib/office-record';
 import prisma from '@/lib/prisma';
+import { prisma as b2bPrisma } from '@/lib/b2b-portal/prisma';
 import { getPublicTrustRecords } from '@/lib/trust-records';
 
 export async function getB2BServiceCatalog() {
@@ -135,6 +136,41 @@ export async function createB2BPartnerInquiry(
     },
     select: { id: true, priority: true },
   });
+
+  // Mirror into B2B Partner Portal queue so HQ can approve & send Agreement inside /portal/admin
+  try {
+    const existingPortalApp = await b2bPrisma.partnerApplication.findFirst({
+      where: {
+        email: inquiry.email.toLowerCase(),
+        status: { in: ['PENDING', 'APPROVED'] },
+      },
+      select: { id: true },
+    });
+
+    if (!existingPortalApp) {
+      await b2bPrisma.partnerApplication.create({
+        data: {
+          companyName: inquiry.companyName,
+          contactName: inquiry.contactPerson,
+          email: inquiry.email.toLowerCase(),
+          phone: inquiry.phone,
+          whatsapp: inquiry.phone,
+          website: inquiry.website || null,
+          country: inquiry.country,
+          city: inquiry.city,
+          businessType: formatPartnershipTypeLabel(inquiry.partnershipType),
+          registrationNumber: inquiry.businessRegistrationNumber || null,
+          annualStudentVolume: `${inquiry.monthlyTarget * 12} students/year (~${inquiry.monthlyTarget}/mo)`,
+          targetDestinationsJson: JSON.stringify(inquiry.targetCountries),
+          studentNationalities: inquiry.country,
+          message: inquiry.motivation,
+          status: 'PENDING',
+        },
+      });
+    }
+  } catch (portalSyncErr) {
+    console.error('B2B portal PartnerApplication sync warning:', portalSyncErr);
+  }
 
   return {
     created: true,

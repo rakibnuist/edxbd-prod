@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   Building2,
@@ -372,6 +373,13 @@ const AdminPartnershipsPage = () => {
           </p>
         </div>
         <div className="flex items-center gap-2.5">
+          <Link
+            href="/portal/admin"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
+          >
+            <Building2 className="h-3.5 w-3.5" />
+            <span>B2B Portal HQ &amp; Agreements →</span>
+          </Link>
           <button
             onClick={fetchPartnerships}
             disabled={loading}
