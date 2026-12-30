@@ -78,7 +78,7 @@ const DESTINATION_BACKDROPS: Record<string, { src: string; alt: string }> = {
 
 const COMPACT_COUNTRY_LABEL: Record<string, string> = {
   'United Kingdom': 'UK',
-  'South Korea': 'S. Korea',
+  'South Korea': 'Korea',
 };
 
 const EUROPE_COUNTRIES = new Set([
@@ -814,7 +814,7 @@ export default function UniversityBudgetHero({
                     onSelectCountry(dest.name);
                   }}
                   aria-label={`${dest.name} (${dest.count} universities)`}
-                  className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-xl px-2 text-[11px] font-bold transition-all xl:px-[7px] ${
+                  className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-xl px-2 text-[11px] font-bold transition-all xl:px-[5px] ${
                     active
                       ? 'bg-lime text-petrol-900 shadow-sm'
                       : 'text-white/80 hover:bg-white/10 hover:text-white'
