@@ -84,7 +84,7 @@ export default function B2BAgreementInfoPage() {
               Complete Partner Application <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link
-              href="/portal/login"
+              href="/login"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
             >
               <FileSignature size={15} aria-hidden="true" /> Already Approved? Sign in to Portal

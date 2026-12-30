@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalTeamPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
   return <PortalTeamClient user={user} />;
 }

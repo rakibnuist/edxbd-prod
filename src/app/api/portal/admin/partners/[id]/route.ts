@@ -171,7 +171,7 @@ export async function PATCH(
       temporaryPassword: tempPassword,
       agencyCode: agency.code,
       agreementNo: sentAgreement?.agreementNo ?? null,
-      portalLoginUrl: 'https://eduexpressint.com/portal/login',
+      portalLoginUrl: 'https://eduexpressint.com/login',
       agreementUrl: 'https://eduexpressint.com/portal/agreement',
     },
   });

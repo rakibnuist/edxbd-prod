@@ -6,7 +6,7 @@ export async function POST() {
       error:
         'B2B Partner Agreements are issued exclusively through the EduExpress Partner Portal after application approval. Please submit your agency inquiry at /b2b#b2b-inquiry first.',
       applyUrl: '/b2b#b2b-inquiry',
-      portalLoginUrl: '/portal/login',
+      portalLoginUrl: '/login',
     },
     { status: 403 },
   );

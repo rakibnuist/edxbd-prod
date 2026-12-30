@@ -298,7 +298,7 @@ export async function POST(request: NextRequest) {
     const inviteMessage = [
       `Congratulations! Your agency (${companyName}) has been approved as an EduExpress International B2B Partner.`,
       '',
-      `Portal Login: https://eduexpressint.com/portal/login`,
+      `Portal Login: https://eduexpressint.com/login`,
       `Agency Code: ${agency.code}`,
       `Email: ${email}`,
       temporaryPassword

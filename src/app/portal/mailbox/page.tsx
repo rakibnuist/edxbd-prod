@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalMailboxPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
   return <PortalMailboxClient user={user} />;
 }

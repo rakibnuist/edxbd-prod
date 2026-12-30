@@ -89,7 +89,7 @@ export default function MobileLeadBar() {
       : pathname === '/b2b'
         ? '#b2b-inquiry'
         : isB2B
-          ? '/portal/login'
+          ? '/login'
           : isPartnership
             ? '#partnership-form'
             : hasEmbeddedFitForm

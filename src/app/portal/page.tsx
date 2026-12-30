@@ -49,7 +49,7 @@ function stagePill(status: string): { label: string; cls: string } {
 
 export default async function PortalDashboardPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
 
   const admin = isAdminRole(user.role);
   const scopeWhere = admin ? {} : { agencyId: user.agencyId ?? '__none__' };
@@ -176,7 +176,7 @@ export default async function PortalDashboardPage() {
               <UserPlus className="h-4 w-4" /> Add a student
             </Link>
             {admin && pendingPartnerApps > 0 && (
-              <Link href="/portal/admin" className="btn-marigold text-xs sm:text-sm">
+              <Link href="/admin/b2b" className="btn-marigold text-xs sm:text-sm">
                 {pendingPartnerApps} partner {pendingPartnerApps === 1 ? 'request' : 'requests'}
               </Link>
             )}

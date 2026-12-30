@@ -5,9 +5,9 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 const base = pageMetadata({
-  title: 'Staff Login | EduExpress International',
+  title: 'Sign In | EduExpress International',
   description:
-    'Internal counsellor and administrator authentication portal for managing verified EduExpress International records in Dhaka.',
+    'Unified authentication for EduExpress International administrators, staff counselors, and approved B2B partner agencies.',
   path: '/login',
   noindex: true,
 });

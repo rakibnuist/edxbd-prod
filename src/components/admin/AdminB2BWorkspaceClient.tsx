@@ -373,7 +373,7 @@ export default function AdminB2BWorkspaceClient() {
       if (data.resetCredentials) {
         const msg = [
           `Your EduExpress B2B Partner Portal password has been reset.`,
-          `Login: https://eduexpressint.com/portal/login`,
+          `Login: https://eduexpressint.com/login`,
           `Agency Code: ${data.resetCredentials.agencyCode}`,
           `Email: ${data.resetCredentials.email}`,
           `New Temporary Password: ${data.resetCredentials.temporaryPassword}`,

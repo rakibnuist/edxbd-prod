@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalLedgerPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
   return <PortalLedgerClient user={user} />;
 }

@@ -12,7 +12,7 @@ export default async function PortalEnquiriesPage({
   searchParams: Promise<{ new?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
   const sp = await searchParams;
 
   const universities = await prisma.university.findMany({

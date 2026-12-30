@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { verifyStaffTokenFromRequest } from '@/lib/auth';
+import { SESSION_COOKIE_NAME as PORTAL_SESSION_COOKIE_NAME } from '@/lib/b2b-portal/auth';
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,6 +21,13 @@ export async function POST(request: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
+      path: '/',
+      maxAge: 0,
+    });
+    response.cookies.set(PORTAL_SESSION_COOKIE_NAME, '', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
       path: '/',
       maxAge: 0,
     });

@@ -137,7 +137,7 @@ export async function createB2BPartnerInquiry(
     select: { id: true, priority: true },
   });
 
-  // Mirror into B2B Partner Portal queue so HQ can approve & send Agreement inside /portal/admin
+  // Mirror into B2B Partner Portal queue so HQ can approve & send Agreement inside /admin/b2b
   try {
     const existingPortalApp = await b2bPrisma.partnerApplication.findFirst({
       where: {

@@ -11,7 +11,7 @@ export default async function PortalApplicationDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
   const { id } = await params;
   return <PortalApplicationDetailClient user={user} applicationId={id} />;
 }

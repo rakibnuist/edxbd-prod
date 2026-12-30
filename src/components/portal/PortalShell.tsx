@@ -93,7 +93,7 @@ export function PortalShell({
     setLoggingOut(true);
     try {
       await fetch('/api/portal/auth/logout', { method: 'POST' });
-      router.push('/portal/login');
+      router.replace('/login');
       router.refresh();
     } finally {
       setLoggingOut(false);
@@ -263,12 +263,12 @@ export function PortalShell({
 
         {isAdmin && (
           <Link
-            href="/portal/admin"
+            href="/admin/b2b"
             onClick={() => setMobileOpen(false)}
-            className={`mt-1.5 ${topLinkClass(isActive('/portal/admin'))}`}
+            className={`mt-1.5 ${topLinkClass(false)}`}
           >
             <ShieldAlert className="h-[17px] w-[17px] shrink-0" />
-            <span>Ops admin</span>
+            <span>Admin B2B Desk</span>
           </Link>
         )}
       </div>

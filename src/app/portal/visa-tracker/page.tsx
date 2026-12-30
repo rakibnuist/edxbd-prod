@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalVisaTrackerPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
 
   const admin = isAdminRole(user.role);
   const apps = await prisma.application.findMany({

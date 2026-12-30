@@ -12,7 +12,7 @@ export default async function PortalCoursesPage({
   searchParams: Promise<{ destination?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) redirect('/login');
 
   const sp = await searchParams;
   const [destinations, cityRows, levelRows] = await Promise.all([

@@ -14,10 +14,18 @@ interface User {
   employeeTeam?: string | null;
 }
 
+interface LoginResult {
+  success: boolean;
+  user?: User;
+  accountType?: 'staff' | 'b2b_partner';
+  redirectTo?: string;
+  error?: string;
+}
+
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<{ success: boolean; user?: User; error?: string }>;
+  login: (email: string, password: string) => Promise<LoginResult>;
   logout: () => void;
   isAuthenticated: boolean;
   getAuthHeaders: () => Record<string, string>;
@@ -40,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const login = useCallback(async (email: string, password: string): Promise<{ success: boolean; user?: User; error?: string }> => {
+  const login = useCallback(async (email: string, password: string): Promise<LoginResult> => {
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
@@ -55,8 +63,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const data = await response.json().catch(() => ({}));
 
       if (response.ok && data?.user) {
-        setUser(data.user);
-        return { success: true, user: data.user };
+        if (data.accountType !== 'b2b_partner') {
+          setUser(data.user);
+        }
+        return {
+          success: true,
+          user: data.user,
+          accountType: data.accountType === 'b2b_partner' ? 'b2b_partner' : 'staff',
+          redirectTo: typeof data.redirectTo === 'string' ? data.redirectTo : undefined,
+        };
       } else {
         return {
           success: false,
