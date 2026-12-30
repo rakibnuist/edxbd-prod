@@ -1,0 +1,760 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/b2b-prisma"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("B2B_DATABASE_URL")
+}
+
+// ============================================================================
+// 1. MULTI-DESTINATION CATALOG (Starts with China ACTIVE; global destinations ready)
+// ============================================================================
+
+model Destination {
+  id                     String   @id @default(cuid())
+  slug                   String   @unique
+  name                   String
+  region                 String   // Asia, Europe, etc.
+  status                 String   @default("COMING_SOON") // ACTIVE | COMING_SOON
+  currencyCode           String   // CNY, MYR, GBP, EUR, KRW, GEL, THB
+  currencySymbol         String   // ¥, RM, £, €, ₩, ₾, ฿
+  localPerUsd            Float    // Indicative local units per 1 USD (e.g., 7.25 for CNY)
+  heroImage              String?
+  tagline                String
+  description            String?
+  visaType               String?
+  intakesJson            String   @default("[\"September\",\"March\"]")
+  documentChecklistJson  String   @default("[]")
+  defaultCommercialModel String   @default("COMMISSIONABLE") // NET_SERVICE_FEE | COMMISSIONABLE | HYBRID
+  commercialSummary      String
+  displayOrder           Int      @default(0)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  universities  University[]
+  applications  Application[]
+  resources     PartnerResource[]
+  announcements PortalAnnouncement[]
+}
+
+model University {
+  id                   String      @id @default(cuid())
+  destinationId        String
+  destination          Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  slug                 String      @unique
+  name                 String
+  chineseName          String?
+  city                 String
+  province             String?
+  institutionType      String      @default("Public University")
+  cscAgencyNumber      String?
+  isCscDesignated      Boolean     @default(false)
+  isMoeMbbsListed      Boolean     @default(false)
+  rankingWorld         Int?
+  rankingNational      Int?
+  intakesJson          String      @default("[\"September\"]")
+  levelsJson           String      @default("[]")
+  languagesJson        String      @default("[]")
+  tuitionSummary       String
+  tuitionMinLocal      Int?
+  tuitionMaxLocal      Int?
+  applicationFeeLocal  Int?
+  hostelMinLocal       Int?
+  depositLocal         Int?
+  applicationDeadline  String?
+  officialUrl          String?
+  prospectusUrl        String?
+  recognitionAuthority String?
+  recognitionSourceUrl String?
+  logo                 String?
+  badgesJson           String      @default("[]")
+  notesJson            String      @default("[]")
+  hasEnglishPrograms   Boolean     @default(false)
+  hasScholarships      Boolean     @default(false)
+  commercialModel      String      @default("NET_SERVICE_FEE") // NET_SERVICE_FEE | COMMISSIONABLE | HYBRID
+  isFeatured           Boolean     @default(false)
+  isActive             Boolean     @default(true)
+
+  // Structured Entry & Turnaround Metadata (QE Group Matrix & CourseFinder Quick Filters)
+  minAcademicPercent     Int?     @default(65)
+  maxStudyGapYears       Int?     @default(4)
+  minAge                 Int?     @default(18)
+  maxAge                 Int?     @default(35)
+  ieltsOverall           Float?   @default(6.0)
+  ieltsMinBand           Float?   @default(5.5)
+  hskLevel               String?  @default("HSK 4 (for Chinese-taught)")
+  moiAccepted            Boolean  @default(true)
+  cscaRequired           Boolean  @default(false)
+  offerTatDays           Int?     @default(14)
+  jwTatDays              Int?     @default(21)
+  quickTagsJson          String   @default("[]")
+  commissionBasis        String?  @default("FIXED_USD") // GROSS_TUITION | NET_TUITION | FIXED_USD | NET_SERVICE_FEE
+  commissionAoaNote      String?
+  commissionCoaNote      String?
+  commissionClawbackNote String?  @default("Commission payable only after verified student enrollment and full first-year tuition settlement.")
+  isIncreasedCommission  Boolean  @default(false)
+  repContactName         String?  @default("EduExpress China Admissions Desk")
+  repContactEmail        String?  @default("info@eduexpressint.com")
+  repContactWhatsapp     String?  @default("+86 185 5062 9808")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  programs       Program[]
+  fees           UniversityFee[]
+  scholarships   UniversityScholarship[]
+  applications   Application[]
+  enquiryOptions EnquiryOption[]
+  eventRequests  UniversityEventRequest[]
+
+  @@index([destinationId, isActive])
+  @@index([city])
+  @@index([isCscDesignated])
+}
+
+model Program {
+  id                      String     @id @default(cuid())
+  universityId            String
+  university              University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  level                   String     // Bachelor, Master, PhD, MBBS, Language, Foundation, Diploma
+  name                    String
+  subject                 String?
+  languagesJson           String     @default("[\"English\"]")
+  duration                String?
+  intakesJson             String     @default("[\"September\"]")
+  tuitionText             String
+  tuitionMinLocal         Int?
+  tuitionMaxLocal         Int?
+  tuitionAfterScholarship String?
+  applicationFeeLocal     Int?
+  depositLocal            Int?
+  applicationDeadline     String?
+  hasScholarship          Boolean    @default(false)
+  eligibilityJson         String     @default("[]")
+  sourceUrl               String?
+  isActive                Boolean    @default(true)
+
+  // Structured Eligibility Criteria (QE-Style Qualifies / Near Miss Matcher)
+  minAcademicPercent  Int?     @default(65)
+  maxStudyGapYears    Int?     @default(4)
+  minAge              Int?     @default(18)
+  maxAge              Int?     @default(30)
+  ieltsOverall        Float?   @default(6.0)
+  ieltsMinBand        Float?   @default(5.5)
+  hskLevel            String?
+  moiAccepted         Boolean  @default(true)
+  cscaRequired        Boolean  @default(false)
+  noInterviewRequired Boolean  @default(false)
+  appFeeWaiver        Boolean  @default(false)
+  offerTatDays        Int?     @default(14)
+  quickTagsJson       String   @default("[]")
+
+  // Honest B2B commercial configuration per program
+  commercialModel        String  @default("NET_SERVICE_FEE") // NET_SERVICE_FEE | COMMISSIONABLE | HYBRID
+  b2bServiceFeeUsd       Int?    // Wholesale processing fee for net-fee tracks (e.g. China)
+  serviceFeeTrigger      String? @default("Due on JW201/202") // Written billing trigger milestone
+  b2bCommissionType      String? // FIXED_USD | PERCENT_TUITION
+  b2bCommissionValue     Float?  // Commission paid on eligible self-funded / commissionable tracks
+  commissionBasis        String? // GROSS_TUITION | NET_TUITION | FIXED_USD
+  commissionAoaNote      String?
+  commissionCoaNote      String?
+  commissionClawbackNote String?
+  isIncreasedCommission  Boolean @default(false)
+  b2bNotes               String?
+
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  applications   Application[]
+  enquiryOptions EnquiryOption[]
+
+  @@index([universityId, isActive])
+  @@index([level])
+  @@index([commercialModel])
+}
+
+model UniversityFee {
+  id             String     @id @default(cuid())
+  universityId   String
+  university     University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  item           String
+  amountText     String
+  amountLocalMin Int?
+  amountLocalMax Int?
+  recipient      String?
+  refundable     String?
+  notes          String?
+
+  @@index([universityId])
+}
+
+model UniversityScholarship {
+  id           String     @id @default(cuid())
+  universityId String
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  title        String
+  type         String?
+  amountText   String?
+  coverage     String?
+  condition    String?
+  renewal      String?
+  deadline     String?
+  sourceUrl    String?
+
+  @@index([universityId])
+}
+
+// ============================================================================
+// 2. PUBLIC LEADS & B2B PARTNER ONBOARDING (eduexpress.info)
+// ============================================================================
+
+model StudentLead {
+  id                 String   @id @default(cuid())
+  fullName           String
+  email              String
+  phone              String
+  whatsapp           String?
+  nationality        String
+  currentCountry     String
+  destinationSlug    String   @default("china")
+  universitySlug     String?
+  programInterest    String?
+  degreeLevel        String
+  preferredIntake    String
+  fundingPreference  String   @default("Self-Funded / Open to Scholarship")
+  academicBackground String?
+  message            String?
+  source             String   @default("eduexpress_info")
+  status             String   @default("NEW") // NEW | CONTACTED | QUALIFIED | CONVERTED | ARCHIVED
+  consent            Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model PartnerApplication {
+  id                     String    @id @default(cuid())
+  companyName            String
+  contactName            String
+  jobTitle               String?
+  email                  String
+  phone                  String
+  whatsapp               String?
+  wechat                 String?
+  website                String?
+  country                String
+  city                   String
+  businessType           String
+  registrationNumber     String?
+  annualStudentVolume    String?
+  targetDestinationsJson String    @default("[\"china\"]")
+  studentNationalities   String?
+  message                String?
+  status                 String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewNotes            String?
+  reviewedAt             DateTime?
+  agencyId               String?   @unique
+  agency                 Agency?   @relation(fields: [agencyId], references: [id], onDelete: SetNull)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([status, createdAt])
+}
+
+// ============================================================================
+// 3. B2B PARTNER PORTAL (portal.eduexpress.info)
+// ============================================================================
+
+model Agency {
+  id                       String   @id @default(cuid())
+  code                     String   @unique
+  name                     String
+  ownerName                String?
+  country                  String
+  city                     String
+  address                  String?
+  website                  String?
+  socialMediaUrl           String?
+  registrationNumber       String?
+  tradeLicenseUrl          String?
+  recruitmentCountriesJson String   @default("[]")
+  annualStudentGoal        Int?
+  contactEmail             String
+  contactPhone             String
+  whatsapp                 String?
+  wechat                   String?
+  tier                     String   @default("STANDARD") // STANDARD | SILVER | GOLD
+  status                   String   @default("ACTIVE")   // ACTIVE | SUSPENDED
+  accountManagerName       String   @default("EduExpress Global B2B Desk")
+  accountManagerEmail      String   @default("info@eduexpressint.com")
+  accountManagerWhatsapp   String   @default("+86 185 5062 9808")
+  accountManagerWechat     String   @default("rakib_yzu")
+
+  // Verified Payout & Banking Profile (Required for Commission Claims)
+  payoutMethod             String?  // SEPA | SWIFT | WISE
+  payoutDetails            String?
+  bankAccountName          String?
+  bankAccountNumber        String?
+  bankName                 String?
+  bankBranch               String?
+  bankAddress              String?
+  swiftCode                String?
+  ibanOrIfsc               String?
+  beneficiaryAddress       String?
+
+  // Wallet & Counselor Settings
+  walletBalanceUsd         Float    @default(0)
+  showUsdEstimate          Boolean  @default(false)
+  counselorHideCommissions Boolean  @default(false)
+  maxCounselors            Int      @default(3)
+
+  notes                    String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  users                  User[]
+  students               Student[]
+  applications           Application[]
+  ledgerEntries          LedgerEntry[]
+  partnerApplication     PartnerApplication?
+  enquiries              Enquiry[]
+  agreements             PartnerAgreement[]
+  certificates           PartnerCertificate[]
+  walletTransactions     WalletTransaction[]
+  commissionClaims       CommissionClaim[]
+  activityLogs           ActivityLog[]
+  eventRequests          UniversityEventRequest[]
+  alliedServiceRequests  AlliedServiceRequest[]
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  fullName     String
+  role         String    @default("AGENCY_ADMIN") // SUPER_ADMIN | OPS_ADMIN | AGENCY_ADMIN | AGENCY_COUNSELOR
+  agencyId     String?
+  agency       Agency?   @relation(fields: [agencyId], references: [id], onDelete: SetNull)
+  phone        String?
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  submittedApplications Application[]      @relation("SubmittedBy")
+  assignedStudents      Student[]          @relation("AssignedCounselor")
+  events                ApplicationEvent[]
+  activityLogs          ActivityLog[]
+  enquiryMessages       EnquiryMessage[]
+
+  @@index([agencyId])
+}
+
+model Student {
+  id                     String   @id @default(cuid())
+  agencyId               String
+  agency                 Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  assignedCounselorId    String?
+  assignedCounselor      User?    @relation("AssignedCounselor", fields: [assignedCounselorId], references: [id], onDelete: SetNull)
+  studentCode            String   @unique
+  registrationToken      String?  @unique
+  firstName              String
+  lastName               String
+  email                  String
+  phone                  String?
+  nationality            String
+  residenceCountry       String?
+  passportNumber         String?
+  passportExpiry         String?
+  passportValidityMonths Int?
+  dateOfBirth            String?
+  age                    Int?
+  gender                 String?
+  highestQualification   String?
+  gpaScore               String?
+  academicPercent        Float?
+  studyGapYears          Float?
+  jobExperienceYears     Float?
+  englishTestType        String?
+  englishOverall         Float?
+  englishBandsJson       String?
+  englishProficiency     String?
+  chineseProficiency     String?
+  notes                  String?
+  isArchived             Boolean  @default(false)
+  selfRegistered         Boolean  @default(false)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  applications          Application[]
+  enquiries             Enquiry[]
+  alliedServiceRequests AlliedServiceRequest[]
+
+  @@index([agencyId, isArchived])
+}
+
+model Application {
+  id                      String      @id @default(cuid())
+  applicationNo           String      @unique
+  agencyId                String
+  agency                  Agency      @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  studentId               String
+  student                 Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  submittedById           String?
+  submittedBy             User?       @relation("SubmittedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  destinationId           String
+  destination             Destination @relation(fields: [destinationId], references: [id], onDelete: Restrict)
+  universityId            String
+  university              University  @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  programId               String?
+  program                 Program?    @relation(fields: [programId], references: [id], onDelete: SetNull)
+  programNameSnapshot     String
+  levelSnapshot           String
+  intake                  String
+  fundingTrack            String      @default("SELF_FUNDED")
+  status                  String      @default("SUBMITTED")
+  visaStatus              String      @default("NOT_STARTED") // NOT_STARTED | JW_PENDING | JW_ISSUED | VISA_APPLIED | VISA_APPROVED | VISA_REJECTED
+  commercialModelSnapshot String      @default("NET_SERVICE_FEE")
+  universityAppFeeLocal   Int?
+  appFeePaid              Boolean     @default(false)
+  tuitionTotalLocal       Int?
+  tuitionPaidLocal        Int?
+  b2bServiceFeeUsd        Int?
+  commissionUsd           Float?
+  opsAssigneeName         String?     @default("EduExpress China Desk")
+  opsAssigneePhone        String?     @default("+86 185 5062 9808")
+  deadlineDate            DateTime?
+  offerLetterUrl          String?
+  jwFormUrl               String?
+  internalNotes           String?
+  agencyNotes             String?
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+
+  documents            ApplicationDocument[]
+  events               ApplicationEvent[]
+  ledgerEntries        LedgerEntry[]
+  commissionClaimItems CommissionClaimItem[]
+
+  @@index([agencyId, status])
+  @@index([status, createdAt])
+  @@index([visaStatus])
+}
+
+model ApplicationDocument {
+  id             String      @id @default(cuid())
+  applicationId  String
+  application    Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  docType        String
+  fileName       String
+  fileUrl        String
+  fileSize       Int?
+  status         String      @default("PENDING") // PENDING | APPROVED | REVISION_REQUIRED
+  reviewNote     String?
+  uploadedByRole String      @default("AGENCY")
+  createdAt      DateTime    @default(now())
+
+  @@index([applicationId])
+}
+
+model ApplicationEvent {
+  id            String      @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  authorId      String?
+  author        User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorName    String
+  authorRole    String
+  eventType     String      // STATUS_CHANGE | MESSAGE | DOCUMENT_UPLOAD | FINANCIAL_UPDATE
+  message       String
+  createdAt     DateTime    @default(now())
+
+  @@index([applicationId, createdAt])
+}
+
+model LedgerEntry {
+  id            String       @id @default(cuid())
+  entryNo       String       @unique
+  agencyId      String
+  agency        Agency       @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  entryType     String       // APPLICATION_FEE | B2B_SERVICE_FEE | PARTNER_COMMISSION
+  direction     String       // RECEIVABLE_FROM_AGENCY | PAYABLE_TO_AGENCY
+  description   String
+  currencyCode  String       @default("USD")
+  amount        Float
+  amountUsd     Float
+  status         String       @default("PENDING") // PENDING | INVOICED | APPROVED | PAID | CANCELLED
+  billingTrigger String?      // e.g. Due at Application | Due on JW201/202 | Due on Visa Approval
+  paymentMethod  String?      // INTERNAL_WALLET | SWIFT | WISE | SEPA | BANK_TRANSFER
+  receiptUrl     String?
+  dueDate        DateTime?
+  paidAt         DateTime?
+  referenceNote  String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([agencyId, entryType, status])
+}
+
+// ============================================================================
+// 4. PORTAL V2 MODULES (Enquiries, Wallet, Claims, Legal, Mailbox, Resources, Services)
+// ============================================================================
+
+model Enquiry {
+  id                    String   @id @default(cuid())
+  enquiryNo             String   @unique
+  agencyId              String
+  agency                Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  studentId             String?
+  student               Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  studentName           String
+  nationality           String
+  highestQualification  String
+  academicPercent       Float?
+  englishScore          String?
+  studyGapYears         Float?
+  preferredDestination  String   @default("china")
+  preferredLevel        String
+  preferredStudyArea    String
+  preferredIntake       String
+  budgetMaxUsd          Int?
+  fundingPreference     String   @default("Self-Funded / Open to Scholarship")
+  notes                 String?
+  assignedOpsName       String?  @default("EduExpress China Admissions Specialist")
+  assignedOpsPhone      String?  @default("+86 185 5062 9808")
+  status                String   @default("REQUESTED") // REQUESTED | OPTIONS_SENT | CONVERTED | ARCHIVED
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  options  EnquiryOption[]
+  messages EnquiryMessage[]
+
+  @@index([agencyId, status])
+}
+
+model EnquiryOption {
+  id              String     @id @default(cuid())
+  enquiryId       String
+  enquiry         Enquiry    @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  universityId    String
+  university      University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  programId       String?
+  program         Program?   @relation(fields: [programId], references: [id], onDelete: SetNull)
+  programTitle    String
+  level           String
+  tuitionNote     String
+  scholarshipNote String?
+  commercialNote  String?
+  opsRecommendation String?
+  convertedAppId  String?
+  createdAt       DateTime   @default(now())
+
+  @@index([enquiryId])
+}
+
+model EnquiryMessage {
+  id         String   @id @default(cuid())
+  enquiryId  String
+  enquiry    Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  authorId   String?
+  author     User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorName String
+  authorRole String
+  message    String
+  createdAt  DateTime @default(now())
+
+  @@index([enquiryId, createdAt])
+}
+
+model WalletTransaction {
+  id            String   @id @default(cuid())
+  txNo          String   @unique
+  agencyId      String
+  agency        Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  txType        String   // TOP_UP_REQUEST | TOP_UP_CREDIT | APP_FEE_DEDUCTION | SERVICE_FEE_DEDUCTION | REFUND
+  amountUsd     Float
+  balanceAfter  Float
+  status        String   @default("PENDING") // PENDING | COMPLETED | REJECTED
+  paymentMethod String?  // SWIFT | SEPA | WISE | CARD | INTERNAL_WALLET
+  referenceCode String?
+  receiptUrl    String?
+  description   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([agencyId, createdAt])
+}
+
+model CommissionClaim {
+  id              String    @id @default(cuid())
+  claimCode       String    @unique
+  agencyId        String
+  agency          Agency    @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  totalAmountUsd  Float
+  status          String    @default("SUBMITTED")
+  // SUBMITTED | PROCESSING | NEED_MORE_INFO | APPROVED | TRANSFERRED | REJECTED | WITHDRAWN
+  bankSnapshot    String    // Frozen payout details at time of claim
+  paymentProofUrl String?
+  agencyNote      String?
+  opsReviewNote   String?
+  transferRef     String?
+  submittedAt     DateTime  @default(now())
+  reviewedAt      DateTime?
+  transferredAt   DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  items CommissionClaimItem[]
+
+  @@index([agencyId, status])
+}
+
+model CommissionClaimItem {
+  id            String          @id @default(cuid())
+  claimId       String
+  claim         CommissionClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  applicationId String
+  application   Application     @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  amountUsd     Float
+  tuitionProof  String?
+
+  @@index([claimId])
+}
+
+model PartnerAgreement {
+  id                   String    @id @default(cuid())
+  agreementNo          String    @unique
+  agencyId             String
+  agency               Agency    @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  version              String    @default("2027.1")
+  legalName            String
+  ownerName            String
+  contactName          String
+  address              String
+  recruitmentCountries String
+  territorialScope     String?
+  annualGoal           Int?
+  tradeLicenseNumber   String?
+  tradeLicenseUrl      String?
+  bankSnapshot         String
+  signedByName         String?
+  signatoryTitle       String?
+  serviceTrack         String?
+  signatureDataUrl     String?
+  signedIp             String?
+  signedUserAgent      String?
+  signedAt             DateTime?
+  status               String    @default("SUBMITTED") // SUBMITTED | APPROVED | REVISION_REQUIRED | EXPIRED
+  approvedByName       String?
+  approvedAt           DateTime?
+  reviewNote           String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([agencyId, status])
+}
+
+model PartnerCertificate {
+  id              String   @id @default(cuid())
+  certificateCode String   @unique
+  agencyId        String
+  agency          Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  agencyLegalName String
+  country         String
+  validFrom       DateTime
+  validUntil      DateTime
+  status          String   @default("ACTIVE") // ACTIVE | EXPIRED | REVOKED
+  issuedByName    String   @default("Abdullah Al Rakib, Founder & CEO")
+  createdAt       DateTime @default(now())
+
+  @@index([agencyId, status])
+}
+
+model PortalAnnouncement {
+  id            String       @id @default(cuid())
+  destinationId String?
+  destination   Destination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+  category      String       @default("UPDATE") // DEADLINE | FEE_WAIVER | SCHOLARSHIP | POLICY | UPDATE
+  title         String
+  summary       String
+  body          String
+  intakeLabel   String?
+  deadlineDate  DateTime?
+  isPinned      Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+
+  @@index([category, createdAt])
+}
+
+model PartnerResource {
+  id            String       @id @default(cuid())
+  destinationId String?
+  destination   Destination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+  resourceType  String       // COUNTRY_GUIDE | BROCHURE | PRESENTATION | VISA_SOP | VIDEO | CHECKLIST
+  title         String
+  description   String
+  fileUrl       String
+  updatedLabel  String       @default("2026-12")
+  createdAt     DateTime     @default(now())
+
+  @@index([destinationId, resourceType])
+}
+
+model UniversityEventRequest {
+  id            String     @id @default(cuid())
+  agencyId      String
+  agency        Agency     @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  universityId  String
+  university    University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  eventType     String     // ONLINE_WEBINAR | ON_SITE_FAIR | COUNSELOR_TRAINING | ONE_ON_ONE_ASSESSMENT
+  preferredDate String
+  expectedSeats Int        @default(25)
+  notes         String?
+  status        String     @default("REQUESTED") // REQUESTED | SCHEDULED | COMPLETED | DECLINED
+  opsReply      String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([agencyId, status])
+}
+
+model AlliedServiceRequest {
+  id            String   @id @default(cuid())
+  requestNo     String   @unique
+  agencyId      String
+  agency        Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  studentId     String?
+  student       Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  serviceType   String   // CSCA_PREP | AIRPORT_PICKUP | DORMITORY_BOOKING | APOSTILLE_TRANSLATION | TUITION_REMITTANCE
+  studentName   String
+  destination   String   @default("China")
+  details       String
+  preferredDate String?
+  status        String   @default("REQUESTED") // REQUESTED | IN_PROGRESS | CONFIRMED | COMPLETED | CANCELLED
+  opsNote       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([agencyId, serviceType])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  agencyId   String?
+  agency     Agency?  @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  actorName  String
+  actorRole  String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  createdAt  DateTime @default(now())
+
+  @@index([agencyId, createdAt])
+}

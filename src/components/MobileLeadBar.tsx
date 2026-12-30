@@ -67,6 +67,7 @@ export default function MobileLeadBar() {
     pathname === '/' ||
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/dashboard') ||
+    pathname?.startsWith('/portal') ||
     pathname?.startsWith('/track') ||
     pathname?.startsWith('/login') ||
     pathname?.startsWith('/sitemap-submission')
@@ -76,23 +77,26 @@ export default function MobileLeadBar() {
 
   const isChinaHub = pathname === '/study-in-china-from-bangladesh';
   const isMarchCampaign = pathname === '/china-march-2027-intake';
-  const isB2B = pathname === '/b2b';
+  const isB2B = pathname === '/b2b' || pathname?.startsWith('/b2b/');
   const isPartnership = pathname === '/partnership';
   const isPartnerDesk = isB2B || isPartnership;
+  const activePhone = isB2B ? '+8618550629808' : PHONE;
   const hasEmbeddedFitForm = pathname ? EMBEDDED_FIT_FORM_PATHS.has(pathname) : false;
   const assessmentHref = isChinaHub
     ? '#china-fit-form'
     : isMarchCampaign
       ? '#march-2027-assessment'
-      : isB2B
+      : pathname === '/b2b'
         ? '#b2b-inquiry'
-        : isPartnership
-          ? '#partnership-form'
-          : hasEmbeddedFitForm
-            ? '#fit-assessment-form'
-            : '/education-fit-assessment';
+        : isB2B
+          ? '/portal/login'
+          : isPartnership
+            ? '#partnership-form'
+            : hasEmbeddedFitForm
+              ? '#fit-assessment-form'
+              : '/education-fit-assessment';
   const whatsappHref =
-    `https://wa.me/${PHONE.replace(/\D/g, '')}?text=` +
+    `https://wa.me/${activePhone.replace(/\D/g, '')}?text=` +
     encodeURIComponent(
       isChinaHub
         ? 'Assalamu alaikum. I would like a free Study in China plan from EduExpress International.'
@@ -117,7 +121,7 @@ export default function MobileLeadBar() {
       <div className="mx-auto max-w-lg px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)]">
         <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-rule bg-white/95 p-1.5 shadow-[0_-20px_60px_-30px_rgba(15,53,87,0.5)] backdrop-blur-md">
           <a
-            href={`tel:${PHONE}`}
+            href={`tel:${activePhone}`}
             onClick={() => trackPhoneClick({ label: 'mobile_bar_phone' })}
             className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-[14px] font-bold text-petrol-700 transition-colors hover:bg-mint-100"
           >

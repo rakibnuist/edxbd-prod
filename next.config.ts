@@ -84,6 +84,20 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/portal',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          ...buildNoStoreHeaders(),
+        ],
+      },
+      {
+        source: '/portal/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          ...buildNoStoreHeaders(),
+        ],
+      },
+      {
         source: '/login',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },

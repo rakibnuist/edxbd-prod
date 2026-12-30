@@ -234,9 +234,9 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
   cursorY -= 16;
 
   const stepsList = [
-    'Step 1 (Profile & MOU): Submit agency profile at eduexpressint.com/partnership. Bilateral MOU executed within 2–3 business days.',
-    'Step 2 (Dossier Review): File submission via B2B portal. Initial academic screening and gap audit completed within 24–48 hours.',
-    'Step 3 (Portal Tracking): Application tracking code provided. Receive JW202 / eVAL and visa notice updates at every milestone.',
+    'Step 1 (Online MOU): Sign the digital B2B Cooperation MOU at eduexpressint.com/b2b/agreement and download your stamped PDF instantly.',
+    'Step 2 (Partner Portal): Log in at eduexpressint.com/portal to submit student dossiers. 6-point audit completed within 24-48 hours.',
+    'Step 3 (Live Tracking): Receive dated university submission proofs, JW201/JW202 or EMGS eVAL updates, and transparent settlement logs.',
   ];
 
   for (const step of stepsList) {
@@ -267,7 +267,7 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
     color: petrolHeading,
   });
 
-  page.drawText('Phone: +880 1983-333566 · Email: partner@eduexpressint.com · Web: eduexpressint.com/partnership', {
+  page.drawText('B2B WhatsApp: +86 185 5062 9808 | Dhaka Office: +880 1983-333566 | Web: eduexpressint.com/b2b', {
     x: margin + 12,
     y: 48,
     size: 7.5,

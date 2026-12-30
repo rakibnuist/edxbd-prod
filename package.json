@@ -23,7 +23,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/patch-next-proxy-race.mjs && next build --webpack",
+    "build": "prisma generate --schema=prisma/b2b-portal.prisma && node scripts/patch-next-proxy-race.mjs && next build --webpack",
+    "prisma:generate:b2b": "prisma generate --schema=prisma/b2b-portal.prisma",
     "start": "next start",
     "local": "node server.js",
     "local:build": "npm run build && npm run local",
@@ -54,13 +55,16 @@
     "next": "16.4.3",
     "node-fetch": "^3.3.2",
     "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "sanitize-html": "2.18.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.2",

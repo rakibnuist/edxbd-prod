@@ -199,18 +199,17 @@ export default function B2BPortalShowcase({
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#b2b-inquiry"
+              <Link
+                href="/portal/login"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#fbbf24] px-6 text-sm font-extrabold text-[#3d2000] shadow-md transition hover:brightness-105"
               >
-                Request custom MOU terms <ArrowRight size={16} aria-hidden="true" />
-              </a>
+                Open Partner Portal <ArrowRight size={16} aria-hidden="true" />
+              </Link>
               <Link
-                href="/api/b2b/partner-pack"
-                prefetch={false}
+                href="/b2b/agreement"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition hover:bg-white/15"
               >
-                <FileCheck2 size={16} className="text-lime" aria-hidden="true" /> Partner Pack PDF
+                <FileCheck2 size={16} className="text-lime" aria-hidden="true" /> Sign MOU Online
               </Link>
             </div>
           </div>
@@ -297,10 +296,10 @@ export default function B2BPortalShowcase({
                     </span>
                   </div>
                   <Link
-                    href="/universities"
+                    href="/portal/login"
                     className="inline-flex items-center gap-1 font-bold text-lime hover:underline"
                   >
-                    Browse live catalog <ArrowRight size={13} aria-hidden="true" />
+                    Launch live B2B portal <ArrowRight size={13} aria-hidden="true" />
                   </Link>
                 </div>
               </div>

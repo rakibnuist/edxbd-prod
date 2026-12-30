@@ -10,6 +10,7 @@ export default function ConditionalMain({ children }: { children: React.ReactNod
     pathname === '/' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/portal') ||
     pathname.startsWith('/track') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/sitemap-submission') ||

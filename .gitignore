@@ -129,6 +129,7 @@ jspm_packages/
 .vscode-test
 
 /src/generated/prisma
+/src/generated/b2b-prisma
 
 # Local databases and backups (never commit)
 *.db

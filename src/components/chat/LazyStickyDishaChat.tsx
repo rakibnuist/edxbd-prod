@@ -9,6 +9,6 @@ const StickyDishaChat = dynamic(() => import('./StickyDishaChat'), {
 
 export default function LazyStickyDishaChat(props: { phoneNumber?: string }) {
   const pathname = usePathname();
-  if (pathname?.startsWith('/embed') || pathname?.startsWith('/track')) return null;
+  if (pathname?.startsWith('/embed') || pathname?.startsWith('/track') || pathname?.startsWith('/portal')) return null;
   return <StickyDishaChat {...props} />;
 }

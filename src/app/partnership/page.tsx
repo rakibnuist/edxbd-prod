@@ -295,8 +295,8 @@ export default async function PartnershipPage() {
   const [chinaUniCount] = await Promise.all([loadChinaUniversityCount()]);
   const destinationCount = countries.filter((country) => country.isActive).length;
   const phoneHref = `tel:${config.contact.phone.replace(/[^\d+]/g, '')}`;
-  const whatsapp = `https://wa.me/${config.contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-    "Hello, I saw the EduExpress B2B Partnership page and would like to discuss agency onboarding and China USD partner terms.",
+  const whatsapp = `https://wa.me/8618550629808?text=${encodeURIComponent(
+    "Hello, I saw the EduExpress B2B Partnership page and would like to discuss agency onboarding, online MOU signing, and China USD partner terms.",
   )}`;
 
   return (

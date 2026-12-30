@@ -1,0 +1,63 @@
+import React from 'react';
+import { redirect } from 'next/navigation';
+import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
+import { prisma } from '@/lib/b2b-portal/prisma';
+import { PortalApplicationsClient } from '@/components/portal/PortalApplicationsClient';
+
+export const dynamic = 'force-dynamic';
+
+export default async function PortalApplicationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ new?: string; studentId?: string; universityId?: string; programId?: string }>;
+}) {
+  const user = await getSessionUser();
+  if (!user) redirect('/portal/login');
+
+  const sp = await searchParams;
+  const admin = isAdminRole(user.role);
+
+  const [students, universities] = await Promise.all([
+    prisma.student.findMany({
+      where: admin ? {} : { agencyId: user.agencyId ?? '__none__' },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, studentCode: true, firstName: true, lastName: true, nationality: true },
+      take: 200,
+    }),
+    prisma.university.findMany({
+      where: { isActive: true },
+      orderBy: [{ isFeatured: 'desc' }, { name: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        city: true,
+        commercialModel: true,
+        programs: {
+          where: { isActive: true },
+          orderBy: [{ level: 'asc' }, { name: 'asc' }],
+          select: {
+            id: true,
+            name: true,
+            level: true,
+            commercialModel: true,
+            b2bServiceFeeUsd: true,
+            b2bCommissionValue: true,
+            applicationFeeLocal: true,
+          },
+        },
+      },
+    }),
+  ]);
+
+  return (
+    <PortalApplicationsClient
+      user={user}
+      students={students}
+      universities={universities}
+      initialNew={sp.new === '1'}
+      initialStudentId={sp.studentId || ''}
+      initialUniversityId={sp.universityId || ''}
+      initialProgramId={sp.programId || ''}
+    />
+  );
+}

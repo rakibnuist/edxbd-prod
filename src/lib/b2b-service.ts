@@ -39,7 +39,8 @@ export async function getB2BServiceCatalog() {
   }
 
   const activeDestinationCount = countries.filter((c) => c.isActive).length;
-  const whatsappDigits = (office.phonePrimary || config.contact.whatsapp).replace(/\D/g, '');
+  const b2bWhatsapp = '+86 185 5062 9808';
+  const whatsappDigits = '8618550629808';
 
   return {
     activeDestinationCount,
@@ -61,10 +62,11 @@ export async function getB2BServiceCatalog() {
       address: office.address,
       phone: office.phonePrimary,
       alternatePhone: office.phoneSecondary || config.contact.alternatePhone,
+      b2bWhatsapp,
       email: office.email || config.contact.email,
       hours: office.hours,
       whatsappUrl: `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        'Hello EduExpress B2B Desk, I would like to discuss agency/sub-agent onboarding and written MOU terms.',
+        'Hello EduExpress B2B Desk, I would like to discuss agency/sub-agent onboarding, Partner Portal access, and online MOU terms.',
       )}`,
     },
   };

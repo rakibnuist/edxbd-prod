@@ -1,0 +1,35 @@
+import React from 'react';
+import { redirect } from 'next/navigation';
+import { getSessionUser } from '@/lib/b2b-portal/auth';
+import { prisma } from '@/lib/b2b-portal/prisma';
+import { PortalCourseFinderClient } from '@/components/portal/PortalCourseFinderClient';
+
+export const dynamic = 'force-dynamic';
+
+export default async function PortalCourseFinderPage() {
+  const user = await getSessionUser();
+  if (!user) redirect('/portal/login');
+
+  const [cityRows, levelRows] = await Promise.all([
+    prisma.university.findMany({
+      where: { isActive: true, destination: { slug: 'china' } },
+      select: { city: true },
+      distinct: ['city'],
+      orderBy: { city: 'asc' },
+    }),
+    prisma.program.findMany({
+      where: { isActive: true },
+      select: { level: true },
+      distinct: ['level'],
+      orderBy: { level: 'asc' },
+    }),
+  ]);
+
+  return (
+    <PortalCourseFinderClient
+      user={user}
+      cities={cityRows.map((c) => c.city).filter(Boolean)}
+      levels={levelRows.map((l) => l.level).filter(Boolean)}
+    />
+  );
+}
