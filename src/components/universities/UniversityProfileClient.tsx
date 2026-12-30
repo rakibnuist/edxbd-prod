@@ -298,14 +298,19 @@ export default function UniversityProfileClient({
       ? 'View program fees below'
       : rawTuitionText.replace(/\s*\([^)]*guide[^)]*\)/gi, '');
 
-  const heroParsedTuition =
-    parseAnnualTuitionText(cleanTuitionText) ||
-    parseAnnualTuitionText(rawTuitionText) ||
-    programs.map((p) => {
-      const t = p.fees.find((f) => f.key === 'tuition' && !f.optional);
-      return t ? parseAnnualTuitionText(feeText(t)) : null;
-    }).find(Boolean) ||
-    null;
+  const heroParsedTuition = (() => {
+    const candidates = [
+      ...programs.map((p) => {
+        const t = p.fees.find((f) => f.key === 'tuition' && !f.optional);
+        return t ? parseAnnualTuitionText(feeText(t)) : null;
+      }),
+      parseAnnualTuitionText(cleanTuitionText),
+      parseAnnualTuitionText(rawTuitionText),
+    ].filter((v): v is NonNullable<typeof v> => Boolean(v));
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => a.bdtAnnual - b.bdtAnnual);
+    return candidates[0];
+  })();
 
   const heroRankPill = formatRankPill(
     worldRanking
@@ -442,7 +447,7 @@ export default function UniversityProfileClient({
                         href="#rankings"
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-extrabold leading-none shadow-sm transition-transform hover:scale-[1.03] ${
                           heroRankPill.isWorld
-                            ? 'bg-amber-400 text-[#3d2000]'
+                            ? 'bg-[#fbbf24] text-[#3d2000]'
                             : 'border border-white/25 bg-white/15 text-white'
                         }`}
                       >
@@ -477,17 +482,7 @@ export default function UniversityProfileClient({
                   </a>
                 ) : null}
 
-                {effectiveWorldRank && (
-                  <a
-                    href="#rankings"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 text-[12px] font-bold text-amber-200 hover:bg-amber-400/25 transition-colors"
-                  >
-                    <Trophy size={13} className="text-amber-300 shrink-0" />
-                    World #{String(effectiveWorldRank).replace(/^#/, '')}
-                    {worldRanking?.publisher ? ` (${worldRanking.publisher})` : ''}
-                  </a>
-                )}
-                {effectiveCountryRank && (
+                {effectiveCountryRank && heroRankPill?.isWorld && (
                   <a
                     href="#rankings"
                     className="inline-flex items-center gap-1.5 rounded-full border border-lime/35 bg-lime/15 px-3.5 py-1.5 text-[12px] font-bold text-lime hover:bg-lime/25 transition-colors"
@@ -500,20 +495,26 @@ export default function UniversityProfileClient({
                 {!effectiveWorldRank && !effectiveCountryRank && subjectRanking && (
                   <a
                     href="#rankings"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 text-[12px] font-bold text-amber-200 hover:bg-amber-400/25 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#fbbf24]/50 bg-[#fbbf24]/15 px-3.5 py-1.5 text-[12px] font-bold text-[#fcd34d] hover:bg-[#fbbf24]/25 transition-colors"
                   >
-                    <Trophy size={13} className="text-amber-300 shrink-0" />
+                    <Trophy size={13} className="text-[#fbbf24] shrink-0" />
                     #{String(subjectRanking.rank).replace(/^#/, '')} in {subjectRanking.subject}
                   </a>
                 )}
-                {university.badges?.map((badge) => (
-                  <span
-                    key={badge}
-                    className="inline-flex items-center gap-1 rounded-full border border-lime/30 bg-lime/15 px-3.5 py-1.5 text-[12px] font-bold text-lime"
-                  >
-                    ★ {badge}
-                  </span>
-                ))}
+                {university.badges
+                  ?.filter((badge) => {
+                    if (effectiveWorldRank && /\b(?:qs|the|world)\b.*#/i.test(badge)) return false;
+                    if (effectiveCountryRank && new RegExp(`\\b${university.country}\\b.*#`, 'i').test(badge)) return false;
+                    return true;
+                  })
+                  .map((badge) => (
+                    <span
+                      key={badge}
+                      className="inline-flex items-center gap-1 rounded-full border border-lime/30 bg-lime/15 px-3.5 py-1.5 text-[12px] font-bold text-lime"
+                    >
+                      ★ {badge}
+                    </span>
+                  ))}
                 {programs.length > 0 && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-white/90">
                     <GraduationCap size={14} className="text-lime" />

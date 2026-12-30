@@ -38,7 +38,8 @@ function shortInitials(university: DirectoryUniversity): string {
     university.aliases.find((alias) => /^[A-Z]{2,7}$/.test(alias)) ||
     university.name
       .split(/\s+/)
-      .filter((word) => !/^(of|and|the|in|for|at)$/i.test(word))
+      .map((word) => word.replace(/[^A-Za-z0-9]/g, ''))
+      .filter((word) => word.length > 0 && !/^(of|and|the|in|for|at)$/i.test(word))
       .map((word) => word[0])
       .join('')
       .slice(0, 5)
@@ -190,7 +191,7 @@ export default function UniversityPortraitCard({
           <span
             className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[12px] font-extrabold leading-none tracking-tight shadow-sm ${
               rankPill.isWorld
-                ? 'bg-amber-400 text-[#3d2000]'
+                ? 'bg-[#fbbf24] text-[#3d2000]'
                 : 'border border-white/25 bg-white/15 text-white backdrop-blur-md'
             }`}
             title={`${ranking?.publisher || ''} rank #${ranking?.rank || ''}`}

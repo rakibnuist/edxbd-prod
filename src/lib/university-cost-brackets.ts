@@ -141,20 +141,26 @@ export function parseAnnualTuitionText(raw: string | null | undefined): ParsedAn
  * programs have no annual tuition string.
  */
 export function extractUniversityAnnualTuition(
-  university: Pick<DirectoryUniversity, 'programs' | 'details'>,
+  university: Pick<DirectoryUniversity, 'programs' | 'details' | 'country'>,
   programsSubset?: DirectoryUniversity['programs'],
 ): ParsedAnnualTuition | null {
   const sourcePrograms = programsSubset && programsSubset.length ? programsSubset : availablePrograms(university as DirectoryUniversity);
+  const isChina = (university.country || '').trim().toLowerCase() === 'china';
+  const fallback = parseAnnualTuitionText(university.details?.tuition);
   const parsedList: ParsedAnnualTuition[] = [];
 
   for (const program of sourcePrograms) {
     const parsed = parseAnnualTuitionText(program.tuition);
-    if (parsed) parsedList.push(parsed);
+    if (!parsed) continue;
+    // Guard against legacy profile-detail imports that defaulted non-China fees to CNY
+    if (!isChina && parsed.currency === 'CNY' && fallback && fallback.currency !== 'CNY') {
+      continue;
+    }
+    parsedList.push(parsed);
   }
 
-  if (!parsedList.length) {
-    const fallback = parseAnnualTuitionText(university.details?.tuition);
-    if (fallback) parsedList.push(fallback);
+  if (!parsedList.length && fallback) {
+    parsedList.push(fallback);
   }
 
   if (!parsedList.length) return null;

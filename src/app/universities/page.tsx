@@ -55,10 +55,18 @@ async function getUniversities() {
       const programs: DirectoryUniversity['programs'] = profile?.programs.length ? profile.programs.map(program => {
         const prior = record.programs.find(item => item.name === program.name && normalizeProgramLevel(item.level) === normalizeProgramLevel(program.level));
         const tuition = program.fees.find(fee => fee.key === 'tuition' && !fee.optional);
+        const profileTuitionText = tuition ? feeText(tuition) : undefined;
+        const resolvedTuition =
+          record.country.toLowerCase() !== 'china' &&
+          tuition?.currency === 'CNY' &&
+          prior?.tuition &&
+          !/\b(CNY|RMB)\b/i.test(prior.tuition)
+            ? prior.tuition
+            : profileTuitionText || prior?.tuition;
         return {
           name: programName(program.name), level: normalizeProgramLevel(program.level), languages: program.languages,
           subject: programName(program.name), duration: evergreenText(program.duration), intakes: intakeMonths([program.intake || '', ...(prior?.intakes || [])]),
-          tuition: tuition ? feeText(tuition) : undefined, eligibility: [...(prior?.eligibility || []), ...program.qualifications, ...program.languageRequirements, ...program.notes],
+          tuition: resolvedTuition, eligibility: [...(prior?.eligibility || []), ...program.qualifications, ...program.languageRequirements, ...program.notes],
           sourceUrl: prior?.sourceUrl || record.officialUrl || (record.sourceUrls && record.sourceUrls[0]),
           status: prior?.status === 'active' ? 'active' as const : 'planned' as const,
         };

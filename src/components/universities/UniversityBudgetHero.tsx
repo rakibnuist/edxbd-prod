@@ -57,7 +57,8 @@ function tileInitials(u: DirectoryUniversity): string {
     u.aliases.find((a) => /^[A-Z]{2,5}$/.test(a)) ||
     u.name
       .split(/\s+/)
-      .filter((w) => !/^(of|and|the|in)$/i.test(w))
+      .map((w) => w.replace(/[^A-Za-z0-9]/g, ''))
+      .filter((w) => w.length > 0 && !/^(of|and|the|in|for|at)$/i.test(w))
       .map((w) => w[0])
       .join('')
       .slice(0, 4)
@@ -85,7 +86,7 @@ function HistogramLogoTile({
       onBlur={() => onHover(null)}
       aria-label={`${entry.university.name}${entry.parsedTuition ? `, ${entry.parsedTuition.fromLabel}` : ''}`}
       className={`relative flex h-[30px] w-[36px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-white p-[3px] shadow-xs transition-all duration-150 hover:z-20 hover:scale-110 hover:ring-2 hover:ring-lime focus-visible:z-20 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:h-[32px] sm:w-[40px] ${
-        rank?.isTop200 ? 'ring-[2px] ring-amber-400' : 'ring-1 ring-white/40'
+        rank?.isTop200 ? 'ring-[2px] ring-[#fbbf24]' : 'ring-1 ring-white/40'
       } ${isActive ? 'opacity-100' : 'opacity-[0.17] grayscale'}`}
     >
       {entry.university.logo && !failed ? (
@@ -94,6 +95,7 @@ function HistogramLogoTile({
           alt={entry.university.name}
           width={34}
           height={26}
+          loading="eager"
           unoptimized
           onError={() => setFailed(true)}
           className="max-h-full max-w-full object-contain"
@@ -272,7 +274,7 @@ export default function UniversityBudgetHero({
                 id="hero-subject-select"
                 value={filters.subject}
                 onChange={(e) => onSelectSubject(e.target.value)}
-                className="h-10 min-w-0 flex-1 rounded-full border border-white/20 bg-white/10 px-4 pr-8 text-xs font-bold text-white outline-none backdrop-blur-sm transition hover:bg-white/15 focus:border-lime sm:w-[240px] sm:flex-none [&>option]:bg-petrol-900 [&>option]:text-white"
+                className="h-10 min-w-0 flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-0 pr-8 text-xs font-bold leading-normal text-white outline-none backdrop-blur-sm transition hover:bg-white/15 focus:border-lime sm:w-[240px] sm:flex-none [&>option]:bg-petrol-900 [&>option]:text-white"
               >
                 <option value="">Any subject area</option>
                 {subjects.map((sub) => (
@@ -339,8 +341,8 @@ export default function UniversityBudgetHero({
             </div>
 
             {top200InScope.length > 0 && (
-              <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-amber-300">
-                <span className="inline-block size-3 rounded-[3px] bg-white ring-2 ring-amber-400" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-[#fcd34d]">
+                <span className="inline-block size-3 rounded-[3px] bg-white ring-2 ring-[#fbbf24]" aria-hidden="true" />
                 <span>
                   World Top 200 ({top200InScope.length}
                   {top200InScope.length <= 5
@@ -361,7 +363,7 @@ export default function UniversityBudgetHero({
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-petrol-900 shadow-lg">
                 <span>{hovered.university.name}</span>
                 {formatRankPill(hovered.ranking) && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-0.5 text-[10.5px] font-extrabold text-[#3d2000]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fbbf24] px-2 py-0.5 text-[10.5px] font-extrabold text-[#3d2000]">
                     <Trophy size={10} /> {formatRankPill(hovered.ranking)?.label}
                   </span>
                 )}
@@ -417,7 +419,7 @@ export default function UniversityBudgetHero({
                     withinSlider
                       ? 'bg-white/[0.04] hover:bg-white/[0.09]'
                       : 'bg-transparent opacity-45 hover:opacity-75'
-                  } ${maxBracketIndex === colIndex ? 'ring-1 ring-amber-400/70 bg-white/[0.09]' : ''}`}
+                  } ${maxBracketIndex === colIndex ? 'ring-1 ring-[#fbbf24]/80 bg-white/[0.09]' : ''}`}
                 >
                   {/* Bucket Count Badge */}
                   <span
@@ -458,7 +460,7 @@ export default function UniversityBudgetHero({
             <div className="relative flex h-7 items-center">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-lime transition-all duration-150"
+                  className="h-full rounded-full bg-gradient-to-r from-[#fbbf24] to-lime transition-all duration-150"
                   style={{ width: `${fillPercent}%` }}
                 />
               </div>
@@ -473,7 +475,7 @@ export default function UniversityBudgetHero({
                   onSelectMaxBracket(next >= brackets.length - 1 ? null : next);
                 }}
                 aria-label="Maximum annual tuition budget"
-                className="absolute inset-0 h-7 w-full cursor-pointer appearance-none bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-petrol-900 [&::-moz-range-thumb]:bg-amber-400 [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-petrol-900 [&::-webkit-slider-thumb]:bg-amber-400 [&::-webkit-slider-thumb]:shadow-md"
+                className="absolute inset-0 h-7 w-full cursor-pointer appearance-none bg-transparent [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-petrol-900 [&::-moz-range-thumb]:bg-[#fbbf24] [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-petrol-900 [&::-webkit-slider-thumb]:bg-[#fbbf24] [&::-webkit-slider-thumb]:shadow-md"
               />
             </div>
 
@@ -507,7 +509,7 @@ export default function UniversityBudgetHero({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs">
               <span className="text-sky-100">
                 Budget cap active:{' '}
-                <strong className="font-bold text-amber-300">
+                <strong className="font-bold text-[#fcd34d]">
                   Up to {brackets[maxBracketIndex]?.label}
                 </strong>{' '}
                 · Showing <strong className="text-white">{matchingCount}</strong> matching{' '}
