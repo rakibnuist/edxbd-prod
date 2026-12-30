@@ -21,7 +21,7 @@ test('parses China CNY/RMB, Malaysia RM/MYR, UK GBP, Korea KRW, Thailand THB, Eu
   const my = mod.parseAnnualTuitionText('RM 18,500 / yr (~BDT 5.0L)');
   assert.equal(my.currency, 'MYR');
   assert.equal(my.amount, 18500);
-  assert.equal(my.fromLabel, 'From RM 18,500 / yr');
+  assert.equal(my.fromLabel, 'From MYR 18,500 / yr');
 
   const uk = mod.parseAnnualTuitionText('GBP 27,720 / year');
   assert.equal(uk.currency, 'GBP');
@@ -49,6 +49,13 @@ test('selects country-native budget brackets for China and Malaysia and BDT lakh
 
   const myBrackets = mod.getBudgetBrackets('Malaysia');
   assert.equal(myBrackets[0].unit, 'MYR');
+  assert.ok(myBrackets[0].label.includes('MYR'));
+
+  const ukBrackets = mod.getBudgetBrackets('United Kingdom');
+  assert.equal(ukBrackets[0].unit, 'GBP');
+
+  const huBrackets = mod.getBudgetBrackets('Hungary');
+  assert.equal(huBrackets[0].unit, 'EUR');
 
   const allBrackets = mod.getBudgetBrackets('');
   assert.equal(allBrackets[0].unit, 'BDT_LAKH');

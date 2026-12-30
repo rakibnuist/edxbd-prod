@@ -124,9 +124,12 @@ export function directoryTuitionSummary(values: string[]) {
   const distinct = [...new Set(values.map(value => value.trim()).filter(Boolean))];
   if (!distinct.length) return '';
   const parsed = distinct.map(value => {
-    const match = value.match(/^(?:(CNY|RMB|BDT|USD|EUR|GBP)\s*)?(\d[\d,]*(?:\.\d+)?)\s*(CNY|RMB|BDT|USD|EUR|GBP)?\s*(?:\/|per)\s*(year|academic year|semester|month|program(?:me)?|one-time)$/i);
+    const match = value.match(/^(?:(CNY|RMB|MYR|RM|BDT|USD|EUR|GBP|KRW|THB)\s*)?(\d[\d,]*(?:\.\d+)?)\s*(CNY|RMB|MYR|RM|BDT|USD|EUR|GBP|KRW|THB)?\s*(?:\/|per)\s*(year|academic year|yr|semester|month|program(?:me)?|one-time)$/i);
     if (!match || Boolean(match[1]) === Boolean(match[3])) return null;
-    return { amount: Number(match[2].replaceAll(',', '')), currency: (match[1] || match[3]).toUpperCase().replace('RMB', 'CNY'), period: match[4].toLowerCase().replace('academic year', 'year').replace('programme', 'program') };
+    const rawCur = (match[1] || match[3]).toUpperCase();
+    const currency = rawCur === 'RMB' ? 'CNY' : rawCur === 'RM' ? 'MYR' : rawCur;
+    const period = match[4].toLowerCase().replace(/^yr$/, 'year').replace('academic year', 'year').replace('programme', 'program');
+    return { amount: Number(match[2].replaceAll(',', '')), currency, period };
   });
   const first = parsed[0];
   if (distinct.length === 1 && !first) return distinct[0];
@@ -198,8 +201,9 @@ export function directoryFeeSortKey(university: DirectoryUniversity): [string, n
     // Trailing parentheticals such as '(Bachelor)' don't affect the fee itself.
     const tuition = (program.tuition || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
     // Ranges such as '39,800–43,300 / year' sort by their lower bound.
-    const match = tuition.match(/^(?:(CNY|RMB|BDT|USD|EUR|GBP)\s*)?(\d[\d,]*(?:\.\d+)?)(?:\s*[–—-]\s*(?:CNY|RMB|BDT|USD|EUR|GBP)?\s*[\d,]+(?:\.\d+)?)?\s*(CNY|RMB|BDT|USD|EUR|GBP)?\s*(?:\/|per)\s*year$/i);
-    const currency = (match?.[1] || match?.[3] || '').toUpperCase().replace('RMB', 'CNY');
+    const match = tuition.match(/^(?:(CNY|RMB|MYR|RM|BDT|USD|EUR|GBP|KRW|THB)\s*)?(\d[\d,]*(?:\.\d+)?)(?:\s*[–—-]\s*(?:CNY|RMB|MYR|RM|BDT|USD|EUR|GBP|KRW|THB)?\s*[\d,]+(?:\.\d+)?)?\s*(CNY|RMB|MYR|RM|BDT|USD|EUR|GBP|KRW|THB)?\s*(?:\/|per)\s*(?:year|yr)$/i);
+    const rawCur = (match?.[1] || match?.[3] || '').toUpperCase();
+    const currency = rawCur === 'RMB' ? 'CNY' : rawCur === 'RM' ? 'MYR' : rawCur;
     if (match && Boolean(match[1]) !== Boolean(match[3]) && currency) {
       amounts.push({ currency, amount: Number(match[2].replaceAll(',', '')) });
     }

@@ -170,10 +170,7 @@ export default function UniversityBudgetHero({
     return {
       count: priced.length,
       bdtLabel: formatBdtLakh(mid.bdtLakh),
-      nativeLabel:
-        filters.country.toLowerCase() === 'china' || filters.country.toLowerCase() === 'malaysia'
-          ? mid.fromLabel.replace(/^From\s+/i, '')
-          : null,
+      nativeLabel: filters.country ? mid.fromLabel.replace(/^From\s+/i, '') : null,
     };
   }, [entries, filters.country]);
 
