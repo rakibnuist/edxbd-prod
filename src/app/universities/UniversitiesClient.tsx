@@ -780,7 +780,7 @@ export default function UniversitiesClient({ directory, showHero = false }: Prop
                         : 'recommended',
                     })
                   }
-                  className="ed-select h-11 w-full rounded-full border border-slate-300/90 bg-white px-4 py-0 pr-9 text-xs font-bold leading-[42px] text-petrol-900 shadow-2xs outline-none focus:border-petrol-800 sm:w-auto"
+                  className="ed-select w-full rounded-full border border-slate-300/90 bg-white py-[12px] pl-4 pr-9 text-xs font-bold leading-[18px] text-petrol-900 shadow-2xs outline-none focus:border-petrol-800 sm:w-auto"
                 >
                   <option value="fee">Lowest annual tuition</option>
                   <option value="ranking">QS / World ranking</option>

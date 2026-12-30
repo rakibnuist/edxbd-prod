@@ -521,7 +521,7 @@ export default function UniversityBudgetHero({
                     id="hero-subject-select"
                     value={filters.subject}
                     onChange={(e) => onSelectSubject(e.target.value)}
-                    className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-white/18 bg-white/[0.08] pl-3.5 pr-9 text-xs font-bold leading-none text-white outline-none transition hover:bg-white/[0.13] focus:border-lime [&>option]:bg-petrol-900 [&>option]:text-white"
+                    className="w-full cursor-pointer appearance-none rounded-xl border border-white/18 bg-white/[0.08] py-[10px] pl-3.5 pr-9 text-xs font-bold leading-[18px] text-white outline-none transition hover:bg-white/[0.13] focus:border-lime [&>option]:bg-petrol-900 [&>option]:text-white"
                   >
                     <option value="">All subject areas</option>
                     {subjects.map((sub) => (
@@ -777,7 +777,7 @@ export default function UniversityBudgetHero({
           aria-label="Filter by destination country"
           className="mt-5 rounded-2xl border border-white/12 bg-[#04111f]/60 p-1.5 backdrop-blur-md"
         >
-          <div className="flex items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:justify-between">
+          <div className="flex items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:justify-between xl:gap-0.5">
             <button
               type="button"
               onClick={() => {
@@ -785,7 +785,7 @@ export default function UniversityBudgetHero({
                 onSelectCountry('');
               }}
               aria-label={`All destinations (${totalDestinationsCount} universities)`}
-              className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-[11.5px] font-bold transition-all ${
+              className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-xl px-2.5 text-[11px] font-bold transition-all xl:px-2 ${
                 !filters.country
                   ? 'bg-lime text-petrol-900 shadow-sm'
                   : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -794,7 +794,7 @@ export default function UniversityBudgetHero({
               <span>🌐</span>
               <span>All</span>
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums ${
+                className={`rounded-full px-1 py-0.5 text-[9.5px] font-extrabold tabular-nums ${
                   !filters.country ? 'bg-petrol-900/15 text-petrol-900' : 'bg-white/10 text-sky-100/80'
                 }`}
               >
@@ -814,7 +814,7 @@ export default function UniversityBudgetHero({
                     onSelectCountry(dest.name);
                   }}
                   aria-label={`${dest.name} (${dest.count} universities)`}
-                  className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-xl px-2.5 text-[11.5px] font-bold transition-all ${
+                  className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-xl px-2 text-[11px] font-bold transition-all xl:px-[7px] ${
                     active
                       ? 'bg-lime text-petrol-900 shadow-sm'
                       : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -823,7 +823,7 @@ export default function UniversityBudgetHero({
                   <span>{dest.flag || '🏛️'}</span>
                   <span>{label}</span>
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums ${
+                    className={`rounded-full px-1 py-0.5 text-[9.5px] font-extrabold tabular-nums ${
                       active ? 'bg-petrol-900/15 text-petrol-900' : 'bg-white/10 text-sky-100/75'
                     }`}
                   >
