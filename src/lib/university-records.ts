@@ -267,32 +267,85 @@ export const getUniversityRecords = cache(async (country?: string): Promise<Clea
   return filtered.map(mapPrismaToClean);
 });
 
+const CURATED_UNIVERSITY_SLUG_ALIASES: Record<string, string> = {
+  'nanjing-university-of-information-science-and-technology': 'nuist',
+  'northwestern-polytechnical-university': 'npu',
+  'uestc': 'university-of-electronic-science-and-technology-of-china',
+  'south-china-university-of-technology': 'scut',
+  'harbin-institute-of-technology': 'hit-harbin',
+  'hit': 'hit-harbin',
+  'china-university-of-geosciences-wuhan': 'china-university-of-geosciences',
+  'taylor-s-university': 'taylors-university',
+  'china-university-of-petroleum-beijing': 'cupb',
+  'zhengzhou-university': 'zzu',
+  'nanjing-university-of-aeronautics-and-astronautics': 'nuaa',
+  'nanjing-university-of-posts-and-telecommunications': 'njupt',
+  'nanjing-tech-university': 'njtech',
+  'nanjing-institute-of-technology': 'njit',
+  'harbin-institute-of-technology-shenzhen': 'hitsz',
+  'anhui-university-of-technology': 'ahut',
+  'changzhou-university': 'cczu',
+  'china-three-gorges-university': 'ctgu',
+  'jiangsu-normal-university': 'jsnu',
+};
+
+function slugifyLookupName(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function slugifyLookupNameKeepingApostropheHyphen(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export const getUniversityRoute = cache(async (slug: string) => {
-  const normalizedSlug = slug.toLowerCase();
-  
-  // Need to search by slug or legacySlugs
-  // SQLite Prisma doesn't support JSON querying in where, so we just fetch all slugs and filter.
-  // Actually, since slug is indexed, we'll try slug first.
+  const normalizedSlug = slug.toLowerCase().trim();
+  const aliasedCanonical = CURATED_UNIVERSITY_SLUG_ALIASES[normalizedSlug];
+  const lookupSlug = aliasedCanonical || normalizedSlug;
+
   let record = await prisma.university.findFirst({
-    where: { isActive: true, slug: normalizedSlug },
+    where: { isActive: true, slug: lookupSlug },
     include: { programs: true, fees: true, scholarships: true, costPlans: true }
   });
 
-  let isLegacySlug = false;
+  let isLegacySlug = Boolean(aliasedCanonical && record && record.slug !== normalizedSlug);
 
   if (!record) {
-    // Fallback: fetch all active and check legacySlugs in memory (only 68 records, so it's fast)
+    // Fallback: match against legacySlugs, normalized university names, and normalized aliases
     const all = await prisma.university.findMany({
       where: { isActive: true },
       include: { programs: true, fees: true, scholarships: true, costPlans: true }
     });
-    
+
     record = all.find(r => {
       const legacy = parseJson(r.legacySlugs, []) as string[];
-      return legacy.includes(normalizedSlug);
+      if (legacy.some(item => String(item).toLowerCase() === normalizedSlug)) return true;
+
+      const nameBase = r.name.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+      if (
+        slugifyLookupName(r.name) === normalizedSlug ||
+        slugifyLookupName(nameBase) === normalizedSlug ||
+        slugifyLookupNameKeepingApostropheHyphen(r.name) === normalizedSlug ||
+        slugifyLookupNameKeepingApostropheHyphen(nameBase) === normalizedSlug
+      ) {
+        return true;
+      }
+
+      const aliases = parseJson(r.aliases, []) as string[];
+      return aliases.some(
+        alias =>
+          slugifyLookupName(String(alias)) === normalizedSlug ||
+          slugifyLookupNameKeepingApostropheHyphen(String(alias)) === normalizedSlug
+      );
     }) || null;
-    
-    if (record) isLegacySlug = true;
+
+    if (record && record.slug !== normalizedSlug) isLegacySlug = true;
   }
 
   if (!record) return null;

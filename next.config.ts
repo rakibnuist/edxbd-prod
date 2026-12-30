@@ -333,6 +333,11 @@ const nextConfig: NextConfig = {
       },
       // Commercial B2C query slug aliases (table & voice search variants)
       {
+        source: '/clear-cost',
+        destination: '/compare-costs',
+        permanent: true,
+      },
+      {
         source: '/fees-and-refund-policy',
         destination: '/fees-and-transparency',
         permanent: true,

@@ -135,7 +135,25 @@ export default function UniversityProfileClient({
 
   const isMalaysia = (university.country || '').toLowerCase() === 'malaysia';
   const isChina = (university.country || '').toLowerCase() === 'china';
-  const countryFlag = isMalaysia ? '🇲🇾' : isChina ? '🇨🇳' : '🎓';
+  const isUk = (university.country || '').toLowerCase() === 'united kingdom';
+  const isEurope = ['united kingdom', 'hungary', 'finland', 'malta', 'cyprus', 'georgia', 'greece', 'croatia'].includes(
+    (university.country || '').toLowerCase()
+  );
+  const countryFlagMap: Record<string, string> = {
+    malaysia: '🇲🇾',
+    china: '🇨🇳',
+    'united kingdom': '🇬🇧',
+    hungary: '🇭🇺',
+    finland: '🇫🇮',
+    'south korea': '🇰🇷',
+    malta: '🇲🇹',
+    cyprus: '🇨🇾',
+    georgia: '🇬🇪',
+    greece: '🇬🇷',
+    croatia: '🇭🇷',
+    thailand: '🇹🇭',
+  };
+  const countryFlag = countryFlagMap[(university.country || '').toLowerCase()] || '🎓';
 
   const selected = programs.find((program) => program.id === selectedId) || programs[0];
   const availableLevels = PROGRAM_LEVELS.filter((item) =>
@@ -206,7 +224,7 @@ export default function UniversityProfileClient({
   useEffect(() => {
     const sync = () => {
       const hash = window.location.hash.slice(1);
-      if (hash === 'fees') {
+      if (hash === 'fees' || hash === 'clear-cost') {
         setPanel('programs');
       } else if (PANELS.some((item) => item.id === hash)) {
         setPanel(hash as Panel);
@@ -889,7 +907,7 @@ export default function UniversityProfileClient({
 
           {/* 360° Selected Program Complete Dossier */}
           {selected && (
-            <div className="mt-8 rounded-2xl border-2 border-emerald-200/90 bg-white p-6 shadow-sm sm:p-7">
+            <div id="clear-cost" className="mt-8 scroll-mt-24 rounded-2xl border-2 border-emerald-200/90 bg-white p-6 shadow-sm sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
@@ -923,6 +941,12 @@ export default function UniversityProfileClient({
                   <a href="#university-enquiry" className="ed-btn ed-btn-signal min-h-[42px] px-5 text-xs font-bold">
                     Apply for {selected.name} <ArrowRight size={13} />
                   </a>
+                  <Link
+                    href={`/universities/${university.slug}/clear-cost`}
+                    className="ed-btn ed-btn-outline min-h-[42px] px-4 text-xs font-bold"
+                  >
+                    Printable ClearCost Sheet <ArrowRight size={13} />
+                  </Link>
                   <button
                     type="button"
                     onClick={() => openPanel('documents')}
@@ -989,7 +1013,11 @@ export default function UniversityProfileClient({
                   <div className="mt-4 rounded-lg bg-emerald-50/80 border border-emerald-200/70 p-3 text-[11px] leading-relaxed text-emerald-950">
                     {isMalaysia
                       ? 'Malaysia Policy: BDT 0 EduExpress agency service fee. You only pay official university & EMGS fees.'
-                      : 'China Policy: BDT 0 EduExpress service fee before visa approval. Service fee is payable only after your student visa is issued.'}
+                      : isChina
+                        ? 'China Policy: BDT 0 EduExpress service fee before visa approval. Full package (BDT 200,000) is payable only after your student visa is issued.'
+                        : isEurope
+                          ? 'Europe & UK Policy: BDT 0 EduExpress service fee before visa approval. Service fee (BDT 100,000) is payable only after your student visa is issued.'
+                          : `${university.country} Policy: BDT 0 EduExpress service fee before visa approval. Full itemized fees are provided on your written ClearCost Sheet prior to submission.`}
                   </div>
                 </div>
 
@@ -1274,17 +1302,29 @@ export default function UniversityProfileClient({
               },
               {
                 step: 'Step 03',
-                title: isChina ? 'Admission Notice & JW202' : 'Offer Letter & EMGS eVAL',
+                title: isChina
+                  ? 'Admission Notice & JW202'
+                  : isMalaysia
+                    ? 'Offer Letter & EMGS eVAL'
+                    : isUk
+                      ? 'Unconditional Offer & CAS'
+                      : 'Official Offer & Admission Letter',
                 desc: isChina
                   ? 'Receive your official Pre-Admission/Admission Notice and Ministry JW202/JW201 visa form for X1/X2 student visa.'
-                  : 'Receive your official Offer Letter and track EMGS Visa Approval Letter (eVAL) progression online.',
+                  : isMalaysia
+                    ? 'Receive your official Offer Letter and track EMGS Visa Approval Letter (eVAL) progression online.'
+                    : isUk
+                      ? 'Meet any offer conditions, complete your financial & TB checks, and receive your Confirmation of Acceptance for Studies (CAS).'
+                      : `Receive your official Offer / Admission Letter and complete university enrollment confirmation and visa documentation for ${university.country}.`,
               },
               {
                 step: 'Step 04',
                 title: 'Visa Stamp & Campus Arrival',
                 desc: isChina
                   ? 'Submit your X1/X2 visa application at your local Chinese Embassy or Visa Center. Settle service fee after approval, then fly to campus.'
-                  : 'Complete Single Entry Visa (SEV), fly to Malaysia, and complete post-arrival medical and i-KAD registration.',
+                  : isMalaysia
+                    ? 'Complete Single Entry Visa (SEV), fly to Malaysia, and complete post-arrival medical and i-KAD registration.'
+                    : `Submit your student visa dossier via the official ${university.country} Embassy or VFS center. Settle EduExpress service fee only after visa approval, then fly to campus.`,
               },
             ].map((item) => (
               <div key={item.step} className="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-5">
@@ -1473,7 +1513,7 @@ export default function UniversityProfileClient({
                 href="/universities?country=Malaysia"
                 className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3.5 text-xs font-bold text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40 transition-colors"
               >
-                All 9 Malaysia Universities <ArrowRight size={14} className="shrink-0 text-slate-400" />
+                All Malaysia Universities <ArrowRight size={14} className="shrink-0 text-slate-400" />
               </Link>
             </div>
           </section>

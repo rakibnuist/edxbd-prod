@@ -1,5 +1,6 @@
 import type { CleanUniversityRecord } from '@/lib/university-records';
 import type { UniversityProfileDetail, UniversityProgramDetail, UniversityProfileFee } from '@/types/university-profile';
+import { getCountryNativeCurrency } from '@/lib/university-cost-brackets';
 
 export const PROGRAM_LEVELS = ['Bachelor', 'Master', 'PhD', 'Language', 'Foundation', 'Diploma'] as const;
 export type ProgramLevel = typeof PROGRAM_LEVELS[number];
@@ -32,14 +33,14 @@ export function feeText(fee: UniversityProfileFee): string {
   const periods = { programme: 'programme', semester: 'semester', year: 'year', month: 'month', day: 'day', oneoff: 'one-time' };
   return `${fee.currency} ${fee.amount.toLocaleString('en-US')} / ${periods[fee.period]}`;
 }
-function makeFee(item: string, cost: string, key: UniversityProfileFee['key'], sourced: boolean): UniversityProfileFee {
+function makeFee(item: string, cost: string, key: UniversityProfileFee['key'], sourced: boolean, fallbackCurrency = 'CNY'): UniversityProfileFee {
   const period = /semester/i.test(cost) ? 'semester' : /month/i.test(cost) ? 'month' : /day/i.test(cost) ? 'day' : /year|annual/i.test(cost) ? 'year' : key === 'tuition' ? 'programme' : 'oneoff';
-  const currencies = cost.match(/\b(CNY|RMB|BDT|USD|EUR|GBP|MYR|RM)\b/gi) || [];
+  const currencies = cost.match(/\b(CNY|RMB|BDT|USD|EUR|GBP|MYR|RM|KRW|THB)\b/gi) || [];
   // Remove a bracketed admission-cycle label before counting fee amounts.
   const plain = cost.replace(/\([^)]*\)/g, '').replace(/non-refundable/gi, '');
   const amounts = plain.match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const amount = sourced && amounts.length === 1 && currencies.length === 1 && !/scholarship|after|free|discount|waiv|[–—]|\d\s*-\s*\d/i.test(plain) ? Number(amounts[0].replaceAll(',', '')) : undefined;
-  return { key, item, amount, currency: currencies[0]?.toUpperCase().replace('RMB','CNY').replace(/^RM$/,'MYR') || 'CNY', period, stage: key === 'application' || key === 'deposit' ? 'before_china' : 'in_china', displayAmount: cost };
+  return { key, item, amount, currency: currencies[0]?.toUpperCase().replace('RMB','CNY').replace(/^RM$/,'MYR') || fallbackCurrency, period, stage: key === 'application' || key === 'deposit' ? 'before_china' : 'in_china', displayAmount: cost };
 }
 /** Same programme in two sources: level plus the name without its school or campus suffix. */
 export const programMergeKey = (level: string, name: string) =>
@@ -60,9 +61,10 @@ export function profilePrograms(university: CleanUniversityRecord, details: Univ
 
 /** Stored programme records as profile programmes, not paused. */
 export function recordPrograms(university: CleanUniversityRecord, researchedFees: [string, string][] = []): UniversityProgramDetail[] {
+  const fallbackCurrency = getCountryNativeCurrency(university.country) || 'USD';
   return university.programs.filter(program => program.status !== 'paused').map((program, index) => {
     const fees: UniversityProfileFee[] = [];
-    if (program.tuition) fees.push(makeFee('Tuition', program.tuition, 'tuition', Boolean(program.sourceUrl)));
+    if (program.tuition) fees.push(makeFee('Tuition', program.tuition, 'tuition', Boolean(program.sourceUrl), fallbackCurrency));
     const rows = [...researchedFees.map(([item, cost]) => ({ item, cost, sourceUrl: 'internal-research' })), ...university.fees];
     const keys: [RegExp, UniversityProfileFee['key']][] = [[/application/i, 'application'], [/room.*deposit|deposit.*room/i, 'other'], [/deposit/i, 'deposit'], [/accommodation|housing|dorm|hostel|room/i, 'housing'], [/insurance/i,'insurance'], [/medical|health check/i,'medical'], [/residence permit/i,'residence']];
     const seen = new Set<string>();
@@ -70,7 +72,7 @@ export function recordPrograms(university: CleanUniversityRecord, researchedFees
       if (/tuition/i.test(fee.item) || seen.has(`${fee.item}|${fee.cost}`)) continue;
       const key = keys.find(([pattern]) => pattern.test(fee.item))?.[1] || 'other';
       seen.add(`${fee.item}|${fee.cost}`);
-      fees.push(makeFee(fee.item, fee.cost, key, Boolean(fee.sourceUrl)));
+      fees.push(makeFee(fee.item, fee.cost, key, Boolean(fee.sourceUrl), fallbackCurrency));
     }
     return {
       id: `${university.slug}-${index}`, name: program.name, level: normalizeProgramLevel(program.level), languages: program.languages,

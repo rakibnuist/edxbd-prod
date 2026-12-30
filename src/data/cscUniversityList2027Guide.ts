@@ -252,7 +252,7 @@ export const CSC_UNIVERSITY_LIST_2027_DATA: GuideData = {
         <td>Yes (<a href="/updates/njupt-csc-scholarship-2027">AI, Computer Technology, Electronic Info</a>)</td>
       </tr>
       <tr>
-        <td><strong><a href="/universities/nanjing-university-of-information-science-and-technology">Nanjing Univ of Information Science &amp; Tech</a> (NUIST)</strong></td>
+        <td><strong><a href="/universities/nuist">Nanjing Univ of Information Science &amp; Tech</a> (NUIST)</strong></td>
         <td><code>10300</code></td>
         <td>Double First-Class &middot; Meteorology &amp; AI</td>
         <td>Bachelor, Master, PhD</td>
@@ -306,7 +306,7 @@ export const CSC_UNIVERSITY_LIST_2027_DATA: GuideData = {
         <td><a href="/updates/xian-jiaotong-university-admissions-and-scholarships-2027">Mechanical, Energy, Electrical &amp; AI</a></td>
       </tr>
       <tr>
-        <td><strong><a href="/universities/northwestern-polytechnical-university">Northwestern Polytechnical Univ</a> (NPU)</strong></td>
+        <td><strong><a href="/universities/npu">Northwestern Polytechnical Univ</a> (NPU)</strong></td>
         <td>Shaanxi (Xi'an)</td>
         <td><code>10699</code></td>
         <td>Double First-Class (Class A)</td>
@@ -334,7 +334,7 @@ export const CSC_UNIVERSITY_LIST_2027_DATA: GuideData = {
         <td>Stomatology, Basic Medicine, Chemical Eng</td>
       </tr>
       <tr>
-        <td><strong><a href="/universities/uestc">Univ of Electronic Science &amp; Tech</a> (UESTC)</strong></td>
+        <td><strong><a href="/universities/university-of-electronic-science-and-technology-of-china">Univ of Electronic Science &amp; Tech</a> (UESTC)</strong></td>
         <td>Sichuan (Chengdu)</td>
         <td><code>10614</code></td>
         <td>Double First-Class (Class A)</td>
@@ -362,14 +362,14 @@ export const CSC_UNIVERSITY_LIST_2027_DATA: GuideData = {
         <td>Clinical Medicine, Business, Marine Sciences</td>
       </tr>
       <tr>
-        <td><strong><a href="/universities/south-china-university-of-technology">South China Univ of Technology</a> (SCUT)</strong></td>
+        <td><strong><a href="/universities/scut">South China Univ of Technology</a> (SCUT)</strong></td>
         <td>Guangdong (Guangzhou)</td>
         <td><code>10561</code></td>
         <td>Double First-Class (Class A)</td>
         <td>Materials Science, Architecture, Software Eng</td>
       </tr>
       <tr>
-        <td><strong><a href="/universities/harbin-institute-of-technology">Harbin Institute of Technology</a> (HIT)</strong></td>
+        <td><strong><a href="/universities/hit-harbin">Harbin Institute of Technology</a> (HIT)</strong></td>
         <td>Heilongjiang (Harbin)</td>
         <td><code>10213</code></td>
         <td>C9 League &middot; Top Aerospace</td>
