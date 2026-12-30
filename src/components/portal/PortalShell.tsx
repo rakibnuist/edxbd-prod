@@ -263,7 +263,7 @@ export function PortalShell({
 
         {isAdmin && (
           <Link
-            href="/admin/b2b"
+            href="/admin/partnerships"
             onClick={() => setMobileOpen(false)}
             className={`mt-1.5 ${topLinkClass(false)}`}
           >

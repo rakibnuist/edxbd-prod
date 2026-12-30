@@ -11,6 +11,7 @@ import {
   ExternalLink,
   FileSignature,
   FolderKanban,
+  Handshake,
   KeyRound,
   MessageCircle,
   RefreshCw,
@@ -20,6 +21,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import AdminPartnershipsCrmTab from '@/components/admin/AdminPartnershipsCrmTab';
 
 interface SummaryStats {
   pendingApplications: number;
@@ -158,7 +160,7 @@ function statusPill(status: string) {
 
 export default function AdminB2BWorkspaceClient() {
   const { authenticatedFetch } = useAuth();
-  const [tab, setTab] = useState<'approvals' | 'agreements' | 'agencies' | 'files'>('approvals');
+  const [tab, setTab] = useState<'approvals' | 'agreements' | 'agencies' | 'files' | 'crm'>('approvals');
   const [loading, setLoading] = useState(true);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [summary, setSummary] = useState<SummaryStats>({
@@ -422,12 +424,6 @@ export default function AdminB2BWorkspaceClient() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href="/admin/partnerships"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
-          >
-            CRM Partnerships Table
-          </Link>
-          <Link
             href="/portal"
             target="_blank"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f3a5c] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0b2b45]"
@@ -585,6 +581,16 @@ export default function AdminB2BWorkspaceClient() {
         >
           <FolderKanban className="h-3.5 w-3.5" />
           Partner Student Files ({studentFiles.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('crm')}
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition ${
+            tab === 'crm' ? 'bg-[#0f3a5c] text-white' : 'text-slate-600 hover:bg-slate-50'
+          }`}
+        >
+          <Handshake className="h-3.5 w-3.5" />
+          CRM Directory (Add / Edit)
         </button>
       </div>
 
@@ -1040,6 +1046,20 @@ export default function AdminB2BWorkspaceClient() {
             </div>
           )}
         </div>
+      )}
+
+      {/* TAB 5: FULL CRM PARTNERSHIPS DIRECTORY (SEARCH / FILTER / ADD / EDIT / DELETE) */}
+      {tab === 'crm' && (
+        <AdminPartnershipsCrmTab
+          onApproved={(creds) => {
+            if (creds) {
+              setBanner(creds);
+              setCopiedInvite(false);
+            }
+            void refresh();
+          }}
+          onOpenAgreementsTab={() => setTab('agreements')}
+        />
       )}
     </div>
   );

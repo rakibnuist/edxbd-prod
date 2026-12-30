@@ -252,10 +252,12 @@ const nextConfig: NextConfig = {
       { source: '/dashboard/partnerships', destination: '/admin/partnerships', permanent: false },
       { source: '/dashboard/testimonials', destination: '/admin/testimonials', permanent: false },
       { source: '/admin/dashboard', destination: '/admin', permanent: false },
-      // Unify B2B login & admin inside canonical /login and /admin/b2b routes
+      // Unify B2B login & admin inside canonical /login and /admin/partnerships routes
       { source: '/portal/login', destination: '/login', permanent: false },
-      { source: '/portal/admin', destination: '/admin/b2b', permanent: false },
-      { source: '/portal/admin/:path*', destination: '/admin/b2b', permanent: false },
+      { source: '/portal/admin', destination: '/admin/partnerships', permanent: false },
+      { source: '/portal/admin/:path*', destination: '/admin/partnerships', permanent: false },
+      { source: '/admin/b2b', destination: '/admin/partnerships', permanent: false },
+      { source: '/admin/b2b/:path*', destination: '/admin/partnerships', permanent: false },
       {
         source: '/success-stories/china',
         destination: '/china-success-stories',

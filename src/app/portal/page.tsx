@@ -176,7 +176,7 @@ export default async function PortalDashboardPage() {
               <UserPlus className="h-4 w-4" /> Add a student
             </Link>
             {admin && pendingPartnerApps > 0 && (
-              <Link href="/admin/b2b" className="btn-marigold text-xs sm:text-sm">
+              <Link href="/admin/partnerships" className="btn-marigold text-xs sm:text-sm">
                 {pendingPartnerApps} partner {pendingPartnerApps === 1 ? 'request' : 'requests'}
               </Link>
             )}
