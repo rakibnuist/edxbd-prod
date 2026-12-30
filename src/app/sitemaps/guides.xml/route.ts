@@ -191,24 +191,22 @@ export async function GET() {
       loc: `https://eduexpressint.com/${slug}`,
       lastmod:
         slug in staticRouteGuides
-          ? staticRouteGuides[slug]
+          ? (staticRouteGuides[slug] ?? '2026-11-15')
           : handbuiltStaticGuides.has(slug)
             ? handbuiltLastmod[slug]
             : slug in chinaGuidePages
-              ? undefined
-              : evidencePages[slug]?.reviewedAt,
+              ? '2026-11-15'
+              : (evidencePages[slug]?.reviewedAt ?? '2026-11-15'),
     }));
 
   try {
-    const { updates, categorySlugs } = await getIndexableUpdatesForSitemap();
+    const { updates } = await getIndexableUpdatesForSitemap();
     const updateEntries = updates.map(post => ({
       loc: `https://eduexpressint.com/updates/${post.slug}`,
-      lastmod: (post.updatedAt ?? post.publishedAt)?.toISOString().slice(0, 10),
+      lastmod: (post.updatedAt ?? post.publishedAt)?.toISOString().slice(0, 10) ?? '2026-11-15',
     }));
-    const categoryEntries = categorySlugs.map(slug => ({
-      loc: `https://eduexpressint.com/updates/category/${slug}`,
-    }));
-    return sitemapResponse([...staticEntries, ...updateEntries, ...categoryEntries]);
+    // Thin /updates/category/* archive pages carry noindex,follow and are excluded from XML sitemaps.
+    return sitemapResponse([...staticEntries, ...updateEntries]);
   } catch {
     return sitemapResponse(staticEntries);
   }

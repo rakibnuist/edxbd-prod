@@ -328,7 +328,6 @@ export async function submitAllImportantPages(): Promise<IndexNowResponse> {
     for (const u of universities) dynamicPaths.push(`/universities/${u.slug}`);
     for (const city of chinaCities(chinaRecords)) dynamicPaths.push(`/china-universities/${city.slug}`);
     for (const post of updatesData.updates) dynamicPaths.push(`/updates/${post.slug}`);
-    for (const catSlug of updatesData.categorySlugs) dynamicPaths.push(`/updates/category/${catSlug}`);
   } catch {
     // Fall back gracefully to static importantPages if DB is unavailable (e.g. build/tests).
   }

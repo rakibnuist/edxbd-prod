@@ -193,8 +193,9 @@ test('Step 2 SEO: citationJsonLd, bilingual trails/cross-links, OG locale, sitem
   assert.ok(guidesSitemap.includes('handbuiltStaticGuides.has(slug)'));
 
   const mainSitemap = read('src/app/sitemap.ts');
-  const tail = mainSitemap.slice(mainSitemap.indexOf('const categoryRoutes'));
-  assert.ok(!tail.includes('lastModified: new Date()'), 'sitemap.ts category/city routes must not emit synthetic new Date() lastModified');
+  const tail = mainSitemap.slice(mainSitemap.indexOf('const cityRoutes'));
+  assert.ok(!tail.includes('lastModified: new Date()'), 'sitemap.ts city/story routes must not emit synthetic new Date() lastModified');
+  assert.ok(mainSitemap.includes("'/study-in-china-agency-bangladesh'"), 'sitemap.ts must include /study-in-china-agency-bangladesh');
 
   const reportPage = read('src/app/china-study-report-bangladesh/page.tsx');
   const reportJson = read('src/app/china-study-report.json/route.ts');
@@ -724,11 +725,14 @@ test('Step 25: guides.xml shares getIndexableUpdatesForSitemap parity with sitem
 
   const guidesXml = read('src/app/sitemaps/guides.xml/route.ts');
   const mainSitemap = read('src/app/sitemap.ts');
+  const categoryPage = read('src/app/updates/category/[category]/page.tsx');
   assert.ok(guidesXml.includes('getIndexableUpdatesForSitemap'));
   assert.ok(mainSitemap.includes('getIndexableUpdatesForSitemap'));
   assert.ok(guidesXml.includes('export async function GET()'));
   assert.ok(guidesXml.includes('/updates/${post.slug}'));
-  assert.ok(guidesXml.includes('/updates/category/${slug}'));
+  assert.ok(!guidesXml.includes('/updates/category/${slug}'), 'guides.xml must exclude noindex /updates/category/* archive URLs');
+  assert.ok(!mainSitemap.includes('/updates/category/${slug}'), 'sitemap.ts must exclude noindex /updates/category/* archive URLs');
+  assert.ok(categoryPage.includes('noindex: true'), '/updates/category/[category] must emit noindex,follow');
 
   for (const hubFile of [
     'src/app/updates/page.tsx',

@@ -47,9 +47,9 @@ test('static topic routes are registered once while the scholarship guide has on
   }
 });
 
-test('new admissions route does not invent a content review date for sitemap lastmod', () => {
+test('admissions route records its verified content date for sitemap lastmod', () => {
   assert.ok('china-admission-requirements' in staticRouteGuides);
-  assert.equal(staticRouteGuides['china-admission-requirements'], undefined);
+  assert.match(String(staticRouteGuides['china-admission-requirements']), /^\d{4}-\d{2}-\d{2}$/);
 });
 
 test('each topic delivers substantive topic-specific content and complete unique FAQ answers', () => {

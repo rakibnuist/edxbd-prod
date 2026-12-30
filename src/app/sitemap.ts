@@ -65,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/for-parents',
     '/proof-library',
     '/csc-scholarship-bangladesh',
+    '/study-in-china-agency-bangladesh',
     '/aeronautical-aerospace-engineering-in-china',
     '/china-study-report-bangladesh',
     '/bangladesh-study-abroad-market',
@@ -219,28 +220,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const lastModified = evidenceReviewedAt
       ? new Date(evidenceReviewedAt)
       : slug in staticRouteGuides
-        ? guideDate
-          ? new Date(guideDate)
-          : undefined
+        ? new Date(guideDate ?? '2026-11-15')
         : slug in chinaGuidePages
-          ? undefined
+          ? new Date('2026-11-15')
           : route === '/aeronautical-aerospace-engineering-in-china'
             ? new Date('2026-12-03')
-          : route === '/study-in-malaysia-after-o-level' ||
-              route === '/study-in-china-after-o-level-ssc' ||
-              route === '/compare-bachelor-china-abroad-bangladesh' ||
-              route === '/bangladesh-vs-china-bachelor-study' ||
-              route === '/bangladesh-vs-study-abroad-countries' ||
-              route === '/bn/study-in-china-after-ssc-dakhil' ||
-              route === '/bangladesh-study-abroad-market' ||
-              route === '/bn/bangladesh-study-abroad-market' ||
-              route === '/press'
-            ? new Date('2026-11-21')
-            : route === '/b2b' || route === '/partnership'
-              ? new Date('2026-11-20')
-              : novemberMidPaths.has(route)
-                ? NOVEMBER_MID_UPDATED
-                : STATIC_CONTENT_UPDATED;
+            : route === '/study-in-china-agency-bangladesh'
+              ? new Date('2026-11-28')
+              : route === '/study-in-malaysia-after-o-level' ||
+                  route === '/study-in-china-after-o-level-ssc' ||
+                  route === '/compare-bachelor-china-abroad-bangladesh' ||
+                  route === '/bangladesh-vs-china-bachelor-study' ||
+                  route === '/bangladesh-vs-study-abroad-countries' ||
+                  route === '/bn/study-in-china-after-ssc-dakhil' ||
+                  route === '/bangladesh-study-abroad-market' ||
+                  route === '/bn/bangladesh-study-abroad-market' ||
+                  route === '/press'
+                ? new Date('2026-11-21')
+                : route === '/b2b' || route === '/partnership'
+                  ? new Date('2026-11-20')
+                  : novemberMidPaths.has(route)
+                    ? NOVEMBER_MID_UPDATED
+                    : STATIC_CONTENT_UPDATED;
     return {
       url: `${baseUrl}${route}`,
       ...(lastModified ? { lastModified } : {}),
@@ -266,33 +267,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const universities = await getIndexableUniversitySitemapRecords();
     const universityRoutes = universities.map((uni) => ({
       url: `${baseUrl}/universities/${uni.slug}`,
-      lastModified: uni.updatedAt ? new Date(uni.updatedAt) : new Date(),
+      lastModified: uni.updatedAt ? new Date(uni.updatedAt) : NOVEMBER_MID_UPDATED,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
       ...(uni.logo ? { images: [abs(uni.logo)] } : {}),
     }));
-    // Published updates/articles and category archives (shared with /sitemaps/guides.xml)
-    const { updates, categorySlugs } = await getIndexableUpdatesForSitemap();
+    // Published updates/articles (shared with /sitemaps/guides.xml; noindex /updates/category/* archives excluded)
+    const { updates } = await getIndexableUpdatesForSitemap();
     const updateRoutes = updates.map((post) => ({
       url: `${baseUrl}/updates/${post.slug}`,
       lastModified: post.updatedAt
         ? new Date(post.updatedAt)
         : post.publishedAt
           ? new Date(post.publishedAt)
-          : new Date(),
+          : NOVEMBER_MID_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
-    }));
-
-    const categoryRoutes: MetadataRoute.Sitemap = categorySlugs.map((slug) => ({
-      url: `${baseUrl}/updates/category/${slug}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
     }));
 
     // China city landing pages, built from the same university records
     const cityRoutes: MetadataRoute.Sitemap = chinaCities(await getUniversityRecords('China')).map((city) => ({
       url: `${baseUrl}/china-universities/${city.slug}`,
+      lastModified: new Date(city.lastModified),
       changeFrequency: 'weekly' as const,
       priority: 0.75,
     }));
@@ -330,7 +326,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         : []),
     ];
 
-    return [...routes, ...countryRoutes, ...universityRoutes, ...cityRoutes, ...updateRoutes, ...categoryRoutes, ...storyRoutes];
+    return [...routes, ...countryRoutes, ...universityRoutes, ...cityRoutes, ...updateRoutes, ...storyRoutes];
   } catch (error) {
     console.warn('Sitemap generated without database routes:', error);
     return [...routes, ...countryRoutes];

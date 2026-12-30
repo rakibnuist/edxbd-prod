@@ -15,6 +15,19 @@ export function chinaCities(universities: CleanUniversityRecord[]) {
   }
   return [...byCity.entries()]
     .filter(([, list]) => list.length >= MIN_CITY_UNIVERSITIES)
-    .map(([city, list]) => ({ city, slug: citySlug(city), universities: list.sort((a, b) => a.name.localeCompare(b.name)) }))
+    .map(([city, list]) => {
+      const sorted = list.sort((a, b) => a.name.localeCompare(b.name));
+      const latestUpdatedAt = sorted
+        .map((u) => u.updatedAt)
+        .filter((v): v is string => Boolean(v))
+        .sort()
+        .at(-1);
+      return {
+        city,
+        slug: citySlug(city),
+        universities: sorted,
+        lastModified: latestUpdatedAt ? latestUpdatedAt.slice(0, 10) : '2026-11-15',
+      };
+    })
     .sort((a, b) => b.universities.length - a.universities.length || a.city.localeCompare(b.city));
 }

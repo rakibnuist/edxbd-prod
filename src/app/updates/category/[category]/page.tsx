@@ -74,6 +74,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     title: categoryTitle(data.label),
     description: categoryDescription(data.label),
     path: `/updates/category/${slug}`,
+    // Thin/overlapping tag-style category archives stay browsable for visitors
+    // and pass link equity (follow), but stay out of search indexes & sitemaps.
+    noindex: true,
   });
 }
 

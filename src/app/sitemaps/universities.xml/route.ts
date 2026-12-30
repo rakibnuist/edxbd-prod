@@ -10,9 +10,12 @@ export async function GET() {
     return sitemapResponse([
       ...universities.map((university) => ({
         loc: `https://eduexpressint.com/universities/${university.slug}`,
-        lastmod: university.updatedAt?.toISOString(),
+        lastmod: university.updatedAt?.toISOString() ?? '2026-11-15',
       })),
-      ...cities.map((city) => ({ loc: `https://eduexpressint.com/china-universities/${city.slug}` })),
+      ...cities.map((city) => ({
+        loc: `https://eduexpressint.com/china-universities/${city.slug}`,
+        lastmod: city.lastModified,
+      })),
     ]);
   } catch {
     return sitemapResponse([]);
