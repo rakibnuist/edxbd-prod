@@ -1,6 +1,6 @@
 generator client {
   provider      = "prisma-client-js"
-  output        = "../src/generated/b2b-prisma"
+  output        = "../node_modules/@eduexpress/b2b-prisma"
   binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl"]
 }
 

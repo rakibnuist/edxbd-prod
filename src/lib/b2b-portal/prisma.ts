@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { PrismaClient } from '@/generated/b2b-prisma';
+import { PrismaClient } from '@eduexpress/b2b-prisma';
 
 const globalForB2BPrisma = globalThis as unknown as {
   b2bPortalPrisma: PrismaClient | undefined;

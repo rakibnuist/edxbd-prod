@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
 
   // Output standalone for Docker deployments
   output: "standalone",
+  serverExternalPackages: ["@prisma/client", "@eduexpress/b2b-prisma"],
   
   // Simplified configuration for Vercel compatibility
   poweredByHeader: false,
