@@ -123,6 +123,7 @@ const related = [
   { label: 'China admission requirements', href: '/china-admission-requirements' },
   { label: 'Study in China without IELTS', href: '/study-in-china-without-ielts' },
   { label: 'Study Costs & Budgeting', href: '/study-in-china-cost-bangladesh' },
+  { label: 'Life in China for Bangladeshi students', href: '/life-in-china-bangladeshi-students' },
   { label: 'Bangladesh-China data & cost report', href: '/china-study-report-bangladesh' },
   { label: 'China program & tuition finder', href: '/programs' },
   { label: 'CSC স্কলারশিপ সম্পূর্ণ গাইড (বাংলা)', href: '/bn/csc-scholarship-bangladesh' },
@@ -258,6 +259,12 @@ export default function CscScholarshipBangladeshPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 border-t border-petrol-800/10 pt-3.5 text-[15px] leading-6 text-ink-soft">
+            Planning dormitory life, halal dining, and day-to-day living costs on a monthly CSC stipend? Read our{' '}
+            <Link href="/life-in-china-bangladeshi-students" className="font-semibold text-petrol-800 underline underline-offset-4">
+              life in China guide for Bangladeshi students
+            </Link>.
+          </p>
         </div>
       </Section>
 
@@ -280,7 +287,8 @@ export default function CscScholarshipBangladeshPage() {
           ))}
         </div>
         <p className="mt-6 text-[16px] leading-7 text-ink-soft">
-          Windows vary by year and by university. Check the current notice for your route, explore the{' '}
+          Windows vary by year and by university. Check the current notice for your route, follow our{' '}
+          <Link href="/updates/how-to-apply-csc-type-a-scholarship-complete-guide" className="font-semibold text-petrol-800 underline underline-offset-4">step-by-step CSC Type A scholarship application guide</Link>, explore the{' '}
           <Link href="/updates/csc-scholarship-university-list-2027" className="font-semibold text-petrol-800 underline underline-offset-4">2027 CSC scholarship university list directory</Link>{' '}
           alongside the{' '}
           <Link href="/updates/complete-csc-universities-list-2027" className="font-semibold text-petrol-800 underline underline-offset-4">306 participating CSC universities directory</Link>,
@@ -288,7 +296,9 @@ export default function CscScholarshipBangladeshPage() {
           <Link href="/china-universities" className="font-semibold text-petrol-800 underline underline-offset-4">China university profiles &amp; requirements</Link>{' '}
           (including sample 2027 Type B calls like{' '}
           <Link href="/updates/china-medical-university-csc-scholarship-2027" className="font-semibold text-petrol-800 underline underline-offset-4">China Medical University CSC</Link> and{' '}
-          <Link href="/updates/nanjing-university-csc-type-b-scholarship-2027" className="font-semibold text-petrol-800 underline underline-offset-4">Nanjing University CSC</Link>),
+          <Link href="/updates/nanjing-university-csc-type-b-scholarship-2027" className="font-semibold text-petrol-800 underline underline-offset-4">Nanjing University CSC</Link>, as well as CSC-designated profiles such as{' '}
+          <Link href="/universities/yangzhou-university" className="font-semibold text-petrol-800 underline underline-offset-4">Yangzhou University</Link> and{' '}
+          <Link href="/universities/henan-university-of-technology" className="font-semibold text-petrol-800 underline underline-offset-4">Henan University of Technology</Link>),
           and see{' '}
           <Link href="/china-intakes-deadlines" className="font-semibold text-petrol-800 underline underline-offset-4">China intakes and deadlines</Link> for the March and September 2027 windows.
         </p>

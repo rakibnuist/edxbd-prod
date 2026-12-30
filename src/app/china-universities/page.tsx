@@ -52,9 +52,11 @@ const guides = [
   { label: 'China admission requirements', href: '/china-admission-requirements' },
   { label: 'China scholarships', href: '/china-scholarships-bangladesh' },
   { label: 'CSC scholarship guide', href: '/csc-scholarship-bangladesh' },
+  { label: 'CSC Type A application guide', href: '/updates/how-to-apply-csc-type-a-scholarship-complete-guide' },
   { label: 'CSCA entrance exam guide', href: '/updates/csca-guide-study-in-china' },
   { label: 'China K-Visa STEM route', href: '/updates/china-k-visa' },
   { label: 'Study Costs & Budgeting', href: '/study-in-china-cost-bangladesh' },
+  { label: 'Life in China for Bangladeshi students', href: '/life-in-china-bangladeshi-students' },
   { label: 'Intakes and deadlines', href: '/china-intakes-deadlines' },
   { label: 'China tuition & fee benchmark', href: '/china-study-report-bangladesh' },
   { label: 'China visa-first policy', href: '/china-visa-first-policy' },
@@ -215,7 +217,21 @@ export default async function ChinaUniversitiesPage({ searchParams }: Props) {
           </div>
           <div className={kit.card}>
             <h3 className={kit.h3}>From shortlist to written plan</h3>
-            <p className={`mt-2 ${kit.body}`}>Open an individual profile for detailed evidence, use Compare to identify unanswered questions, then request a program-specific Education Fit Assessment and written itemised cost breakdown.</p>
+            <p className={`mt-2 ${kit.body}`}>
+              Open an individual profile — such as{' '}
+              <Link href="/universities/yangzhou-university" className="font-semibold text-petrol-800 underline underline-offset-4">
+                Yangzhou University
+              </Link>{' '}
+              (Jiangsu, English-taught MBBS &amp; engineering) or{' '}
+              <Link href="/universities/henan-university-of-technology" className="font-semibold text-petrol-800 underline underline-offset-4">
+                Henan University of Technology
+              </Link>{' '}
+              (Zhengzhou, affordable engineering &amp; business tracks) — for detailed evidence, review{' '}
+              <Link href="/life-in-china-bangladeshi-students" className="font-semibold text-petrol-800 underline underline-offset-4">
+                student life in China
+              </Link>
+              , then request a program-specific Education Fit Assessment and written itemised cost breakdown.
+            </p>
             <Link href="/education-fit-assessment" className={`mt-3 ${kit.link}`}>Start the Education Fit Assessment <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
