@@ -1,22 +1,30 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  ChevronRight,
   Clock3,
   FileCheck2,
+  Globe2,
   GraduationCap,
+  HandCoins,
+  Headphones,
   Lock,
   MapPin,
   MessageCircle,
   Phone,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
 } from 'lucide-react';
 import B2BInquiryForm from '@/components/b2b/B2BInquiryForm';
-import { FaqBlock, JsonLd, PageHero, Section, kit } from '@/components/page/PageKit';
+import B2BPortalShowcase from '@/components/b2b/B2BPortalShowcase';
+import { FaqBlock, JsonLd, kit } from '@/components/page/PageKit';
 import { getB2BServiceCatalog } from '@/lib/b2b-service';
 import { formatBangladeshPhone } from '@/lib/contact-format';
 import { primaryImageOfPageSchema } from '@/lib/json-ld';
+import prisma from '@/lib/prisma';
 import { ogImage, pageMetadata } from '@/lib/seo';
 
 const PATH = '/b2b';
@@ -25,17 +33,112 @@ const PAGE_URL = `https://eduexpressint.com${PATH}`;
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: 'B2B Study Abroad Services for Agencies | EduExpress',
+  title: 'B2B Study Abroad Partner Desk for Agencies | EduExpress',
   description:
-    'Dedicated B2B admissions desk for education agencies and sub-agents: China & Malaysia processing, written SOPs, non-poaching protection, and custom MOU terms.',
+    'Turn student referrals into a growing business with EduExpress B2B: 468+ verified universities across China (CNY) & Malaysia (MYR), live visa tracking, written non-poaching protection, and transparent MOU terms.',
   path: PATH,
   image: ogImage('about', 'EduExpress International B2B partner desk in Dhanmondi, Dhaka'),
 });
 
+const SAMPLE_PIPELINE = [
+  {
+    initials: 'RH',
+    name: 'Rahat',
+    uni: 'Universiti Malaya · MYR Track',
+    status: 'EMGS eVAL & payout cleared',
+    done: true,
+  },
+  {
+    initials: 'SA',
+    name: 'Sadia',
+    uni: 'Sichuan University · CSC / CNY',
+    status: 'JW202 & X1 Visa approved',
+    done: true,
+  },
+  {
+    initials: 'TA',
+    name: 'Tanvir',
+    uni: 'Sunway University · Bachelor',
+    status: 'Offer letter issued (48h audit)',
+    done: false,
+  },
+];
+
+const FOUR_STEPS = [
+  {
+    num: '1',
+    title: 'Apply free & sign MOU',
+    body: 'Submit your agency details below. Our Dhanmondi B2B desk reviews credentials in 1–2 working days and issues written bilateral MOU terms.',
+  },
+  {
+    num: '2',
+    title: 'Submit student files',
+    body: 'Send transcripts, passport, and target destination. Our officers run a 24–48h pre-submission audit before anything hits a university portal.',
+  },
+  {
+    num: '3',
+    title: 'We handle offer & visa',
+    body: 'We manage direct university filing, scholarship documentation, JW201/JW202 or EMGS eVAL follow-up, and visa readiness checklists.',
+  },
+  {
+    num: '4',
+    title: 'Track & settle on time',
+    body: 'Every milestone is documented in writing. Commissions and wholesale B2B settlements clear cleanly per your signed MOU triggers.',
+  },
+];
+
 export default async function B2BPage() {
-  const catalog = await getB2BServiceCatalog();
+  const [catalog, liveCounts] = await Promise.all([
+    getB2BServiceCatalog(),
+    (async () => {
+      try {
+        const [total, china, malaysia] = await Promise.all([
+          prisma.university.count({ where: { isActive: true } }),
+          prisma.university.count({ where: { isActive: true, country: 'China' } }),
+          prisma.university.count({ where: { isActive: true, country: 'Malaysia' } }),
+        ]);
+        return { total: total || 468, china: china || 355, malaysia: malaysia || 65 };
+      } catch {
+        return { total: 468, china: 355, malaysia: 65 };
+      }
+    })(),
+  ]);
+
   const phone = catalog.partnerDesk.phone;
   const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
+
+  const whyChooseCards = [
+    {
+      icon: HandCoins,
+      title: 'Transparent B2B terms in writing',
+      body: 'No hidden deductions or verbal promises. China wholesale net-fee tracks and Malaysia/global commission schedules are signed in a bilateral MOU before your first file moves.',
+    },
+    {
+      icon: Lock,
+      title: 'Written non-poaching protection',
+      body: 'Your student leads stay 100% yours. Every dossier is tagged to your agency code, and EduExpress never markets directly to or solicits partner-submitted students.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Live JW202, X1 & EMGS tracking',
+      body: 'Track every file milestone — eligibility pre-audit, university portal submission proof, conditional/unconditional offer, JW202 or EMGS eVAL, and final visa issuance.',
+    },
+    {
+      icon: Globe2,
+      title: `${liveCounts.total}+ universities, native currencies`,
+      body: `Access ${liveCounts.china}+ Chinese universities (CNY), ${liveCounts.malaysia}+ Malaysian institutions (MYR), plus UK & European partners — with indicative ৳ BDT family comparisons.`,
+    },
+    {
+      icon: Headphones,
+      title: 'Dedicated Dhanmondi B2B desk',
+      body: 'Work directly with named admissions officers on WhatsApp or at our Dhanmondi head office (Sat–Thu, 11 AM–6 PM) with 24–48 hour file audits.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Free to join, easy to scale',
+      body: 'Zero partner onboarding charge. Test our workflow with a single student dossier or scale across March and September intakes with white-label SOP guidance.',
+    },
+  ];
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -46,7 +149,7 @@ export default async function B2BPage() {
         url: PAGE_URL,
         mainEntityOfPage: PAGE_URL,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20',
+        dateModified: '2026-12-30',
         name: 'B2B Study Abroad Services & Partner Admissions Desk',
         description:
           'Dedicated B2B file processing, SOP governance, non-poaching protection, and bilateral MOU cooperation for education agencies and sub-agents.',
@@ -92,319 +195,499 @@ export default async function B2BPage() {
     <>
       <JsonLd data={structuredData} />
 
-      <PageHero
-        path={PATH}
-        trail={[{ name: 'Services', path: '/services' }, { name: 'B2B Partner Desk' }]}
-        eyebrow="B2B Partner Services · CBCA Founding Member (#08) & FACD-CAB (FCM-452) · Dhaka"
-        title="A B2B admissions desk built on written terms."
-        lead={`Dedicated student file processing for education agencies, sub-agents, and institutional partners across China, Malaysia, and ${catalog.activeDestinationCount - 2} other active destinations — backed by 24–48h file audits, non-poaching protection, and custom bilateral MOU terms.`}
-        reviewed="November 2026"
-        actions={
-          <>
-            <a href="#b2b-inquiry" className="ed-btn ed-btn-signal min-h-[52px] px-7">
-              Request B2B onboarding <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a href="#b2b-services" className="ed-btn ed-btn-outline min-h-[52px] px-7">
-              Explore B2B services
-            </a>
-            <Link href="/partnership" className="ed-btn ed-btn-soft min-h-[52px] px-6">
-              Global Partner Overview
+      {/* 1. CONVERSION HERO + LIVE PARTNER DASHBOARD ILLUSTRATION */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-[#eef5fb] via-[#f6faff] to-white pb-16 pt-[96px] sm:pt-[112px] lg:pb-20 lg:pt-[138px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-[500px] rounded-full bg-sky-400/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-0 size-[380px] rounded-full bg-lime/20 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          {/* Compact Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500">
+            <Link href="/" className="hover:text-petrol-800">
+              Home
             </Link>
-          </>
-        }
-        aside={
-          <figure className="relative overflow-hidden rounded-3xl bg-white shadow-sm">
-            <div className="relative aspect-[4/3]">
-              <Image
-                src="/images/home/education-partners-meeting.webp"
-                alt="EduExpress representatives collaborating with education and university partners"
-                fill
-                priority
-                sizes="(max-width:1024px) 100vw, 480px"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="flex items-center justify-between gap-3 border-t border-canvas-soft bg-white px-5 py-3.5 text-[14px] font-semibold text-petrol-800">
-              <span>Partner &amp; institutional desk · Dhaka</span>
-              <span className="rounded-full bg-lime-pale px-3 py-0.5 text-[13px] text-lime-deep">
-                Custom MOU
+            <ChevronRight size={13} className="text-slate-400" aria-hidden="true" />
+            <Link href="/services" className="hover:text-petrol-800">
+              Services
+            </Link>
+            <ChevronRight size={13} className="text-slate-400" aria-hidden="true" />
+            <span className="text-petrol-900">B2B Partner Desk</span>
+          </nav>
+
+          <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+            {/* Left Column: Headline, Subcopy, 3 CTAs, 3-Metric Trust Strip */}
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-petrol-600/20 bg-white px-4 py-1.5 text-xs font-bold text-petrol-800 shadow-2xs">
+                <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                For education agencies &amp; sub-agents · CBCA #08 · FACD-CAB FCM-452
               </span>
-            </figcaption>
-          </figure>
-        }
-      />
 
-      {/* B2B Service Level Commitments */}
-      <section aria-label="B2B service standards" className="border-b border-canvas-soft bg-white py-8">
-        <ul data-anim="stagger" className={`${kit.wrap} grid gap-6 sm:grid-cols-2 lg:grid-cols-4`}>
-          {catalog.slas.map((item) => (
-            <li key={item.label} className="rounded-2xl border border-rule bg-chalk-100 p-4">
-              <p className="font-display text-[22px] font-black leading-tight text-petrol-800">{item.metric}</p>
-              <p className="mt-1 text-[16px] font-bold text-petrol-800">{item.label}</p>
-              <p className="mt-1 text-[14.5px] leading-6 text-ink-soft">{item.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+              <h1 className="mt-5 font-display text-[36px] font-black leading-[1.03] tracking-[-0.025em] text-petrol-900 sm:text-[48px] lg:text-[52px] [text-wrap:balance]">
+                Turn student referrals into a{' '}
+                <span className="bg-gradient-to-r from-[#0b2b45] via-[#12436b] to-[#0b7a53] bg-clip-text text-transparent">
+                  growing business.
+                </span>
+              </h1>
 
-      {/* Four Dedicated B2B Service Tracks */}
-      <Section
-        id="b2b-services"
-        title="Dedicated B2B service lines."
-        intro="Choose the desk that matches how your agency works — from high-volume China scholarship & admission files to Malaysia EMGS processing and bilateral university representation."
-        action={
-          <Link href="/universities" className="ed-btn ed-btn-outline min-h-[48px] px-6">
-            <GraduationCap size={18} aria-hidden="true" /> Inspect university directory
-          </Link>
-        }
-      >
-        <div data-anim="stagger" className="grid gap-5 lg:grid-cols-2">
-          {catalog.tracks.map((track) => {
-            const dark = Boolean(track.featured);
-            return (
-              <article
-                key={track.id}
-                id={track.id}
-                className={`${dark ? kit.cardDark : kit.cardSage} scroll-mt-28 flex flex-col`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span
-                    className={`rounded-full px-3.5 py-1 text-[13.5px] font-semibold ${
-                      dark ? 'bg-white/10 text-lime' : 'bg-white text-petrol-800'
-                    }`}
-                  >
-                    Track {track.number} · {track.turnaround}
-                  </span>
-                  <span className={`text-[14px] font-semibold ${dark ? 'text-white/75' : 'text-ink-soft'}`}>
-                    {track.audience}
+              <p className="mt-4 max-w-[54ch] text-[16.5px] leading-[1.6] text-slate-600 sm:text-[18px]">
+                Process China ({liveCounts.china}+ universities, CNY) and Malaysia ({liveCounts.malaysia}+ universities, MYR) student files through one verified Dhanmondi B2B desk — backed by 24–48h file audits, live visa tracking, written non-poaching protection, and transparent bilateral MOU terms.
+              </p>
+
+              {/* 3-Button CTA Row */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href="#b2b-inquiry"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0b2b45] to-[#175180] px-6 text-[14.5px] font-extrabold text-white shadow-lg shadow-petrol-900/20 transition hover:-translate-y-0.5 hover:from-[#0f3a5c] hover:to-[#1d6399]"
+                >
+                  Become a partner — it&apos;s free <ArrowRight size={17} aria-hidden="true" />
+                </a>
+                <Link
+                  href="/partnership"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-[14.5px] font-bold text-petrol-900 transition hover:border-petrol-600 hover:bg-slate-50"
+                >
+                  Global Partner Overview
+                </Link>
+                <a
+                  href={catalog.partnerDesk.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0b7a53] px-5 text-[14.5px] font-bold text-white shadow-sm transition hover:bg-[#096845]"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> WhatsApp B2B
+                </a>
+              </div>
+
+              {/* 3-Metric Inline Trust Strip */}
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200/90 pt-6">
+                <div>
+                  <p className="font-display text-[26px] font-black leading-none tabular-nums text-petrol-900">
+                    {liveCounts.total}+
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-slate-500">Verified universities</p>
+                </div>
+                <span aria-hidden="true" className="hidden h-9 w-px bg-slate-200 sm:block" />
+                <div>
+                  <p className="font-display text-[26px] font-black leading-none tabular-nums text-petrol-900">
+                    {catalog.activeDestinationCount}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-slate-500">Active destinations</p>
+                </div>
+                <span aria-hidden="true" className="hidden h-9 w-px bg-slate-200 sm:block" />
+                <div>
+                  <p className="font-display text-[26px] font-black leading-none text-emerald-700">
+                    Live
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-slate-500">JW202 &amp; EMGS tracking</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Floating Partner Dashboard Illustration Card */}
+            <div className="relative mx-auto w-full max-w-[440px]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 -top-6 size-44 rounded-full bg-sky-300/35 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-6 -left-6 size-44 rounded-full bg-[#fbbf24]/25 blur-3xl"
+              />
+
+              <div className="relative overflow-hidden rounded-[26px] border border-slate-200/90 bg-white p-5 shadow-[0_28px_70px_-22px_rgba(11,43,69,0.28)] sm:p-6">
+                {/* Mockup Header */}
+                <div className="flex items-center justify-between gap-2 pb-4">
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-petrol-900">
+                    <span className="grid size-7 place-items-center rounded-lg bg-petrol-800 text-lime">
+                      <Wallet size={14} aria-hidden="true" />
+                    </span>
+                    EduExpress Partner Desk
+                  </div>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Workflow Preview
                   </span>
                 </div>
 
-                <h3
-                  className={`mt-5 ${
-                    dark
-                      ? 'font-display text-[24px] font-black leading-[1.15] text-lime'
-                      : 'font-display text-[24px] font-black leading-[1.15] text-petrol-800'
-                  }`}
-                >
-                  {track.title}
-                </h3>
-
-                <p className={`mt-3 text-[16px] leading-7 ${dark ? 'text-white/85' : 'text-ink-soft'}`}>
-                  {track.summary}
-                </p>
-
-                <ul className="mt-5 grid gap-2.5 border-t border-current/10 pt-5">
-                  {track.deliverables.map((deliverable) => (
-                    <li
-                      key={deliverable}
-                      className={`flex items-start gap-2.5 text-[15px] leading-6 ${
-                        dark ? 'text-white/90' : 'text-petrol-800'
-                      }`}
-                    >
-                      <CheckCircle2
-                        size={17}
-                        className={`mt-1 shrink-0 ${dark ? 'text-lime' : 'text-jade'}`}
-                        aria-hidden="true"
-                      />
-                      <span>{deliverable}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div
-                  className={`mt-auto pt-6 ${
-                    dark ? 'text-white/80' : 'text-ink-soft'
-                  }`}
-                >
-                  <p
-                    className={`rounded-2xl px-4 py-3 text-[14.5px] font-semibold ${
-                      dark ? 'bg-white/[0.08] text-white' : 'bg-white text-petrol-800'
-                    }`}
-                  >
-                    {track.commercialModel}
+                {/* Dark Petrol Highlight Band */}
+                <div className="rounded-2xl bg-gradient-to-br from-[#071c2e] to-[#113d62] p-4 text-white">
+                  <div className="flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-wider text-[#fcd34d]">
+                    <span className="size-2 animate-pulse rounded-full bg-[#fbbf24]" aria-hidden="true" />
+                    Written MOU · Non-Poaching Protected
+                  </div>
+                  <p className="mt-1.5 font-display text-[22px] font-black leading-tight text-white">
+                    Tracked &amp; <span className="text-[#fbbf24]">transparent</span>
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-sky-100/80">
+                    Every file → 24–48h audit → offer → JW202 / eVAL → visa → settlement, visible in writing.
                   </p>
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      </Section>
 
-      {/* Commercial Terms & Non-Poaching Governance */}
-      <Section
-        id="partner-protection"
-        tone="navy"
-        title="Partner protection & custom MOU terms."
-        intro="Sub-agent and agency networks lose money when terms are vague. Our B2B service is built on the same written-proof discipline we give Bangladeshi families."
-      >
-        <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-10">
-          <div data-anim="up" className="rounded-3xl border border-white/15 bg-white/[0.05] p-6 sm:p-8">
-            <p className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-1 text-[13px] font-bold text-petrol-800">
-              <FileCheck2 size={15} aria-hidden="true" /> Custom Commercial Terms
-            </p>
-            <h3 className="mt-4 font-display text-[28px] font-black leading-[1.08] text-white sm:text-[32px]">
-              Confirmed in writing before your first file moves.
-            </h3>
-            <p className="mt-4 text-[16px] leading-7 text-white/80">
-              {catalog.commercialPolicy.summary}
-            </p>
-            <ul className="mt-6 space-y-3 border-t border-white/15 pt-5 text-[15px] leading-6 text-white/85">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-lime" aria-hidden="true" />
-                <span>No generic public rate sheet — terms reflect destination, scholarship tier &amp; monthly volume</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-lime" aria-hidden="true" />
-                <span>University deposits, embassy &amp; EMGS charges itemised separately from B2B fees</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-lime" aria-hidden="true" />
-                <span>Clear payout / settlement triggers &amp; refund conditions signed by both offices</span>
-              </li>
-            </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#b2b-inquiry" className="ed-btn ed-btn-signal min-h-[48px] px-6">
-                Request custom MOU terms <ArrowRight size={17} aria-hidden="true" />
-              </a>
-              <Link href="/fees-and-transparency" className="ed-btn ed-btn-on-dark min-h-[48px] px-6">
-                Student fee policy
-              </Link>
+                {/* 3 Realistic Pipeline Rows */}
+                <div className="mt-4 space-y-2.5">
+                  {SAMPLE_PIPELINE.map((item) => (
+                    <div
+                      key={item.name}
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 px-3.5 py-3"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-petrol-800 text-xs font-extrabold text-lime">
+                          {item.initials}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-[13.5px] font-bold text-petrol-900">
+                            {item.name} <span className="font-medium text-slate-400">·</span>{' '}
+                            <span className="font-semibold text-slate-600">{item.uni}</span>
+                          </p>
+                          <p className={`mt-0.5 truncate text-xs font-semibold ${item.done ? 'text-emerald-700' : 'text-petrol-600'}`}>
+                            {item.status}
+                          </p>
+                        </div>
+                      </div>
+                      <CheckCircle2
+                        size={18}
+                        className={`shrink-0 ${item.done ? 'text-emerald-600' : 'text-slate-300'}`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Gold Action CTA inside Card */}
+                <a
+                  href="#b2b-inquiry"
+                  className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#fbbf24] px-4 text-sm font-extrabold text-[#3d2000] shadow-sm transition hover:brightness-105"
+                >
+                  Start partnering with us <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
-
-          <div data-anim="stagger" className="grid gap-4 sm:grid-cols-2">
-            {catalog.protections.map((item) => (
-              <article key={item.title} className="rounded-3xl border border-white/15 bg-white p-6 text-petrol-800">
-                <span className="grid size-10 place-items-center rounded-full bg-lime-pale text-lime-deep">
-                  <Lock size={18} aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-[18px] font-bold leading-snug text-petrol-800">{item.title}</h3>
-                <p className="mt-2 text-[15px] leading-6 text-ink-soft">{item.description}</p>
-              </article>
-            ))}
-          </div>
         </div>
-      </Section>
+      </section>
 
-      {/* 5-Stage B2B Operational SOP */}
-      <Section
-        id="b2b-sop"
-        tone="sage"
-        title="The 5-stage B2B processing SOP."
-        intro="Every partner file follows one predictable workflow with named milestones and written records."
-      >
-        <ol data-anim="stagger" className="grid gap-5 md:grid-cols-5">
-          {catalog.sopStages.map((stage) => (
-            <li key={stage.step} className={`${kit.card} flex flex-col`}>
-              <span className="font-display text-[30px] font-black leading-none text-lime-deep">
-                {stage.step}
-              </span>
-              <h3 className="mt-4 text-[18px] font-bold leading-snug text-petrol-800">{stage.title}</h3>
-              <p className="mt-2 text-[14.5px] leading-6 text-ink-soft">{stage.detail}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white p-6 sm:px-8">
-          <div>
-            <p className="text-[16px] font-bold text-petrol-800">
-              Need verification standards or live China benchmark figures for your partner counsellors?
-            </p>
-            <p className="mt-1 text-[14.5px] text-ink-soft">
-              All partner offices can cite our live public directory, university verification records, and open China tuition dataset.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/how-we-verify-universities" className="ed-btn ed-btn-outline min-h-[44px] px-5 text-[14.5px]">
-              Verification rules
-            </Link>
-            <Link href="/china-study-report-bangladesh" className="ed-btn ed-btn-soft min-h-[44px] px-5 text-[14.5px]">
-              China study benchmark
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      {/* B2B Onboarding Intake Form */}
-      <Section id="b2b-inquiry">
-        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-14">
-          <div data-anim="up">
-            <p className={kit.badge}>
-              <Building2 size={15} aria-hidden="true" /> Dedicated B2B Desk
-            </p>
-            <h2 className={`mt-5 ${kit.h2}`}>Start B2B onboarding.</h2>
-            <p className={`mt-4 ${kit.lead}`}>
-              Tell us which destinations, student volume, and B2B service track you need. Our partner desk reviews applications within 1–2 working days.
-            </p>
-
-            <div className="mt-7 space-y-4 rounded-3xl bg-canvas-soft p-6">
-              <p className="text-[15px] font-bold text-petrol-800">{catalog.partnerDesk.name}</p>
-              <ul className="space-y-3 text-[15px] leading-6 text-ink-soft">
-                <li className="flex items-start gap-2.5">
-                  <MapPin size={17} className="mt-1 shrink-0 text-petrol-800" aria-hidden="true" />
-                  <span>{catalog.partnerDesk.address}</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Clock3 size={17} className="mt-1 shrink-0 text-petrol-800" aria-hidden="true" />
-                  <span>{catalog.partnerDesk.hours}</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Phone size={17} className="mt-1 shrink-0 text-petrol-800" aria-hidden="true" />
-                  <a href={telHref} className="font-semibold text-petrol-800 hover:underline">
-                    {formatBangladeshPhone(phone)}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
-                href={catalog.partnerDesk.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ed-btn ed-btn-outline min-h-[50px] px-6"
-              >
-                <MessageCircle size={18} aria-hidden="true" /> WhatsApp the B2B Desk
-              </a>
-              <Link href="/education-consultant-dhaka" className="ed-btn ed-btn-soft min-h-[48px] px-6">
-                Visit our Dhanmondi office
-              </Link>
-            </div>
-          </div>
-
-          <div className="rounded-3xl bg-canvas-soft p-2 sm:p-3">
-            <B2BInquiryForm whatsappHref={catalog.partnerDesk.whatsappUrl} />
-          </div>
-        </div>
-      </Section>
-
-      {/* B2B FAQs + FAQPage JSON-LD */}
-      <FaqBlock items={catalog.faqs} title="B2B partnership questions, answered." tone="sage" />
-
-      {/* Closing CTA */}
-      <section data-cta-band className="bg-petrol-800 py-16 text-white lg:py-20">
-        <div className={`${kit.wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
-          <div className="max-w-2xl">
-            <h2 data-anim="pop" className="font-display text-[40px] font-black leading-[0.95] tracking-[-0.02em] text-lime sm:text-[54px]">
-              Build a B2B pipeline your students can verify.
+      {/* 2. "WHY PARTNERS CHOOSE US" 3x2 HOVER CARD GRID */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-petrol-600">
+              Why Agencies Choose EduExpress
+            </span>
+            <h2 className="mt-2 font-display text-[30px] font-black leading-[1.08] tracking-[-0.02em] text-petrol-900 sm:text-[38px]">
+              Built for agencies that value written proof.
             </h2>
-            <p className="mt-5 text-[18px] leading-[1.6] text-white/85">
-              Speak directly with our Dhanmondi B2B desk or submit your onboarding form to review destinations, SLAs, and custom MOU terms.
+            <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">
+              The same ClearCost transparency and verification discipline we deliver to Bangladeshi families — engineered as a dependable back-office desk for your agency.
             </p>
           </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <a href="#b2b-inquiry" className="ed-btn ed-btn-signal min-h-[54px] px-7">
-              Request B2B onboarding <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a
-              href={catalog.partnerDesk.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ed-btn ed-btn-on-dark min-h-[54px] px-7"
-            >
-              <MessageCircle size={18} aria-hidden="true" /> WhatsApp B2B Desk
-            </a>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {whyChooseCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <article
+                  key={card.title}
+                  className="group rounded-2xl border border-slate-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol-400/60 hover:shadow-[0_18px_36px_-22px_rgba(11,43,69,0.28)]"
+                >
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-sky-100 text-petrol-800 transition-colors duration-200 group-hover:bg-petrol-800 group-hover:text-lime">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-[19px] font-black leading-snug text-petrol-900">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{card.body}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. INTERACTIVE 4-STEP WORKFLOW BAND */}
+      <section id="b2b-sop" className="scroll-mt-24 border-y border-slate-200/80 bg-[#f3f8fc] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-petrol-600">
+              How It Works
+            </span>
+            <h2 className="mt-2 font-display text-[30px] font-black leading-[1.08] tracking-[-0.02em] text-petrol-900 sm:text-[38px]">
+              From sign-up to settlement in four steps.
+            </h2>
+          </div>
+
+          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {FOUR_STEPS.map((step, index) => (
+              <li
+                key={step.num}
+                className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#0b2b45] to-[#175180] font-display text-base font-black text-lime shadow-sm">
+                    {step.num}
+                  </span>
+                  {index < FOUR_STEPS.length - 1 && (
+                    <ArrowRight
+                      size={18}
+                      className="hidden text-slate-300 lg:block"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <h3 className="mt-5 font-display text-[19px] font-black leading-snug text-petrol-900">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. FULL-BLEED DARK PETROL STATS STRIP */}
+      <section aria-label="EduExpress B2B coverage statistics" className="bg-[#071c2e] py-11 text-white">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-6 px-5 text-center sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div>
+            <p className="font-display text-3xl font-black tabular-nums text-white sm:text-4xl">
+              {liveCounts.total}+
+            </p>
+            <p className="mt-1 text-xs font-semibold text-sky-200/80 sm:text-[13px]">
+              Verified universities on file
+            </p>
+          </div>
+          <div>
+            <p className="font-display text-3xl font-black tabular-nums text-white sm:text-4xl">
+              {liveCounts.malaysia}+
+            </p>
+            <p className="mt-1 text-xs font-semibold text-sky-200/80 sm:text-[13px]">
+              Malaysian universities (MYR)
+            </p>
+          </div>
+          <div>
+            <p className="font-display text-3xl font-black tabular-nums text-white sm:text-4xl">
+              {liveCounts.china}+
+            </p>
+            <p className="mt-1 text-xs font-semibold text-sky-200/80 sm:text-[13px]">
+              Chinese universities (CNY)
+            </p>
+          </div>
+          <div>
+            <p className="font-display text-3xl font-black tabular-nums text-[#fbbf24] sm:text-4xl">
+              24–48h
+            </p>
+            <p className="mt-1 text-xs font-semibold text-sky-200/80 sm:text-[13px]">
+              Pre-submission file audit
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. INTERACTIVE DUAL-TRACK PORTAL & COMMERCIAL SHOWCASE (Adapted from eduexpress-global) */}
+      <B2BPortalShowcase
+        totalUnis={liveCounts.total}
+        chinaCount={liveCounts.china}
+        malaysiaCount={liveCounts.malaysia}
+      />
+
+      {/* 6. FOUR DEDICATED B2B SERVICE TRACKS */}
+      <section id="b2b-services" className="scroll-mt-24 bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-petrol-600">
+                Service Desks
+              </span>
+              <h2 className="mt-2 font-display text-[30px] font-black leading-[1.08] tracking-[-0.02em] text-petrol-900 sm:text-[38px]">
+                Dedicated B2B service lines.
+              </h2>
+              <p className="mt-2.5 text-[15.5px] leading-relaxed text-slate-600">
+                Choose the desk that matches your agency volume — from high-volume China scholarship files to Malaysia EMGS co-placement and bilateral representation.
+              </p>
+            </div>
+            <Link href="/universities" className="ed-btn ed-btn-outline min-h-[46px] px-5 text-xs font-bold">
+              <GraduationCap size={17} aria-hidden="true" /> Inspect live directory
+            </Link>
+          </div>
+
+          <div className="mt-9 grid gap-5 lg:grid-cols-2">
+            {catalog.tracks.map((track) => {
+              const dark = Boolean(track.featured);
+              return (
+                <article
+                  key={track.id}
+                  id={track.id}
+                  className={`scroll-mt-28 flex flex-col rounded-[24px] p-6 sm:p-7 ${
+                    dark
+                      ? 'bg-gradient-to-br from-[#071c2e] to-[#0f3a5c] text-white shadow-md'
+                      : 'border border-slate-200/90 bg-[#f8fafc] text-petrol-900'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className={`rounded-full px-3.5 py-1 text-xs font-bold ${
+                        dark ? 'bg-white/10 text-lime' : 'bg-white text-petrol-800 ring-1 ring-slate-200'
+                      }`}
+                    >
+                      Track {track.number} · {track.turnaround}
+                    </span>
+                    <span className={`text-xs font-semibold ${dark ? 'text-sky-200/80' : 'text-slate-500'}`}>
+                      {track.audience}
+                    </span>
+                  </div>
+
+                  <h3 className={`mt-4 font-display text-[22px] font-black leading-snug ${dark ? 'text-lime' : 'text-petrol-900'}`}>
+                    {track.title}
+                  </h3>
+
+                  <p className={`mt-2.5 text-[15px] leading-relaxed ${dark ? 'text-sky-100/85' : 'text-slate-600'}`}>
+                    {track.summary}
+                  </p>
+
+                  <ul className="mt-5 grid gap-2 border-t border-current/10 pt-4">
+                    {track.deliverables.map((deliverable) => (
+                      <li
+                        key={deliverable}
+                        className={`flex items-start gap-2.5 text-[14.5px] leading-6 ${
+                          dark ? 'text-white/90' : 'text-petrol-900'
+                        }`}
+                      >
+                        <CheckCircle2
+                          size={16}
+                          className={`mt-1 shrink-0 ${dark ? 'text-lime' : 'text-emerald-600'}`}
+                          aria-hidden="true"
+                        />
+                        <span>{deliverable}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-5">
+                    <p
+                      className={`rounded-xl px-4 py-3 text-[13.5px] font-semibold ${
+                        dark ? 'bg-white/[0.08] text-white' : 'bg-white text-petrol-900 ring-1 ring-slate-200/80'
+                      }`}
+                    >
+                      {track.commercialModel}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. B2B ONBOARDING APPLICATION FORM */}
+      <section id="b2b-inquiry" className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8fafc] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-petrol-800 ring-1 ring-slate-200">
+                <Building2 size={14} aria-hidden="true" /> Free Agency Onboarding
+              </span>
+              <h2 className="mt-4 font-display text-[30px] font-black leading-[1.08] tracking-[-0.02em] text-petrol-900 sm:text-[38px]">
+                Apply for B2B partner access.
+              </h2>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">
+                Share your agency profile, preferred destinations, and expected intake volume. Our Dhanmondi B2B desk reviews requests within 1–2 working days and sends your written MOU.
+              </p>
+
+              <div className="mt-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                <p className="text-[15px] font-bold text-petrol-900">{catalog.partnerDesk.name}</p>
+                <ul className="space-y-2.5 text-[14.5px] leading-6 text-slate-600">
+                  <li className="flex items-start gap-2.5">
+                    <MapPin size={16} className="mt-1 shrink-0 text-petrol-800" aria-hidden="true" />
+                    <span>{catalog.partnerDesk.address}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Clock3 size={16} className="mt-1 shrink-0 text-petrol-800" aria-hidden="true" />
+                    <span>{catalog.partnerDesk.hours}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Phone size={16} className="mt-1 shrink-0 text-petrol-800" aria-hidden="true" />
+                    <a href={telHref} className="font-bold text-petrol-900 hover:underline">
+                      {formatBangladeshPhone(phone)}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+                <a
+                  href={catalog.partnerDesk.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0b7a53] px-5 text-sm font-bold text-white transition hover:bg-[#096845]"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> WhatsApp the B2B Desk
+                </a>
+                <Link
+                  href="/api/b2b/partner-pack"
+                  prefetch={false}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-petrol-900 transition hover:bg-slate-50"
+                >
+                  <FileCheck2 size={17} aria-hidden="true" /> Download Partner Pack (PDF)
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-[24px] border border-slate-200/90 bg-white p-2 shadow-sm sm:p-3">
+              <B2BInquiryForm whatsappHref={catalog.partnerDesk.whatsappUrl} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. B2B FAQs + FAQPage JSON-LD */}
+      <FaqBlock items={catalog.faqs} title="B2B partnership questions, answered." tone="white" />
+
+      {/* 9. ROUNDED DARK-NAVY CLOSING CONVERSION CTA BANNER (gaconnt-inspired silhouette) */}
+      <section data-cta-band className="bg-white py-14 lg:py-16">
+        <div className={kit.wrap}>
+          <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0e3658] via-[#0b2b45] to-[#071c2e] px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-20 -top-20 size-72 rounded-full bg-sky-400/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 -right-20 size-72 rounded-full bg-[#fbbf24]/20 blur-3xl"
+            />
+
+            <div className="relative mx-auto max-w-2xl">
+              <h2 className="font-display text-[30px] font-black leading-[1.08] tracking-[-0.02em] text-white sm:text-[42px]">
+                Ready to grow your recruitment business?
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-sky-100/85 sm:text-[17.5px]">
+                Join EduExpress International&apos;s B2B Partner Desk today. It&apos;s free to apply — and every student file you submit is audited, protected, and settled under written MOU terms.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="#b2b-inquiry"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#fbbf24] px-7 text-[15px] font-extrabold text-[#3d2000] shadow-md transition hover:brightness-105"
+                >
+                  Become a partner <ArrowRight size={17} aria-hidden="true" />
+                </a>
+                <Link
+                  href="/partnership"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-[15px] font-bold text-white backdrop-blur-xs transition hover:bg-white/15"
+                >
+                  Partner tiers &amp; MOU
+                </Link>
+                <a
+                  href={catalog.partnerDesk.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0b7a53] px-6 text-[15px] font-bold text-white shadow-sm transition hover:bg-[#096845]"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
