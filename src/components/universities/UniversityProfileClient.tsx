@@ -31,6 +31,7 @@ import { toSafeExternalUrl } from '@/lib/safe-url';
 import type { CleanUniversityRecord } from '@/lib/university-records';
 import type { UniversityRanking } from '@/lib/university-rankings';
 import { feeText, normalizeProgramLevel, PROGRAM_LEVELS, type ProgramLevel } from '@/lib/university-profile-view';
+import { formatRankPill, parseAnnualTuitionText } from '@/lib/university-cost-brackets';
 import type { UniversityProgramDetail } from '@/types/university-profile';
 import type { UniversityScholarshipOption } from '@/types/university-scholarship';
 import { scholarshipMatchesProgram, scholarshipReductionLabel } from '@/lib/university-scholarship-view';
@@ -118,6 +119,7 @@ export default function UniversityProfileClient({
   displayName,
   overview,
   highlights,
+  campusImage,
   intakeMonths = [],
   generalDetails,
   programs,
@@ -296,6 +298,27 @@ export default function UniversityProfileClient({
       ? 'View program fees below'
       : rawTuitionText.replace(/\s*\([^)]*guide[^)]*\)/gi, '');
 
+  const heroParsedTuition =
+    parseAnnualTuitionText(cleanTuitionText) ||
+    parseAnnualTuitionText(rawTuitionText) ||
+    programs.map((p) => {
+      const t = p.fees.find((f) => f.key === 'tuition' && !f.optional);
+      return t ? parseAnnualTuitionText(feeText(t)) : null;
+    }).find(Boolean) ||
+    null;
+
+  const heroRankPill = formatRankPill(
+    worldRanking
+      ? { publisher: worldRanking.publisher, rank: worldRanking.rank, scope: 'world' }
+      : effectiveWorldRank
+      ? { publisher: 'QS', rank: effectiveWorldRank, scope: 'world' }
+      : nationalRanking
+      ? { publisher: nationalRanking.publisher, rank: nationalRanking.rank, scope: 'national' }
+      : effectiveCountryRank
+      ? { publisher: university.country, rank: effectiveCountryRank, scope: 'national' }
+      : undefined
+  );
+
   const cleanScholarshipTitle = (() => {
     const raw = scholarshipHighlightLabel || scholarshipHighlight?.title;
     if (!raw) return 'Merit & Entry Waivers';
@@ -349,11 +372,31 @@ export default function UniversityProfileClient({
 
   return (
     <article className="min-h-screen bg-[#f8fafc] pb-20 pt-[72px] text-ink sm:pt-[80px] lg:pt-[114px]">
-      {/* Executive Hero Header */}
-      <header className="relative overflow-hidden bg-petrol-800 text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-48 size-[560px] rounded-full bg-lime/10 blur-3xl" />
+      {/* Executive Hero Header (Unified with Visual Portrait Directory) */}
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#071c2e] via-[#0b2b45] to-[#13466d] text-white">
+        {campusImage ? (
+          <>
+            <Image
+              src={campusImage.src}
+              alt={campusImage.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-35"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071c2e] via-[#0b2b45]/92 to-[#0b2b45]/68"
+            />
+          </>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_16%,rgba(159,232,112,0.12),transparent_45%),radial-gradient(circle_at_12%_88%,rgba(102,181,224,0.12),transparent_50%)]"
+          />
+        )}
         <div className="relative mx-auto max-w-[1280px] px-5 pt-8 pb-14 sm:px-8 lg:px-10 lg:pt-10 lg:pb-16">
-          <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-[14px] font-semibold text-white/65">
+          <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-[13.5px] font-semibold text-white/65">
             <Link href="/" className="hover:text-white">
               Home
             </Link>
@@ -371,93 +414,120 @@ export default function UniversityProfileClient({
 
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
             <div className="min-w-0">
-              {/* Logo & Meta Row */}
-              <div className="flex items-center gap-5">
-                <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white p-2.5 shadow-lg border border-white/20">
+              {/* Logo Plaque & Gold Rank Badge Row */}
+              <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+                <div className="flex h-[74px] w-[124px] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/30">
                   {university.logo && !logoFailed ? (
                     <Image
                       src={university.logo}
                       alt={`${university.name} official logo`}
-                      width={86}
-                      height={86}
-                      className="h-full w-full object-contain"
+                      width={104}
+                      height={54}
+                      className="max-h-full max-w-full object-contain"
                       unoptimized
                       onError={() => setLogoFailed(true)}
                     />
                   ) : (
-                    <GraduationCap size={40} className="text-petrol-800" aria-hidden="true" />
+                    <GraduationCap size={36} className="text-petrol-800" aria-hidden="true" />
                   )}
                 </div>
 
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-lime">
-                    {countryFlag} Verified Institution · {university.country}
-                  </span>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[15px] font-semibold text-white/85">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11.5px] font-bold uppercase tracking-wider text-lime">
+                      {countryFlag} Verified Institution · {university.country}
+                    </span>
+                    {heroRankPill && (
+                      <a
+                        href="#rankings"
+                        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-extrabold leading-none shadow-sm transition-transform hover:scale-[1.03] ${
+                          heroRankPill.isWorld
+                            ? 'bg-amber-400 text-[#3d2000]'
+                            : 'border border-white/25 bg-white/15 text-white'
+                        }`}
+                      >
+                        <Trophy size={12} className="shrink-0" />
+                        {heroRankPill.label}
+                      </a>
+                    )}
+                  </div>
+                  <p className="mt-2 flex items-center gap-1.5 text-[15px] font-semibold text-sky-100/90">
                     <MapPin size={16} className="text-lime shrink-0" aria-hidden="true" />
                     {university.location || `${university.city}, ${university.country}`}
                   </p>
                 </div>
               </div>
 
-              {/* Title & Badges */}
-              <h1 className="mt-6 font-display text-[34px] font-black leading-tight sm:text-[46px] lg:text-[52px] text-white">
+              {/* Title */}
+              <h1 className="mt-5 font-display text-[32px] font-black leading-[1.08] tracking-[-0.02em] text-white sm:text-[44px] lg:text-[50px] [text-wrap:balance]">
                 {displayName}
               </h1>
 
-              {/* Quick Student Highlight Pills */}
-              <div className="mt-4 flex flex-wrap gap-2">
+              {/* High-Contrast Price & Key Facts Strip */}
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                {heroParsedTuition ? (
+                  <a
+                    href="#programs"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[14px] font-extrabold tabular-nums text-petrol-900 shadow-md transition hover:bg-lime"
+                  >
+                    <span>{heroParsedTuition.fromLabel}</span>
+                    <span className="text-[12px] font-bold text-petrol-700">
+                      ({heroParsedTuition.bdtApproxLabel})
+                    </span>
+                  </a>
+                ) : null}
+
                 {effectiveWorldRank && (
                   <a
                     href="#rankings"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-lime/20 border border-lime/35 px-3.5 py-1 text-[12px] font-bold text-lime hover:bg-lime/30 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 text-[12px] font-bold text-amber-200 hover:bg-amber-400/25 transition-colors"
                   >
-                    <Trophy size={13} className="text-lime shrink-0" />
-                    World Rank #{String(effectiveWorldRank).replace(/^#/, '')}
+                    <Trophy size={13} className="text-amber-300 shrink-0" />
+                    World #{String(effectiveWorldRank).replace(/^#/, '')}
                     {worldRanking?.publisher ? ` (${worldRanking.publisher})` : ''}
                   </a>
                 )}
                 {effectiveCountryRank && (
                   <a
                     href="#rankings"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-lime/20 border border-lime/35 px-3.5 py-1 text-[12px] font-bold text-lime hover:bg-lime/30 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-lime/35 bg-lime/15 px-3.5 py-1.5 text-[12px] font-bold text-lime hover:bg-lime/25 transition-colors"
                   >
                     <Trophy size={13} className="text-lime shrink-0" />
-                    {university.country} Rank #{String(effectiveCountryRank).replace(/^#/, '')}
+                    {university.country} #{String(effectiveCountryRank).replace(/^#/, '')}
                     {nationalRanking?.publisher ? ` (${nationalRanking.publisher})` : ''}
                   </a>
                 )}
                 {!effectiveWorldRank && !effectiveCountryRank && subjectRanking && (
                   <a
                     href="#rankings"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-lime/20 border border-lime/35 px-3.5 py-1 text-[12px] font-bold text-lime hover:bg-lime/30 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3.5 py-1.5 text-[12px] font-bold text-amber-200 hover:bg-amber-400/25 transition-colors"
                   >
-                    <Trophy size={13} className="text-lime shrink-0" />
+                    <Trophy size={13} className="text-amber-300 shrink-0" />
                     #{String(subjectRanking.rank).replace(/^#/, '')} in {subjectRanking.subject}
                   </a>
                 )}
                 {university.badges?.map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1 rounded-full bg-lime/20 border border-lime/30 px-3.5 py-1 text-[12px] font-bold text-lime"
+                    className="inline-flex items-center gap-1 rounded-full border border-lime/30 bg-lime/15 px-3.5 py-1.5 text-[12px] font-bold text-lime"
                   >
                     ★ {badge}
                   </span>
                 ))}
                 {programs.length > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[12px] font-semibold text-white/90">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-white/90">
                     <GraduationCap size={14} className="text-lime" />
                     {programs.length} {programs.length === 1 ? 'Program' : 'Programs'} ({availableLevels.map((l) => LEVEL_LABELS[l]).join(', ')})
                   </span>
                 )}
                 {languages.length > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[12px] font-semibold text-white/90">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-white/90">
                     <Globe2 size={14} className="text-lime" />
                     {languages.join(' / ')} Medium
                   </span>
                 )}
                 {intakeMonths.length > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[12px] font-semibold text-white/90">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-white/90">
                     <CalendarCheck size={14} className="text-lime" />
                     Intakes: {intakeMonths.join(', ')}
                   </span>
