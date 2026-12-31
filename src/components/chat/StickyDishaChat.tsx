@@ -146,6 +146,7 @@ export default function StickyDishaChat({
 
   const isExcluded =
     !pathname ||
+    pathname === '/china-mbbs-2027-intake' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/dashboard') ||
     pathname.startsWith('/track') ||

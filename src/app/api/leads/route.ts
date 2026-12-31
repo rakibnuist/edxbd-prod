@@ -105,16 +105,22 @@ export async function POST(request: NextRequest) {
       landingPage === '/china-march-2027-intake' ||
       source === 'china_march_2027_landing' ||
       source === 'meta_china_march_2027';
+    const isMbbs2027Landing =
+      landingPage === '/china-mbbs-2027-intake' ||
+      source === 'china_mbbs_2027_landing' ||
+      source === 'meta_china_mbbs_2027';
     const isChinaPillarLanding =
       landingPage === '/study-in-china-from-bangladesh' ||
       source === 'china_study_landing' ||
       source === 'meta_china_study_page';
     const resolvedSource =
-      isMarchLanding && hasMetaSignal
-        ? 'meta_china_march_2027'
-        : isChinaPillarLanding && hasMetaSignal
-          ? 'meta_china_study_page'
-          : source;
+      isMbbs2027Landing && hasMetaSignal
+        ? 'meta_china_mbbs_2027'
+        : isMarchLanding && hasMetaSignal
+          ? 'meta_china_march_2027'
+          : isChinaPillarLanding && hasMetaSignal
+            ? 'meta_china_study_page'
+            : source;
 
     const assessmentCheck = validateLeadAssessmentInput(body);
     if (assessmentCheck.error) {
