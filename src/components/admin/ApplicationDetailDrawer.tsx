@@ -29,6 +29,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { formatBdt } from '@/lib/finance-logic';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import QuickInteractionLogger from '@/components/admin/QuickInteractionLogger';
+import ClearCostIssuerPanel from '@/components/admin/ClearCostIssuerPanel';
 import {
   APPLICATION_TRACKER_STAGES,
   DEGREE_OPTIONS,
@@ -113,7 +114,7 @@ interface DetailResponse {
   finance: FinanceBundle | null;
 }
 
-export type DrawerTab = 'overview' | 'universities' | 'documents' | 'finance' | 'timeline';
+export type DrawerTab = 'overview' | 'universities' | 'documents' | 'clearcost' | 'finance' | 'timeline';
 
 export interface CatalogUniversityOption {
   name: string;
@@ -794,6 +795,7 @@ export default function ApplicationDetailDrawer({
             { id: 'overview' as const, label: 'File Details', icon: FileText },
             { id: 'universities' as const, label: `Universities (${detail?.universityApps?.length ?? 0})`, icon: Building2 },
             { id: 'documents' as const, label: `Documents (${app?.docsReceived ?? 0}/${app?.docsTotal ?? 0})`, icon: ClipboardCheck },
+            { id: 'clearcost' as const, label: 'ClearCost™ Sheet', icon: Shield },
             ...(canSeeFinance
               ? [{ id: 'finance' as const, label: 'Finance', icon: Landmark }]
               : []),
@@ -1700,6 +1702,18 @@ export default function ApplicationDetailDrawer({
                     </div>
                   )}
                 </div>
+              )}
+
+              {/* TAB: Official ClearCost™ Written Schedules */}
+              {tab === 'clearcost' && app && (
+                <ClearCostIssuerPanel
+                  leadId={app.id}
+                  isAdmin={isAdmin}
+                  onIssued={() => {
+                    refreshDetail();
+                    onMutated();
+                  }}
+                />
               )}
 
               {/* TAB 5: Activity Timeline & Notes */}

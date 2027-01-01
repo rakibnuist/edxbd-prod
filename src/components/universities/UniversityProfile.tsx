@@ -2,6 +2,10 @@ import { universityProfileLogo } from '@/lib/university-profile-assets';
 import { getUniversityResearch } from '@/lib/university-research';
 import { getUniversityRankings } from '@/lib/university-rankings';
 import { getUniversityProfileDetails } from '@/lib/university-profile-details';
+import {
+  getClearCostBlueprintsForUniversity,
+  mergePrismaDepositsIntoPrograms,
+} from '@/lib/clear-cost-blueprint';
 import { getPublicTrustRecords } from '@/lib/trust-records';
 import { intakeMonths } from '@/lib/university-directory';
 import { prepareUniversityScholarship } from '@/lib/university-profile-public';
@@ -51,8 +55,13 @@ function shareProgramFields(programs: UniversityProgramDetail[]) {
 }
 
 export default async function UniversityProfile({ university }: { university: CleanUniversityRecord }) {
-  const [researchRows, rankings, details, trust, news] = await Promise.all([
-    getUniversityResearch(), getUniversityRankings(university.slug), getUniversityProfileDetails(university.slug), getPublicTrustRecords(), universityNews(university),
+  const [researchRows, rankings, details, trust, news, clearCostBlueprints] = await Promise.all([
+    getUniversityResearch(),
+    getUniversityRankings(university.slug),
+    getUniversityProfileDetails(university.slug),
+    getPublicTrustRecords(),
+    universityNews(university),
+    getClearCostBlueprintsForUniversity(university.slug),
   ]);
   const research = researchRows.find(row => row.slug === university.slug);
   const publicDetails = details ? prepareUniversityProfile(details) : undefined;
@@ -71,9 +80,12 @@ export default async function UniversityProfile({ university }: { university: Cl
       .filter(program => !known.has(programMergeKey(program.level, program.name)))
       .map(program => ({ ...program, id: program.id.replace(`${university.slug}-`, `${university.slug}-r`) }));
   };
-  const publicPrograms = shareProgramFields(publicDetails?.programs.length
+  const rawPublicPrograms = publicDetails?.programs.length
     ? [...publicDetails.programs, ...extraRecordPrograms()]
-    : prepareUniversityPrograms(profilePrograms(university, details, research?.fees)));
+    : prepareUniversityPrograms(profilePrograms(university, details, research?.fees));
+  const publicPrograms = shareProgramFields(
+    mergePrismaDepositsIntoPrograms(rawPublicPrograms, university.fees, university.country),
+  );
   const logo = universityProfileLogo(university);
   const scholarshipOptions = publicDetails?.scholarshipOptions?.length ? publicDetails.scholarshipOptions : legacyAwards;
   const profileIntakeMonths = intakeMonths(details?.programs.length ? details.programs.flatMap(program => program.intake ? [program.intake] : []) : university.programs.length ? university.programs.flatMap(program => program.intakes) : university.intake);
@@ -126,6 +138,7 @@ export default async function UniversityProfile({ university }: { university: Cl
     shortName={universitySearchIdentity(university).shortName}
     displayName={universitySearchIdentity(university).displayName}
     scholarshipOptions={scholarshipOptions}
+    clearCostBlueprints={clearCostBlueprints}
     programs={publicPrograms}
     hasDetailedPrograms={Boolean(details?.programs.length)}
     rankings={rankings.map(({ publisher, rankingName, year, rank, scope, subject, note }) => ({ publisher, rankingName: evergreenText(rankingName), year, rank, scope, subject, note: note ? evergreenText(note) : undefined }))}

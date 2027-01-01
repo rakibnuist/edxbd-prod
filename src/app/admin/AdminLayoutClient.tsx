@@ -6,6 +6,7 @@ import { useState } from 'react';
 import {
   LayoutDashboard,
   FileText,
+  FileCheck2,
   MessageSquareQuote,
   Users2,
   Handshake,
@@ -43,6 +44,7 @@ const NAV: Array<{
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard, group: 'operations', exact: true },
   { name: 'Student Leads', href: '/admin/leads', icon: Users2, group: 'operations', badge: 'Active' },
   { name: 'Application Tracker', href: '/admin/applications', icon: FolderKanban, group: 'operations', badge: 'Tracker' },
+  { name: 'ClearCost™ Studio', href: '/admin/clear-cost', icon: FileCheck2, group: 'operations', badge: 'B2C' },
   { name: 'KPI & Attendance', href: '/admin/kpi', icon: Activity, group: 'operations', badge: 'Live' },
   { name: 'Finance & Ledger', href: '/admin/finance', icon: Landmark, group: 'operations', badge: 'Ledger' },
   { name: 'B2B Partners & MOUs', href: '/admin/partnerships', icon: Handshake, group: 'operations', badge: 'MOU' },
@@ -64,7 +66,7 @@ const GROUP_LABELS: Record<NavGroup, string> = {
   website_cms: 'Website Catalog & Trust',
 };
 
-const COUNSELOR_ALLOWED_PREFIXES = ['/admin', '/admin/leads', '/admin/applications', '/admin/kpi'];
+const COUNSELOR_ALLOWED_PREFIXES = ['/admin', '/admin/leads', '/admin/applications', '/admin/clear-cost', '/admin/kpi'];
 
 function isCounselorRouteAllowed(pathname: string): boolean {
   if (pathname === '/admin') return true;
@@ -275,6 +277,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           item.href === '/admin' ||
           item.href === '/admin/leads' ||
           item.href === '/admin/applications' ||
+          item.href === '/admin/clear-cost' ||
           item.href === '/admin/kpi',
       )
     : canSeeFinance

@@ -37,12 +37,16 @@ import type { UniversityScholarshipOption } from '@/types/university-scholarship
 import { scholarshipMatchesProgram, scholarshipReductionLabel } from '@/lib/university-scholarship-view';
 import UniversityEnquiryForm from './UniversityEnquiryForm';
 import UniversityDocuments from './UniversityDocuments';
+import UniversityClearCostSheet from './UniversityClearCostSheet';
+import type { ClearCostBlueprintData } from '@/lib/clear-cost-blueprint-shared';
 import { UniversityProgramTable, UniversityFundingTable, UniversityEntrySummary } from './UniversityGuideTables';
+import { resolveDestinationPackage } from '@/lib/clear-cost-policy';
 
-type Panel = 'overview' | 'programs' | 'scholarships' | 'admission' | 'documents' | 'rankings' | 'questions';
+type Panel = 'overview' | 'programs' | 'clear-cost' | 'scholarships' | 'admission' | 'documents' | 'rankings' | 'questions';
 const PANELS: { id: Panel; label: string }[] = [
   { id: 'overview', label: 'About University' },
   { id: 'programs', label: 'Programs & Fees' },
+  { id: 'clear-cost', label: 'ClearCost Sheet' },
   { id: 'scholarships', label: 'Scholarships & Aid' },
   { id: 'admission', label: 'Entry Requirements' },
   { id: 'documents', label: 'Required Documents' },
@@ -87,6 +91,7 @@ type Props = {
   shortName: string;
   displayName: string;
   scholarshipOptions: UniversityScholarshipOption[];
+  clearCostBlueprints?: ClearCostBlueprintData[];
   overview: string;
   highlights: { title: string; description: string }[];
   campusImage?: { src: string; alt: string };
@@ -124,6 +129,7 @@ export default function UniversityProfileClient({
   generalDetails,
   programs,
   scholarshipOptions,
+  clearCostBlueprints = [],
   rankings,
 }: Props) {
   const [panel, setPanel] = useState<Panel>('overview');
@@ -135,10 +141,9 @@ export default function UniversityProfileClient({
 
   const isMalaysia = (university.country || '').toLowerCase() === 'malaysia';
   const isChina = (university.country || '').toLowerCase() === 'china';
-  const isUk = (university.country || '').toLowerCase() === 'united kingdom';
-  const isEurope = ['united kingdom', 'hungary', 'finland', 'malta', 'cyprus', 'georgia', 'greece', 'croatia'].includes(
-    (university.country || '').toLowerCase()
-  );
+  const isUk = ['united kingdom', 'uk'].includes((university.country || '').toLowerCase());
+  const isFreeConsultancy = isMalaysia || isUk;
+  const destinationPkg = resolveDestinationPackage(university.country);
   const countryFlagMap: Record<string, string> = {
     malaysia: '🇲🇾',
     china: '🇨🇳',
@@ -224,8 +229,10 @@ export default function UniversityProfileClient({
   useEffect(() => {
     const sync = () => {
       const hash = window.location.hash.slice(1);
-      if (hash === 'fees' || hash === 'clear-cost') {
+      if (hash === 'fees') {
         setPanel('programs');
+      } else if (hash === 'clear-cost' || hash === 'costs') {
+        setPanel('clear-cost');
       } else if (PANELS.some((item) => item.id === hash)) {
         setPanel(hash as Panel);
       }
@@ -941,12 +948,13 @@ export default function UniversityProfileClient({
                   <a href="#university-enquiry" className="ed-btn ed-btn-signal min-h-[42px] px-5 text-xs font-bold">
                     Apply for {selected.name} <ArrowRight size={13} />
                   </a>
-                  <Link
-                    href={`/universities/${university.slug}/clear-cost`}
+                  <button
+                    type="button"
+                    onClick={() => openPanel('clear-cost')}
                     className="ed-btn ed-btn-outline min-h-[42px] px-4 text-xs font-bold"
                   >
-                    Printable ClearCost Sheet <ArrowRight size={13} />
-                  </Link>
+                    ClearCost Sheet &amp; PDF <ArrowRight size={13} />
+                  </button>
                   <button
                     type="button"
                     onClick={() => openPanel('documents')}
@@ -1005,19 +1013,13 @@ export default function UniversityProfileClient({
                       <div className="py-2.5 flex items-start justify-between gap-3">
                         <dt className="text-slate-700 font-medium">EduExpress Service Fee</dt>
                         <dd className="text-right font-bold text-emerald-800">
-                          {isMalaysia ? 'BDT 0 (Free)' : 'BDT 0 Pre-Visa'}
+                          {isFreeConsultancy ? 'BDT 0 (Free)' : 'BDT 0 Pre-Visa'}
                         </dd>
                       </div>
                     </dl>
                   </div>
                   <div className="mt-4 rounded-lg bg-emerald-50/80 border border-emerald-200/70 p-3 text-[11px] leading-relaxed text-emerald-950">
-                    {isMalaysia
-                      ? 'Malaysia Policy: BDT 0 EduExpress agency service fee. You only pay official university & EMGS fees.'
-                      : isChina
-                        ? 'China Policy: BDT 0 EduExpress service fee before visa approval. Full package (BDT 200,000) is payable only after your student visa is issued.'
-                        : isEurope
-                          ? 'Europe & UK Policy: BDT 0 EduExpress service fee before visa approval. Service fee (BDT 100,000) is payable only after your student visa is issued.'
-                          : `${university.country} Policy: BDT 0 EduExpress service fee before visa approval. Full itemized fees are provided on your written ClearCost Sheet prior to submission.`}
+                    {destinationPkg.summary}
                   </div>
                 </div>
 
@@ -1079,6 +1081,29 @@ export default function UniversityProfileClient({
           {!selected && generalFeeTable}
         </section>
 
+        {/* 2b. Interactive ClearCost Sheet & Instant PDF Download Section */}
+        <section {...panelProps('clear-cost')} className={sheetClass}>
+          <UniversityClearCostSheet
+            university={{
+              name: university.name,
+              slug: university.slug,
+              city: university.city,
+              country: university.country,
+              recognitionAuthority: recognitionLabel,
+            }}
+            programs={programs}
+            fallbackDocuments={generalDetails.documents}
+            selectedProgramId={selected?.id || ''}
+            onSelectProgramId={chooseProgram}
+            scholarshipOptions={scholarshipOptions}
+            clearCostBlueprints={clearCostBlueprints}
+            selectedScholarship={activeScenario}
+            onSelectScholarship={setScholarshipScenario}
+            intakeLabel={intakeMonths.length ? intakeMonths.join(' / ') : 'Next Available Intake'}
+            assessmentHref={assessmentHref}
+          />
+        </section>
+
         {/* 3. Scholarships & Financial Aid Section */}
         <section {...panelProps('scholarships')} className={sheetClass}>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
@@ -1134,6 +1159,74 @@ export default function UniversityProfileClient({
               </p>
             </div>
           )}
+
+          {/* University-Specific Conditions to Continue Scholarships (Year 2+ Renewal Rules) */}
+          {(() => {
+            const blueprintRenewalItems = clearCostBlueprints.flatMap((bp) =>
+              (bp.scholarshipRules || [])
+                .filter((r) => Boolean(r.renewalCondition?.trim()))
+                .map((r) => ({
+                  key: `${bp.degreeLevel}-${r.id}`,
+                  badge: `${bp.degreeLevel} · ${r.category}`,
+                  title: r.title ? `${r.category} (${r.title})` : r.category,
+                  condition: r.renewalCondition!.trim(),
+                  verified: bp.verificationStatus === 'VERIFIED',
+                })),
+            );
+            const catalogRenewalItems =
+              blueprintRenewalItems.length > 0
+                ? []
+                : scholarshipOptions
+                    .filter((opt) => (opt.renewal && opt.renewal.length > 0) || opt.coverage.some((c) => /2nd year|year 2/i.test(c)))
+                    .map((opt) => {
+                      const yr2 = opt.coverage.filter((c) => /2nd year|year 2|annual review/i.test(c));
+                      const merged = Array.from(new Set([...yr2, ...(opt.renewal || [])])).join(' ');
+                      return {
+                        key: opt.id,
+                        badge: opt.levels.length ? opt.levels.join(' / ') : opt.type,
+                        title: opt.title,
+                        condition: merged,
+                        verified: false,
+                      };
+                    })
+                    .filter((item) => item.condition.length > 0);
+            const renewalItems = blueprintRenewalItems.length > 0 ? blueprintRenewalItems : catalogRenewalItems;
+
+            if (renewalItems.length === 0) return null;
+            return (
+              <div className="mt-6 rounded-2xl border border-amber-300/80 bg-amber-50/70 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0c3733]">
+                    Conditions to Continue {shortName} Scholarships (Year 2+ Annual Renewal)
+                  </h3>
+                  {blueprintRenewalItems.some((i) => i.verified) && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                      <CheckCircle2 size={12} /> Verified Renewal Policy
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-xs text-slate-700">
+                  Every university enforces specific academic, ranking, attendance, and conduct conditions to continue scholarships beyond the 1st year. Review {shortName}&apos;s exact renewal rules before applying:
+                </p>
+                <div className="mt-3 space-y-2.5">
+                  {renewalItems.map((item) => (
+                    <div
+                      key={item.key}
+                      className="rounded-xl border border-amber-200 bg-white/90 px-4 py-3 text-xs leading-5 text-slate-800"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-[#0c3733] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                          {item.badge}
+                        </span>
+                        <strong className="font-bold text-[#0c3733]">{item.title}</strong>
+                      </div>
+                      <p className="mt-1.5 text-slate-700">{item.condition}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Student Guidance on Scholarships */}
           <div className="mt-6 rounded-2xl border border-slate-200/90 bg-slate-50/80 p-5">

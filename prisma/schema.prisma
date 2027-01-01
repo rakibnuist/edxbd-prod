@@ -60,11 +60,13 @@ model University {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  programs       Program[]
-  fees           Fee[]
-  scholarships   Scholarship[]
-  costPlans      CostPlan[]
-  evidenceAssets EvidenceAsset[]
+  programs            Program[]
+  fees                Fee[]
+  scholarships        Scholarship[]
+  costPlans           CostPlan[]
+  evidenceAssets      EvidenceAsset[]
+  clearCostSheets     IssuedClearCostSheet[]
+  clearCostBlueprints ClearCostBlueprint[]
 }
 
 model Program {
@@ -328,6 +330,7 @@ model Lead {
   activities      ActivityEvent[]
   financeIncomes  FinanceIncome[]
   financeExpenses FinanceExpense[]
+  clearCostSheets IssuedClearCostSheet[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -866,4 +869,125 @@ model InternalSourceWatch {
   @@index([entityType, entityId])
   @@index([status, lastCheckedAt])
   @@index([country])
+}
+
+// Official counselor-issued ClearCost™ Written Fee Schedules tied to a specific student dossier.
+// Immutable once issued/acknowledged; revisions create a new version (V1 -> V2) and mark prior active versions SUPERSEDED.
+model IssuedClearCostSheet {
+  id                           String      @id @default(cuid())
+  sheetCode                    String      @unique // e.g. CCS-2027-0001-V1
+  version                      Int         @default(1)
+  status                       String      @default("ISSUED") // ISSUED | ACKNOWLEDGED | SUPERSEDED | EXPIRED | VOID
+
+  leadId                       String
+  lead                         Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  studentName                  String
+  leadRef                      String?
+
+  universityId                 String?
+  university                   University? @relation(fields: [universityId], references: [id], onDelete: SetNull)
+  universityName               String
+  universitySlug               String?
+  city                         String?
+  country                      String
+  programName                  String
+  degreeLevel                  String?
+  intake                       String
+  recognitionAuthority         String?
+  recognitionSourceUrl         String?
+
+  packageTier                  String      // CHINA_2L | EUROPE_1L | FREE_UK_MY
+  packageTitle                 String
+  serviceFeeBdt                Float       @default(0)
+  paymentProtectionOption      String      @default("NONE") // OPTION_A_DOCS | OPTION_B_15K_DEPOSIT | NONE
+
+  studyCurrency                String      @default("CNY")
+  fxRateToBdt                  Float?
+  fxRateDate                   String?
+
+  scholarshipTitle             String?
+  scholarshipConfirmed         Boolean     @default(false)
+  scholarshipNote              String?
+
+  lineItemsJson                String      // JSON array of ClearCostLineItem (3 buckets x 5 facts)
+  totalsJson                   String      // JSON of ClearCostTotals
+  notesJson                    String      @default("[]")
+
+  counselorName                String
+  counselorRole                String?
+  counselorPhone               String?
+  issuedByUserId               String?
+  issuedAt                     DateTime    @default(now())
+  validUntil                   DateTime
+
+  acknowledgedAt               DateTime?
+  acknowledgedByName           String?
+  acknowledgedRelation         String?     // Student | Father | Mother | Legal Guardian
+  acknowledgedSignatureDataUrl String?
+  acknowledgedIp               String?
+  acknowledgedUserAgent        String?
+
+  createdAt                    DateTime    @default(now())
+  updatedAt                    DateTime    @updatedAt
+
+  @@index([leadId, createdAt])
+  @@index([status, validUntil])
+  @@index([country])
+}
+
+// Single authoritative, structured ClearCost™ Blueprint per (universitySlug + degreeLevel).
+// Solves split-brain catalog data and powers BOTH Public University ClearCost Sheets and Admin/Counselor ClearCost Studio.
+model ClearCostBlueprint {
+  id                                 String      @id @default(cuid())
+  universityId                       String?
+  university                         University? @relation(fields: [universityId], references: [id], onDelete: SetNull)
+  universitySlug                     String
+  universityName                     String
+  city                               String?
+  country                            String
+  degreeLevel                        String      // e.g. Bachelor | Master | PhD | MBBS | Diploma | Chinese Language
+  studyCurrency                      String      @default("CNY")
+
+  // Structured Base University Fees (never free-text ambiguity)
+  tuitionPerYear                     Float?
+  tuitionNotes                       String?
+  applicationFeeAmount               Float?
+  applicationFeeNotes                String?
+  enrollmentDepositAmount            Float?
+  enrollmentDepositCreditedToTuition Boolean     @default(true)
+  enrollmentDepositRefundable        Boolean     @default(true)
+  enrollmentDepositNotes             String?
+  dormitoryDepositAmount             Float?
+  dormitoryDepositRefundable         Boolean     @default(true)
+  insurancePerYear                   Float?
+  inChinaMedicalOnce                 Float?
+  residencePermitPerYear             Float?
+  requiresGuangdongNotarization      Boolean     @default(false)
+  notarizationEstimateAmount         Float?
+  otherMandatoryFeesJson             String      @default("[]") // Extra verified mandatory items
+
+  // Structured JSON arrays for Room Tiers, Formula-Calculated Scholarships & Program-Specific Documents
+  dormitoryOptionsJson               String      @default("[]") // ClearCostDormitoryOption[]
+  scholarshipRulesJson               String      @default("[]") // ClearCostBlueprintScholarshipRule[]
+  noScholarshipConfirmed             Boolean     @default(false) // Explicitly distinguishes "verified none" from "missing"
+  requiredDocumentsJson              String      @default("[]") // string[]
+  programRequirementsJson            String      @default("[]") // Program entry requirements (age, GPA, language, duration)
+  cscaRequirement                    String?     // Highlighted CSCA exam requirement (China undergraduate)
+  applicableProgramsJson             String      @default("[]") // Optional program-specific tuition overrides
+  counselorNotesJson                 String      @default("[]") // Default printed notes
+
+  // Verification & Governance
+  verificationStatus                 String      @default("NEEDS_REVIEW") // VERIFIED | NEEDS_REVIEW
+  verifiedBy                         String?
+  verifiedAt                         DateTime?
+  validUntil                         DateTime?
+  sourceSummary                      String?
+
+  createdAt                          DateTime    @default(now())
+  updatedAt                          DateTime    @updatedAt
+
+  @@unique([universitySlug, degreeLevel])
+  @@index([country])
+  @@index([verificationStatus])
+  @@index([universitySlug])
 }

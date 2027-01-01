@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { AlertTriangle, Plus, Search, X } from 'lucide-react';
+import { AlertTriangle, Download, Loader2, Plus, Search, X } from 'lucide-react';
 import { FEE_LABELS, FIRST_YEAR_FEES, firstYearEstimate, type FeeCategory, type FeeRow, type ProgramRow } from '@/lib/catalog-views';
-import { trackCompareCompleted, trackCompareStarted } from '@/lib/conversion-events';
+import { trackCompareCompleted, trackCompareStarted, trackCostSheetDownloaded } from '@/lib/conversion-events';
 import FinancialFeasibilityCard from '@/components/finders/FinancialFeasibilityCard';
 
 const MAX = 3;
@@ -26,6 +26,8 @@ export default function CostCompare({ programs, fees }: Props) {
   const pathname = usePathname();
   const [query, setQuery] = useState('');
   const [rate, setRate] = useState('');
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const selectedKeys = useMemo(() => (searchParams.get('p') || '').split(',').filter(key => programs.some(row => row.key === key)).slice(0, MAX), [searchParams, programs]);
   const selected = selectedKeys.flatMap(key => programs.find(row => row.key === key) || []);
   const bdtRate = /^\d+(\.\d+)?$/.test(rate.trim()) && Number(rate) > 0 ? Number(rate) : null;
@@ -65,6 +67,59 @@ export default function CostCompare({ programs, fees }: Props) {
   });
   const byCategory = (list: FeeRow[], category: FeeCategory) => list.filter(fee => fee.category === category);
 
+  const handleDownloadComparisonPdf = async () => {
+    if (!columns.length) return;
+    setDownloadingPdf(true);
+    setPdfError(null);
+    try {
+      const payload = {
+        kind: 'comparison' as const,
+        bdtRate,
+        compareUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+        programs: columns.map(({ program, universityFees, estimate }) => ({
+          universityName: program.universityName,
+          universitySlug: program.universitySlug,
+          city: program.city,
+          country: 'China',
+          programName: program.name,
+          level: program.level,
+          tuitionLabel: program.tuitionLabel || 'Not recorded',
+          fees: FIRST_YEAR_FEES.map((category) => {
+            const matched = byCategory(universityFees, category);
+            return {
+              label: FEE_LABELS[category],
+              value: matched.length ? matched.map((f) => f.cost).join('; ') : 'Not recorded',
+            };
+          }),
+          firstYearTotalCny: estimate.total,
+          partialCny: estimate.partial,
+          unclearItems: estimate.unclear,
+          missingItems: estimate.missing,
+        })),
+      };
+      const res = await fetch('/api/clear-cost/preview-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('Could not generate comparison PDF.');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'EduExpress-ClearCost-Comparison.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      trackCostSheetDownloaded({ destination: 'china', label: 'compare_costs_pdf', count: columns.length });
+    } catch (err) {
+      setPdfError(err instanceof Error ? err.message : 'Could not download comparison PDF.');
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
+
   return (
     <section aria-label="First-year cost comparison" className="bg-canvas-soft py-12 lg:py-16">
       <div className="mx-auto max-w-[1200px] px-5 lg:px-8">
@@ -95,6 +150,24 @@ export default function CostCompare({ programs, fees }: Props) {
         )}
         {columns.length > 0 && (
           <>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-petrol-800/15 bg-white px-5 py-4">
+              <div>
+                <p className="text-sm font-extrabold text-petrol-800">Save or share this side-by-side comparison</p>
+                <p className="text-xs text-ink-soft">
+                  Download an instant A4 ClearCost Comparison PDF with zero sign-up required.
+                </p>
+                {pdfError && <p className="mt-1 text-xs font-semibold text-red-600">{pdfError}</p>}
+              </div>
+              <button
+                type="button"
+                onClick={handleDownloadComparisonPdf}
+                disabled={downloadingPdf}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#e9a21b] px-5 text-xs font-extrabold text-[#101f1b] shadow-sm transition hover:bg-[#d89312] disabled:opacity-60"
+              >
+                {downloadingPdf ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
+                {downloadingPdf ? 'Generating PDF…' : 'Download ClearCost Comparison PDF'}
+              </button>
+            </div>
             <p className="mt-4 text-[14px] leading-5 text-ink-mute">
               Figures are copied from recorded university fee schedules and may be out of date. A total appears only when tuition and every recorded first-year fee is one explicit CNY amount; ranges, room choices and unclear periods are left for you to confirm. Living costs, flights, visa and EduExpress service charges are not included.{' '}
               <Link href="/fees-and-transparency" className="font-bold text-petrol-800 underline">

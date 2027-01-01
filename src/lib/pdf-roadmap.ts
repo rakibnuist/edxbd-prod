@@ -431,18 +431,18 @@ export async function buildStudyRoadmapPdf(summary: RoadmapSummary): Promise<Uin
     color: petrolDark,
   });
 
-  page2.drawText('Headquarters: House 39, Road 2, Dhanmondi, Dhaka-1205, Bangladesh', {
+  page2.drawText('Headquarters: Evergreen Latif, House 12/1, Road 4/A (Ground Floor), Dhanmondi, Dhaka 1209, Bangladesh', {
     x: margin + 12,
     y: 77,
-    size: 8.5,
+    size: 8.2,
     font: fontRegular,
     color: textDark,
   });
 
-  page2.drawText('Direct WhatsApp / Hotline: +880 1886-999777  |  Email: info@eduexpressint.com  |  Web: eduexpressint.com', {
+  page2.drawText('WhatsApp / Hotline: +880 1983-333566 | +880 1329-663505 | Email: info@eduexpressint.com | eduexpressint.com', {
     x: margin + 12,
     y: 64,
-    size: 8.5,
+    size: 8.2,
     font: fontRegular,
     color: textMuted,
   });
@@ -456,7 +456,7 @@ export async function buildStudyRoadmapPdf(summary: RoadmapSummary): Promise<Uin
   });
 
   // Footer for Page 2
-  page2.drawText('Page 2 of 2 · Verified Academic Report · Generated with Gemini 4 Hydrogen · EduExpress', {
+  page2.drawText('Page 2 of 2 · Official Academic & ClearCost™ Roadmap · EduExpress International · eduexpressint.com', {
     x: margin,
     y: 20,
     size: 8,

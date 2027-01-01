@@ -20,5 +20,5 @@ export default async function UniversityClearCostRedirect({ params }: Props) {
   const { slug } = await params;
   const route = await getUniversityRoute(slug);
   if (!route) notFound();
-  permanentRedirect(`/universities/${route.record.slug}#fees`);
+  permanentRedirect(`/universities/${route.record.slug}#clear-cost`);
 }

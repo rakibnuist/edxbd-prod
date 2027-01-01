@@ -101,6 +101,9 @@ try {
   console.log('Syncing private Tier-2 InternalSourceWatch vault...');
   execSync('node scripts/seed-hidden-sources.mjs', { stdio: 'inherit' });
 
+  console.log('Seeding verified ClearCost Blueprints (NJUPT, HITSZ + CSCA Master Pro sync)...');
+  execSync('node scripts/seed-clearcost-blueprints.mjs', { stdio: 'inherit' });
+
   console.log('--- PRODUCTION DATABASE SYNC COMPLETED SUCCESSFULLY ---');
 } catch (err) {
   console.error('Error during production database sync:', err);

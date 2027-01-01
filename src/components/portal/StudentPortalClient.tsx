@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { FLAGSHIP_MILESTONES, type MilestoneKey } from '@/lib/student-portal';
 import { toSafeExternalUrl } from '@/lib/safe-url';
+import type { SerializedIssuedClearCost } from '@/lib/clear-cost-policy';
+import StudentClearCostCard from '@/components/portal/StudentClearCostCard';
 
 type PortalPayload = {
   student: {
@@ -47,6 +49,7 @@ type PortalPayload = {
     notes: string | null;
     studentUploadedUrl: string | null;
   }>;
+  clearCostSheets?: SerializedIssuedClearCost[];
   updates: Array<{
     id: string;
     type: string;
@@ -436,6 +439,16 @@ export default function StudentPortalClient({ token }: { token: string }) {
             })}
           </div>
         </section>
+
+        {/* Official ClearCost™ Written Fee Schedule & Guardian Digital Acknowledgment */}
+        {data.clearCostSheets && data.clearCostSheets.length > 0 && (
+          <StudentClearCostCard
+            token={token}
+            studentName={student.name}
+            sheets={data.clearCostSheets}
+            onAcknowledged={loadPortal}
+          />
+        )}
 
         {/* University Applications + Documents Checklist Grid */}
         <div className="grid gap-6 md:grid-cols-2">

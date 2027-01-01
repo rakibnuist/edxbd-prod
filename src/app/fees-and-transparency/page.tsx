@@ -19,9 +19,64 @@ export const metadata = pageMetadata({
 });
 
 const policyFacts = [
-  { label: 'File opening charge', value: '0', note: 'No fee for opening the China file' },
-  { label: 'EduExpress service fee', value: 'After visa', note: 'Subject to the written service agreement' },
-  { label: 'Earlier third-party costs', value: 'Written', note: 'Itemised before the student proceeds' },
+  { label: 'File opening charge', value: 'BDT 0', note: 'Zero upfront file charge across all destinations' },
+  { label: 'China full package', value: '2 Lakh', note: 'BDT 200,000 payable 100% after China visa approval' },
+  { label: 'Europe & North Cyprus', value: '1 Lakh', note: 'BDT 100,000 payable 100% after visa approval' },
+  { label: 'UK & Malaysia', value: 'Free', note: 'BDT 0 EduExpress consultancy service fee' },
+];
+
+const packageTiers = [
+  {
+    badge: 'Flagship · Payment After Visa',
+    title: 'China — Payment After Visa Package',
+    price: 'BDT 200,000',
+    sublabel: '2 Lakh Taka · 100% after China visa approval',
+    destinations: 'China (CSC, Provincial, University Scholarships, Bachelor, Master, PhD & MBBS)',
+    includes: [
+      'BDT 0 file-opening fee & BDT 0 service charge before visa',
+      'One University Application Fee included (safe option selected; extra universities paid separately)',
+      'Admission filing, scholarship support, JW201/JW202, China visa processing & Embassy visa fee',
+      'BD medical checkup, pre-departure briefing, one-way Dhaka–China air ticket & airport pickup',
+    ],
+    protection: 'Option A (BDT 0 deposit with documented original custody) or Option B (BDT 15,000 refundable/deductible deposit, keep originals).',
+    tone: kit.cardSage,
+    href: '/china-visa-first-policy',
+    cta: 'Read China package terms',
+  },
+  {
+    badge: 'Payment After Visa',
+    title: 'Europe & North Cyprus',
+    price: 'BDT 100,000',
+    sublabel: '1 Lakh Taka · 100% after visa / entry permit approval',
+    destinations: 'Hungary, Finland, Malta, Cyprus (EU), North Cyprus (TRNC), Georgia, Greece & Croatia',
+    includes: [
+      'BDT 0 file-opening fee & BDT 0 service charge before visa',
+      'Accredited university shortlisting & direct admission filing',
+      'Student File & source-of-funds audit for embassy compliance',
+      'VFS / Embassy / Entry Permit filing & interview preparation',
+    ],
+    protection: 'Zero service charge on visa refusal. University tuition, attestation, insurance, consular & flight costs are paid directly to official recipients.',
+    tone: kit.cardOutline,
+    href: '/compare-study-destinations',
+    cta: 'Compare Europe destinations',
+  },
+  {
+    badge: '100% Free Consultancy',
+    title: 'United Kingdom & Malaysia',
+    price: 'BDT 0',
+    sublabel: 'Zero EduExpress agency service charge',
+    destinations: 'United Kingdom (UK) & Malaysia (Public and Private Universities)',
+    includes: [
+      'BDT 0 file-opening charge & BDT 0 EduExpress service fee',
+      'Course shortlisting, offer letter & CAS / eVAL processing',
+      'Scholarship & bursary eligibility guidance',
+      'UKVI Student Visa / EMGS Student Pass & Student File guidance',
+    ],
+    protection: 'Students pay all tuition, CAS deposits, UKVI/IHS/IOM (UK), or EMGS/SEV/medical (Malaysia) charges directly to official bodies.',
+    tone: kit.cardLime,
+    href: '/study-in-malaysia-from-bangladesh',
+    cta: 'Explore UK & Malaysia',
+  },
 ];
 
 const feeSteps = [
@@ -82,13 +137,13 @@ export default async function FeesAndTransparencyPage() {
         }
         aside={
           <div className={kit.cardDark}>
-            <p className="text-[15px] font-semibold text-white/80">China payment policy</p>
+            <p className="text-[15px] font-semibold text-white/80">EduExpress service fee tiers</p>
             <dl className="mt-4 grid gap-4">
               {policyFacts.map(fact => (
                 <div key={fact.label} className="grid grid-cols-[1fr_auto] gap-x-5 border-t border-white/10 pt-4 first:border-t-0 first:pt-0">
                   <dt className="text-[16px] font-semibold text-white">{fact.label}</dt>
-                  <dd className="row-span-2 self-center font-display text-[30px] font-black leading-none text-lime">{fact.value}</dd>
-                  <dd className="mt-0.5 text-[15px] leading-6 text-white/75">{fact.note}</dd>
+                  <dd className="row-span-2 self-center font-display text-[26px] font-black leading-none text-lime">{fact.value}</dd>
+                  <dd className="mt-0.5 text-[14px] leading-5 text-white/75">{fact.note}</dd>
                 </div>
               ))}
             </dl>
@@ -99,8 +154,40 @@ export default async function FeesAndTransparencyPage() {
       <TrustBar />
 
       <Section
+        title="EduExpress service packages — three clear tiers."
+        intro="No file-opening charge on any route. Every university, embassy, medical, attestation and deposit fee is separated in writing on your ClearCost Sheet."
+      >
+        <div data-anim="stagger" className="grid gap-6 lg:grid-cols-3">
+          {packageTiers.map(pkg => (
+            <article key={pkg.title} className={`${pkg.tone} flex flex-col justify-between`}>
+              <div>
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-petrol-700">{pkg.badge}</p>
+                <h3 className={`mt-2 ${kit.h3}`}>{pkg.title}</h3>
+                <p className="mt-4 font-display text-[36px] font-black leading-none tracking-[-0.02em] text-petrol-800">{pkg.price}</p>
+                <p className="mt-1.5 text-[14px] font-semibold text-ink-soft">{pkg.sublabel}</p>
+                <p className="mt-3 text-[13.5px] leading-6 text-ink-mute">{pkg.destinations}</p>
+                <ul className="mt-5 grid gap-2.5 border-t border-petrol-800/10 pt-4">
+                  {pkg.includes.map(line => (
+                    <li key={line} className="flex gap-2 text-[14px] leading-5 text-petrol-800">
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#1b7a57]" aria-hidden="true" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 rounded-xl bg-white/80 p-3 text-[13px] leading-5 text-ink-soft">{pkg.protection}</p>
+              </div>
+              <Link href={pkg.href} className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-bold text-petrol-800 hover:underline">
+                {pkg.cta} <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        tone="sage"
         title="See the cost before you choose."
-        intro="The university page is the main cost record. Separate cost pages redirect back to it, so there is one data point in one place."
+        intro="Every university profile now includes an interactive ClearCost Sheet with instant zero-friction PDF download — separating university fees, third-party costs, and EduExpress charges."
         action={
           <Link href="/universities" className="ed-btn ed-btn-outline min-h-[52px] px-7">
             Open the university finder <ArrowRight size={18} aria-hidden="true" />

@@ -12,6 +12,7 @@ import type { LeadRecord } from '@/lib/lead-workflow';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import { APPLICATION_STAGE_OPTIONS, portalProgressPct, resolvePortalMilestoneStep } from '@/lib/student-portal';
 import { buildWhatsAppUrl, formatWaTemplateMessage } from '@/lib/wa-templates';
+import ClearCostIssuerPanel from '@/components/admin/ClearCostIssuerPanel';
 
 export type EmployeeOption = {
   id: string;
@@ -748,6 +749,24 @@ export default function LeadPortalDrawerSection({
           </div>
         )}
       </div>
+
+      {/* Official ClearCost™ Written Fee Schedules */}
+      <details className="rounded-xl border border-emerald-200 bg-white p-3.5">
+        <summary className="flex cursor-pointer items-center justify-between text-xs font-extrabold text-[#0c3733]">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck size={15} className="text-emerald-700" />
+            Official ClearCost™ Sheet Issuer &amp; History
+          </span>
+          <span className="text-[11px] font-semibold text-emerald-700">Open</span>
+        </summary>
+        <div className="mt-3">
+          <ClearCostIssuerPanel
+            leadId={lead.id}
+            isAdmin={!isCounselor}
+            onIssued={loadPortalDetails}
+          />
+        </div>
+      </details>
 
       {/* Direct Student Portal Reply + Timeline */}
       <div className="border-t border-slate-200 pt-3">

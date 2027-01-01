@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, rateLimitExceeded } from '@/lib/rate-limit';
 import { portalProgressPct, resolvePortalMilestoneStep } from '@/lib/student-portal';
 import { buildWhatsAppUrl, parseNumericGpa } from '@/lib/wa-templates';
+import { serializeIssuedClearCost } from '@/lib/clear-cost-server';
 import prisma from '@/lib/prisma';
 
 const TOKEN_REGEX = /^[a-zA-Z0-9_-]{8,80}$/;
@@ -13,6 +14,8 @@ const PUBLIC_EVENT_TYPES = new Set([
   'student_message',
   'reply_to_student',
   'lead_status_changed',
+  'clearcost_issued',
+  'clearcost_acknowledged',
 ]);
 
 export async function GET(
@@ -92,6 +95,11 @@ export async function GET(
             createdAt: true,
           },
         },
+        clearCostSheets: {
+          where: { status: { not: 'VOID' } },
+          orderBy: [{ version: 'desc' }, { createdAt: 'desc' }],
+          take: 10,
+        },
         createdAt: true,
         updatedAt: true,
       },
@@ -144,6 +152,7 @@ export async function GET(
         },
         universityApps: lead.universityApps,
         documents: lead.documents,
+        clearCostSheets: lead.clearCostSheets.map(serializeIssuedClearCost),
         updates,
       },
       { headers: { 'Cache-Control': 'no-store' } },
