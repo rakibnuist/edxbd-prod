@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { isAdminRole } from '@/lib/auth';
-import { verifyLiveStaffUser } from '@/lib/auth-user';
+import {
+  NON_B2B_LEAD_WHERE,
+  buildCounselorVisibleLeadWhere,
+  verifyLiveStaffUser,
+} from '@/lib/auth-user';
 import prisma from '@/lib/prisma';
 import {
   CLEARCOST_PACKAGES,
@@ -123,33 +127,24 @@ export async function GET(request: NextRequest) {
     const isAdmin = isAdminRole(actor.role);
 
     if (mode === 'leads') {
-      const leadWhere: Record<string, unknown> = {
-        channelType: { not: 'B2B' },
-      };
-      if (!isAdmin && actor.employee?.id) {
-        leadWhere.assignedEmployeeId = actor.employee.id;
-      }
-      if (q) {
-        leadWhere.OR = [
-          { name: { contains: q } },
-          { phone: { contains: q } },
-          { leadRef: { contains: q } },
-          { university: { contains: q } },
-        ];
-      }
+      const leadWhere = isAdmin
+        ? NON_B2B_LEAD_WHERE
+        : buildCounselorVisibleLeadWhere(actor.employee || null);
 
       const leads = await prisma.lead.findMany({
         where: leadWhere,
         orderBy: [{ updatedAt: 'desc' }],
-        take: 25,
         select: {
           id: true,
           name: true,
           phone: true,
+          email: true,
           country: true,
           university: true,
           program: true,
           degree: true,
+          status: true,
+          isApplication: true,
           assessIntake: true,
           leadRef: true,
           legacyCrmId: true,
@@ -157,34 +152,50 @@ export async function GET(request: NextRequest) {
         },
       });
 
+      let mappedLeads = leads.map((l) => ({
+        id: l.id,
+        name: l.name,
+        phone: l.phone,
+        email: l.email || '',
+        country: l.country || 'China',
+        university: l.university,
+        program: l.program,
+        degree: l.degree,
+        status: l.status || 'new',
+        isApplication: Boolean(l.isApplication),
+        intake: l.assessIntake || 'September 2027',
+        leadRef: formatFileReference({ leadRef: l.leadRef, legacyCrmId: l.legacyCrmId }),
+        publicToken: l.publicToken,
+      }));
+
+      const totalCount = mappedLeads.length;
+
+      if (q) {
+        const needle = q.toLowerCase();
+        const digitsNeedle = q.replace(/\D/g, '');
+        mappedLeads = mappedLeads.filter((l) => {
+          const hay = `${l.name} ${l.phone} ${l.email} ${l.leadRef} ${l.university || ''} ${l.country} ${l.program || ''} ${l.status}`.toLowerCase();
+          if (hay.includes(needle)) return true;
+          if (digitsNeedle.length >= 4) {
+            const phoneDigits = (l.phone || '').replace(/\D/g, '');
+            if (phoneDigits.includes(digitsNeedle)) return true;
+          }
+          return false;
+        });
+      }
+
       return NextResponse.json(
         {
-          leads: leads.map((l) => ({
-            id: l.id,
-            name: l.name,
-            phone: l.phone,
-            country: l.country || 'China',
-            university: l.university,
-            program: l.program,
-            degree: l.degree,
-            intake: l.assessIntake || 'September 2027',
-            leadRef: formatFileReference({ leadRef: l.leadRef, legacyCrmId: l.legacyCrmId }),
-            publicToken: l.publicToken,
-          })),
+          leads: mappedLeads,
+          totalCount,
         },
         { headers: NO_STORE_HEADERS },
       );
     }
 
-    const whereClause: Record<string, unknown> = {};
-    if (!isAdmin) {
-      whereClause.lead = {
-        assignedEmployeeId: actor.employee?.id || '__none__',
-        channelType: { not: 'B2B' },
-      };
-    } else {
-      whereClause.lead = { channelType: { not: 'B2B' } };
-    }
+    const whereClause: Record<string, unknown> = {
+      lead: isAdmin ? NON_B2B_LEAD_WHERE : buildCounselorVisibleLeadWhere(actor.employee || null),
+    };
 
     if (q) {
       whereClause.OR = [
@@ -199,7 +210,6 @@ export async function GET(request: NextRequest) {
       prisma.issuedClearCostSheet.findMany({
         where: whereClause,
         orderBy: [{ issuedAt: 'desc' }],
-        take: 80,
       }),
       prisma.clearCostBlueprint.groupBy({
         by: ['verificationStatus'],

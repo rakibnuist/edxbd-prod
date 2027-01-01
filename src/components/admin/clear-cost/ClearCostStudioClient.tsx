@@ -95,10 +95,13 @@ interface LeadPickOption {
   id: string;
   name: string;
   phone: string;
+  email?: string;
   country: string;
   university: string | null;
   program: string | null;
   degree: string | null;
+  status?: string;
+  isApplication?: boolean;
   intake: string;
   leadRef: string;
   publicToken: string | null;
@@ -153,7 +156,10 @@ export default function ClearCostStudioClient() {
   const [studentName, setStudentName] = useState('');
   const [studentPhone, setStudentPhone] = useState('');
   const [leadQuery, setLeadQuery] = useState('');
-  const [leadOptions, setLeadOptions] = useState<LeadPickOption[]>([]);
+  const [leadTypeFilter, setLeadTypeFilter] = useState<'all' | 'leads' | 'applications'>('all');
+  const [allLeads, setAllLeads] = useState<LeadPickOption[]>([]);
+  const [loadingLeads, setLoadingLeads] = useState(false);
+  const [leadsTick, setLeadsTick] = useState(0);
   const [selectedLead, setSelectedLead] = useState<LeadPickOption | null>(null);
 
   // Sheet options
@@ -276,23 +282,44 @@ export default function ClearCostStudioClient() {
     });
   }, [allUniversities, bpCountry, bpFilter, bpSearch, matchesUniversityQuery]);
 
-  // Search existing B2C leads when in existing_lead mode
+  // Load ALL permitted B2C student leads & applications once (zero artificial 25-lead cap)
   useEffect(() => {
-    if (recipientMode !== 'existing_lead') return;
     let active = true;
-    const t = setTimeout(async () => {
-      const res = await fetch(`/api/admin/clear-cost/sheets?mode=leads&q=${encodeURIComponent(leadQuery)}`, {
-        cache: 'no-store',
-      });
-      if (!res.ok) return;
-      const json = await res.json();
-      if (active) setLeadOptions(json.leads || []);
-    }, 180);
+    const loadLeads = async () => {
+      setLoadingLeads(true);
+      try {
+        const res = await fetch('/api/admin/clear-cost/sheets?mode=leads', {
+          cache: 'no-store',
+        });
+        if (!res.ok || !active) return;
+        const json = await res.json();
+        if (active) setAllLeads(json.leads || []);
+      } finally {
+        if (active) setLoadingLeads(false);
+      }
+    };
+    loadLeads();
     return () => {
       active = false;
-      clearTimeout(t);
     };
-  }, [recipientMode, leadQuery]);
+  }, [leadsTick]);
+
+  const leadOptions = useMemo(() => {
+    const q = leadQuery.trim().toLowerCase();
+    const digitsNeedle = leadQuery.replace(/\D/g, '');
+    return allLeads.filter((l) => {
+      if (leadTypeFilter === 'leads' && l.isApplication) return false;
+      if (leadTypeFilter === 'applications' && !l.isApplication) return false;
+      if (!q) return true;
+      const hay = `${l.name} ${l.phone} ${l.email || ''} ${l.leadRef} ${l.university || ''} ${l.country} ${l.program || ''} ${l.status || ''}`.toLowerCase();
+      if (hay.includes(q)) return true;
+      if (digitsNeedle.length >= 4) {
+        const phoneDigits = (l.phone || '').replace(/\D/g, '');
+        if (phoneDigits.includes(digitsNeedle)) return true;
+      }
+      return false;
+    });
+  }, [allLeads, leadQuery, leadTypeFilter]);
 
   const loadUniversityForGenerator = useCallback(async (slug: string) => {
     setLoadingUni(true);
@@ -567,6 +594,7 @@ export default function ClearCostStudioClient() {
         setIssuedResult({ sheet: json.sheet, portalUrl: json.portalUrl, phone: studentPhone.trim() });
       }
       refreshRegistry();
+      setLeadsTick((t) => t + 1);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to issue official ClearCost Sheet.');
     } finally {
@@ -843,15 +871,15 @@ export default function ClearCostStudioClient() {
                 >
                   <UserPlus size={13} /> Walk-In / Desk
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setRecipientMode('existing_lead')}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold ${
-                    recipientMode === 'existing_lead' ? 'bg-white text-[#0c3733] shadow-xs' : 'text-slate-600'
-                  }`}
-                >
-                  <Users2 size={13} /> Existing CRM Lead
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setRecipientMode('existing_lead')}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold ${
+                      recipientMode === 'existing_lead' ? 'bg-white text-[#0c3733] shadow-xs' : 'text-slate-600'
+                    }`}
+                  >
+                    <Users2 size={13} /> Existing CRM ({allLeads.length})
+                  </button>
               </div>
 
               {recipientMode === 'walkin' ? (
@@ -873,35 +901,96 @@ export default function ClearCostStudioClient() {
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <input
-                    type="text"
-                    value={leadQuery}
-                    onChange={(e) => setLeadQuery(e.target.value)}
-                    placeholder="Search student name, phone, or file ref…"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold"
-                  />
-                  <div className="max-h-32 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200">
-                    {leadOptions.map((l) => (
-                      <button
-                        key={l.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedLead(l);
-                          if (l.intake) setIntake(l.intake);
-                        }}
-                        className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs ${
-                          selectedLead?.id === l.id ? 'bg-[#eef7f3] font-bold text-[#0c3733]' : 'hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="truncate">{l.name}</span>
-                        <span className="text-[10px] text-slate-500">{l.phone}</span>
-                      </button>
-                    ))}
+                  <div className="relative">
+                    <Search size={13} className="absolute left-3 top-2.5 text-slate-400" />
+                    <input
+                      type="text"
+                      value={leadQuery}
+                      onChange={(e) => setLeadQuery(e.target.value)}
+                      placeholder="Search all students by name, phone, ref, university…"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-xs font-semibold outline-none focus:border-[#0c3733] focus:bg-white"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex rounded-lg bg-slate-100 p-0.5 text-[10.5px] font-bold">
+                      {(
+                        [
+                          ['all', `All (${allLeads.length})`],
+                          ['leads', `Leads (${allLeads.filter((l) => !l.isApplication).length})`],
+                          ['applications', `Apps (${allLeads.filter((l) => l.isApplication).length})`],
+                        ] as const
+                      ).map(([k, label]) => (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => setLeadTypeFilter(k)}
+                          className={`rounded-md px-2 py-1 transition ${
+                            leadTypeFilter === k ? 'bg-white text-[#0c3733] shadow-xs' : 'text-slate-600'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="text-[10px] font-semibold text-slate-500">
+                      Showing <strong className="text-slate-800">{leadOptions.length}</strong>
+                    </span>
+                  </div>
+                  <div className="max-h-56 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200">
+                    {loadingLeads ? (
+                      <div className="p-3 text-center text-xs text-slate-400">Loading all CRM students…</div>
+                    ) : leadOptions.length === 0 ? (
+                      <div className="p-3 text-center text-xs text-slate-400">No students matched.</div>
+                    ) : (
+                      leadOptions.map((l) => (
+                        <button
+                          key={l.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedLead(l);
+                            if (l.intake) setIntake(l.intake);
+                          }}
+                          className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition ${
+                            selectedLead?.id === l.id ? 'bg-[#eef7f3] font-bold text-[#0c3733]' : 'hover:bg-slate-50'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate font-bold text-slate-900">
+                              {l.name}{' '}
+                              {l.isApplication && (
+                                <span className="ml-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-800">
+                                  APP
+                                </span>
+                              )}
+                            </p>
+                            <p className="truncate text-[10px] text-slate-500">
+                              {l.phone}
+                              {l.leadRef ? ` · ${l.leadRef}` : ''}
+                              {l.university ? ` · ${l.university}` : ` · ${l.country}`}
+                            </p>
+                          </div>
+                          {l.status && (
+                            <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[9.5px] font-bold capitalize text-slate-600">
+                              {l.status.replace(/_/g, ' ')}
+                            </span>
+                          )}
+                        </button>
+                      ))
+                    )}
                   </div>
                   {selectedLead && (
-                    <p className="text-[11px] font-bold text-emerald-800">
-                      Selected: {selectedLead.name} ({selectedLead.phone})
-                    </p>
+                    <div className="flex items-center justify-between rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-[11px] font-bold text-emerald-900">
+                      <span className="truncate">
+                        Selected: {selectedLead.name} ({selectedLead.phone})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedLead(null)}
+                        className="ml-2 shrink-0 text-[10px] font-extrabold text-emerald-700 hover:underline"
+                      >
+                        Clear
+                      </button>
+                    </div>
                   )}
                 </div>
               )}
