@@ -24,9 +24,9 @@ export const malaysiaEnglishReadiness = [
 ] as const;
 
 export const malaysiaBudgetTiers = [
-  'Public & Value MQA Tier (RM 14,000–24,000/yr)',
-  'Premier Private & UK Dual Tier (RM 24,000–38,000/yr)',
-  'UK / Australian Branch Campus (RM 38,000–62,000/yr)',
+  'Public & Value MQA Tier (MYR 12,000–22,000/yr)',
+  'Premier Private & UK/AU Dual Tier (MYR 22,000–36,000/yr)',
+  'Top Private & Dual-Degree / International Campuses (MYR 28,000–45,000/yr)',
   'Compare best-fit MQA universities & scholarships',
 ] as const;
 

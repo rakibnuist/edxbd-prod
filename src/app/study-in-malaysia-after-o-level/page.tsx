@@ -47,7 +47,7 @@ const ENTRY_PATHS = [
     oLevelRequirement: 'Minimum 5 Credits (Grade C / 4 or above) in O-Level or IGCSE',
     subjectRules: 'Business/Arts require Math & English; Science/Engineering/Computing require Math, English & relevant Sciences',
     tuitionStandard: 'RM 15,000 – RM 22,000 total (~BDT 4.53L – 6.64L)',
-    tuitionBranch: 'RM 25,000 – RM 36,000 total (~BDT 7.55L – 10.87L) at Sunway (MUFY), Taylor’s, or Nottingham (NFP)',
+    tuitionBranch: 'MYR 22,000 – MYR 34,000 total (~BDT 5.9L – 9.2L) at Sunway, Taylor’s, UOW Malaysia, or Xiamen MY',
     progression: 'Direct Year 1 Bachelor entry in Malaysia or progression into UK/Australian branch-campus degrees',
   },
   {
@@ -63,8 +63,8 @@ const ENTRY_PATHS = [
 const GLOBAL_PROGRESSION_ROUTES = [
   {
     icon: Award,
-    title: 'UK & Australian Branch Campuses in Malaysia',
-    body: 'Monash University Malaysia (Australian Group of Eight), University of Nottingham Malaysia (UK Russell Group), and Heriot-Watt University Malaysia award the exact same graduation parchment as their home campuses at roughly one-third of mainland tuition.',
+    title: 'International Branch Campuses in Malaysia',
+    body: 'University of Wollongong Malaysia (UOW Malaysia — Australian branch network) and Xiamen University Malaysia offer globally recognized international campus degrees right in Malaysia at roughly one-third of Western tuition.',
   },
   {
     icon: GraduationCap,

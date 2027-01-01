@@ -137,7 +137,7 @@ export function buildCatalogRoadmapFallback(req: RoadmapRequest): RoadmapSummary
         ]
     : [
         { name: 'Asia Pacific University of Technology & Innovation (APU)', city: 'Kuala Lumpur', estimatedYearOneCny: 28000, scholarshipCoverage: 'Merit Tuition Grant' },
-        { name: 'Monash University Malaysia', city: 'Subang Jaya', estimatedYearOneCny: 52000, scholarshipCoverage: 'High Achiever Award' },
+        { name: 'UCSI University', city: 'Kuala Lumpur', estimatedYearOneCny: 42000, scholarshipCoverage: 'University Merit Award' },
         { name: 'Sunway University', city: 'Petaling Jaya', estimatedYearOneCny: 34000, scholarshipCoverage: 'International Excellence Bursary' },
       ];
 

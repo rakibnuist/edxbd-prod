@@ -331,6 +331,42 @@ const nextConfig: NextConfig = {
         destination: '/universities/njupt',
         permanent: true,
       },
+      // Retired non-active Malaysia campus slugs -> active 60-university Malaysia directory (301, zero 404s)
+      {
+        source: '/universities/monash-university-malaysia',
+        destination: '/universities?country=Malaysia',
+        permanent: true,
+      },
+      {
+        source: '/universities/university-of-nottingham-malaysia',
+        destination: '/universities?country=Malaysia',
+        permanent: true,
+      },
+      {
+        source: '/universities/university-of-southampton-malaysia',
+        destination: '/universities?country=Malaysia',
+        permanent: true,
+      },
+      {
+        source: '/universities/heriot-watt-university-malaysia',
+        destination: '/universities?country=Malaysia',
+        permanent: true,
+      },
+      {
+        source: '/universities/intec-education-college',
+        destination: '/universities?country=Malaysia',
+        permanent: true,
+      },
+      {
+        source: '/universities/london-school-of-business-and-finance',
+        destination: '/universities/london-school-of-business-and-finance-malaysia',
+        permanent: true,
+      },
+      {
+        source: '/universities/university-of-wollongong-malaysia-uow-malaysia',
+        destination: '/universities/uow-malaysia',
+        permanent: true,
+      },
       // Commercial B2C query slug aliases (table & voice search variants)
       {
         source: '/clear-cost',

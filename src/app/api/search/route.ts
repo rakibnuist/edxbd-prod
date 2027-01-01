@@ -112,7 +112,7 @@ const PAGE_INDEX: SearchHit[] = [
     kind: 'guide',
     title: 'Malaysia Scholarships for Bangladeshi Students',
     href: '/malaysia-scholarships-bangladesh',
-    context: 'MTCP, MIS, Sunway, Taylor’s, APU & Monash Malaysia 10%–75% merit tuition waivers with BDT 0 EduExpress service fee',
+    context: 'MTCP, MIS, APU, SEGi, Taylor’s, Sunway & UCSI merit tuition waivers with BDT 0 EduExpress service fee',
   },
   {
     kind: 'guide',

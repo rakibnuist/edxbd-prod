@@ -22,19 +22,19 @@ type FeaturedUni = {
 
 const MARQUEE_LOGOS: { name: string; logo: string }[] = [
   { name: 'Universiti Malaya (UM)', logo: '/images/universities/logos/universiti-malaya.webp' },
-  { name: 'Monash University Malaysia', logo: '/images/universities/logos/monash-university-malaysia.webp' },
+  { name: 'Universiti Kebangsaan Malaysia (UKM)', logo: '/images/universities/logos/universiti-kebangsaan-malaysia.webp' },
+  { name: 'Universiti Sains Malaysia (USM)', logo: '/images/universities/logos/universiti-sains-malaysia.webp' },
+  { name: 'Universiti Putra Malaysia (UPM)', logo: '/images/universities/logos/universiti-putra-malaysia.webp' },
   { name: 'Universiti Teknologi Malaysia (UTM)', logo: '/images/universities/logos/universiti-teknologi-malaysia.webp' },
+  { name: 'UCSI University', logo: '/images/universities/logos/ucsi-university.webp' },
   { name: "Taylor's University", logo: '/images/universities/logos/taylors-university.webp' },
   { name: 'Sunway University', logo: '/images/universities/logos/sunway-university.webp' },
   { name: 'Asia Pacific University (APU)', logo: '/images/universities/logos/asia-pacific-university.webp' },
-  { name: 'UCSI University', logo: '/images/universities/logos/ucsi-university.webp' },
-  { name: 'University of Nottingham Malaysia', logo: '/images/universities/logos/university-of-nottingham-malaysia.webp' },
-  { name: 'University of Southampton Malaysia', logo: '/images/universities/logos/university-of-southampton-malaysia.webp' },
-  { name: 'Universiti Kebangsaan Malaysia (UKM)', logo: '/images/universities/logos/universiti-kebangsaan-malaysia.webp' },
-  { name: 'Universiti Putra Malaysia (UPM)', logo: '/images/universities/logos/universiti-putra-malaysia.webp' },
-  { name: 'INTI International University', logo: '/images/universities/logos/inti-international-university.webp' },
+  { name: 'INTI International University & College', logo: '/images/universities/logos/inti-international-university.webp' },
+  { name: 'UOW Malaysia (University of Wollongong)', logo: '/images/universities/logos/uow-malaysia.webp' },
+  { name: 'Xiamen University Malaysia', logo: '/images/universities/logos/xiamen-university-malaysia.webp' },
   { name: 'Management & Science University (MSU)', logo: '/images/universities/logos/management-and-science-university.webp' },
-  { name: 'SEGi University', logo: '/images/universities/logos/segi-university.webp' },
+  { name: 'Lincoln University College', logo: '/images/universities/logos/lincoln-university-college.webp' },
 ];
 
 const LOWEST_COST_PICKS: FeaturedUni[] = [
@@ -43,36 +43,36 @@ const LOWEST_COST_PICKS: FeaturedUni[] = [
     name: 'Universiti Malaya (UM)',
     shortName: 'UM',
     city: 'Kuala Lumpur',
-    badge: 'QS #60 · Malaysia #1 Public',
-    feeMyr: 'RM 14k–24k / yr',
-    feeBdt: '≈ ৳3.8L–6.5L',
-    highlight: 'Public subsidized tuition at Malaysia’s #1 global research university.',
+    badge: 'QS #58 · Malaysia #1 Public',
+    feeMyr: 'MYR 9,900 start',
+    feeBdt: 'MYR 59.4k full',
+    highlight: 'Public subsidized tuition at Malaysia’s #1 global research university (QS World #58).',
     logo: '/images/universities/logos/universiti-malaya.webp',
-    budgetTier: 'Public & Value MQA Tier (RM 14,000–24,000/yr)',
-  },
-  {
-    slug: 'universiti-teknologi-malaysia',
-    name: 'Universiti Teknologi Malaysia (UTM)',
-    shortName: 'UTM',
-    city: 'Johor Bahru & KL',
-    badge: 'QS #181 · Eng Top 100',
-    feeMyr: 'RM 16k–24k / yr',
-    feeBdt: '≈ ৳4.3L–6.5L',
-    highlight: 'Top public engineering & AI university with affordable living costs.',
-    logo: '/images/universities/logos/universiti-teknologi-malaysia.webp',
-    budgetTier: 'Public & Value MQA Tier (RM 14,000–24,000/yr)',
+    budgetTier: 'Public & Value MQA Tier (MYR 12,000–22,000/yr)',
   },
   {
     slug: 'universiti-putra-malaysia',
     name: 'Universiti Putra Malaysia (UPM)',
     shortName: 'UPM',
     city: 'Serdang, Selangor',
-    badge: 'QS #148 · Public Research',
-    feeMyr: 'RM 15k–22k / yr',
-    feeBdt: '≈ ৳4.0L–5.9L',
-    highlight: 'Low public tuition across CS, Biotech, Engineering & Business.',
+    badge: 'QS #134 · Public Research',
+    feeMyr: 'MYR 15,950 start',
+    feeBdt: 'MYR 47.5k full',
+    highlight: 'Low public tuition across CS, Biotech, Engineering, Business & Master’s tracks.',
     logo: '/images/universities/logos/universiti-putra-malaysia.webp',
-    budgetTier: 'Public & Value MQA Tier (RM 14,000–24,000/yr)',
+    budgetTier: 'Public & Value MQA Tier (MYR 12,000–22,000/yr)',
+  },
+  {
+    slug: 'universiti-teknologi-malaysia',
+    name: 'Universiti Teknologi Malaysia (UTM)',
+    shortName: 'UTM',
+    city: 'Johor Bahru & KL',
+    badge: 'QS #153 · Public Eng Hub',
+    feeMyr: 'MYR 13,750 start',
+    feeBdt: 'MYR 51.6k full',
+    highlight: 'Premier public engineering, AI & computing university with lower living costs.',
+    logo: '/images/universities/logos/universiti-teknologi-malaysia.webp',
+    budgetTier: 'Public & Value MQA Tier (MYR 12,000–22,000/yr)',
   },
   {
     slug: 'city-university-malaysia',
@@ -80,50 +80,38 @@ const LOWEST_COST_PICKS: FeaturedUni[] = [
     shortName: 'CityU MY',
     city: 'Petaling Jaya, Selangor',
     badge: 'O-Level & MOI Friendly',
-    feeMyr: 'RM 16k–24k / yr',
-    feeBdt: '≈ ৳4.3L–6.5L',
-    highlight: 'Fast private entry in Software Eng, IT, Business & MBA (no IELTS bridge OK).',
+    feeMyr: 'MYR 20,990 start',
+    feeBdt: 'MYR 55.5k full',
+    highlight: 'Accessible private entry in IT, Business, Hospitality & MBA (MOI / ELP routes).',
     logo: '/images/universities/logos/city-university-malaysia.webp',
-    budgetTier: 'Public & Value MQA Tier (RM 14,000–24,000/yr)',
+    budgetTier: 'Public & Value MQA Tier (MYR 12,000–22,000/yr)',
   },
 ];
 
 const TOP_RANKED_PICKS: FeaturedUni[] = [
   {
-    slug: 'monash-university-malaysia',
-    name: 'Monash University Malaysia',
-    shortName: 'Monash MY',
-    city: 'Sunway, Selangor',
-    badge: 'QS #37 · Australian Go8',
-    feeMyr: 'RM 42k–58k / yr',
-    feeBdt: '≈ ৳11.3L–15.6L',
-    highlight: 'Identical Australian Group of Eight degree at ~1/3 Australia cost.',
-    logo: '/images/universities/logos/monash-university-malaysia.webp',
-    budgetTier: 'UK / Australian Branch Campus (RM 38,000–62,000/yr)',
+    slug: 'ucsi-university',
+    name: 'UCSI University',
+    shortName: 'UCSI',
+    city: 'Kuala Lumpur',
+    badge: 'QS #269 · Top Private KL',
+    feeMyr: 'MYR 27,250 start',
+    feeBdt: 'MYR 85.2k full',
+    highlight: 'Malaysia’s #1 ranked private university in Kuala Lumpur across CS, Business, Health & Engineering.',
+    logo: '/images/universities/logos/ucsi-university.webp',
+    budgetTier: 'Premier Private & UK/AU Dual Tier (MYR 22,000–36,000/yr)',
   },
   {
     slug: 'taylors-university',
     name: "Taylor's University",
     shortName: "Taylor's",
     city: 'Subang Jaya, Selangor',
-    badge: 'QS #251 · #1 Private SE Asia',
-    feeMyr: 'RM 32k–48k / yr',
-    feeBdt: '≈ ৳8.6L–12.9L',
-    highlight: 'UWE Bristol UK dual awards + up to 50% merit tuition waivers.',
+    badge: 'QS #272 · UWE UK Dual',
+    feeMyr: 'MYR 31,491 start',
+    feeBdt: 'MYR 125.7k full',
+    highlight: 'UWE Bristol UK dual awards, MQA self-accreditation & lakeside campus near KL.',
     logo: '/images/universities/logos/taylors-university.webp',
-    budgetTier: 'Premier Private & UK Dual Tier (RM 24,000–38,000/yr)',
-  },
-  {
-    slug: 'asia-pacific-university',
-    name: 'Asia Pacific University (APU)',
-    shortName: 'APU',
-    city: 'Kuala Lumpur',
-    badge: 'De Montfort UK Dual · Tech #1',
-    feeMyr: 'RM 26k–38k / yr',
-    feeBdt: '≈ ৳7.0L–10.2L',
-    highlight: 'AI, Cybersecurity & CS hub in Tech Park KL — O-Level & HSC routes.',
-    logo: '/images/universities/logos/asia-pacific-university.webp',
-    budgetTier: 'Premier Private & UK Dual Tier (RM 24,000–38,000/yr)',
+    budgetTier: 'Top Private & Dual-Degree / International Campuses (MYR 28,000–45,000/yr)',
   },
   {
     slug: 'sunway-university',
@@ -131,11 +119,23 @@ const TOP_RANKED_PICKS: FeaturedUni[] = [
     shortName: 'Sunway',
     city: 'Subang Jaya, Selangor',
     badge: 'Lancaster UK Dual · QS 5-Star',
-    feeMyr: 'RM 28k–44k / yr',
-    feeBdt: '≈ ৳7.5L–11.9L',
-    highlight: 'Lancaster UK dual Bachelor awards + Jeffrey Cheah merit scholarships.',
+    feeMyr: 'MYR 7,500 1st sem',
+    feeBdt: 'MYR 67.8k full',
+    highlight: 'Lancaster University UK dual Bachelor awards + active Foundation/Diploma scholarships.',
     logo: '/images/universities/logos/sunway-university.webp',
-    budgetTier: 'Premier Private & UK Dual Tier (RM 24,000–38,000/yr)',
+    budgetTier: 'Premier Private & UK/AU Dual Tier (MYR 22,000–36,000/yr)',
+  },
+  {
+    slug: 'asia-pacific-university',
+    name: 'Asia Pacific University (APU)',
+    shortName: 'APU',
+    city: 'Kuala Lumpur',
+    badge: 'De Montfort UK Dual · Tech #1',
+    feeMyr: 'MYR 29,400 start',
+    feeBdt: 'MYR 120.4k full',
+    highlight: 'AI, Cybersecurity & CS hub in Tech Park KL with active international scholarships.',
+    logo: '/images/universities/logos/asia-pacific-university.webp',
+    budgetTier: 'Top Private & Dual-Degree / International Campuses (MYR 28,000–45,000/yr)',
   },
 ];
 
@@ -152,7 +152,7 @@ export default function MalaysiaTopPicksBand({
       {/* 1. Continuous Rolling University Logo Marquee Carousel */}
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
         <p className="text-center text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500">
-          Direct Access to <span className="text-[#0b7a53]">65 MQA Accredited Malaysian Universities</span> · BDT 0 Consultancy Fee
+          Direct Access to <span className="text-[#0b7a53]">60 MQA Accredited Malaysian Universities</span> · BDT 0 Consultancy Fee
         </p>
       </div>
 
@@ -291,7 +291,7 @@ export default function MalaysiaTopPicksBand({
         {/* Direct Link to Main University Directory (Keep Landing Page Fast!) */}
         <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-[12px] border border-slate-200 bg-white px-5 py-3.5 text-xs sm:flex-row">
           <p className="font-semibold text-slate-600">
-            Want to browse all <strong className="text-[#061c2e]">65 verified Malaysian universities</strong> with full course fees?
+            Want to browse all <strong className="text-[#061c2e]">60 verified Malaysian universities</strong> with full course fees?
           </p>
           <Link
             href="/universities?country=Malaysia"
@@ -299,7 +299,7 @@ export default function MalaysiaTopPicksBand({
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-1.5 font-extrabold text-[#0b7a53] underline underline-offset-4 hover:text-[#061c2e]"
           >
-            Explore All 65 Universities on Main Directory
+            Explore All 60 Universities on Main Directory
             <ExternalLink size={12} aria-hidden="true" />
           </Link>
         </div>

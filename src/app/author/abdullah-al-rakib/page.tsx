@@ -114,7 +114,7 @@ const authoredClusters = [
   {
     category: 'Europe, UK & Asia Visa & Scholarship Manuals',
     items: [
-      { label: 'Malaysia Scholarships & Merit Waivers Guide', href: '/malaysia-scholarships-bangladesh', note: 'MTCP, MIS, Sunway/Taylor’s/APU/Monash waivers & BDT 0 service fee' },
+      { label: 'Malaysia Scholarships & Merit Waivers Guide', href: '/malaysia-scholarships-bangladesh', note: 'MTCP, MIS, APU/SEGi/Sunway/Taylor’s/UCSI waivers & BDT 0 service fee' },
       { label: 'UK Student Visa & 28-Day Financial Rules', href: '/uk-student-visa-bangladesh', note: 'CAS, £13,347/£10,224 maintenance, IOM TB & VFS' },
       { label: 'UK Scholarships for Bangladeshi Students', href: '/uk-scholarships-bangladesh', note: 'Chevening, Commonwealth, GREAT £10k & automatic bursaries' },
       { label: 'Hungary Scholarships (Stipendium Hungaricum & SHED)', href: '/hungary-scholarships-bangladesh', note: 'Dual-portal DreamApply + SHED Bangladesh nomination' },

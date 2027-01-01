@@ -293,7 +293,7 @@ export default async function Malaysia2027IntakePage() {
                 Fee Policy
               </Link>
               <Link href="/universities?country=Malaysia" className="hover:underline">
-                All 65 Malaysia Unis
+                All 60 Malaysia Unis
               </Link>
               <Link href="/study-in-malaysia-from-bangladesh" className="hover:underline">
                 Full Malaysia Guide

@@ -65,7 +65,7 @@ const MALAYSIA_SCHOLARSHIP_FAQS = [
   {
     question: 'What merit scholarships are available for undergraduate (Bachelor’s & Foundation) Bangladeshi students in Malaysia?',
     answer:
-      'While Malaysian government awards (MIS/MTCP) are strictly for Master’s and PhD study, leading Malaysian private universities (such as Taylor’s University, Sunway University, Asia Pacific University — APU, UCSI University, SEGi, and INTI) and foreign branch campuses (Monash University Malaysia, University of Nottingham Malaysia, Curtin, and Swinburne Sarawak) offer automatic Undergraduate & Foundation Merit Scholarships ranging from 15% to 50% (and up to 100% for elite A-Level / HSC GPA 5.00 distinction holders) off annual tuition fees.',
+      'While Malaysian government awards (MIS/MTCP) are strictly for Master’s and PhD study, leading Malaysian private & international campuses (such as APU, SEGi, UNIRAZAK, University of Cyberjaya, Taylor’s University, Sunway University, UCSI University, INTI, and UOW Malaysia) offer Undergraduate & Foundation Merit Scholarships and tuition bursaries off annual tuition fees based on academic results.',
   },
   {
     question: 'How do Graduate Research Assistantships (GRA) work at Malaysian public universities (UM, UPM, UKM, USM, UTM)?',
@@ -193,7 +193,7 @@ export default async function MalaysiaScholarshipsPage() {
                 <GraduationCap size={16} className="text-emerald-700" /> Private &amp; Branch Unis
               </div>
               <p className="mt-2 text-base font-bold text-petrol-800">15% – 50% Waivers</p>
-              <p className="mt-1 text-xs text-slate-600">Automatic HSC/A-Level merit bursaries at APU, Taylor’s, Sunway, Monash &amp; UCSI.</p>
+              <p className="mt-1 text-xs text-slate-600">Merit bursaries &amp; tuition waivers at APU, SEGi, Taylor’s, Sunway, UoC &amp; UCSI.</p>
             </div>
 
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">

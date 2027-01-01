@@ -79,7 +79,7 @@ export default function Malaysia2027Experience({
               </h1>
 
               <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
-                Apply after O-Level, HSC, A-Level, or Bachelor’s to Malaysia’s 65 verified MQA universities — with an itemized RM + BDT ClearCost Sheet and <strong>zero EduExpress service fee</strong>.
+                Apply after O-Level, HSC, A-Level, or Bachelor’s to Malaysia’s 60 active MQA universities — with an itemized RM + BDT ClearCost Sheet and <strong>zero EduExpress service fee</strong>.
               </p>
 
               {/* Featured Kuala Lumpur Campus Photo */}
@@ -105,12 +105,12 @@ export default function Malaysia2027Experience({
               {/* 3 Compact Proof Chips */}
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 <div className="rounded-[12px] border border-white/15 bg-white/[0.08] px-3 py-2.5 text-center backdrop-blur-sm">
-                  <p className="font-display text-lg font-black tabular-nums text-[#fbbf24] sm:text-xl">65 Unis</p>
+                  <p className="font-display text-lg font-black tabular-nums text-[#fbbf24] sm:text-xl">60 Unis</p>
                   <p className="text-[11px] font-medium text-white/75">MQA Verified</p>
                 </div>
                 <div className="rounded-[12px] border border-white/15 bg-white/[0.08] px-3 py-2.5 text-center backdrop-blur-sm">
-                  <p className="font-display text-lg font-black tabular-nums text-white sm:text-xl">RM 14k+</p>
-                  <p className="text-[11px] font-medium text-white/75">≈ ৳3.8L/yr</p>
+                  <p className="font-display text-lg font-black tabular-nums text-white sm:text-xl">MYR 9.9k+</p>
+                  <p className="text-[11px] font-medium text-white/75">Entry tuition</p>
                 </div>
                 <div className="rounded-[12px] border border-[#9fe870]/35 bg-[#9fe870]/10 px-3 py-2.5 text-center backdrop-blur-sm">
                   <p className="font-display text-lg font-black tabular-nums text-[#9fe870] sm:text-xl">BDT 0</p>

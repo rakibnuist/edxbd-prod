@@ -3,37 +3,25 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Award,
-  BookOpen,
-  Building2,
-  CalendarCheck,
   CheckCircle2,
-  Clock,
-  Compass,
   ExternalLink,
-  FileText,
-  GraduationCap,
-  HelpCircle,
-  Landmark,
   MapPin,
-  Plane,
-  Scale,
-  School,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
-  Users,
   Wallet,
 } from 'lucide-react';
 import prisma from '@/lib/prisma';
-import { CtaBand, FaqBlock, JsonLd, PageHero, Section, TrustBar, kit } from '@/components/page/PageKit';
+import { FaqBlock, JsonLd, PageHero, Section, TrustBar, kit } from '@/components/page/PageKit';
 import EducationFitAssessment from '@/components/assessment/EducationFitAssessment';
+import MalaysiaPillarDirectory, { type MalaysiaPillarUniCard } from '@/components/malaysia/MalaysiaPillarDirectory';
+import malaysiaCatalog from '../../../data/malaysia-gaconnt-60.json';
 import { citationJsonLd, primaryImageOfPageSchema } from '@/lib/json-ld';
 import { ogImage, pageMetadata } from '@/lib/seo';
 
 const SITE = 'https://eduexpressint.com';
 const PATH = '/study-in-malaysia-from-bangladesh';
 const canonical = `${SITE}${PATH}`;
-const applyHref = '/apply?country=Malaysia';
 export const revalidate = 3600;
 
 const MALAYSIA_HUB_SOURCES = [
@@ -44,347 +32,114 @@ const MALAYSIA_HUB_SOURCES = [
 
 export async function generateMetadata() {
   return pageMetadata({
-    title: 'Study in Malaysia from Bangladesh 2027: Total Cost in BDT, EMGS Visa & BDT 0 Fee | EduExpress',
+    title: 'Study in Malaysia from Bangladesh 2027: 60 MQA Unis, Cost in BDT & EMGS Visa | EduExpress',
     description:
-      'Study in Malaysia from Bangladesh in 2027: total cost in BDT, MQA universities (UTM, APU, Taylor’s, Sunway, UCSI), EMGS eVAL visa timeline, MOI rules, and BDT 0 service charge.',
+      'Study in Malaysia from Bangladesh in 2027 across 60 active MQA universities (UM, UKM, USM, UPM, UTM, UCSI, Taylor’s, Sunway, APU, UOW Malaysia): costs in MYR & BDT, EMGS eVAL timeline & BDT 0 service charge.',
     path: PATH,
     locale: 'en_BD',
     image: ogImage('malaysia', 'Study in Malaysia from Bangladesh — EduExpress International'),
   });
 }
 
-const universitiesStatic = [
-  {
-    slug: 'universiti-malaya',
-    name: 'Universiti Malaya (UM)',
-    city: 'Kuala Lumpur',
-    type: 'Premier Public Research University',
-    ranking: 'QS World #60 · Malaysia #1',
-    tuition: 'RM 14,000 – RM 24,000 / yr (~BDT 3.8L – 6.5L)',
-    highlights: 'Malaysia’s oldest and top-ranked university. World top 60. Premier MBBS, Computing & Engineering.',
-    logo: '/images/universities/logos/universiti-malaya.webp',
-    levels: ['Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'universiti-teknologi-malaysia',
-    name: 'Universiti Teknologi Malaysia (UTM)',
-    city: 'Johor Bahru & KL',
-    type: 'Top Public Technological University',
-    ranking: 'QS World #181 · Engineering Top 100',
-    tuition: 'RM 16,000 – RM 24,000 / yr (~BDT 4.3L – 6.5L)',
-    highlights: 'Premier public engineering & computing powerhouse with campuses in Johor Bahru and Kuala Lumpur.',
-    logo: '/images/universities/logos/universiti-teknologi-malaysia.webp',
-    levels: ['Foundation', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'universiti-kebangsaan-malaysia',
-    name: 'Universiti Kebangsaan Malaysia (UKM)',
-    city: 'Bangi, Selangor',
-    type: 'National Public Research University',
-    ranking: 'QS World #138 · QS Asia #28',
-    tuition: 'RM 15,000 – RM 25,000 / yr (~BDT 4.0L – 6.8L)',
-    highlights: 'National research giant spanning 1,096 hectares in Bangi with top faculties in Medicine, Pharmacy & IT.',
-    logo: '/images/universities/logos/universiti-kebangsaan-malaysia.webp',
-    levels: ['Foundation', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'universiti-sains-malaysia',
-    name: 'Universiti Sains Malaysia (USM)',
-    city: 'George Town, Penang',
-    type: 'APEX Public Research University',
-    ranking: 'QS World #146 · QS Asia #32',
-    tuition: 'RM 14,000 – RM 23,000 / yr (~BDT 3.8L – 6.2L)',
-    highlights: 'Malaysia’s only APEX status university, located in Penang. World top 50 for Pharmacy & Pharmacology.',
-    logo: '/images/universities/logos/universiti-sains-malaysia.webp',
-    levels: ['Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'universiti-putra-malaysia',
-    name: 'Universiti Putra Malaysia (UPM)',
-    city: 'Serdang, Selangor',
-    type: 'Top Public Research University',
-    ranking: 'QS World #148 · QS Asia #25',
-    tuition: 'RM 15,000 – RM 22,000 / yr (~BDT 4.0L – 5.9L)',
-    highlights: 'Leading agricultural, biotechnology & computing research institution on an expansive 1,100-hectare campus.',
-    logo: '/images/universities/logos/universiti-putra-malaysia.webp',
-    levels: ['Foundation', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'monash-university-malaysia',
-    name: 'Monash University Malaysia',
-    city: 'Sunway, Selangor',
-    type: 'Australian Go8 Branch Campus',
-    ranking: 'QS World #37 (Monash Australia)',
-    tuition: 'RM 42,000 – RM 58,000 / yr (~BDT 11.3L – 15.6L)',
-    highlights: 'Full Australian Group of Eight degree at 1/3 Australian cost. AMC & MMC accredited BMedSc/MD medical degree.',
-    logo: '/images/universities/logos/monash-university-malaysia.webp',
-    levels: ['Pre-U (MUFY)', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'university-of-southampton-malaysia',
-    name: 'University of Southampton Malaysia',
-    city: 'Iskandar Puteri, Johor',
-    type: 'UK Russell Group Branch Campus',
-    ranking: 'QS World #80 · #1 UK Engineering in MY',
-    tuition: 'RM 45,000 – RM 62,000 / yr (~BDT 12.1L – 16.7L)',
-    highlights: 'World top 80 UK Russell Group institution in EduCity Johor. Premier 2+2 and 4+0 MEng Aeronautics & EEE tracks.',
-    logo: '/images/universities/logos/university-of-southampton-malaysia.webp',
-    levels: ['Foundation', 'Bachelor', 'Master'],
-  },
-  {
-    slug: 'university-of-nottingham-malaysia',
-    name: 'University of Nottingham Malaysia',
-    city: 'Semenyih, Selangor',
-    type: 'UK Russell Group Branch Campus',
-    ranking: 'QS World #108 (Nottingham UK)',
-    tuition: 'RM 40,000 – RM 55,000 / yr (~BDT 10.8L – 14.8L)',
-    highlights: 'Authentic UK Russell Group education on a 125-acre garden campus in Semenyih with identical UK degree awards.',
-    logo: '/images/universities/logos/university-of-nottingham-malaysia.webp',
-    levels: ["Foundation", "Bachelor", "Master", "PhD"],
-  },
-  {
-    slug: 'heriot-watt-university-malaysia',
-    name: 'Heriot-Watt University Malaysia',
-    city: 'Putrajaya',
-    type: 'UK Royal Charter Branch Campus',
-    ranking: 'QS World #235 · World #1 Actuarial Science',
-    tuition: 'RM 38,000 – RM 52,000 / yr (~BDT 10.2L – 14.0L)',
-    highlights: 'Lakeside green campus in Putrajaya specializing in Actuarial Science, Petroleum Engineering & Business.',
-    logo: '/images/universities/logos/heriot-watt-university-malaysia.webp',
-    levels: ['Foundation', 'Bachelor', 'Master'],
-  },
-  {
-    slug: 'taylors-university',
-    name: "Taylor's University",
-    city: 'Subang Jaya, Selangor',
-    type: 'Top Southeast Asian Private University',
-    ranking: 'QS World #251 · #1 Private in SE Asia',
-    tuition: 'RM 32,000 – RM 48,000 / yr (~BDT 8.6L – 12.9L)',
-    highlights: 'World top 20 for Hospitality; dual awards with UWE Bristol UK and Univ of Toulouse; official MBBS programme.',
-    logo: '/images/universities/logos/taylors-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'ucsi-university',
-    name: 'UCSI University',
-    city: 'Kuala Lumpur & Terengganu',
-    type: 'Leading Comprehensive Private University',
-    ranking: 'QS World #265 · Top 1% Globally',
-    tuition: 'RM 24,000 – RM 38,000 / yr (~BDT 6.5L – 10.2L)',
-    highlights: 'World top 25 for Performing Arts; strong Doctor of Medicine (MD), Pharmacy, AI & Chemical Engineering.',
-    logo: '/images/universities/logos/ucsi-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'inti-international-university',
-    name: 'INTI International University & Colleges',
-    city: 'Nilai, Negeri Sembilan & Subang',
-    type: 'Premier Private University · UK/US Dual Degrees',
-    ranking: 'QS World #516 · QS Asia #170',
-    tuition: 'RM 22,000 – RM 36,000 / yr (~BDT 5.9L – 9.7L)',
-    highlights: '82-acre Nilai campus; dual degrees with University of Hertfordshire (UK) and Southern New Hampshire University (USA 4+0).',
-    logo: '/images/universities/logos/inti-international-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'sunway-university',
-    name: 'Sunway University',
-    city: 'Subang Jaya, Selangor',
-    type: 'Premier Private University · UK Dual Degree',
-    ranking: 'QS World #539 · QS 5-Star Rated',
-    tuition: 'RM 28,000 – RM 44,000 / yr (~BDT 7.5L – 11.9L)',
-    highlights: 'Dual Bachelor awards with Lancaster University UK. Jeffrey Cheah Scholarships of up to RM 18,000.',
-    logo: '/images/universities/logos/sunway-university.webp',
-    levels: ['Foundation (FIA/FIST)', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'management-and-science-university',
-    name: 'Management & Science University (MSU)',
-    city: 'Shah Alam, Selangor',
-    type: 'Medical, Health & Management Powerhouse',
-    ranking: 'QS World #580 · Top 50 Hospitality',
-    tuition: 'RM 20,000 – RM 32,000 / yr (~BDT 5.4L – 8.6L)',
-    highlights: 'Own on-campus teaching hospital (MSUMC). Highly rated MBBS, Pharmacy, Computing & International Business.',
-    logo: '/images/universities/logos/management-and-science-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'asia-pacific-university',
-    name: 'Asia Pacific University (APU)',
-    city: 'Kuala Lumpur',
-    type: 'Premier Digital Tech Institution (MDEC)',
-    ranking: 'QS World #611 · De Montfort UK Dual Awards',
-    tuition: 'RM 26,000 – RM 38,000 / yr (~BDT 7.0L – 10.2L)',
-    highlights: 'Cybersecurity, AI, Computing, Cloud & FinTech hub inside Technology Park Malaysia with 100% employability.',
-    logo: '/images/universities/logos/asia-pacific-university.webp',
-    levels: ["Foundation", "Diploma", "Bachelor", "Master", "PhD"],
-  },
-  {
-    slug: 'uow-malaysia',
-    name: 'UOW Malaysia (Univ. of Wollongong)',
-    city: 'Shah Alam, Selangor',
-    type: 'Australian University Network',
-    ranking: 'QS World #620 · Part of UOW Australia #167',
-    tuition: 'RM 24,000 – RM 38,000 / yr (~BDT 6.5L – 10.2L)',
-    highlights: 'Australian dual-award degrees in Computing, Software Engineering, Game Development & Accounting at Glenmarie campus.',
-    logo: '/images/universities/logos/uow-malaysia.webp',
-    levels: ["Foundation", "Diploma", "Bachelor", "Master"],
-  },
-  {
-    slug: 'segi-university',
-    name: 'SEGi University & Colleges',
-    city: 'Kota Damansara, Selangor & KL',
-    type: 'Comprehensive Private University · UK Dual Awards',
-    ranking: 'QS 5-Star Plus · MQA Tier 5',
-    tuition: 'RM 18,000 – RM 28,000 / yr (~BDT 4.8L – 7.5L)',
-    highlights: 'Full 5-Year MBBS Package (RM 101,986 Yr 1); Dentistry (BDS); dual awards with UCLan and University of Sunderland.',
-    logo: '/images/universities/logos/segi-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'mahsa-university',
-    name: 'MAHSA University',
-    city: 'Bandar Saujana Putra, Selangor',
-    type: 'Healthcare, Dental & Medical Mega-Campus',
-    ranking: 'SETARA 5-Star · WHO & MMC Listed',
-    tuition: 'RM 18,000 – RM 28,000 / yr (~BDT 4.8L – 7.5L)',
-    highlights: '48-acre healthcare mega-campus. Top institution for MBBS (RM 512,100 Full 5 Yrs), Dentistry (DDS), Pharmacy & Nursing.',
-    logo: '/images/universities/logos/mahsa-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'university-of-cyberjaya',
-    name: 'University of Cyberjaya (UoC)',
-    city: 'Cyberjaya, Selangor',
-    type: 'Healthcare & Technology Specialist',
-    ranking: 'QS 5-Star Teaching · SETARA 5-Star',
-    tuition: 'RM 20,000 – RM 28,000 / yr (~BDT 5.4L – 7.5L)',
-    highlights: 'MBBS with special RM 50,000 promotional scholarship (RM 98,300 Yr 1); Doctor of Pharmacy (PharmD) & Physiotherapy.',
-    logo: '/images/universities/logos/university-of-cyberjaya.webp',
-    levels: ['Foundation (FAS)', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'city-university-malaysia',
-    name: 'City University Malaysia',
-    city: 'Petaling Jaya, Selangor',
-    type: 'Established Private University (Estd. 1984)',
-    ranking: 'SETARA 5-Star · QS Asia #351-400',
-    tuition: 'RM 16,000 – RM 24,000 / yr (~BDT 4.3L – 6.5L)',
-    highlights: '40 years of academic excellence in Petaling Jaya. Practical career degrees in Software Engineering, IT, Graphic Design & MBA.',
-    logo: '/images/universities/logos/city-university-malaysia.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'universiti-tun-abdul-razak',
-    name: 'Universiti Tun Abdul Razak (UNIRAZAK)',
-    city: 'Kuala Lumpur',
-    type: 'Government-Backed Business & Governance',
-    ranking: 'EPAS/EFMD European Accredited · MoHE Tier 5',
-    tuition: 'RM 18,000 – RM 26,000 / yr (~BDT 4.8L – 7.0L)',
-    highlights: 'Established by Yayasan Tun Abdul Razak in downtown KL. CPA Australia accredited Accounting & Public Policy leader.',
-    logo: '/images/universities/logos/universiti-tun-abdul-razak.webp',
-    levels: ["Foundation", "Diploma", "Bachelor", "Master", "PhD"],
-  },
-  {
-    slug: 'lincoln-university-college',
-    name: 'Lincoln University College',
-    city: 'Petaling Jaya, Selangor',
-    type: 'Health Sciences & Medical University',
-    ranking: 'THE Impact Top 35 World · BMDC Recognised',
-    tuition: 'RM 16,000 – RM 24,000 / yr (~BDT 4.3L – 6.5L)',
-    highlights: 'Doctor of Medicine (MD/MBBS) recognised by WHO & BMDC with special Bangladesh transparent pricing. Pharmacy & Public Health.',
-    logo: '/images/universities/logos/lincoln-university-college.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'nilai-university',
-    name: 'Nilai University',
-    city: 'Nilai, Negeri Sembilan',
-    type: '105-Acre Campus · Aviation & Biotech Hub',
-    ranking: 'SETARA 5-Star · CAAM Approved ATO',
-    tuition: 'RM 18,000 – RM 28,000 / yr (~BDT 4.8L – 7.5L)',
-    highlights: 'Aviation Maintenance Engineering with real aircraft hangars; guaranteed 30% international scholarship across full degree.',
-    logo: '/images/universities/logos/nilai-university.webp',
-    levels: ["Foundation", "Diploma", "Bachelor", "Master", "PhD"],
-  },
-  {
-    slug: 'multimedia-university',
-    name: 'Multimedia University (MMU)',
-    city: 'Cyberjaya & Melaka',
-    type: 'Pioneer Digital Tech (TM Group)',
-    ranking: 'QS World #1001-1200 · QS Asia #207',
-    tuition: 'RM 22,000 – RM 32,000 / yr (~BDT 5.9L – 8.6L)',
-    highlights: 'Government-linked digital tech pioneer by Telekom Malaysia. World-renowned Animation, AI, Cybersecurity & Engineering.',
-    logo: '/images/universities/logos/multimedia-university.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'universiti-kuala-lumpur',
-    name: 'Universiti Kuala Lumpur (UniKL)',
-    city: 'Kuala Lumpur',
-    type: 'Premier Technical & HTVET University',
-    ranking: 'SETARA 5-Star · 12 Specialized Institutes',
-    tuition: 'RM 20,000 – RM 28,000 / yr (~BDT 5.4L – 7.5L)',
-    highlights: 'Malaysia’s largest technical university. MBBS at UniKL RCMP (RM 93,704 Yr 1); Software Engineering (MIIT); Robotics & Aviation.',
-    logo: '/images/universities/logos/universiti-kuala-lumpur.webp',
-    levels: ['Foundation', 'Diploma', 'Bachelor', 'Master', 'PhD'],
-  },
-  {
-    slug: 'alfa-university-college',
-    name: 'ALFA University College',
-    city: 'Subang Jaya, Selangor',
-    type: 'Architecture & Design Pioneer (Estd. 1998)',
-    ranking: 'LAM Recognized Architecture · MQA Accredited',
-    tuition: 'RM 18,000 – RM 26,000 / yr (~BDT 4.8L – 7.0L)',
-    highlights: '25+ years pioneer in Architecture (LAM Part 1), Interior Architecture, Creative Design & Cybersecurity in Subang Jaya.',
-    logo: '/images/universities/logos/alfa-university-college.webp',
-    levels: ["Diploma", "Bachelor", "Master", "Doctorate"],
-  },
-  {
-    slug: 'asia-metropolitan-university',
-    name: 'Asia Metropolitan University (AMU)',
-    city: 'Johor Bahru',
-    type: 'Healthcare & Nursing Specialist',
-    ranking: 'MQA & Nursing Board Accredited',
-    tuition: 'RM 16,000 – RM 26,000 / yr (~BDT 4.3L – 7.0L)',
-    highlights: 'Affordable specialist healthcare degrees in Pharmacy, Physiotherapy, Nursing & Healthcare Management in Johor Bahru.',
-    logo: '/images/universities/logos/asia-metropolitan-university.webp',
-    levels: ["Foundation", "Diploma", "Bachelor", "Master", "MBBS"],
-  },
-  {
-    slug: 'london-school-of-business-and-finance-malaysia',
-    name: 'London School of Business & Finance (LSBF)',
-    city: 'Kuala Lumpur',
-    type: 'Global Business & ACCA Gold Partner',
-    ranking: 'Global University Systems (GUS UK)',
-    tuition: 'RM 15,000 – RM 22,000 / yr (~BDT 4.0L – 5.9L)',
-    highlights: 'ACCA Gold Approved Learning Partner in KL Sentral. British-curriculum Accounting, Digital Marketing & Finance degrees.',
-    logo: '/images/universities/logos/london-school-of-business-and-finance-malaysia.webp',
-    levels: ["Diploma", "Advanced Diploma", "Executive"],
-  },
-  {
-    slug: 'intec-education-college',
-    name: 'INTEC Education College',
-    city: 'Shah Alam, Selangor',
-    type: 'Pioneer Pre-University & ACCA Platinum',
-    ranking: 'ACCA Platinum Partner · Estd 1983 by UiTM',
-    tuition: 'RM 14,000 – RM 20,000 / yr (~BDT 3.8L – 5.4L)',
-    highlights: 'Premier ACCA Platinum provider and overseas university preparation centre in Shah Alam with 40+ years track record.',
-    logo: '/images/universities/logos/intec-education-college.webp',
-    levels: ["Pre-U", "Diploma", "Professional ACCA"],
-  },
-  {
-    slug: 'kuala-lumpur-university-of-science-and-technology',
-    name: 'Kuala Lumpur Univ of Science & Tech (KLUST)',
-    city: 'Kuala Lumpur',
-    type: 'STEM & Executive Management College',
-    ranking: 'MQA Accredited · Downtown KL',
-    tuition: 'RM 16,000 – RM 24,000 / yr (~BDT 4.3L – 6.5L)',
-    highlights: 'Postgraduate MBA with special AES 20% discount (RM 13,200 total); Water Resources & Environmental Engineering.',
-    logo: '/images/universities/logos/kuala-lumpur-university-of-science-and-technology.webp',
-    levels: ["Undergraduate", "Postgraduate MBA", "Doctorate"],
-  },
+const MARQUEE_CRESTS: { name: string; logo: string }[] = [
+  { name: 'Universiti Malaya (UM)', logo: '/images/universities/logos/universiti-malaya.webp' },
+  { name: 'Universiti Kebangsaan Malaysia (UKM)', logo: '/images/universities/logos/universiti-kebangsaan-malaysia.webp' },
+  { name: 'Universiti Sains Malaysia (USM)', logo: '/images/universities/logos/universiti-sains-malaysia.webp' },
+  { name: 'Universiti Putra Malaysia (UPM)', logo: '/images/universities/logos/universiti-putra-malaysia.webp' },
+  { name: 'Universiti Teknologi Malaysia (UTM)', logo: '/images/universities/logos/universiti-teknologi-malaysia.webp' },
+  { name: 'UCSI University', logo: '/images/universities/logos/ucsi-university.webp' },
+  { name: "Taylor's University", logo: '/images/universities/logos/taylors-university.webp' },
+  { name: 'Sunway University', logo: '/images/universities/logos/sunway-university.webp' },
+  { name: 'Asia Pacific University (APU)', logo: '/images/universities/logos/asia-pacific-university.webp' },
+  { name: 'INTI International University & College', logo: '/images/universities/logos/inti-international-university.webp' },
+  { name: 'UOW Malaysia (University of Wollongong)', logo: '/images/universities/logos/uow-malaysia.webp' },
+  { name: 'Xiamen University Malaysia', logo: '/images/universities/logos/xiamen-university-malaysia.webp' },
+  { name: 'Management & Science University (MSU)', logo: '/images/universities/logos/management-and-science-university.webp' },
+  { name: 'Lincoln University College', logo: '/images/universities/logos/lincoln-university-college.webp' },
 ];
+
+type CatalogEntry = (typeof malaysiaCatalog.universities)[number];
+const catalogBySlug = new Map<string, CatalogEntry>(malaysiaCatalog.universities.map((u) => [u.slug, u]));
+
+async function getActiveMalaysiaUniversities(): Promise<MalaysiaPillarUniCard[]> {
+  try {
+    const dbUnis = await prisma.university.findMany({
+      where: { country: 'Malaysia', isActive: true },
+      select: {
+        slug: true,
+        name: true,
+        city: true,
+        province: true,
+        rankingWorld: true,
+        tuition: true,
+        degree: true,
+        majors: true,
+        logo: true,
+        scholarships: { where: { status: 'active' }, select: { id: true } },
+      },
+    });
+    if (dbUnis.length > 0) {
+      return dbUnis
+        .map((u): MalaysiaPillarUniCard => {
+          const cat = catalogBySlug.get(u.slug);
+          const kind = (cat?.kindShort === 'Public' || cat?.kindShort === 'Private' || cat?.kindShort === 'College'
+            ? cat.kindShort
+            : 'Private') as 'Public' | 'Private' | 'College';
+          const bachelor = cat?.levels && 'Bachelor' in cat.levels ? (cat.levels as { Bachelor?: { entryText?: string; fullText?: string } }).Bachelor : undefined;
+          return {
+            slug: u.slug,
+            name: u.name,
+            city: u.city,
+            area: cat?.area || u.province || 'Malaysia',
+            kind,
+            kindLabel: cat?.kind || kind,
+            qsRankNumber: u.rankingWorld ?? cat?.qsRankNumber ?? null,
+            qsRankDisplay: cat?.qsRankDisplay || (u.rankingWorld ? String(u.rankingWorld) : null),
+            tuition: u.tuition,
+            bachelorStart: bachelor?.entryText,
+            bachelorFull: bachelor?.fullText,
+            levels: u.degree.split(',').map((s) => s.trim()).filter(Boolean),
+            subjects: u.majors.split(',').map((s) => s.trim()).filter(Boolean),
+            hasScholarship: u.scholarships.length > 0 || Boolean(cat?.hasScholarship),
+            logo: u.logo || cat?.logo || `/images/universities/logos/${u.slug}.webp`,
+          };
+        })
+        .sort((a, b) => {
+          const qa = a.qsRankNumber ?? 99999;
+          const qb = b.qsRankNumber ?? 99999;
+          if (qa !== qb) return qa - qb;
+          const ko = { Public: 0, Private: 1, College: 2 };
+          if (ko[a.kind] !== ko[b.kind]) return ko[a.kind] - ko[b.kind];
+          return a.name.localeCompare(b.name);
+        });
+    }
+  } catch {
+    // Fall back to static active 60-university catalog if DB is unavailable at build time
+  }
+  return malaysiaCatalog.universities.map((cat): MalaysiaPillarUniCard => {
+    const bachelor = cat.levels && 'Bachelor' in cat.levels ? (cat.levels as { Bachelor?: { entryText?: string; fullText?: string } }).Bachelor : undefined;
+    return {
+      slug: cat.slug,
+      name: cat.name,
+      city: cat.city,
+      area: cat.area,
+      kind: cat.kindShort as 'Public' | 'Private' | 'College',
+      kindLabel: cat.kind,
+      qsRankNumber: cat.qsRankNumber,
+      qsRankDisplay: cat.qsRankDisplay,
+      tuition:
+        cat.minAnnual === cat.maxAnnual
+          ? `${cat.currency} ${cat.minAnnual.toLocaleString('en-US')} / year`
+          : `${cat.currency} ${cat.minAnnual.toLocaleString('en-US')} – ${cat.currency} ${cat.maxAnnual.toLocaleString('en-US')} / year`,
+      bachelorStart: bachelor?.entryText,
+      bachelorFull: bachelor?.fullText,
+      levels: cat.taughtLevels,
+      subjects: cat.subjects,
+      hasScholarship: cat.hasScholarship,
+      logo: cat.logo,
+    };
+  });
+}
 
 const foundationDiplomaPrograms = [
   {
@@ -513,7 +268,7 @@ const faqs = [
   {
     question: 'Why is Malaysia so popular among Bangladeshi students?',
     answer:
-      'Malaysia offers globally recognized UK and Australian degrees (via foreign branch campuses like Monash and Nottingham, or dual-award private universities like Sunway and Taylor’s) at 60%–70% lower tuition and living costs than London or Melbourne. Instruction across international degree programs is in English, MQA-accredited qualifications are recognized for global higher study and employment, and Malaysia is a welcoming, multicultural Muslim-majority nation with widely available halal food and a short 3.5-hour direct flight from Dhaka.',
+      'Malaysia offers globally recognized Malaysian public degrees (UM #58, UKM #126, USM #128, UPM #134, UTM #153), international branch campuses (UOW Malaysia, Xiamen University Malaysia), and UK dual-award private universities (Sunway, Taylor’s, APU, UCSI) at 60%–70% lower tuition and living costs than London or Melbourne. Instruction across international degree programs is in English, MQA-accredited qualifications are recognized for global higher study and employment, and Malaysia is a welcoming, multicultural Muslim-majority nation with widely available halal food and a short 3.5-hour direct flight from Dhaka.',
   },
   {
     question: 'What is EduExpress’s service charge for Malaysian university applications?',
@@ -543,6 +298,9 @@ const faqs = [
 ];
 
 export default async function StudyInMalaysiaPage() {
+  const universities = await getActiveMalaysiaUniversities();
+  const uniCount = universities.length;
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -551,10 +309,10 @@ export default async function StudyInMalaysiaPage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-15',
-        name: 'Study in Malaysia from Bangladesh | Costs, Visa & Universities',
+        dateModified: '2027-01-02',
+        name: 'Study in Malaysia from Bangladesh | 60 MQA Universities, Costs & EMGS Visa',
         description:
-          'Comprehensive guide for Bangladeshi students: MQA accreditation, UK/AU dual degrees, EMGS eVAL visa guide, itemized costs, and BDT 0 service charge.',
+          'Comprehensive guide for Bangladeshi students: 60 active MQA universities, UK/AU dual degrees, EMGS eVAL visa roadmap, itemized costs in MYR & BDT, and BDT 0 service charge.',
         inLanguage: 'en-BD',
         isPartOf: { '@id': `${SITE}/#website` },
         publisher: { '@id': `${SITE}/#organization` },
@@ -565,9 +323,9 @@ export default async function StudyInMalaysiaPage() {
       {
         '@type': 'ItemList',
         '@id': `${canonical}#universities`,
-        name: 'Top Malaysian Universities for Bangladeshi Students',
-        numberOfItems: universitiesStatic.length,
-        itemListElement: universitiesStatic.map((u, i) => ({
+        name: `${uniCount} Active Malaysian Universities for Bangladeshi Students`,
+        numberOfItems: uniCount,
+        itemListElement: universities.map((u, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           name: u.name,
@@ -581,52 +339,97 @@ export default async function StudyInMalaysiaPage() {
     <article lang="en">
       <JsonLd data={schema} />
 
-      {/* Page Hero */}
+      {/* Modernized Editorial Hero */}
       <PageHero
         path={PATH}
         trail={[{ name: 'Destinations', path: '/destinations' }, { name: 'Malaysia' }]}
-        eyebrow="MQA Accredited · UK & Australian Dual Degrees · BDT 0 Agency Fee"
+        eyebrow={`${uniCount} Active MQA Universities · QS Top 200 Public & UK Dual Degrees · BDT 0 Agency Fee`}
         title="Study in Malaysia from Bangladesh."
-        lead="Earn a globally recognized UK, Australian, or Malaysian degree at 60%–70% lower total cost. Transparent tuition fees in MYR & BDT, step-by-step EMGS eVAL visa guidance, and free counseling with BDT 0 EduExpress service charge."
+        lead="Compare all 60 active MQA-accredited Malaysian universities — from QS World #58 Universiti Malaya and Top 200 public campuses to UOW Malaysia and UK dual-award private universities — with transparent MYR & BDT costs, EMGS eVAL guidance, and BDT 0 EduExpress service charge."
         actions={
           <>
-            <Link href={applyHref} className="ed-btn ed-btn-signal min-h-[52px] px-7">
-              Get My Malaysia Study Plan <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <a href="#universities" className="ed-btn ed-btn-outline min-h-[52px] px-7">
-              Explore 30 Verified Universities
+            <a href="#check-eligibility" className="ed-btn ed-btn-signal min-h-[52px] px-7">
+              Get My Free ClearCost &amp; Shortlist <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <Link href="/study-in-malaysia-after-o-level" className="ed-btn ed-btn-outline min-h-[52px] px-7">
-              After O-Level Pathway
+            <a href="#universities" className="ed-btn ed-btn-outline min-h-[52px] px-7">
+              Explore {uniCount} Active Universities
+            </a>
+            <Link href="/universities?country=Malaysia" className="ed-btn ed-btn-outline min-h-[52px] px-7">
+              Interactive Fee Finder
             </Link>
           </>
         }
         aside={
-          <figure className="relative overflow-hidden rounded-3xl border border-rule bg-white shadow-sm">
-            <div className="relative aspect-[4/3] w-full">
-              <Image
-                src="/images/destinations/malaysia-hero.webp"
-                alt="Modern university campus and skyline in Kuala Lumpur, Malaysia"
-                fill
-                priority
-                sizes="(max-width:1024px) 100vw, 480px"
-                className="object-cover"
-              />
+          <div className="space-y-3">
+            <figure className="relative overflow-hidden rounded-3xl border border-rule bg-white shadow-sm">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/images/campaigns/malaysia-2027/hero-kl-campus.webp"
+                  alt="Bangladeshi university students on a modern campus in Kuala Lumpur, Malaysia"
+                  fill
+                  priority
+                  sizes="(max-width:1024px) 100vw, 480px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between p-3.5 text-xs font-semibold text-petrol-800">
+                <span className="flex items-center gap-1.5">
+                  <MapPin size={15} className="text-emerald-600" aria-hidden="true" />
+                  Kuala Lumpur, Selangor, Penang &amp; Johor
+                </span>
+                <span className="rounded-full bg-lime/40 px-2.5 py-0.5 text-[11px] font-bold text-petrol-800">
+                  1 MYR ≈ 27 BDT
+                </span>
+              </figcaption>
+            </figure>
+            <div className="grid grid-cols-4 gap-2 text-center">
+              {[
+                { val: `${uniCount}`, label: 'MQA Unis' },
+                { val: 'QS #58', label: 'Top Public' },
+                { val: 'BDT 0', label: 'Agency Fee' },
+                { val: '3–6 Wks', label: 'EMGS eVAL' },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-2xl border border-rule bg-white px-2 py-2.5 shadow-xs">
+                  <p className="text-sm font-black tabular-nums text-petrol-800">{stat.val}</p>
+                  <p className="text-[10.5px] font-semibold text-slate-500">{stat.label}</p>
+                </div>
+              ))}
             </div>
-            <figcaption className="p-4 text-xs font-semibold text-petrol-800 flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <MapPin size={15} className="text-emerald-600" aria-hidden="true" />
-                Kuala Lumpur & Selangor Campus Hubs
-              </span>
-              <span className="rounded-full bg-lime/40 px-2.5 py-0.5 text-[11px] font-bold text-petrol-800">
-                Planning ref: 1 MYR ≈ 27 BDT
-              </span>
-            </figcaption>
-          </figure>
+          </div>
         }
       />
 
-      <TrustBar destination="Malaysia" universities={9} />
+      <TrustBar destination="Malaysia" universities={uniCount} />
+
+      {/* Rolling Crest Strip of Active Malaysian Partner Universities */}
+      <div className="relative overflow-hidden border-b border-rule bg-white py-3.5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-20"
+        />
+        <div className="flex w-max animate-[marquee_38s_linear_infinite] items-center gap-3.5 hover:[animation-play-state:paused] motion-reduce:animate-none">
+          {[...MARQUEE_CRESTS, ...MARQUEE_CRESTS].map((item, idx) => (
+            <div
+              key={`${item.name}-${idx}`}
+              className="flex h-14 w-32 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 shadow-xs"
+              title={item.name}
+            >
+              <Image
+                src={item.logo}
+                alt={item.name}
+                width={96}
+                height={38}
+                loading="lazy"
+                className="max-h-9 w-auto object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Value Statement & Quick Navigation Bar */}
       <section aria-label="Malaysia study guide overview" className="border-b border-canvas-soft bg-white py-8">
@@ -634,14 +437,14 @@ export default async function StudyInMalaysiaPage() {
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">The EduExpress Standard</span>
             <p className="mt-2 text-[17px] font-medium leading-relaxed text-slate-700">
-              Malaysia bridges world-class Western curriculum and affordable living in Southeast Asia. We provide direct institutional applications to 9 MQA-accredited institutions with full fee transparency and zero hidden consultancy fees.
+              Malaysia bridges world-class international curriculum and affordable living in Southeast Asia. We process applications across {uniCount} active MQA-accredited institutions at BDT 0 consultancy fee — students pay official tuition and EMGS fees directly.
             </p>
           </div>
           <nav aria-label="On this page" className="flex flex-wrap gap-2">
             {[
               ['Why Malaysia', '#why-malaysia'],
               ['Who It Fits', '#who-it-fits'],
-              ['9 Universities', '#universities'],
+              [`${uniCount} Universities`, '#universities'],
               ['Admission Rules', '#admission'],
               ['Costs & Living', '#costs'],
               ['EMGS Visa', '#visa'],
@@ -665,16 +468,16 @@ export default async function StudyInMalaysiaPage() {
       <Section
         id="why-malaysia"
         title="Why Study in Malaysia? Education Quality First."
-        intro="Malaysia has emerged as Southeast Asia’s premier higher education hub, combining Western degree certifications, English-medium coursework, and affordable living costs."
+        intro="Malaysia has emerged as Southeast Asia’s premier higher education hub, combining globally ranked public universities, Western dual-degree certifications, English-medium coursework, and affordable living costs."
       >
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div className={kit.cardSage}>
             <div className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-white text-petrol-800 shadow-sm">
               <Award size={24} className="text-emerald-700" />
             </div>
-            <h3 className="text-lg font-bold text-petrol-800">UK & Australian Branch Campuses</h3>
+            <h3 className="text-lg font-bold text-petrol-800">QS Top 200 Public &amp; Branch Campuses</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Study at Monash University (Australia Go8), University of Nottingham (UK Russell Group), or Heriot-Watt University (UK) in Malaysia. Receive the exact same graduation parchment issued by the home campus at 60%–70% lower total expense.
+              Study at Malaysia’s five QS World Top 200 public research universities (UM #58, UKM #126, USM #128, UPM #134, UTM #153) or international branch campuses like UOW Malaysia and Xiamen University Malaysia at a fraction of Western costs.
             </p>
           </div>
 
@@ -784,87 +587,13 @@ export default async function StudyInMalaysiaPage() {
         </div>
       </Section>
 
-      {/* Module 3: 30 Verified Malaysian Universities */}
+      {/* Module 3: Active 60 Verified Malaysian Universities */}
       <Section
         id="universities"
-        title="30 Verified Malaysian Universities & Colleges"
-        intro="Explore our comprehensive catalog of 30 accredited Malaysian universities. Compare premier public research giants, world-top foreign branch campuses, top private dual-award institutions, and specialized healthcare & engineering colleges with official logos, verified QS rankings, and itemized fees."
+        title={`${uniCount} Active Malaysian Universities & Colleges`}
+        intro={`Explore all ${uniCount} MQA-accredited Malaysian universities we actively process for Bangladeshi students — including 12 public research campuses, 33 private & dual-degree universities, and 15 specialized colleges with updated QS 2026 rankings and itemized tuition.`}
       >
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {universitiesStatic.map((uni) => (
-            <div
-              key={uni.slug}
-              className="flex flex-col justify-between rounded-3xl border border-rule bg-white p-6 shadow-sm transition-all hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-rule bg-canvas-soft p-1.5">
-                    {uni.logo ? (
-                      <Image
-                        src={uni.logo}
-                        alt={`${uni.name} official logo`}
-                        fill
-                        unoptimized
-                        sizes="64px"
-                        className="object-contain p-1"
-                      />
-                    ) : (
-                      <span className="grid size-full place-items-center text-xs font-bold text-petrol-800">
-                        {uni.name.slice(0, 3)}
-                      </span>
-                    )}
-                  </div>
-                  <span className="rounded-full bg-canvas-soft px-3 py-1 text-[11px] font-bold text-petrol-800">
-                    {uni.city}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 text-lg font-bold text-petrol-800">{uni.name}</h3>
-                <span className="text-xs font-semibold text-emerald-800 block mt-0.5">{uni.type}</span>
-                <p className="mt-1 text-xs font-bold text-slate-500">{uni.ranking}</p>
-
-                {uni.levels && (
-                  <div className="mt-2.5 flex flex-wrap gap-1">
-                    {uni.levels.map((lvl) => (
-                      <span
-                        key={lvl}
-                        className="rounded-md border border-emerald-200/60 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800"
-                      >
-                        {lvl}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <p className="mt-3 text-xs leading-relaxed text-slate-600">{uni.highlights}</p>
-
-                <div className="mt-4 rounded-2xl bg-canvas-soft p-3 text-xs">
-                  <span className="text-slate-500 block">Indicative Tuition:</span>
-                  <span className="font-bold text-petrol-800 block mt-0.5">{uni.tuition}</span>
-                </div>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-rule pt-4 text-xs font-bold">
-                <span className="text-emerald-700">EduExpress Fee: BDT 0</span>
-                <Link
-                  href={`/universities/${uni.slug}`}
-                  className="inline-flex items-center gap-1 text-petrol-800 hover:text-emerald-700"
-                >
-                  View Profile <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/universities?country=Malaysia"
-            className="ed-btn ed-btn-outline min-h-[48px] px-8 text-sm"
-          >
-            Compare All Programs & Fees in Directory <ArrowRight size={16} />
-          </Link>
-        </div>
+        <MalaysiaPillarDirectory universities={universities} />
       </Section>
 
       {/* Module 4: Admission Requirements for Bangladesh */}
@@ -1127,10 +856,10 @@ export default async function StudyInMalaysiaPage() {
                   <td className="p-4">UK Dual Degree / Malaysian Degree</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-petrol-800">UK/AU Branch Campuses (Monash, Southampton)</td>
-                  <td className="p-4">RM 38,000 – 58,000 / yr</td>
-                  <td className="p-4">~10.2L – 15.6L BDT</td>
-                  <td className="p-4">Direct UK / Australian Parchment</td>
+                  <td className="p-4 font-bold text-petrol-800">International Branch Campuses (UOW Malaysia, Xiamen MY)</td>
+                  <td className="p-4">MYR 22,000 – 34,000 / yr</td>
+                  <td className="p-4">~5.9L – 9.2L BDT</td>
+                  <td className="p-4">Australian / International Branch Parchment</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-petrol-800">Initial Visa &amp; EMGS Processing (One-Time)</td>
@@ -1399,7 +1128,7 @@ export default async function StudyInMalaysiaPage() {
       </Section>
 
       {/* Module 11: Education Fit Assessment CTA */}
-      <section className="bg-canvas-soft py-14">
+      <section id="check-eligibility" className="scroll-mt-20 bg-canvas-soft py-14">
         <div className={kit.wrap}>
           <div className="mx-auto max-w-3xl">
             <div className="mb-8 text-center">

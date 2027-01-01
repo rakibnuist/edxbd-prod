@@ -1,0 +1,5187 @@
+{
+  "updatedAt": "2027-01-02",
+  "source": "Verified Malaysia Active Partner Catalog (60 Institutions)",
+  "count": 60,
+  "removedSlugs": [
+    "monash-university-malaysia",
+    "university-of-nottingham-malaysia",
+    "university-of-southampton-malaysia",
+    "heriot-watt-university-malaysia",
+    "intec-education-college"
+  ],
+  "universities": [
+    {
+      "gaconntId": 28,
+      "slug": "universiti-malaya",
+      "legacySlugs": [],
+      "name": "Universiti Malaya",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": 58,
+      "qsRankDisplay": "58",
+      "qsTitle": "QS World University Rankings 2026: 58",
+      "currency": "MYR",
+      "minAnnual": 16067,
+      "maxAnnual": 35000,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 17,500",
+          "fullText": "MYR 35,000",
+          "entryAmount": 17500,
+          "fullAmount": 35000,
+          "annualEstimate": 35000,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 9,900",
+          "fullText": "MYR 59,400",
+          "entryAmount": 9900,
+          "fullAmount": 59400,
+          "annualEstimate": 19800,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 12,050",
+          "fullText": "MYR 24,100",
+          "entryAmount": 12050,
+          "fullAmount": 24100,
+          "annualEstimate": 16067,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 8,450",
+          "fullText": "MYR 50,700",
+          "entryAmount": 8450,
+          "fullAmount": 50700,
+          "annualEstimate": 16900,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.um.edu.my",
+      "logo": "/images/universities/logos/universiti-malaya.webp",
+      "aliases": [
+        "UM",
+        "University of Malaya",
+        "Universiti Malaya"
+      ],
+      "intakes": "October, March, Rolling / March, September"
+    },
+    {
+      "gaconntId": 30,
+      "slug": "universiti-kebangsaan-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Kebangsaan Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Bangi",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Bangi, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 126,
+      "qsRankDisplay": "126",
+      "qsTitle": "QS World University Rankings 2026: 126",
+      "currency": "MYR",
+      "minAnnual": 9270,
+      "maxAnnual": 19343,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 13,818",
+          "fullText": "MYR 58,030",
+          "entryAmount": 13818,
+          "fullAmount": 58030,
+          "annualEstimate": 19343,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 4,905",
+          "fullText": "MYR 13,905",
+          "entryAmount": 4905,
+          "fullAmount": 13905,
+          "annualEstimate": 9270,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.ukm.my",
+      "logo": "/images/universities/logos/universiti-kebangsaan-malaysia.webp",
+      "aliases": [
+        "UKM",
+        "National University of Malaysia",
+        "Universiti Kebangsaan Malaysia"
+      ],
+      "intakes": "March, October, Rolling / March"
+    },
+    {
+      "gaconntId": 35,
+      "slug": "universiti-sains-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Sains Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Penang",
+      "area": "Penang",
+      "campusCount": 1,
+      "location": "Penang, Penang, Malaysia",
+      "qsRankNumber": 128,
+      "qsRankDisplay": "128",
+      "qsTitle": "QS World University Rankings 2027: 128",
+      "currency": "USD",
+      "minAnnual": 2567,
+      "maxAnnual": 5696,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "US$ 3,242",
+          "fullText": "US$ 13,353",
+          "entryAmount": 3242,
+          "fullAmount": 13353,
+          "annualEstimate": 4451,
+          "currency": "USD",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "US$ 1,458",
+          "fullText": "US$ 3,850",
+          "entryAmount": 1458,
+          "fullAmount": 3850,
+          "annualEstimate": 2567,
+          "currency": "USD",
+          "duration": "1–2 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "US$ 2,550",
+          "fullText": "US$ 17,088",
+          "entryAmount": 2550,
+          "fullAmount": 17088,
+          "annualEstimate": 5696,
+          "currency": "USD",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.usm.my",
+      "logo": "/images/universities/logos/universiti-sains-malaysia.webp",
+      "aliases": [
+        "USM",
+        "University of Science Malaysia",
+        "Universiti Sains Malaysia"
+      ],
+      "intakes": "March, October, Rolling / March"
+    },
+    {
+      "gaconntId": 31,
+      "slug": "universiti-putra-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Putra Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Serdang",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Serdang, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 134,
+      "qsRankDisplay": "134",
+      "qsTitle": "QS World University Rankings 2026: 134",
+      "currency": "MYR",
+      "minAnnual": 13317,
+      "maxAnnual": 28950,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 28,950",
+          "fullText": "MYR 28,950",
+          "entryAmount": 28950,
+          "fullAmount": 28950,
+          "annualEstimate": 28950,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 15,950",
+          "fullText": "MYR 47,450",
+          "entryAmount": 15950,
+          "fullAmount": 47450,
+          "annualEstimate": 15817,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 14,400",
+          "fullText": "MYR 23,350",
+          "entryAmount": 14400,
+          "fullAmount": 23350,
+          "annualEstimate": 15567,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 14,075",
+          "fullText": "MYR 39,950",
+          "entryAmount": 14075,
+          "fullAmount": 39950,
+          "annualEstimate": 13317,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://upm.edu.my",
+      "logo": "/images/universities/logos/universiti-putra-malaysia.webp",
+      "aliases": [
+        "UPM",
+        "University Putra Malaysia",
+        "Universiti Putra Malaysia"
+      ],
+      "intakes": "March, October, Rolling / March"
+    },
+    {
+      "gaconntId": 19,
+      "slug": "universiti-teknologi-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Teknologi Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Johor Bahru",
+      "area": "Johor",
+      "campusCount": 2,
+      "location": "Johor Bahru, Johor, Malaysia",
+      "qsRankNumber": 153,
+      "qsRankDisplay": "153",
+      "qsTitle": "QS World University Rankings 2026: 153",
+      "currency": "MYR",
+      "minAnnual": 15338,
+      "maxAnnual": 17469,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 13,750",
+          "fullText": "MYR 51,620",
+          "entryAmount": 13750,
+          "fullAmount": 51620,
+          "annualEstimate": 17207,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 13,102",
+          "fullText": "MYR 26,204",
+          "entryAmount": 13102,
+          "fullAmount": 26204,
+          "annualEstimate": 17469,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 15,338",
+          "fullText": "MYR 46,014",
+          "entryAmount": 15338,
+          "fullAmount": 46014,
+          "annualEstimate": 15338,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.utm.my",
+      "logo": "/images/universities/logos/universiti-teknologi-malaysia.webp",
+      "aliases": [
+        "UTM",
+        "University of Technology Malaysia",
+        "Universiti Teknologi Malaysia"
+      ],
+      "intakes": "March, October, Rolling / March"
+    },
+    {
+      "gaconntId": 27,
+      "slug": "ucsi-university",
+      "legacySlugs": [],
+      "name": "UCSI University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 2,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": 269,
+      "qsRankDisplay": "269",
+      "qsTitle": "QS World University Rankings 2026: 269",
+      "currency": "MYR",
+      "minAnnual": 11302,
+      "maxAnnual": 33116,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 33,116",
+          "fullText": "MYR 33,116",
+          "entryAmount": 33116,
+          "fullAmount": 33116,
+          "annualEstimate": 33116,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 20,638",
+          "fullText": "MYR 28,254",
+          "entryAmount": 20638,
+          "fullAmount": 28254,
+          "annualEstimate": 11302,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 27,250",
+          "fullText": "MYR 85,180",
+          "entryAmount": 27250,
+          "fullAmount": 85180,
+          "annualEstimate": 28393,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 23,014",
+          "fullText": "MYR 35,312",
+          "entryAmount": 23014,
+          "fullAmount": 35312,
+          "annualEstimate": 23541,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 22,544",
+          "fullText": "MYR 64,453",
+          "entryAmount": 22544,
+          "fullAmount": 64453,
+          "annualEstimate": 21484,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.ucsiuniversity.edu.my",
+      "logo": "/images/universities/logos/ucsi-university.webp",
+      "aliases": [
+        "UCSI",
+        "UCSI University Malaysia",
+        "UCSI University"
+      ],
+      "intakes": "September, January, May, Rolling / January"
+    },
+    {
+      "gaconntId": 36,
+      "slug": "taylors-university",
+      "legacySlugs": [],
+      "name": "Taylor's University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Subang Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Subang Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 272,
+      "qsRankDisplay": "272",
+      "qsTitle": "QS World University Rankings 2027: 272",
+      "currency": "MYR",
+      "minAnnual": 16269,
+      "maxAnnual": 44696,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 26,512",
+          "fullText": "MYR 44,696",
+          "entryAmount": 26512,
+          "fullAmount": 44696,
+          "annualEstimate": 44696,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 25,772",
+          "fullText": "MYR 52,120",
+          "entryAmount": 25772,
+          "fullAmount": 52120,
+          "annualEstimate": 20848,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 31,491",
+          "fullText": "MYR 125,680",
+          "entryAmount": 31491,
+          "fullAmount": 125680,
+          "annualEstimate": 41893,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 30,318",
+          "fullText": "MYR 48,868",
+          "entryAmount": 30318,
+          "fullAmount": 48868,
+          "annualEstimate": 32579,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 24,248",
+          "fullText": "MYR 48,808",
+          "entryAmount": 24248,
+          "fullAmount": 48808,
+          "annualEstimate": 16269,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://university.taylors.edu.my",
+      "logo": "/images/universities/logos/taylors-university.webp",
+      "aliases": [
+        "Taylor's",
+        "Taylors University",
+        "Taylor's University"
+      ],
+      "intakes": "September, March, August, January, June, October"
+    },
+    {
+      "gaconntId": 3,
+      "slug": "inti-international-university",
+      "legacySlugs": [
+        "inti-international-university-college"
+      ],
+      "name": "INTI International University & College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Subang Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 3,
+      "location": "Subang Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 509,
+      "qsRankDisplay": "509",
+      "qsTitle": "QS World University Rankings 2026: 509",
+      "currency": "MYR",
+      "minAnnual": 22112,
+      "maxAnnual": 36303,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 20,524",
+          "fullText": "MYR 31,750",
+          "entryAmount": 20524,
+          "fullAmount": 31750,
+          "annualEstimate": 31750,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 17,980",
+          "fullText": "MYR 55,281",
+          "entryAmount": 17980,
+          "fullAmount": 55281,
+          "annualEstimate": 22112,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 19,570",
+          "fullText": "MYR 101,628",
+          "entryAmount": 19570,
+          "fullAmount": 101628,
+          "annualEstimate": 33876,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 23,052",
+          "fullText": "MYR 54,454",
+          "entryAmount": 23052,
+          "fullAmount": 54454,
+          "annualEstimate": 36303,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 24,387",
+          "fullText": "MYR 103,882",
+          "entryAmount": 24387,
+          "fullAmount": 103882,
+          "annualEstimate": 34627,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://newinti.edu.my",
+      "logo": "/images/universities/logos/inti-international-university.webp",
+      "aliases": [
+        "INTI",
+        "INTI International University Nilai",
+        "INTI International University & College",
+        "inti-international-university-college"
+      ],
+      "intakes": "January, April, August, Rolling / January"
+    },
+    {
+      "gaconntId": 43,
+      "slug": "universiti-tenaga-nasional",
+      "legacySlugs": [
+        "universiti-tenaga-nasional-uniten"
+      ],
+      "name": "Universiti Tenaga Nasional",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kajang",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kajang, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 518,
+      "qsRankDisplay": "518",
+      "qsTitle": "QS World University Rankings 2027: 518",
+      "currency": "MYR",
+      "minAnnual": 14650,
+      "maxAnnual": 29850,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 29,850",
+          "fullText": "MYR 29,850",
+          "entryAmount": 29850,
+          "fullAmount": 29850,
+          "annualEstimate": 29850,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 19,650",
+          "fullText": "MYR 38,850",
+          "entryAmount": 19650,
+          "fullAmount": 38850,
+          "annualEstimate": 15540,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 31,300",
+          "fullText": "MYR 76,050",
+          "entryAmount": 31300,
+          "fullAmount": 76050,
+          "annualEstimate": 25350,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 18,150",
+          "fullText": "MYR 26,550",
+          "entryAmount": 18150,
+          "fullAmount": 26550,
+          "annualEstimate": 17700,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 21,150",
+          "fullText": "MYR 43,950",
+          "entryAmount": 21150,
+          "fullAmount": 43950,
+          "annualEstimate": 14650,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.uniten.edu.my",
+      "logo": "/images/universities/logos/universiti-tenaga-nasional.webp",
+      "aliases": [
+        "UNITEN",
+        "Universiti Tenaga Nasional",
+        "universiti-tenaga-nasional-uniten"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 32,
+      "slug": "universiti-teknologi-mara",
+      "legacySlugs": [],
+      "name": "Universiti Teknologi MARA",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Shah Alam",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Shah Alam, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 542,
+      "qsRankDisplay": "542",
+      "qsTitle": "QS World University Rankings 2026: 542",
+      "currency": "MYR",
+      "minAnnual": 8120,
+      "maxAnnual": 9023,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Masters": {
+          "entryText": "MYR 2,830",
+          "fullText": "MYR 12,180",
+          "entryAmount": 2830,
+          "fullAmount": 12180,
+          "annualEstimate": 8120,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 3,384",
+          "fullText": "MYR 27,070",
+          "entryAmount": 3384,
+          "fullAmount": 27070,
+          "annualEstimate": 9023,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.uitm.edu.my",
+      "logo": "/images/universities/logos/universiti-teknologi-mara.webp",
+      "aliases": [
+        "UiTM",
+        "Universiti Teknologi MARA"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 25,
+      "slug": "management-and-science-university",
+      "legacySlugs": [
+        "management-science-university"
+      ],
+      "name": "Management & Science University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Shah Alam",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Shah Alam, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 597,
+      "qsRankDisplay": "597",
+      "qsTitle": "QS World University Rankings 2026: 597",
+      "currency": "MYR",
+      "minAnnual": 15358,
+      "maxAnnual": 28205,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 28,205",
+          "fullText": "MYR 28,205",
+          "entryAmount": 28205,
+          "fullAmount": 28205,
+          "annualEstimate": 28205,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 28,655",
+          "fullText": "MYR 38,395",
+          "entryAmount": 28655,
+          "fullAmount": 38395,
+          "annualEstimate": 15358,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 34,710",
+          "fullText": "MYR 74,460",
+          "entryAmount": 34710,
+          "fullAmount": 74460,
+          "annualEstimate": 24820,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.msu.edu.my",
+      "logo": "/images/universities/logos/management-and-science-university.webp",
+      "aliases": [
+        "MSU",
+        "MSU Malaysia",
+        "Management & Science University",
+        "management-science-university"
+      ],
+      "intakes": "September, February, July, Rolling / February"
+    },
+    {
+      "gaconntId": 29,
+      "slug": "international-islamic-university-malaysia",
+      "legacySlugs": [],
+      "name": "International Islamic University Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": 613,
+      "qsRankDisplay": "613",
+      "qsTitle": "QS World University Rankings 2026: 613",
+      "currency": "MYR",
+      "minAnnual": 13513,
+      "maxAnnual": 25565,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 7,815",
+          "fullText": "MYR 25,565",
+          "entryAmount": 7815,
+          "fullAmount": 25565,
+          "annualEstimate": 25565,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 11,015",
+          "fullText": "MYR 54,265",
+          "entryAmount": 11015,
+          "fullAmount": 54265,
+          "annualEstimate": 18088,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 6,810",
+          "fullText": "MYR 20,270",
+          "entryAmount": 6810,
+          "fullAmount": 20270,
+          "annualEstimate": 13513,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 11,164",
+          "fullText": "MYR 41,534",
+          "entryAmount": 11164,
+          "fullAmount": 41534,
+          "annualEstimate": 13845,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester, visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.iium.edu.my",
+      "logo": "/images/universities/logos/international-islamic-university-malaysia.webp",
+      "aliases": [
+        "IIUM",
+        "UIAM",
+        "International Islamic University Malaysia"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 1,
+      "slug": "lincoln-university-college",
+      "legacySlugs": [],
+      "name": "Lincoln University College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 638,
+      "qsRankDisplay": "638",
+      "qsTitle": "QS World University Rankings 2026: 638",
+      "currency": "MYR",
+      "minAnnual": 12733,
+      "maxAnnual": 28000,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 23,000",
+          "fullText": "MYR 28,000",
+          "entryAmount": 23000,
+          "fullAmount": 28000,
+          "annualEstimate": 28000,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 23,000",
+          "fullText": "MYR 36,200",
+          "entryAmount": 23000,
+          "fullAmount": 36200,
+          "annualEstimate": 14480,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 23,000",
+          "fullText": "MYR 38,200",
+          "entryAmount": 23000,
+          "fullAmount": 38200,
+          "annualEstimate": 12733,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 22,000",
+          "fullText": "MYR 22,000",
+          "entryAmount": 22000,
+          "fullAmount": 22000,
+          "annualEstimate": 14667,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 23,000",
+          "fullText": "MYR 44,200",
+          "entryAmount": 23000,
+          "fullAmount": 44200,
+          "annualEstimate": 14733,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://lincoln.edu.my",
+      "logo": "/images/universities/logos/lincoln-university-college.webp",
+      "aliases": [
+        "Lincoln",
+        "LUC",
+        "Lincoln University Malaysia",
+        "Lincoln University College"
+      ],
+      "intakes": "May, September, January, Rolling / January"
+    },
+    {
+      "gaconntId": 33,
+      "slug": "universiti-tunku-abdul-rahman",
+      "legacySlugs": [],
+      "name": "Universiti Tunku Abdul Rahman",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kampar",
+      "area": "Perak",
+      "campusCount": 2,
+      "location": "Kampar, Perak, Malaysia",
+      "qsRankNumber": 791,
+      "qsRankDisplay": "791+",
+      "qsTitle": "QS World University Rankings 2026: 791–800",
+      "currency": "MYR",
+      "minAnnual": 8033,
+      "maxAnnual": 20950,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 20,700",
+          "fullText": "MYR 20,700",
+          "entryAmount": 20700,
+          "fullAmount": 20700,
+          "annualEstimate": 20700,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 26,088",
+          "fullText": "MYR 62,850",
+          "entryAmount": 26088,
+          "fullAmount": 62850,
+          "annualEstimate": 20950,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 14,000",
+          "fullText": "MYR 17,500",
+          "entryAmount": 14000,
+          "fullAmount": 17500,
+          "annualEstimate": 11667,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 18,300",
+          "fullText": "MYR 24,100",
+          "entryAmount": 18300,
+          "fullAmount": 24100,
+          "annualEstimate": 8033,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.utar.edu.my",
+      "logo": "/images/universities/logos/universiti-tunku-abdul-rahman.webp",
+      "aliases": [
+        "UTAR",
+        "Universiti Tunku Abdul Rahman"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 15,
+      "slug": "multimedia-university",
+      "legacySlugs": [],
+      "name": "Multimedia University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Cyberjaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 2,
+      "location": "Cyberjaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": 851,
+      "qsRankDisplay": "851+",
+      "qsTitle": "QS World University Rankings 2026: 851–900",
+      "currency": "MYR",
+      "minAnnual": 6383,
+      "maxAnnual": 24317,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 19,400",
+          "fullText": "MYR 19,400",
+          "entryAmount": 19400,
+          "fullAmount": 19400,
+          "annualEstimate": 19400,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 18,618",
+          "fullText": "MYR 34,300",
+          "entryAmount": 18618,
+          "fullAmount": 34300,
+          "annualEstimate": 13720,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 28,983",
+          "fullText": "MYR 72,950",
+          "entryAmount": 28983,
+          "fullAmount": 72950,
+          "annualEstimate": 24317,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 11,525",
+          "fullText": "MYR 12,350",
+          "entryAmount": 11525,
+          "fullAmount": 12350,
+          "annualEstimate": 8233,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 11,950",
+          "fullText": "MYR 19,150",
+          "entryAmount": 11950,
+          "fullAmount": 19150,
+          "annualEstimate": 6383,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.mmu.edu.my",
+      "logo": "/images/universities/logos/multimedia-university.webp",
+      "aliases": [
+        "MMU",
+        "Multimedia University Malaysia",
+        "Multimedia University"
+      ],
+      "intakes": "March, July, October, Rolling / March"
+    },
+    {
+      "gaconntId": 39,
+      "slug": "universiti-tun-hussein-onn-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Tun Hussein Onn Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Batu Pahat",
+      "area": "Johor",
+      "campusCount": 1,
+      "location": "Batu Pahat, Johor, Malaysia",
+      "qsRankNumber": 1001,
+      "qsRankDisplay": "1001+",
+      "qsTitle": "QS World University Rankings 2027: 1001–1200",
+      "currency": "MYR",
+      "minAnnual": 12508,
+      "maxAnnual": 12508,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Engineering",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 8,165",
+          "fullText": "MYR 37,525",
+          "entryAmount": 8165,
+          "fullAmount": 37525,
+          "annualEstimate": 12508,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.uthm.edu.my",
+      "logo": "/images/universities/logos/universiti-tun-hussein-onn-malaysia.webp",
+      "aliases": [
+        "UTHM",
+        "Universiti Tun Hussein Onn Malaysia"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 42,
+      "slug": "universiti-malaysia-kelantan",
+      "legacySlugs": [],
+      "name": "Universiti Malaysia Kelantan",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Bachok",
+      "area": "East coast (Pahang, Terengganu, Kelantan)",
+      "campusCount": 1,
+      "location": "Bachok, East coast (Pahang, Terengganu, Kelantan), Malaysia",
+      "qsRankNumber": 1401,
+      "qsRankDisplay": "1401+",
+      "qsTitle": "QS World University Rankings 2027: 1401+",
+      "currency": "MYR",
+      "minAnnual": 12398,
+      "maxAnnual": 12398,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 17,481",
+          "fullText": "MYR 37,195",
+          "entryAmount": 17481,
+          "fullAmount": 37195,
+          "annualEstimate": 12398,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.umk.edu.my",
+      "logo": "/images/universities/logos/universiti-malaysia-kelantan.webp",
+      "aliases": [
+        "UMK",
+        "Universiti Malaysia Kelantan"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 41,
+      "slug": "universiti-sains-islam-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Sains Islam Malaysia",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Nilai",
+      "area": "Negeri Sembilan",
+      "campusCount": 1,
+      "location": "Nilai, Negeri Sembilan, Malaysia",
+      "qsRankNumber": 1401,
+      "qsRankDisplay": "1401+",
+      "qsTitle": "QS World University Rankings 2025: 1401+",
+      "currency": "MYR",
+      "minAnnual": 10772,
+      "maxAnnual": 10772,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor"
+      ],
+      "subjects": [
+        "Business",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 7,375",
+          "fullText": "MYR 32,316",
+          "entryAmount": 7375,
+          "fullAmount": 32316,
+          "annualEstimate": 10772,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.usim.edu.my",
+      "logo": "/images/universities/logos/universiti-sains-islam-malaysia.webp",
+      "aliases": [
+        "USIM",
+        "Universiti Sains Islam Malaysia"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 40,
+      "slug": "universiti-sultan-zainal-abidin",
+      "legacySlugs": [],
+      "name": "Universiti Sultan Zainal Abidin",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Kuala Nerus",
+      "area": "East coast (Pahang, Terengganu, Kelantan)",
+      "campusCount": 2,
+      "location": "Kuala Nerus, East coast (Pahang, Terengganu, Kelantan), Malaysia",
+      "qsRankNumber": 1401,
+      "qsRankDisplay": "1401+",
+      "qsTitle": "QS World University Rankings 2026: 1401+",
+      "currency": "MYR",
+      "minAnnual": 12500,
+      "maxAnnual": 22667,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 18,000",
+          "fullText": "MYR 42,000",
+          "entryAmount": 18000,
+          "fullAmount": 42000,
+          "annualEstimate": 14000,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 18,000",
+          "fullText": "MYR 34,000",
+          "entryAmount": 18000,
+          "fullAmount": 34000,
+          "annualEstimate": 22667,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 18,500",
+          "fullText": "MYR 37,500",
+          "entryAmount": 18500,
+          "fullAmount": 37500,
+          "annualEstimate": 12500,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.unisza.edu.my",
+      "logo": "/images/universities/logos/universiti-sultan-zainal-abidin.webp",
+      "aliases": [
+        "UniSZA",
+        "Universiti Sultan Zainal Abidin"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 2,
+      "slug": "universiti-kuala-lumpur",
+      "legacySlugs": [],
+      "name": "Universiti Kuala Lumpur",
+      "kind": "Public University",
+      "kindShort": "Public",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 9,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 6527,
+      "maxAnnual": 25941,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 25,941",
+          "fullText": "MYR 25,941",
+          "entryAmount": 25941,
+          "fullAmount": 25941,
+          "annualEstimate": 25941,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 22,867",
+          "fullText": "MYR 47,358",
+          "entryAmount": 22867,
+          "fullAmount": 47358,
+          "annualEstimate": 18943,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 25,184",
+          "fullText": "MYR 59,710",
+          "entryAmount": 25184,
+          "fullAmount": 59710,
+          "annualEstimate": 19903,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 14,472",
+          "fullText": "MYR 18,607",
+          "entryAmount": 14472,
+          "fullAmount": 18607,
+          "annualEstimate": 12405,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 13,751",
+          "fullText": "MYR 19,581",
+          "entryAmount": 13751,
+          "fullAmount": 19581,
+          "annualEstimate": 6527,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.unikl.edu.my",
+      "logo": "/images/universities/logos/universiti-kuala-lumpur.webp",
+      "aliases": [
+        "UniKL",
+        "University of Kuala Lumpur",
+        "Universiti Kuala Lumpur"
+      ],
+      "intakes": "September, January, July"
+    },
+    {
+      "gaconntId": 6,
+      "slug": "asia-e-university",
+      "legacySlugs": [
+        "asia-e-university-aeu"
+      ],
+      "name": "Asia e University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 11867,
+      "maxAnnual": 16567,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 15,800",
+          "fullText": "MYR 15,800",
+          "entryAmount": 15800,
+          "fullAmount": 15800,
+          "annualEstimate": 15800,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 21,300",
+          "fullText": "MYR 40,700",
+          "entryAmount": 21300,
+          "fullAmount": 40700,
+          "annualEstimate": 16280,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 26,300",
+          "fullText": "MYR 49,700",
+          "entryAmount": 26300,
+          "fullAmount": 49700,
+          "annualEstimate": 16567,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 17,800",
+          "fullText": "MYR 17,800",
+          "entryAmount": 17800,
+          "fullAmount": 17800,
+          "annualEstimate": 11867,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 25,800",
+          "fullText": "MYR 49,200",
+          "entryAmount": 25800,
+          "fullAmount": 49200,
+          "annualEstimate": 16400,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.aeu.edu.my",
+      "logo": "/images/universities/logos/asia-e-university.webp",
+      "aliases": [
+        "AeU",
+        "Asia e University",
+        "asia-e-university-aeu"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 22,
+      "slug": "asia-metropolitan-university",
+      "legacySlugs": [],
+      "name": "Asia Metropolitan University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Subang Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Subang Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 13520,
+      "maxAnnual": 20067,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Health Sciences"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 17,900",
+          "fullText": "MYR 17,900",
+          "entryAmount": 17900,
+          "fullAmount": 17900,
+          "annualEstimate": 17900,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 15,467",
+          "fullText": "MYR 33,800",
+          "entryAmount": 15467,
+          "fullAmount": 33800,
+          "annualEstimate": 13520,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 22,467",
+          "fullText": "MYR 54,800",
+          "entryAmount": 22467,
+          "fullAmount": 54800,
+          "annualEstimate": 18267,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 18,200",
+          "fullText": "MYR 30,100",
+          "entryAmount": 18200,
+          "fullAmount": 30100,
+          "annualEstimate": 20067,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 18,133",
+          "fullText": "MYR 41,800",
+          "entryAmount": 18133,
+          "fullAmount": 41800,
+          "annualEstimate": 13933,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://amu.edu.my",
+      "logo": "/images/universities/logos/asia-metropolitan-university.webp",
+      "aliases": [
+        "AMU",
+        "Asia Metropolitan University Malaysia",
+        "Asia Metropolitan University"
+      ],
+      "intakes": "September, January, May, July"
+    },
+    {
+      "gaconntId": 8,
+      "slug": "asia-pacific-university",
+      "legacySlugs": [
+        "apu"
+      ],
+      "name": "Asia Pacific University of Technology & Innovation",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 21817,
+      "maxAnnual": 40300,
+      "hasScholarship": true,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 27,400",
+          "fullText": "MYR 40,300",
+          "entryAmount": 27400,
+          "fullAmount": 40300,
+          "annualEstimate": 40300,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Diploma": {
+          "entryText": "MYR 27,400",
+          "fullText": "MYR 67,700",
+          "entryAmount": 27400,
+          "fullAmount": 67700,
+          "annualEstimate": 27080,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Bachelor": {
+          "entryText": "MYR 29,400",
+          "fullText": "MYR 120,400",
+          "entryAmount": 29400,
+          "fullAmount": 120400,
+          "annualEstimate": 40133,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Masters": {
+          "entryText": "MYR 24,000",
+          "fullText": "MYR 45,440",
+          "entryAmount": 24000,
+          "fullAmount": 45440,
+          "annualEstimate": 30293,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "PhD": {
+          "entryText": "MYR 20,825",
+          "fullText": "MYR 65,450",
+          "entryAmount": 20825,
+          "fullAmount": 65450,
+          "annualEstimate": 21817,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.apu.edu.my",
+      "logo": "/images/universities/logos/asia-pacific-university.webp",
+      "aliases": [
+        "APU",
+        "Asia Pacific University Malaysia",
+        "APIIT",
+        "Asia Pacific University of Technology & Innovation",
+        "apu"
+      ],
+      "intakes": "February, May, July, September, November"
+    },
+    {
+      "gaconntId": 4,
+      "slug": "city-university-malaysia",
+      "legacySlugs": [],
+      "name": "City University Malaysia",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 2,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 17003,
+      "maxAnnual": 23889,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 23,889",
+          "fullText": "MYR 23,889",
+          "entryAmount": 23889,
+          "fullAmount": 23889,
+          "annualEstimate": 23889,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 20,354",
+          "fullText": "MYR 42,508",
+          "entryAmount": 20354,
+          "fullAmount": 42508,
+          "annualEstimate": 17003,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 20,990",
+          "fullText": "MYR 55,546",
+          "entryAmount": 20990,
+          "fullAmount": 55546,
+          "annualEstimate": 18515,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 20,990",
+          "fullText": "MYR 33,323",
+          "entryAmount": 20990,
+          "fullAmount": 33323,
+          "annualEstimate": 22215,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 19,400",
+          "fullText": "MYR 51,454",
+          "entryAmount": 19400,
+          "fullAmount": 51454,
+          "annualEstimate": 17151,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.city.edu.my",
+      "logo": "/images/universities/logos/city-university-malaysia.webp",
+      "aliases": [
+        "City U",
+        "City University Petaling Jaya",
+        "City University Malaysia"
+      ],
+      "intakes": "January, May, July, September, March"
+    },
+    {
+      "gaconntId": 38,
+      "slug": "enforcement-leadership-and-management-university",
+      "legacySlugs": [],
+      "name": "Enforcement, Leadership and Management University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Nilai",
+      "area": "Negeri Sembilan",
+      "campusCount": 1,
+      "location": "Nilai, Negeri Sembilan, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 13769,
+      "maxAnnual": 25440,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 13,769",
+          "fullText": "MYR 13,769",
+          "entryAmount": 13769,
+          "fullAmount": 13769,
+          "annualEstimate": 13769,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 32,350",
+          "fullText": "MYR 60,900",
+          "entryAmount": 32350,
+          "fullAmount": 60900,
+          "annualEstimate": 24360,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 19,000",
+          "fullText": "MYR 53,000",
+          "entryAmount": 19000,
+          "fullAmount": 53000,
+          "annualEstimate": 17667,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 38,160",
+          "fullText": "MYR 38,160",
+          "entryAmount": 38160,
+          "fullAmount": 38160,
+          "annualEstimate": 25440,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 19,000",
+          "fullText": "MYR 53,000",
+          "entryAmount": 19000,
+          "fullAmount": 53000,
+          "annualEstimate": 17667,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.elmu.edu.my",
+      "logo": "/images/universities/logos/enforcement-leadership-and-management-university.webp",
+      "aliases": [
+        "ELMU",
+        "Enforcement Leadership and Management University",
+        "Enforcement, Leadership and Management University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 34,
+      "slug": "help-university",
+      "legacySlugs": [],
+      "name": "HELP University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 2,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12760,
+      "maxAnnual": 32705,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 32,007",
+          "fullText": "MYR 32,007",
+          "entryAmount": 32007,
+          "fullAmount": 32007,
+          "annualEstimate": 32007,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 18,898",
+          "fullText": "MYR 31,901",
+          "entryAmount": 18898,
+          "fullAmount": 31901,
+          "annualEstimate": 12760,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 41,017",
+          "fullText": "MYR 88,187",
+          "entryAmount": 41017,
+          "fullAmount": 88187,
+          "annualEstimate": 29396,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 49,057",
+          "fullText": "MYR 49,057",
+          "entryAmount": 49057,
+          "fullAmount": 49057,
+          "annualEstimate": 32705,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 63,897",
+          "fullText": "MYR 63,897",
+          "entryAmount": 63897,
+          "fullAmount": 63897,
+          "annualEstimate": 21299,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://university.help.edu.my",
+      "logo": "/images/universities/logos/help-university.webp",
+      "aliases": [
+        "HELP",
+        "HELP University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 20,
+      "slug": "imu-university",
+      "legacySlugs": [],
+      "name": "IMU University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 36833,
+      "maxAnnual": 37600,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 37,600",
+          "fullText": "MYR 37,600",
+          "entryAmount": 37600,
+          "fullAmount": 37600,
+          "annualEstimate": 37600,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 32,500",
+          "fullText": "MYR 110,500",
+          "entryAmount": 32500,
+          "fullAmount": 110500,
+          "annualEstimate": 36833,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.imu.edu.my",
+      "logo": "/images/universities/logos/imu-university.webp",
+      "aliases": [
+        "IMU",
+        "International Medical University",
+        "IMU University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 49,
+      "slug": "kpj-healthcare-university",
+      "legacySlugs": [],
+      "name": "KPJ Healthcare University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Nilai",
+      "area": "Negeri Sembilan",
+      "campusCount": 1,
+      "location": "Nilai, Negeri Sembilan, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 20320,
+      "maxAnnual": 29616,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 20,409",
+          "fullText": "MYR 20,409",
+          "entryAmount": 20409,
+          "fullAmount": 20409,
+          "annualEstimate": 20409,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 22,067",
+          "fullText": "MYR 54,220",
+          "entryAmount": 22067,
+          "fullAmount": 54220,
+          "annualEstimate": 21688,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 28,523",
+          "fullText": "MYR 73,590",
+          "entryAmount": 28523,
+          "fullAmount": 73590,
+          "annualEstimate": 24530,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 25,132",
+          "fullText": "MYR 44,424",
+          "entryAmount": 25132,
+          "fullAmount": 44424,
+          "annualEstimate": 29616,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 24,213",
+          "fullText": "MYR 60,960",
+          "entryAmount": 24213,
+          "fullAmount": 60960,
+          "annualEstimate": 20320,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.kpju.edu.my",
+      "logo": "/images/universities/logos/kpj-healthcare-university.webp",
+      "aliases": [
+        "KPJU",
+        "KPJUC",
+        "KPJ Healthcare University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 51,
+      "slug": "kuala-lumpur-university-of-science-and-technology",
+      "legacySlugs": [
+        "kuala-lumpur-university-of-science-and-technology-klust"
+      ],
+      "name": "Kuala Lumpur University of Science and Technology",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kajang",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kajang, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 17726,
+      "maxAnnual": 36957,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 30,716",
+          "fullText": "MYR 30,716",
+          "entryAmount": 30716,
+          "fullAmount": 30716,
+          "annualEstimate": 30716,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 23,052",
+          "fullText": "MYR 44,316",
+          "entryAmount": 23052,
+          "fullAmount": 44316,
+          "annualEstimate": 17726,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 40,118",
+          "fullText": "MYR 95,514",
+          "entryAmount": 40118,
+          "fullAmount": 95514,
+          "annualEstimate": 31838,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 33,928",
+          "fullText": "MYR 55,435",
+          "entryAmount": 33928,
+          "fullAmount": 55435,
+          "annualEstimate": 36957,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 40,415",
+          "fullText": "MYR 96,404",
+          "entryAmount": 40415,
+          "fullAmount": 96404,
+          "annualEstimate": 32135,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.klust.edu.my",
+      "logo": "/images/universities/logos/kuala-lumpur-university-of-science-and-technology.webp",
+      "aliases": [
+        "KLUST",
+        "KLUST Malaysia",
+        "Kuala Lumpur University of Science and Technology",
+        "kuala-lumpur-university-of-science-and-technology-klust"
+      ],
+      "intakes": "July, November, March, Rolling / July"
+    },
+    {
+      "gaconntId": 21,
+      "slug": "limkokwing-university-of-creative-technology",
+      "legacySlugs": [],
+      "name": "Limkokwing University of Creative Technology",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Cyberjaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Cyberjaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 14830,
+      "maxAnnual": 41990,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 41,990",
+          "fullText": "MYR 41,990",
+          "entryAmount": 41990,
+          "fullAmount": 41990,
+          "annualEstimate": 41990,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 25,690",
+          "fullText": "MYR 56,090",
+          "entryAmount": 25690,
+          "fullAmount": 56090,
+          "annualEstimate": 22436,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 29,153",
+          "fullText": "MYR 60,490",
+          "entryAmount": 29153,
+          "fullAmount": 60490,
+          "annualEstimate": 20163,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 28,490",
+          "fullText": "MYR 45,490",
+          "entryAmount": 28490,
+          "fullAmount": 45490,
+          "annualEstimate": 30327,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 24,490",
+          "fullText": "MYR 44,490",
+          "entryAmount": 24490,
+          "fullAmount": 44490,
+          "annualEstimate": 14830,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.limkokwing.net",
+      "logo": "/images/universities/logos/limkokwing-university-of-creative-technology.webp",
+      "aliases": [
+        "LUCT",
+        "Limkokwing",
+        "Limkokwing University",
+        "Limkokwing University of Creative Technology"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 18,
+      "slug": "mahsa-university",
+      "legacySlugs": [],
+      "name": "MAHSA University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 13018,
+      "maxAnnual": 22067,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 20,600",
+          "fullText": "MYR 20,600",
+          "entryAmount": 20600,
+          "fullAmount": 20600,
+          "annualEstimate": 20600,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 19,181",
+          "fullText": "MYR 32,544",
+          "entryAmount": 19181,
+          "fullAmount": 32544,
+          "annualEstimate": 13018,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 27,678",
+          "fullText": "MYR 53,361",
+          "entryAmount": 27678,
+          "fullAmount": 53361,
+          "annualEstimate": 17787,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 23,200",
+          "fullText": "MYR 33,100",
+          "entryAmount": 23200,
+          "fullAmount": 33100,
+          "annualEstimate": 22067,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 27,044",
+          "fullText": "MYR 46,031",
+          "entryAmount": 27044,
+          "fullAmount": 46031,
+          "annualEstimate": 15344,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://mahsa.edu.my",
+      "logo": "/images/universities/logos/mahsa-university.webp",
+      "aliases": [
+        "MAHSA",
+        "MAHSA University Malaysia",
+        "MAHSA University"
+      ],
+      "intakes": "September, January, April"
+    },
+    {
+      "gaconntId": 47,
+      "slug": "meritus-university",
+      "legacySlugs": [],
+      "name": "Meritus University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12200,
+      "maxAnnual": 20333,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 18,000",
+          "fullText": "MYR 18,000",
+          "entryAmount": 18000,
+          "fullAmount": 18000,
+          "annualEstimate": 18000,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 18,000",
+          "fullText": "MYR 30,500",
+          "entryAmount": 18000,
+          "fullAmount": 30500,
+          "annualEstimate": 12200,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 18,500",
+          "fullText": "MYR 49,500",
+          "entryAmount": 18500,
+          "fullAmount": 49500,
+          "annualEstimate": 16500,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 30,000",
+          "fullText": "MYR 30,000",
+          "entryAmount": 30000,
+          "fullAmount": 30000,
+          "annualEstimate": 20000,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 21,000",
+          "fullText": "MYR 61,000",
+          "entryAmount": 21000,
+          "fullAmount": 61000,
+          "annualEstimate": 20333,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.meritus.edu.my",
+      "logo": "/images/universities/logos/meritus-university.webp",
+      "aliases": [
+        "Meritus",
+        "Meritus University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 26,
+      "slug": "mila-university",
+      "legacySlugs": [],
+      "name": "MILA University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Nilai",
+      "area": "Negeri Sembilan",
+      "campusCount": 1,
+      "location": "Nilai, Negeri Sembilan, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 21384,
+      "maxAnnual": 36300,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 36,300",
+          "fullText": "MYR 36,300",
+          "entryAmount": 36300,
+          "fullAmount": 36300,
+          "annualEstimate": 36300,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 30,080",
+          "fullText": "MYR 53,460",
+          "entryAmount": 30080,
+          "fullAmount": 53460,
+          "annualEstimate": 21384,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 27,278",
+          "fullText": "MYR 89,010",
+          "entryAmount": 27278,
+          "fullAmount": 89010,
+          "annualEstimate": 29670,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 26,450",
+          "fullText": "MYR 45,700",
+          "entryAmount": 26450,
+          "fullAmount": 45700,
+          "annualEstimate": 30467,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 26,533",
+          "fullText": "MYR 65,200",
+          "entryAmount": 26533,
+          "fullAmount": 65200,
+          "annualEstimate": 21733,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.mila.edu.my",
+      "logo": "/images/universities/logos/mila-university.webp",
+      "aliases": [
+        "MILA",
+        "Manipal International University",
+        "MILA University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 23,
+      "slug": "nilai-university",
+      "legacySlugs": [],
+      "name": "Nilai University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Nilai",
+      "area": "Negeri Sembilan",
+      "campusCount": 1,
+      "location": "Nilai, Negeri Sembilan, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 16132,
+      "maxAnnual": 29450,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 29,450",
+          "fullText": "MYR 29,450",
+          "entryAmount": 29450,
+          "fullAmount": 29450,
+          "annualEstimate": 29450,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 25,090",
+          "fullText": "MYR 40,330",
+          "entryAmount": 25090,
+          "fullAmount": 40330,
+          "annualEstimate": 16132,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 33,971",
+          "fullText": "MYR 74,650",
+          "entryAmount": 33971,
+          "fullAmount": 74650,
+          "annualEstimate": 24883,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 21,850",
+          "fullText": "MYR 29,850",
+          "entryAmount": 21850,
+          "fullAmount": 29850,
+          "annualEstimate": 19900,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 28,350",
+          "fullText": "MYR 56,350",
+          "entryAmount": 28350,
+          "fullAmount": 56350,
+          "annualEstimate": 18783,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.nilai.edu.my",
+      "logo": "/images/universities/logos/nilai-university.webp",
+      "aliases": [
+        "Nilai",
+        "Nilai University College",
+        "Nilai University"
+      ],
+      "intakes": "January, May, September, July"
+    },
+    {
+      "gaconntId": 11,
+      "slug": "segi-university",
+      "legacySlugs": [],
+      "name": "SEGi University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kota Damansara",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 4,
+      "location": "Kota Damansara, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 14620,
+      "maxAnnual": 33117,
+      "hasScholarship": true,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 32,507",
+          "fullText": "MYR 32,507",
+          "entryAmount": 32507,
+          "fullAmount": 32507,
+          "annualEstimate": 32507,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 27,445",
+          "fullText": "MYR 45,080",
+          "entryAmount": 27445,
+          "fullAmount": 45080,
+          "annualEstimate": 18032,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 23,809",
+          "fullText": "MYR 43,860",
+          "entryAmount": 23809,
+          "fullAmount": 43860,
+          "annualEstimate": 14620,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": true
+        },
+        "Masters": {
+          "entryText": "MYR 36,995",
+          "fullText": "MYR 49,676",
+          "entryAmount": 36995,
+          "fullAmount": 49676,
+          "annualEstimate": 33117,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 33,854",
+          "fullText": "MYR 71,654",
+          "entryAmount": 33854,
+          "fullAmount": 71654,
+          "annualEstimate": 23885,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://segi.edu.my",
+      "logo": "/images/universities/logos/segi-university.webp",
+      "aliases": [
+        "SEGi",
+        "SEGi University Kota Damansara",
+        "SEGi University"
+      ],
+      "intakes": "September, January, May, March, July"
+    },
+    {
+      "gaconntId": 13,
+      "slug": "sunway-university",
+      "legacySlugs": [],
+      "name": "Sunway University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Subang Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Subang Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 8280,
+      "maxAnnual": 23650,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Diploma": {
+          "entryText": "MYR 13,488",
+          "fullText": "MYR 20,700",
+          "entryAmount": 13488,
+          "fullAmount": 20700,
+          "annualEstimate": 8280,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 7,500",
+          "fullText": "MYR 67,800",
+          "entryAmount": 7500,
+          "fullAmount": 67800,
+          "annualEstimate": 22600,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 9,000",
+          "fullText": "MYR 31,550",
+          "entryAmount": 9000,
+          "fullAmount": 31550,
+          "annualEstimate": 21033,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 12,480",
+          "fullText": "MYR 70,950",
+          "entryAmount": 12480,
+          "fullAmount": 70950,
+          "annualEstimate": 23650,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://sunwayuniversity.edu.my",
+      "logo": "/images/universities/logos/sunway-university.webp",
+      "aliases": [
+        "Sunway",
+        "Sunway University Malaysia",
+        "Sunway University"
+      ],
+      "intakes": "January, April, August, September"
+    },
+    {
+      "gaconntId": 7,
+      "slug": "ucyp-university",
+      "legacySlugs": [],
+      "name": "UCYP University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuantan",
+      "area": "East coast (Pahang, Terengganu, Kelantan)",
+      "campusCount": 1,
+      "location": "Kuantan, East coast (Pahang, Terengganu, Kelantan), Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 13300,
+      "maxAnnual": 22800,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Design & Media",
+        "Engineering",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 22,800",
+          "fullText": "MYR 22,800",
+          "entryAmount": 22800,
+          "fullAmount": 22800,
+          "annualEstimate": 22800,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 18,900",
+          "fullText": "MYR 35,530",
+          "entryAmount": 18900,
+          "fullAmount": 35530,
+          "annualEstimate": 14212,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 18,900",
+          "fullText": "MYR 47,830",
+          "entryAmount": 18900,
+          "fullAmount": 47830,
+          "annualEstimate": 15943,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 21,400",
+          "fullText": "MYR 30,660",
+          "entryAmount": 21400,
+          "fullAmount": 30660,
+          "annualEstimate": 20440,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 15,900",
+          "fullText": "MYR 39,900",
+          "entryAmount": 15900,
+          "fullAmount": 39900,
+          "annualEstimate": 13300,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.ucyp.edu.my",
+      "logo": "/images/universities/logos/ucyp-university.webp",
+      "aliases": [
+        "UCYP",
+        "University College of Yayasan Pahang",
+        "UCYP University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 52,
+      "slug": "unitar-international-university",
+      "legacySlugs": [],
+      "name": "UNITAR International University",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 17480,
+      "maxAnnual": 28110,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 28,110",
+          "fullText": "MYR 28,110",
+          "entryAmount": 28110,
+          "fullAmount": 28110,
+          "annualEstimate": 28110,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 23,200",
+          "fullText": "MYR 43,700",
+          "entryAmount": 23200,
+          "fullAmount": 43700,
+          "annualEstimate": 17480,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 26,877",
+          "fullText": "MYR 75,230",
+          "entryAmount": 26877,
+          "fullAmount": 75230,
+          "annualEstimate": 25077,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 17,223",
+          "fullText": "MYR 40,400",
+          "entryAmount": 17223,
+          "fullAmount": 40400,
+          "annualEstimate": 26933,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 20,867",
+          "fullText": "MYR 57,200",
+          "entryAmount": 20867,
+          "fullAmount": 57200,
+          "annualEstimate": 19067,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.unitar.edu.my",
+      "logo": "/images/universities/logos/unitar-international-university.webp",
+      "aliases": [
+        "UNITAR",
+        "UNITAR International University"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 50,
+      "slug": "universiti-geomatika-malaysia",
+      "legacySlugs": [],
+      "name": "Universiti Geomatika Malaysia",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 2,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 13717,
+      "maxAnnual": 19750,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 19,750",
+          "fullText": "MYR 19,750",
+          "entryAmount": 19750,
+          "fullAmount": 19750,
+          "annualEstimate": 19750,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 18,750",
+          "fullText": "MYR 35,150",
+          "entryAmount": 18750,
+          "fullAmount": 35150,
+          "annualEstimate": 14060,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 20,750",
+          "fullText": "MYR 51,150",
+          "entryAmount": 20750,
+          "fullAmount": 51150,
+          "annualEstimate": 17050,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 20,750",
+          "fullText": "MYR 28,750",
+          "entryAmount": 20750,
+          "fullAmount": 28750,
+          "annualEstimate": 19167,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 20,750",
+          "fullText": "MYR 41,150",
+          "entryAmount": 20750,
+          "fullAmount": 41150,
+          "annualEstimate": 13717,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.geomatika.edu.my",
+      "logo": "/images/universities/logos/universiti-geomatika-malaysia.webp",
+      "aliases": [
+        "UGM",
+        "Geomatika",
+        "Universiti Geomatika Malaysia"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 45,
+      "slug": "universiti-islam-selangor",
+      "legacySlugs": [
+        "universiti-islam-selangor-uis"
+      ],
+      "name": "Universiti Islam Selangor",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kajang",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kajang, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 9913,
+      "maxAnnual": 16010,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 20,145",
+          "fullText": "MYR 48,030",
+          "entryAmount": 20145,
+          "fullAmount": 48030,
+          "annualEstimate": 16010,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 14,663",
+          "fullText": "MYR 21,780",
+          "entryAmount": 14663,
+          "fullAmount": 21780,
+          "annualEstimate": 14520,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 15,573",
+          "fullText": "MYR 29,740",
+          "entryAmount": 15573,
+          "fullAmount": 29740,
+          "annualEstimate": 9913,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.uis.edu.my",
+      "logo": "/images/universities/logos/universiti-islam-selangor.webp",
+      "aliases": [
+        "UIS",
+        "KUIS",
+        "Universiti Islam Selangor",
+        "universiti-islam-selangor-uis"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 12,
+      "slug": "universiti-malaya-wales",
+      "legacySlugs": [
+        "universiti-malaya-wales-umw"
+      ],
+      "name": "Universiti Malaya Wales",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 19287,
+      "maxAnnual": 32267,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 22,500",
+          "fullText": "MYR 22,500",
+          "entryAmount": 22500,
+          "fullAmount": 22500,
+          "annualEstimate": 22500,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 21,150",
+          "fullText": "MYR 69,150",
+          "entryAmount": 21150,
+          "fullAmount": 69150,
+          "annualEstimate": 23050,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 21,150",
+          "fullText": "MYR 48,400",
+          "entryAmount": 21150,
+          "fullAmount": 48400,
+          "annualEstimate": 32267,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 21,150",
+          "fullText": "MYR 57,860",
+          "entryAmount": 21150,
+          "fullAmount": 57860,
+          "annualEstimate": 19287,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.umwales.edu.my",
+      "logo": "/images/universities/logos/universiti-malaya-wales.webp",
+      "aliases": [
+        "UMW",
+        "IUMW",
+        "Universiti Malaya Wales",
+        "universiti-malaya-wales-umw"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 44,
+      "slug": "universiti-selangor-unisel",
+      "legacySlugs": [],
+      "name": "Universiti Selangor",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Bestari Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 2,
+      "location": "Bestari Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 9578,
+      "maxAnnual": 18599,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 18,599",
+          "fullText": "MYR 18,599",
+          "entryAmount": 18599,
+          "fullAmount": 18599,
+          "annualEstimate": 18599,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 14,360",
+          "fullText": "MYR 28,621",
+          "entryAmount": 14360,
+          "fullAmount": 28621,
+          "annualEstimate": 11448,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 17,077",
+          "fullText": "MYR 44,118",
+          "entryAmount": 17077,
+          "fullAmount": 44118,
+          "annualEstimate": 14706,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 10,078",
+          "fullText": "MYR 19,406",
+          "entryAmount": 10078,
+          "fullAmount": 19406,
+          "annualEstimate": 12937,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 10,078",
+          "fullText": "MYR 28,734",
+          "entryAmount": 10078,
+          "fullAmount": 28734,
+          "annualEstimate": 9578,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa not listed",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.unisel.edu.my",
+      "logo": "/images/universities/logos/universiti-selangor-unisel.webp",
+      "aliases": [
+        "UNISEL",
+        "Universiti Selangor"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 9,
+      "slug": "universiti-tun-abdul-razak",
+      "legacySlugs": [
+        "universiti-tun-abdul-razak-unirazak"
+      ],
+      "name": "Universiti Tun Abdul Razak",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 16240,
+      "maxAnnual": 29067,
+      "hasScholarship": true,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 17,433",
+          "fullText": "MYR 24,600",
+          "entryAmount": 17433,
+          "fullAmount": 24600,
+          "annualEstimate": 24600,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Diploma": {
+          "entryText": "MYR 18,436",
+          "fullText": "MYR 40,600",
+          "entryAmount": 18436,
+          "fullAmount": 40600,
+          "annualEstimate": 16240,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Bachelor": {
+          "entryText": "MYR 20,600",
+          "fullText": "MYR 60,600",
+          "entryAmount": 20600,
+          "fullAmount": 60600,
+          "annualEstimate": 20200,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Part of 1st year",
+          "scholarship": true
+        },
+        "Masters": {
+          "entryText": "MYR 20,600",
+          "fullText": "MYR 43,600",
+          "entryAmount": 20600,
+          "fullAmount": 43600,
+          "annualEstimate": 29067,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "Part of 1st year",
+          "scholarship": true
+        },
+        "PhD": {
+          "entryText": "MYR 20,600",
+          "fullText": "MYR 50,600",
+          "entryAmount": 20600,
+          "fullAmount": 50600,
+          "annualEstimate": 16867,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Part of 1st year",
+          "scholarship": true
+        }
+      },
+      "officialUrl": "https://www.unirazak.edu.my",
+      "logo": "/images/universities/logos/universiti-tun-abdul-razak.webp",
+      "aliases": [
+        "UNIRAZAK",
+        "Razak University",
+        "Universiti Tun Abdul Razak",
+        "universiti-tun-abdul-razak-unirazak"
+      ],
+      "intakes": "January, May, September, Rolling / January"
+    },
+    {
+      "gaconntId": 57,
+      "slug": "unimy",
+      "legacySlugs": [
+        "university-malaysia-of-computer-science-engineering-unimy"
+      ],
+      "name": "University Malaysia of Computer Science & Engineering",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12373,
+      "maxAnnual": 20587,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 19,192",
+          "fullText": "MYR 19,192",
+          "entryAmount": 19192,
+          "fullAmount": 19192,
+          "annualEstimate": 19192,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 34,800",
+          "entryAmount": 19800,
+          "fullAmount": 34800,
+          "annualEstimate": 13920,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 61,760",
+          "entryAmount": 19800,
+          "fullAmount": 61760,
+          "annualEstimate": 20587,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 23,720",
+          "entryAmount": 19800,
+          "fullAmount": 23720,
+          "annualEstimate": 15813,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 37,120",
+          "entryAmount": 19800,
+          "fullAmount": 37120,
+          "annualEstimate": 12373,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.unimy.edu.my",
+      "logo": "/images/universities/logos/unimy.webp",
+      "aliases": [
+        "UNIMY",
+        "University Malaysia of Computer Science and Engineering",
+        "University Malaysia of Computer Science & Engineering",
+        "university-malaysia-of-computer-science-engineering-unimy"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 14,
+      "slug": "university-of-cyberjaya",
+      "legacySlugs": [],
+      "name": "University of Cyberjaya",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Cyberjaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Cyberjaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 16120,
+      "maxAnnual": 26700,
+      "hasScholarship": true,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Health Sciences",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 15,100",
+          "fullText": "MYR 26,700",
+          "entryAmount": 15100,
+          "fullAmount": 26700,
+          "annualEstimate": 26700,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Diploma": {
+          "entryText": "MYR 18,014",
+          "fullText": "MYR 40,300",
+          "entryAmount": 18014,
+          "fullAmount": 40300,
+          "annualEstimate": 16120,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Bachelor": {
+          "entryText": "MYR 20,300",
+          "fullText": "MYR 68,300",
+          "entryAmount": 20300,
+          "fullAmount": 68300,
+          "annualEstimate": 22767,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "Masters": {
+          "entryText": "MYR 18,925",
+          "fullText": "MYR 30,300",
+          "entryAmount": 18925,
+          "fullAmount": 30300,
+          "annualEstimate": 20200,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        },
+        "PhD": {
+          "entryText": "MYR 19,189",
+          "fullText": "MYR 49,300",
+          "entryAmount": 19189,
+          "fullAmount": 49300,
+          "annualEstimate": 16433,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "1st semester only",
+          "scholarship": true
+        }
+      },
+      "officialUrl": "https://cyberjaya.edu.my",
+      "logo": "/images/universities/logos/university-of-cyberjaya.webp",
+      "aliases": [
+        "UoC",
+        "CUCMS",
+        "Cyberjaya University",
+        "University of Cyberjaya"
+      ],
+      "intakes": "September, May, February, July, November"
+    },
+    {
+      "gaconntId": 37,
+      "slug": "uow-malaysia",
+      "legacySlugs": [
+        "university-of-wollongong-malaysia-uow-malaysia"
+      ],
+      "name": "University of Wollongong Malaysia (UOW Malaysia)",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 18648,
+      "maxAnnual": 31267,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Engineering",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 21,150",
+          "fullText": "MYR 21,150",
+          "entryAmount": 21150,
+          "fullAmount": 21150,
+          "annualEstimate": 21150,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 17,710",
+          "fullText": "MYR 46,620",
+          "entryAmount": 17710,
+          "fullAmount": 46620,
+          "annualEstimate": 18648,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 22,050",
+          "fullText": "MYR 66,150",
+          "entryAmount": 22050,
+          "fullAmount": 66150,
+          "annualEstimate": 22050,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 23,450",
+          "fullText": "MYR 46,900",
+          "entryAmount": 23450,
+          "fullAmount": 46900,
+          "annualEstimate": 31267,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 20,950",
+          "fullText": "MYR 62,850",
+          "entryAmount": 20950,
+          "fullAmount": 62850,
+          "annualEstimate": 20950,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": "Visa extra",
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.uow.edu.my",
+      "logo": "/images/universities/logos/uow-malaysia.webp",
+      "aliases": [
+        "UOW Malaysia KDU",
+        "UOW MKDU",
+        "University of Wollongong Malaysia",
+        "University of Wollongong Malaysia (UOW Malaysia)",
+        "university-of-wollongong-malaysia-uow-malaysia"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 24,
+      "slug": "xiamen-university-malaysia",
+      "legacySlugs": [],
+      "name": "Xiamen University Malaysia",
+      "kind": "Private University",
+      "kindShort": "Private",
+      "city": "Sepang",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Sepang, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 16289,
+      "maxAnnual": 30089,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Applied Sciences",
+        "Business",
+        "Design & Media",
+        "Engineering",
+        "Health Sciences",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 21,968",
+          "fullText": "MYR 21,968",
+          "entryAmount": 21968,
+          "fullAmount": 21968,
+          "annualEstimate": 21968,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 30,968",
+          "fullText": "MYR 90,268",
+          "entryAmount": 30968,
+          "fullAmount": 90268,
+          "annualEstimate": 30089,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 17,168",
+          "fullText": "MYR 33,018",
+          "entryAmount": 17168,
+          "fullAmount": 33018,
+          "annualEstimate": 22012,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 17,168",
+          "fullText": "MYR 48,868",
+          "entryAmount": 17168,
+          "fullAmount": 48868,
+          "annualEstimate": 16289,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.xmu.edu.my",
+      "logo": "/images/universities/logos/xiamen-university-malaysia.webp",
+      "aliases": [
+        "XMUM",
+        "Xiamen University Malaysia"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 5,
+      "slug": "alfa-university-college",
+      "legacySlugs": [],
+      "name": "ALFA University College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 15400,
+      "maxAnnual": 22667,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Design & Media",
+        "Hospitality & Tourism",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 20,700",
+          "fullText": "MYR 20,700",
+          "entryAmount": 20700,
+          "fullAmount": 20700,
+          "annualEstimate": 20700,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 17,500",
+          "fullText": "MYR 38,500",
+          "entryAmount": 17500,
+          "fullAmount": 38500,
+          "annualEstimate": 15400,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 21,500",
+          "fullText": "MYR 48,500",
+          "entryAmount": 21500,
+          "fullAmount": 48500,
+          "annualEstimate": 16167,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 19,500",
+          "fullText": "MYR 34,000",
+          "entryAmount": 19500,
+          "fullAmount": 34000,
+          "annualEstimate": 22667,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 21,000",
+          "fullText": "MYR 47,500",
+          "entryAmount": 21000,
+          "fullAmount": 47500,
+          "annualEstimate": 15833,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://alfa.edu.my",
+      "logo": "/images/universities/logos/alfa-university-college.webp",
+      "aliases": [
+        "ALFA",
+        "ALFA University",
+        "ALFA College",
+        "ALFA University College"
+      ],
+      "intakes": "January, May, September, Rolling / January"
+    },
+    {
+      "gaconntId": 54,
+      "slug": "brickfields-asia-college",
+      "legacySlugs": [
+        "brickfields-asia-college-bac"
+      ],
+      "name": "Brickfields Asia College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 17067,
+      "maxAnnual": 23415,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Bachelor"
+      ],
+      "subjects": [
+        "Business",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 23,415",
+          "fullText": "MYR 23,415",
+          "entryAmount": 23415,
+          "fullAmount": 23415,
+          "annualEstimate": 23415,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 22,800",
+          "fullText": "MYR 51,200",
+          "entryAmount": 22800,
+          "fullAmount": 51200,
+          "annualEstimate": 17067,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.bac.edu.my",
+      "logo": "/images/universities/logos/brickfields-asia-college.webp",
+      "aliases": [
+        "BAC",
+        "Brickfields Asia College",
+        "brickfields-asia-college-bac"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 17,
+      "slug": "dsh-institute-of-technology",
+      "legacySlugs": [],
+      "name": "DSH Institute of Technology",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 11800,
+      "maxAnnual": 11800,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Diploma"
+      ],
+      "subjects": [
+        "Business",
+        "Health Sciences",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Diploma": {
+          "entryText": "MYR 13,500",
+          "fullText": "MYR 29,500",
+          "entryAmount": 13500,
+          "fullAmount": 29500,
+          "annualEstimate": 11800,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.dsh.edu.my",
+      "logo": "/images/universities/logos/dsh-institute-of-technology.webp",
+      "aliases": [
+        "DSH",
+        "DSH Institute of Technology"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 55,
+      "slug": "iact-college",
+      "legacySlugs": [],
+      "name": "IACT College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 17420,
+      "maxAnnual": 19165,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor"
+      ],
+      "subjects": [
+        "Design & Media"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 19,165",
+          "fullText": "MYR 19,165",
+          "entryAmount": 19165,
+          "fullAmount": 19165,
+          "annualEstimate": 19165,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 21,800",
+          "fullText": "MYR 43,550",
+          "entryAmount": 21800,
+          "fullAmount": 43550,
+          "annualEstimate": 17420,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 52,900",
+          "entryAmount": 19800,
+          "fullAmount": 52900,
+          "annualEstimate": 17633,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.iact.edu.my",
+      "logo": "/images/universities/logos/iact-college.webp",
+      "aliases": [
+        "IACT",
+        "IACT College"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 48,
+      "slug": "icms-malaysia",
+      "legacySlugs": [
+        "international-college-of-management-and-sports-icms"
+      ],
+      "name": "International University College of Management and Sports",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12300,
+      "maxAnnual": 19667,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master"
+      ],
+      "subjects": [
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 17,300",
+          "fullText": "MYR 17,300",
+          "entryAmount": 17300,
+          "fullAmount": 17300,
+          "annualEstimate": 17300,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 16,500",
+          "fullText": "MYR 30,750",
+          "entryAmount": 16500,
+          "fullAmount": 30750,
+          "annualEstimate": 12300,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 20,056",
+          "fullText": "MYR 41,392",
+          "entryAmount": 20056,
+          "fullAmount": 41392,
+          "annualEstimate": 13797,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 19,000",
+          "fullText": "MYR 29,500",
+          "entryAmount": 19000,
+          "fullAmount": 29500,
+          "annualEstimate": 19667,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.icms.edu.my",
+      "logo": "/images/universities/logos/icms-malaysia.webp",
+      "aliases": [
+        "ICMS",
+        "International College of Management and Sports",
+        "International University College of Management and Sports",
+        "international-college-of-management-and-sports-icms"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 10,
+      "slug": "kings-university-college",
+      "legacySlugs": [],
+      "name": "Kings University College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12000,
+      "maxAnnual": 20000,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Diploma": {
+          "entryText": "MYR 20,000",
+          "fullText": "MYR 30,000",
+          "entryAmount": 20000,
+          "fullAmount": 30000,
+          "annualEstimate": 12000,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 21,000",
+          "fullText": "MYR 46,000",
+          "entryAmount": 21000,
+          "fullAmount": 46000,
+          "annualEstimate": 15333,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 30,000",
+          "fullText": "MYR 30,000",
+          "entryAmount": 30000,
+          "fullAmount": 30000,
+          "annualEstimate": 20000,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 21,000",
+          "fullText": "MYR 51,000",
+          "entryAmount": 21000,
+          "fullAmount": 51000,
+          "annualEstimate": 17000,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.kings.edu.my",
+      "logo": "/images/universities/logos/kings-university-college.webp",
+      "aliases": [
+        "KUC",
+        "Kings University College"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 16,
+      "slug": "london-school-of-business-and-finance-malaysia",
+      "legacySlugs": [
+        "london-school-of-business-and-finance"
+      ],
+      "name": "London School of Business and Finance",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 11400,
+      "maxAnnual": 21667,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 19,500",
+          "fullText": "MYR 19,500",
+          "entryAmount": 19500,
+          "fullAmount": 19500,
+          "annualEstimate": 19500,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 15,750",
+          "fullText": "MYR 28,500",
+          "entryAmount": 15750,
+          "fullAmount": 28500,
+          "annualEstimate": 11400,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 25,000",
+          "fullText": "MYR 65,000",
+          "entryAmount": 25000,
+          "fullAmount": 65000,
+          "annualEstimate": 21667,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.lsbf.edu.my",
+      "logo": "/images/universities/logos/london-school-of-business-and-finance-malaysia.webp",
+      "aliases": [
+        "LSBF Malaysia",
+        "LSBF KL",
+        "London School of Business and Finance",
+        "london-school-of-business-and-finance"
+      ],
+      "intakes": "January, May, September, March, July"
+    },
+    {
+      "gaconntId": 58,
+      "slug": "reliance-college",
+      "legacySlugs": [],
+      "name": "Reliance College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 13920,
+      "maxAnnual": 13920,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Diploma"
+      ],
+      "subjects": [
+        "Business",
+        "Hospitality & Tourism"
+      ],
+      "levels": {
+        "Diploma": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 34,800",
+          "entryAmount": 19800,
+          "fullAmount": 34800,
+          "annualEstimate": 13920,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.reliance.edu.my",
+      "logo": "/images/universities/logos/reliance-college.webp",
+      "aliases": [
+        "Reliance",
+        "Reliance College"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 61,
+      "slug": "spectrum-international-university-college",
+      "legacySlugs": [
+        "spectrum-international-university-college-siuc"
+      ],
+      "name": "Spectrum International University College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Subang Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Subang Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 14392,
+      "maxAnnual": 34400,
+      "hasScholarship": true,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Engineering"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 19,800",
+          "entryAmount": 19800,
+          "fullAmount": 19800,
+          "annualEstimate": 19800,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": true
+        },
+        "Diploma": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 35,980",
+          "entryAmount": 19800,
+          "fullAmount": 35980,
+          "annualEstimate": 14392,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": true
+        },
+        "Bachelor": {
+          "entryText": "MYR 30,400",
+          "fullText": "MYR 75,200",
+          "entryAmount": 30400,
+          "fullAmount": 75200,
+          "annualEstimate": 25067,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": true
+        },
+        "Masters": {
+          "entryText": "MYR 51,600",
+          "fullText": "MYR 51,600",
+          "entryAmount": 51600,
+          "fullAmount": 51600,
+          "annualEstimate": 34400,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": true
+        },
+        "PhD": {
+          "entryText": "MYR 25,100",
+          "fullText": "MYR 59,300",
+          "entryAmount": 25100,
+          "fullAmount": 59300,
+          "annualEstimate": 19767,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": true
+        }
+      },
+      "officialUrl": "https://www.siuc.edu.my",
+      "logo": "/images/universities/logos/spectrum-international-university-college.webp",
+      "aliases": [
+        "SIUC",
+        "Spectrum International University College",
+        "spectrum-international-university-college-siuc"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 53,
+      "slug": "university-college-of-aviation-malaysia",
+      "legacySlugs": [
+        "university-college-of-aviation-malaysia-unicam"
+      ],
+      "name": "University College of Aviation Malaysia",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Dengkil",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Dengkil, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12900,
+      "maxAnnual": 25700,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Engineering"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 25,700",
+          "fullText": "MYR 25,700",
+          "entryAmount": 25700,
+          "fullAmount": 25700,
+          "annualEstimate": 25700,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 18,300",
+          "fullText": "MYR 35,700",
+          "entryAmount": 18300,
+          "fullAmount": 35700,
+          "annualEstimate": 14280,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 21,500",
+          "fullText": "MYR 43,700",
+          "entryAmount": 21500,
+          "fullAmount": 43700,
+          "annualEstimate": 14567,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 21,700",
+          "fullText": "MYR 31,700",
+          "entryAmount": 21700,
+          "fullAmount": 31700,
+          "annualEstimate": 21133,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 25,900",
+          "fullText": "MYR 38,700",
+          "entryAmount": 25900,
+          "fullAmount": 38700,
+          "annualEstimate": 12900,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.aviation.edu.my",
+      "logo": "/images/universities/logos/university-college-of-aviation-malaysia.webp",
+      "aliases": [
+        "UniCAM",
+        "University College of Aviation Malaysia",
+        "university-college-of-aviation-malaysia-unicam"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 46,
+      "slug": "university-college-tati",
+      "legacySlugs": [],
+      "name": "University College TATI",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Kemaman",
+      "area": "East coast (Pahang, Terengganu, Kelantan)",
+      "campusCount": 1,
+      "location": "Kemaman, East coast (Pahang, Terengganu, Kelantan), Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12423,
+      "maxAnnual": 22657,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Computing & IT",
+        "Engineering"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 25,470",
+          "fullText": "MYR 67,970",
+          "entryAmount": 25470,
+          "fullAmount": 67970,
+          "annualEstimate": 22657,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 19,070",
+          "fullText": "MYR 26,270",
+          "entryAmount": 19070,
+          "fullAmount": 26270,
+          "annualEstimate": 17513,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 20,870",
+          "fullText": "MYR 37,270",
+          "entryAmount": 20870,
+          "fullAmount": 37270,
+          "annualEstimate": 12423,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.uctati.edu.my",
+      "logo": "/images/universities/logos/university-college-tati.webp",
+      "aliases": [
+        "UC TATI",
+        "TATIUC",
+        "University College TATI"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 56,
+      "slug": "veritas-university-college",
+      "legacySlugs": [],
+      "name": "Veritas University College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Petaling Jaya",
+      "area": "Selangor, around Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Petaling Jaya, Selangor, around Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12373,
+      "maxAnnual": 20587,
+      "hasScholarship": false,
+      "taughtLevels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "subjects": [
+        "Business",
+        "Design & Media",
+        "Law & Social Science"
+      ],
+      "levels": {
+        "Bachelor": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 61,760",
+          "entryAmount": 19800,
+          "fullAmount": 61760,
+          "annualEstimate": 20587,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Masters": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 25,320",
+          "entryAmount": 19800,
+          "fullAmount": 25320,
+          "annualEstimate": 16880,
+          "currency": "MYR",
+          "duration": "1–2 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "PhD": {
+          "entryText": "MYR 19,800",
+          "fullText": "MYR 37,120",
+          "entryAmount": 19800,
+          "fullAmount": 37120,
+          "annualEstimate": 12373,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": false
+        }
+      },
+      "officialUrl": "https://www.veritas.edu.my",
+      "logo": "/images/universities/logos/veritas-university-college.webp",
+      "aliases": [
+        "Veritas",
+        "VUC",
+        "Veritas University College"
+      ],
+      "intakes": "January, May, September"
+    },
+    {
+      "gaconntId": 60,
+      "slug": "yes-international-college",
+      "legacySlugs": [
+        "yic"
+      ],
+      "name": "YES International College",
+      "kind": "University College / College",
+      "kindShort": "College",
+      "city": "Kuala Lumpur",
+      "area": "Kuala Lumpur",
+      "campusCount": 1,
+      "location": "Kuala Lumpur, Kuala Lumpur, Malaysia",
+      "qsRankNumber": null,
+      "qsRankDisplay": null,
+      "qsTitle": null,
+      "currency": "MYR",
+      "minAnnual": 12267,
+      "maxAnnual": 17500,
+      "hasScholarship": true,
+      "taughtLevels": [
+        "Foundation",
+        "Diploma",
+        "Bachelor"
+      ],
+      "subjects": [
+        "Business"
+      ],
+      "levels": {
+        "Foundation": {
+          "entryText": "MYR 17,500",
+          "fullText": "MYR 17,500",
+          "entryAmount": 17500,
+          "fullAmount": 17500,
+          "annualEstimate": 17500,
+          "currency": "MYR",
+          "duration": "1 Year",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Diploma": {
+          "entryText": "MYR 15,550",
+          "fullText": "MYR 32,900",
+          "entryAmount": 15550,
+          "fullAmount": 32900,
+          "annualEstimate": 13160,
+          "currency": "MYR",
+          "duration": "2–2.5 Years",
+          "caveat": null,
+          "scholarship": false
+        },
+        "Bachelor": {
+          "entryText": "MYR 30,000",
+          "fullText": "MYR 36,800",
+          "entryAmount": 30000,
+          "fullAmount": 36800,
+          "annualEstimate": 12267,
+          "currency": "MYR",
+          "duration": "3 Years",
+          "caveat": null,
+          "scholarship": true
+        }
+      },
+      "officialUrl": "https://www.yes.edu.my",
+      "logo": "/images/universities/logos/yes-international-college.webp",
+      "aliases": [
+        "YIC",
+        "YES International College",
+        "yic"
+      ],
+      "intakes": "January, May, September"
+    }
+  ]
+}

@@ -64,14 +64,14 @@ const MALAYSIA_TIERS: Record<
     ],
   },
   branch: {
-    label: 'UK / AU Branch Campus',
-    foundationRm: [28000, 36000],
-    diplomaAnnualRm: [24000, 35000],
-    bachelorAnnualRm: [42000, 58000],
+    label: 'International Branch & Premier Private',
+    foundationRm: [22000, 32000],
+    diplomaAnnualRm: [20000, 28000],
+    bachelorAnnualRm: [24000, 36000],
     campuses: [
-      { name: 'Monash University Malaysia', slug: 'monash-university-malaysia', qs2027: 'QS #31*', note: 'Via MUFY at Sunway College (5 Credits) · Identical AU Go8 degree' },
-      { name: 'University of Nottingham Malaysia', slug: 'university-of-nottingham-malaysia', qs2027: 'QS #97*', note: 'Nottingham Foundation (Apr/Sep) · Identical UK Russell Group degree' },
-      { name: 'Heriot-Watt University Malaysia', slug: 'heriot-watt-university-malaysia', qs2027: 'QS #325*', note: 'Actuarial, Engineering & Business · Identical UK Royal Charter degree' },
+      { name: 'UOW Malaysia (Univ. of Wollongong)', slug: 'uow-malaysia', qs2027: 'AU Branch', note: 'Foundation & Diploma (5/3 Credits) · Global Australian university network' },
+      { name: 'Xiamen University Malaysia', slug: 'xiamen-university-malaysia', qs2027: 'Intl Branch', note: 'English-taught Foundation & Bachelor in AI, CS, Finance & Engineering' },
+      { name: 'UCSI University', slug: 'ucsi-university', qs2027: 'QS #269', note: 'Malaysia’s #1 ranked private university · Foundation to Honours' },
     ],
   },
 };

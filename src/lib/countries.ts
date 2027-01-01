@@ -836,7 +836,7 @@ export const countries: Country[] = [
     slug: 'malaysia',
     flag: '🇲🇾',
     description: 'World-Class Education & Affordable Living',
-    universities: ['Universiti Malaya', 'Universiti Teknologi Malaysia (UTM)', 'Monash University Malaysia', 'University of Nottingham Malaysia', 'Heriot-Watt University Malaysia', 'Taylor\'s University', 'Sunway University', 'UCSI University', 'Asia Pacific University (APU)'],
+    universities: ['Universiti Malaya (UM)', 'Universiti Kebangsaan Malaysia (UKM)', 'Universiti Sains Malaysia (USM)', 'Universiti Putra Malaysia (UPM)', 'Universiti Teknologi Malaysia (UTM)', 'UCSI University', 'Taylor\'s University', 'Sunway University', 'Asia Pacific University (APU)', 'UOW Malaysia', 'Xiamen University Malaysia'],
     programs: ['Business', 'Engineering', 'IT', 'Hospitality'],
     requirements: {
       language: ['IELTS 5.0 - 6.0 required', 'Medium of Instruction (MOI) accepted for students from English-medium schools'],
@@ -844,20 +844,20 @@ export const countries: Country[] = [
       visa: ['EMGS Visa Approval Letter (VAL)', 'Single Entry Visa (SEV) at Malaysian High Commission']
     },
     costs: {
-      tuition: 'RM 12,000 - RM 45,000 / year (approx. BDT 3.2L - 12.0L; UK/AU branch campuses RM 42,000 - 58,000)',
-      living: 'RM 1,200 - RM 2,000 / month (approx. BDT 32,000 - 54,000/month with hostel & food)',
+      tuition: 'MYR 10,000 - MYR 45,000 / year (approx. BDT 2.7L - 12.1L across 60 active public, private & dual-degree MQA campuses)',
+      living: 'MYR 1,200 - MYR 2,000 / month (approx. BDT 32,000 - 54,000/month with hostel & food)',
       currency: 'MYR'
     },
     scholarships: ['University Merit Scholarship', 'MIS Scholarship'],
-    benefits: ['RM 12,000 - RM 45,000 yearly tuition (~BDT 3.2L - 12.0L) with UK/Australian branch campus degrees', 'BDT 0 EduExpress service fee for partner applications and EMGS guidance', 'Supports Bangladesh Bank Student File remittance for tuition and living costs'],
+    benefits: ['MYR 10,000 - MYR 45,000 yearly tuition (~BDT 2.7L - 12.1L) across 60 active MQA universities with UK/Australian dual & branch options', 'BDT 0 EduExpress service fee for applications and EMGS guidance (student pays tuition & official EMGS directly)', 'Supports Bangladesh Bank Student File remittance for tuition and living costs'],
     isActive: true,
     featured: true,
     images: ['/images/destinations/malaysia-hero.webp'],
     metaTitle: 'Study in Malaysia from Bangladesh | Costs, EMGS & Zero Fee',
-    metaDescription: 'Compare Malaysian public, private and UK/AU branch campus universities from Bangladesh with RM/BDT costs, EMGS VAL & Bangladesh Bank Student File support.',
+    metaDescription: 'Compare 60 active Malaysian public, private and UK/AU dual-degree universities from Bangladesh with MYR/BDT costs, EMGS VAL & Bangladesh Bank Student File support.',
     nextDeadline: 'June 30th',
     intakesText: 'February & September (Multiple intakes year-round)',
-    factText: 'Many top universities in the UK and Australia (like Monash, Nottingham, Heriot-Watt) have campuses in Malaysia offering the exact same degree at roughly one-third of UK/Australian tuition.',
+    factText: 'Malaysia offers 60 active MQA-accredited campuses — from QS World #58 Universiti Malaya and QS Top 200 public universities to Australian branch (UOW Malaysia) and UK dual-degree private universities (Taylor\'s, Sunway, APU) at roughly one-third of Western tuition.',
     degreesList: [
       { title: 'Foundation Program', duration: '1 Year', desc: 'Pre-university preparation programs for O-level / High School graduates.', icon: 'Sparkles', color: 'bg-indigo-50 text-indigo-600 border-indigo-100' },
       { title: 'Diploma Program', duration: '2 - 2.5 Years', desc: 'Practical vocational courses with industry internships.', icon: 'Scroll', color: 'bg-teal-50 text-teal-600 border-teal-100' },
@@ -903,7 +903,7 @@ export const countries: Country[] = [
       'Students expecting to rely on part-time wages to fund tuition (student pass work is strictly restricted to up to 20 hrs/week during semester breaks)',
       'Applicants seeking immediate permanent residency routes post-graduation'
     ],
-    educationSystemAndRecognition: 'Higher education is regulated by the Ministry of Higher Education (MOHE) and quality-assured by the Malaysian Qualifications Agency (MQA). Public universities (e.g. UM, UTM), private universities (Taylor\'s, Sunway, UCSI, APU), and UK/Australian branch campuses (Monash, Nottingham, Heriot-Watt) carry international recognition.',
+    educationSystemAndRecognition: 'Higher education is regulated by the Ministry of Higher Education (MOHE) and quality-assured by the Malaysian Qualifications Agency (MQA). Public research universities (UM, UKM, USM, UPM, UTM), premier private dual-degree universities (UCSI, Taylor\'s, Sunway, APU, INTI), and international branch campuses (UOW Malaysia, Xiamen University Malaysia) carry international recognition.',
     workRightsAndCareer: {
       rights: 'Student Pass holders may apply through their university to work up to 20 hours per week only during semester breaks or holidays exceeding 7 consecutive days in permitted service sectors.',
       opportunities: 'Regional tech, finance, shared-services, and multinational employer hubs around Kuala Lumpur and Cyberjaya.',

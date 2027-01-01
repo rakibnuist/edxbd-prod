@@ -120,26 +120,26 @@ export default function Malaysia2027LeadForm({
       fields.academicLevel === 'O-Level / SSC completed (Foundation / Diploma)'
     ) {
       return {
-        text: '35+ MQA universities accept O-Level / SSC Foundation or Diploma entry (from RM 11,500/yr · ≈ ৳3.1L).',
+        text: '45 Foundation & 41 Diploma options across our 60 active MQA universities accept O-Level / SSC entry (from MYR 13,500).',
       };
     }
     if (fields.targetDegree === 'UK / Australian Dual Degree') {
       return {
-        text: '15 UK & Australian branch or dual-award campuses match — earn a UK/AU scroll at up to 65% less cost.',
+        text: 'UK Dual-Degree & Australian Branch campuses (Taylor’s, Sunway, APU, UOW Malaysia, INTI, UCSI) match — up to 65% less cost.',
       };
     }
     if (fields.targetDegree === 'MBBS / Pharmacy / Healthcare') {
       return {
-        text: '18 MQA-accredited Medicine, Pharmacy & Allied Health campuses match your interest.',
+        text: '24 MQA-accredited Health Sciences, Pharmacy & Allied Health campuses match in our 60-university Malaysia catalog.',
       };
     }
     if (fields.targetDegree === 'Master’s / MBA (1–2 Yrs)') {
       return {
-        text: '58 MQA public & private universities offer 1–2 year English Master’s & MBA tracks (from RM 10,800/yr).',
+        text: '49 active MQA public & private universities offer 1–2 year English Master’s & MBA tracks (starting from MYR 2,830 entry).',
       };
     }
     return {
-      text: '62 MQA-verified Malaysian universities match — from RM 10,800/yr QS Top 200 public to UK/AU dual campuses.',
+      text: '57 of our 60 active MQA universities offer English Bachelor’s tracks — from QS #58 UM public tuition to UK dual awards.',
     };
   }, [fields.academicLevel, fields.targetDegree]);
 

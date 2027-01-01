@@ -458,7 +458,7 @@ export default async function CompareBachelorChinaAbroadPage() {
           <div className={kit.cardSage}>
             <h3 className={kit.h3}>Malaysia Branch Campus &amp; Transfer Alternative</h3>
             <p className={`mt-2 ${kit.body}`}>
-              Students wanting a UK or Australian degree after O-Level, SSC, Dakhil, or A-Level can study at Monash University Malaysia, University of Nottingham Malaysia, or Heriot-Watt University Malaysia—or take a UK dual degree at Sunway, Taylor’s, or APU—at roughly one-third of Western tuition (with BDT 0 EduExpress fee).
+              Students wanting a UK or Australian degree after O-Level, SSC, Dakhil, or A-Level can study at UOW Malaysia, Xiamen University Malaysia, or take a UK dual degree at Sunway, Taylor’s, APU, or UCSI—at roughly one-third of Western tuition (with BDT 0 EduExpress fee).
             </p>
             <div className="mt-4 flex flex-wrap gap-4">
               <Link href="/study-in-malaysia-from-bangladesh" className={kit.link}>

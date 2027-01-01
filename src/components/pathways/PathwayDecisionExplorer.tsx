@@ -37,7 +37,7 @@ export default function PathwayDecisionExplorer() {
         headline:
           stage === 'after_olevel'
             ? 'Skip 2 Years of A-Levels — Graduate in 4 Years Total'
-            : 'Monash (#31*), Nottingham (#97*) & UK Dual Degrees at ~1/3 Cost',
+            : 'UM (#58), UCSI (#269), Taylor’s (#272) & UK/AU Dual Degrees at ~1/3 Cost',
         duration: stage === 'after_olevel' ? '4 Years Total after O-Level' : '3 Years Honours (4 Yrs Eng.)',
         qsStanding: 'QS World 2027 #31* – #528',
         tuitionRange:

@@ -88,7 +88,7 @@ const QUALIFICATION_TRACKS = [
     stage: 'After A-Level / HSC / Alim',
     title: 'Ranked Bachelor’s, MBBS & Branch Campuses',
     summary:
-      'Compare NSU, EWU, and AIUB domestic tuition (BDT 9.17–14.30L over 4 years) against ranked Chinese universities with University/Provincial scholarships, Malaysian UK/AU branch campuses (Monash, Nottingham, Heriot-Watt), UK 3-year Honours, Hungary, South Korea, Finland, and BMDC/WDOMS-checked MBBS tracks.',
+      'Compare NSU, EWU, and AIUB domestic tuition (BDT 9.17–14.30L over 4 years) against ranked Chinese universities with University/Provincial scholarships, Malaysia’s 60 active MQA universities (UM, UTM, UCSI, Taylor’s, Sunway, APU, UOW Malaysia), UK 3-year Honours, Hungary, South Korea, Finland, and BMDC/WDOMS-checked MBBS tracks.',
     links: [
       { label: 'Bangladesh vs. Abroad Matrix', href: '/bangladesh-vs-study-abroad-countries' },
       { label: 'Bangladesh vs. China Bachelor', href: '/bangladesh-vs-china-bachelor-study' },

@@ -95,6 +95,9 @@ try {
   console.log('Running March 2027 SDUTCM, Panzhihua & Seat Finished updates...');
   execSync('node scripts/seed-march-2027-sdutcm-pzhu-seats.mjs', { stdio: 'inherit' });
 
+  console.log('Syncing Malaysia to active 60-university catalog (removes non-partner campuses & updates 2026/2027 fees/QS)...');
+  execSync('node scripts/sync-malaysia-gaconnt-60.mjs', { stdio: 'inherit' });
+
   console.log('Syncing private Tier-2 InternalSourceWatch vault...');
   execSync('node scripts/seed-hidden-sources.mjs', { stdio: 'inherit' });
 

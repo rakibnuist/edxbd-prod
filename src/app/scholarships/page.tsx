@@ -67,7 +67,7 @@ const guides = [
   { label: 'South Korea GKS & university scholarships', text: 'Embassy vs University track, BK21 STEM labs & 30%–100% TOPIK/IELTS waivers', href: '/south-korea-scholarships-bangladesh' },
   { label: 'UK scholarships & automatic merit bursaries', text: 'Chevening, Commonwealth, GREAT £10k awards & £2,000–£8,000 CAS discounts', href: '/uk-scholarships-bangladesh' },
   { label: 'Finland Scholarship & UAS tuition waivers', text: '100% tuition + €5,000 Finland Scholarship, early-bird waivers & 55-ECTS rules', href: '/finland-scholarships-bangladesh' },
-  { label: 'Malaysia scholarships & 10%–75% merit tuition waivers', text: 'MTCP, MIS, Sunway/Taylor’s/APU/Monash bursaries & zero service fee', href: '/malaysia-scholarships-bangladesh' },
+  { label: 'Malaysia scholarships & merit tuition waivers', text: 'MTCP, MIS, APU/SEGi/Sunway/Taylor’s/UCSI bursaries & zero service fee', href: '/malaysia-scholarships-bangladesh' },
   { label: 'Study abroad without IELTS (12-country MOI matrix)', text: 'Compare university MOI acceptance vs embassy visa language rules', href: '/study-abroad-without-ielts-from-bangladesh' },
   { label: 'Document attestation, MOFA e-Apostille & notarization guide', text: 'Step-by-step Board, MoE, MOFA e-Apostille & Embassy legalization in Dhaka', href: '/document-attestation-apostille-bangladesh' },
   { label: 'China study data & cost report', text: 'Live CNY tuition quartiles and scholarship counts', href: '/china-study-report-bangladesh' },

@@ -50,7 +50,7 @@ const WINNING_STRATEGIES = [
   {
     icon: Compass,
     title: 'Win #2 · UK / Australian Degree at 1/3 Cost',
-    body: 'Rather than paying £12,000–£38,000/yr or AUD 25,000–50,000/yr directly abroad, study at Monash, Nottingham, or Heriot-Watt in Malaysia—or transfer 1+2 / 2+1 to the UK, Australia, or USA later.',
+    body: 'Rather than paying £12,000–£38,000/yr or AUD 25,000–50,000/yr directly abroad, study at UOW Malaysia or UK dual-degree campuses (Taylor’s, Sunway, APU) in Malaysia—or transfer 1+2 / 2+1 to the UK, Australia, or USA later.',
     href: '/study-in-malaysia-from-bangladesh',
     cta: 'Explore Malaysia Branch Campuses',
   },
@@ -97,7 +97,7 @@ const faqs = [
   {
     question: 'What if a student wants a Western degree (UK, USA, Australia, New Zealand) without paying full Western tuition?',
     answer:
-      'Two proven pathways bridge this gap: (1) completing a Foundation or 1+2 / 2+1 transfer or branch-campus degree in Malaysia (Monash, Nottingham, Heriot-Watt, or Sunway/Taylor’s dual degrees), or (2) finishing an accredited, scholarship-backed Bachelor’s degree in China and then pursuing a 1-year UK or Western Master’s.',
+      'Two proven pathways bridge this gap: (1) completing a Foundation or 1+2 / 2+1 transfer or dual-degree in Malaysia (UOW Malaysia, Sunway, Taylor’s, APU, or UCSI), or (2) finishing an accredited, scholarship-backed Bachelor’s degree in China and then pursuing a 1-year UK or Western Master’s.',
   },
 ];
 

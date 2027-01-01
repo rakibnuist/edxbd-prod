@@ -210,14 +210,14 @@ export const MALAYSIA_UNIVERSITIES_2027_DATA: GuideData = {
   </table>
 </div>
 
-<h2>3. British &amp; Australian Foreign Branch Campuses in Malaysia</h2>
-<p>Students can complete identical degrees from world-leading UK and Australian universities at Malaysian branch campuses, receiving the exact same graduation certificate as students at the home campus:</p>
+<h2>3. International Branch &amp; UK/Australian Dual-Degree Campuses in Malaysia</h2>
+<p>Bangladeshi students can earn globally recognized Australian, British, or international branch-campus degrees right in Malaysia at a fraction of Western tuition and living costs:</p>
 <ul>
-  <li><strong><a href="/universities/monash-university-malaysia">Monash University Malaysia</a> (Sunway City):</strong> Member of Australia's prestigious Group of Eight (Go8) and ranked <strong>QS World #37</strong>. Programs include Engineering, Computer Science, Business, and Medicine (MBBS). Annual tuition: USD 9,500 &ndash; 14,000.</li>
-  <li><strong><a href="/universities/university-of-southampton-malaysia">University of Southampton Malaysia</a> (EduCity Johor):</strong> Member of the UK Russell Group and ranked <strong>QS World #80</strong>. Signature 2+2 and 4+0 MEng Aeronautics, Mechanical, and EEE engineering. Annual tuition: USD 10,000 &ndash; 14,500.</li>
-  <li><strong><a href="/universities/university-of-nottingham-malaysia">University of Nottingham Malaysia</a> (Semenyih):</strong> Member of the UK's elite Russell Group and ranked <strong>QS World #108</strong>. Programs in Chemical, Civil, and Mechanical Engineering, Computer Science, and International Relations. Annual tuition: USD 8,500 &ndash; 12,500.</li>
-  <li><strong><a href="/universities/heriot-watt-university-malaysia">Heriot-Watt University Malaysia</a> (Putrajaya):</strong> UK Royal Charter institution ranked <strong>QS World #235</strong>. World leader in Actuarial Science and Petroleum Engineering with lakeside Putrajaya campus. Annual tuition: USD 8,500 &ndash; 12,000.</li>
-  <li><strong><a href="/universities/uow-malaysia">UOW Malaysia</a> (Glenmarie, Shah Alam):</strong> Part of the global University of Wollongong Australia network (<strong>QS World #167</strong>). Computing, Game Development, Software Engineering, and Business dual awards. Annual tuition: USD 5,500 &ndash; 8,500.</li>
+  <li><strong><a href="/universities/uow-malaysia">University of Wollongong Malaysia (UOW Malaysia)</a> (Shah Alam &amp; KL):</strong> Part of the global University of Wollongong Australia network. Programs in Computing, Game Development, Software Engineering, Engineering, and Business. Bachelor starting from MYR 22,050 (MYR 66,150 whole course).</li>
+  <li><strong><a href="/universities/xiamen-university-malaysia">Xiamen University Malaysia</a> (Sepang, Selangor):</strong> Flagship overseas campus of China’s Double First-Class Xiamen University teaching in English across AI, Computer Science, Finance, Chemical Engineering &amp; Journalism. Bachelor starting from MYR 30,968 (MYR 90,268 whole course).</li>
+  <li><strong><a href="/universities/taylors-university">Taylor's University</a> (Subang Jaya):</strong> Ranked <strong>QS World #272</strong> with UK dual awards alongside UWE Bristol and MQA self-accreditation. Bachelor starting from MYR 31,491.</li>
+  <li><strong><a href="/universities/sunway-university">Sunway University</a> (Sunway City):</strong> Official UK dual-degree partnership with Lancaster University UK across Computing, Business &amp; Hospitality. Bachelor from MYR 7,500 (1st semester) / MYR 67,800 whole course.</li>
+  <li><strong><a href="/universities/asia-pacific-university">Asia Pacific University (APU)</a> (Kuala Lumpur):</strong> UK dual degree with De Montfort University UK and MDEC Premier Digital Tech hub. Active international merit scholarships available.</li>
 </ul>
 
 <h2>4. Scholarships in Malaysia for International Students 2026/2027</h2>
@@ -257,10 +257,10 @@ export const MALAYSIA_UNIVERSITIES_2027_DATA: GuideData = {
         <td>Postgraduate (Master's &amp; PhD) researchers with minimum CGPA 3.50/4.00</td>
       </tr>
       <tr>
-        <td><strong>Dean's Merit Scholarship</strong></td>
-        <td>University of Nottingham Malaysia</td>
-        <td>25% tuition fee waiver</td>
-        <td>Excellence in high school STEM or foundation year coursework</td>
+        <td><strong>International Merit Bursaries</strong></td>
+        <td>SEGi, University of Cyberjaya &amp; UNIRAZAK</td>
+        <td>Partial tuition fee waivers</td>
+        <td>Merit-based awards for qualified Foundation, Diploma, Bachelor’s &amp; Master’s applicants</td>
       </tr>
     </tbody>
   </table>

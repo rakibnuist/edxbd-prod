@@ -52,7 +52,7 @@ const faqs = [
   {
     question: 'How much does it cost to study in Malaysia in Bangladeshi Taka (BDT)?',
     answer:
-      'Tuition fees at premier Malaysian private universities range from RM 24,000 to RM 42,000 per year (approx. 6.5 lakh to 11.3 lakh BDT). Foreign branch campuses like Monash and Nottingham range from RM 38,000 to RM 58,000 per year (~10.2 lakh to 15.6 lakh BDT), while public universities like UM and UTM average RM 14,000 to RM 24,000 (~3.8 lakh to 6.5 lakh BDT). Monthly living costs average RM 1,200 to RM 2,000 (~32,000 to 54,000 BDT).',
+      'Tuition fees at premier Malaysian private and UK dual-degree universities range from MYR 22,000 to MYR 45,000 per year (approx. 5.9 lakh to 12.1 lakh BDT). International branch campuses like UOW Malaysia and Xiamen University Malaysia range from MYR 22,000 to MYR 34,000 per year (~5.9 lakh to 9.2 lakh BDT), while QS Top 200 public universities like UM (#58), UKM (#126), USM (#128), UPM (#134), and UTM (#153) average MYR 10,000 to MYR 24,000 (~2.7 lakh to 6.5 lakh BDT). Monthly living costs average MYR 1,200 to MYR 2,000 (~32,000 to 54,000 BDT).',
   },
   {
     question: 'Why do Bangladeshi students need to open a Student File for Malaysia?',
@@ -255,7 +255,7 @@ export default async function MalaysiaStudyCostPage() {
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-slate-600">
-              Extremely high global rankings (UM #60 world) with highly competitive entry requirements (HSC GPA 4.80+ or strong A-Levels).
+              Extremely high global rankings (UM QS #58, UKM #126, USM #128, UPM #134, UTM #153) with competitive academic entry requirements.
             </p>
           </div>
 
@@ -285,14 +285,14 @@ export default async function MalaysiaStudyCostPage() {
           </div>
 
           <div className="rounded-3xl bg-white p-7 shadow-sm">
-            <span className="text-xs font-black uppercase text-emerald-800">Tier 3 · Foreign Campuses</span>
-            <h3 className="mt-2 text-lg font-bold text-petrol-800">UK / Australian Branch Campuses</h3>
-            <p className="mt-1 text-xs text-slate-500">Monash Malaysia, Nottingham, Heriot-Watt</p>
+            <span className="text-xs font-black uppercase text-emerald-800">Tier 3 · International Branch</span>
+            <h3 className="mt-2 text-lg font-bold text-petrol-800">International Branch Campuses</h3>
+            <p className="mt-1 text-xs text-slate-500">UOW Malaysia (Australia), Xiamen University Malaysia</p>
 
             <div className="mt-5 space-y-3 rounded-2xl bg-canvas-soft p-4 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-600">Annual Tuition (MYR):</span>
-                <span className="font-bold text-petrol-800">RM 38,000 – 58,000</span>
+                <span className="font-bold text-petrol-800">MYR 22,000 – 34,000</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-600">Annual Tuition (BDT):</span>

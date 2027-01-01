@@ -147,7 +147,7 @@ export const WESTERN_BENCHMARKS = [
     annualTuitionOnly: 'AUD 25,000 – 50,000 / year (~BDT 20L – 39L / yr)',
     fourOrThreeYearTuition: 'AUD 75,000 – 200,000 total tuition (before merit bursaries)',
     annualLivingSeparated: 'AUD 24,000 – 32,000 / year (Visa financial benchmark AUD 29,710/yr; separated)',
-    entryNote: 'A-Level entry or Monash/Curtin branch campuses in Malaysia issuing the identical Australian degree at roughly one-third the cost.',
+    entryNote: 'A-Level / HSC entry or UOW Malaysia & UK dual-degree campuses (Taylor’s, Sunway, APU) issuing globally recognized degrees at roughly one-third the cost.',
   },
   {
     country: 'New Zealand',
@@ -180,7 +180,7 @@ export const MALAYSIA_O_LEVEL_WIN_CARDS = [
     metric: 'UK / AU / Dual Parchment',
     title: 'Same Global Degree Path Without Early Western Cost',
     detail:
-      'Progress directly into Monash, Nottingham, or Heriot-Watt branch campuses, UK dual-degree private universities, or 1+2 / 2+1 credit transfers to the UK, Australia, or USA.',
+      'Progress directly into UOW Malaysia, Xiamen University Malaysia, UK dual-degree private universities (Taylor’s, Sunway, APU), or 1+2 / 2+1 credit transfers to the UK, Australia, or USA.',
   },
 ] as const;
 
@@ -260,7 +260,7 @@ export const UNIFIED_BACHELOR_WIN_MATRIX = [
   {
     factor: 'Global University Ranking & Academic Standing (QS World 2027)',
     chinaTrack: 'QS World 2027 Top 50–730 (e.g., Zhejiang #47, HIT #190, Tianjin #235, Sichuan #300, SCUT #=342, Dalian UT #463, Zhengzhou #=581)',
-    malaysiaTrack: 'QS World 2027 #31–#528 via public, branch & UK dual campuses (Monash #31*, UM #56, Nottingham #97*, UTM #158, Taylor’s #272, Sunway #354, APU #528)',
+    malaysiaTrack: 'QS World 2026 #58–#638 across 60 active public, private & dual campuses (UM #58, UKM #126, USM #128, UPM #134, UTM #153, UCSI #269, Taylor’s #272, INTI #509)',
     dhakaPrivateTrack: 'NSU QS #901–950, BRAC/DIU #1001–1200, AIUB #1401+; EWU & others outside QS World 2027',
     westernTrack: 'Global Top 50–600 options in UK, USA, Australia & NZ',
     winnerVerdict: 'China & Malaysia deliver QS World #31–#581 credentials without Western price tags.',
@@ -395,7 +395,7 @@ export const BD_VS_ABROAD_DESTINATION_ROWS = [
     duration: '1-yr Foundation + 3-yr Bachelor (4 yrs after O-Level)',
     tuitionOnly: 'Foundation: RM 15k–36k · Bachelor: RM 10k–58k/yr (15%–75% merit waivers available)',
     livingSeparated: 'RM 1,200 – 2,000 / month (~BDT 36.2k–60.4k/mo at 30.20 BDT/MYR)',
-    winOrTradeoff: 'WIN: Saves 2 years after O-Levels and awards identical Monash (#31*), Nottingham (#97*), Heriot-Watt (#325*) or UK dual degrees at ~1/3 Western tuition.',
+    winOrTradeoff: 'WIN: Saves 2 years after O-Levels and awards UOW Malaysia, UK dual-award (Taylor’s, Sunway, APU) or top MQA degrees at ~1/3 Western tuition.',
   },
   {
     destination: 'China (Flagship EduExpress Service · Visa-First)',

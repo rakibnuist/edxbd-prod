@@ -20,12 +20,12 @@ const FOUNDATION_OFFICIAL_SOURCES = [
     url: 'https://oec.fjmu.edu.cn/',
   },
   {
-    title: 'University of Nottingham Malaysia Foundation Programs',
-    url: 'https://www.nottingham.edu.my/',
+    title: 'Education Malaysia Global Services (EMGS)',
+    url: 'https://educationmalaysia.gov.my/',
   },
   {
-    title: 'Monash University Malaysia Foundation Year (MUFY)',
-    url: 'https://www.monash.edu.my/',
+    title: 'Malaysian Qualifications Agency (MQA)',
+    url: 'https://www2.mqa.gov.my/mqr/',
   },
 ];
 
@@ -74,7 +74,7 @@ export const FOUNDATION_SCHOLARSHIPS_DATA: GuideData = {
   <h2>Foundation Year Scholarships 2027: Overview</h2>
   <table><tbody>
     <tr><th>Core Target Disciplines</th><td><strong>Pre-Medical &amp; Life Sciences</strong> &middot; <strong>Engineering &amp; Computer Science</strong> &middot; <strong>Business &amp; Digital Commerce</strong></td></tr>
-    <tr><th>Primary Study Hubs</th><td><strong>Malaysia</strong> (UK &amp; Australian Branch Campuses: Nottingham, Monash, Sunway, Taylor's) &middot; <strong>China</strong> (Pre-Med Foundation &amp; CSC Preparatory Centers) &middot; <strong>UK</strong> (Pathway Centers)</td></tr>
+    <tr><th>Primary Study Hubs</th><td><strong>Malaysia</strong> (MQA Public, International Branch &amp; UK Dual Campuses: Sunway, Taylor's, APU, UOW Malaysia, UCSI) &middot; <strong>China</strong> (Pre-Med Foundation &amp; CSC Preparatory Centers) &middot; <strong>UK</strong> (Pathway Centers)</td></tr>
     <tr><th>Scholarship Award Tiers</th><td><strong>Merit Tuition Waivers:</strong> 25% to 50% High Achiever Discounts<br/><strong>Full Tuition Scholarships:</strong> 100% waiver (e.g. Jeffrey Cheah Foundation at Sunway)<br/><strong>CSC Preparatory Package:</strong> 100% tuition + free accommodation + living stipend (CNY 2,500/mo)</td></tr>
     <tr><th>Standard Progression Rule</th><td>Achieving the specified progression GPA (typically 60%&ndash;75%) guarantees seamless entry into Year 1 of the target Bachelor’s or MBBS degree</td></tr>
   </tbody></table>
@@ -110,18 +110,18 @@ export const FOUNDATION_SCHOLARSHIPS_DATA: GuideData = {
         <td>Top C9 &amp; Double First-Class Medical Schools under CSC Bilateral Quota</td>
       </tr>
       <tr>
-        <td><strong>Newcastle University Medicine Malaysia (NUMed)</strong><br/><em>Johor, Malaysia</em></td>
-        <td>Foundation in Biological &amp; Biomedical Sciences (1 Year)</td>
-        <td>MYR 30,000 &ndash; 33,000</td>
-        <td>Vice-Chancellor's Merit Discounts (10% &ndash; 20% tuition reduction)</td>
-        <td>Progression into Newcastle UK 5-Year Bachelor of Medicine &amp; Surgery (MBBS)</td>
+        <td><strong><a href="/universities/university-of-cyberjaya">University of Cyberjaya</a> (UoC)</strong><br/><em>Cyberjaya, Malaysia</em></td>
+        <td>Foundation in Science (Medical &amp; Health Track, 1 Year)</td>
+        <td>MYR 18,000 &ndash; 22,000</td>
+        <td>Merit tuition bursaries for qualified O-Level / HSC Science applicants</td>
+        <td>Progression into MBBS, Pharmacy, Biomedical &amp; Allied Health degrees</td>
       </tr>
       <tr>
-        <td><strong>Manipal University College Malaysia (MUCM)</strong><br/><em>Melaka, Malaysia</em></td>
+        <td><strong><a href="/universities/mahsa-university">MAHSA University</a></strong><br/><em>Selangor, Malaysia</em></td>
         <td>Foundation in Science (Medical Track, 1 Year)</td>
-        <td>MYR 18,000 &ndash; 22,000</td>
-        <td>Up to 30% High Achiever Scholarships based on Year 12 Science GPA</td>
-        <td>Progression into MBBS and BDS (Dentistry) programs</td>
+        <td>MYR 20,000 &ndash; 25,000</td>
+        <td>Merit fee reductions based on strong Science GPA</td>
+        <td>Progression into MBBS, Dentistry (BDS), Pharmacy &amp; Physiotherapy programs</td>
       </tr>
     </tbody>
   </table>
@@ -142,16 +142,16 @@ export const FOUNDATION_SCHOLARSHIPS_DATA: GuideData = {
     </thead>
     <tbody>
       <tr>
-        <td><strong>University of Nottingham Malaysia</strong><br/><em>Semenyih, Selangor</em></td>
-        <td>Foundation in Engineering &amp; Physical Sciences (3 Semesters)</td>
-        <td>MYR 26,000 / year</td>
-        <td><strong>Dean's Excellence Scholarship:</strong> 25% tuition waiver for high-achieving high school graduates (A/A* equivalent)</td>
+        <td><strong><a href="/universities/uow-malaysia">UOW Malaysia (University of Wollongong)</a></strong><br/><em>Shah Alam &amp; Kuala Lumpur, Malaysia</em></td>
+        <td>Foundation in Engineering &amp; Computing (1 Year)</td>
+        <td>MYR 19,000 &ndash; 24,000</td>
+        <td><strong>Australian Network Pathway:</strong> Seamless entry into UOW Malaysia Engineering &amp; Computing degrees</td>
       </tr>
       <tr>
-        <td><strong>Monash University Malaysia</strong><br/><em>Sunway City, Kuala Lumpur</em></td>
-        <td>Monash University Foundation Year (MUFY, 1 Year)</td>
-        <td>MYR 30,000 &ndash; 38,000</td>
-        <td><strong>Monash High Achiever Award:</strong> Up to MYR 10,000 tuition grant across the foundation and Year 1 transition</td>
+        <td><strong><a href="/universities/xiamen-university-malaysia">Xiamen University Malaysia</a></strong><br/><em>Sepang, Selangor, Malaysia</em></td>
+        <td>Foundation in Science &amp; Engineering (1 Year)</td>
+        <td>MYR 22,000 &ndash; 28,000</td>
+        <td><strong>Academic Merit Rebates:</strong> Merit tuition reductions for high-achieving O-Level / HSC STEM students</td>
       </tr>
       <tr>
         <td><strong>Sunway College / University</strong><br/><em>Kuala Lumpur, Malaysia</em></td>
@@ -174,7 +174,7 @@ export const FOUNDATION_SCHOLARSHIPS_DATA: GuideData = {
 <ul>
   <li><strong>Sunway Foundation in Arts (FIA):</strong> Pathway to Lancaster University (UK) dual degrees. Jeffrey Cheah Foundation awards grants from 20% to 100% tuition coverage for students with stellar academic results.</li>
   <li><strong>Taylor's College Foundation in Business:</strong> Offers progression into Taylor's Business School (ranked in the world's top 100 for Business &amp; Management). Scholarships range from MYR 5,000 to MYR 15,000 tuition rebates.</li>
-  <li><strong>Heriot-Watt University Malaysia:</strong> Scottish foundation pathway offering 20% to 30% Women in Business &amp; Engineering scholarships.</li>
+  <li><strong>SEGi University &amp; UCSI Foundation in Business:</strong> Flexible 1-year Foundation routes with merit tuition bursaries and direct progression into UK dual-award or QS #269 business honours degrees.</li>
 </ul>
 
 <h2>4. Cost of Living &amp; Housing Comparisons for Pathway Students</h2>
