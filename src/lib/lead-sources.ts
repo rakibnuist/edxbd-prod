@@ -164,6 +164,8 @@ export function formatFriendlySource(source?: string | null, category?: LeadSour
   // If already clean standard key
   if (s === 'meta_china_mbbs_2027') return 'Meta Ads (China MBBS 2027)';
   if (s === 'china_mbbs_2027_landing') return 'China MBBS 2027 Landing';
+  if (s === 'meta_malaysia_2027') return 'Meta Ads (Malaysia 2027)';
+  if (s === 'malaysia_2027_landing') return 'Malaysia 2027 Landing';
   if (s === 'meta_china_march_2027') return 'Meta Ads (China March 2027)';
   if (s === 'quick_contact_modal') return 'Quick Contact Modal';
   if (s === 'contact_page') return 'Contact Page Form';

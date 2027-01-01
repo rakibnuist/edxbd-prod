@@ -24,6 +24,8 @@ export default function MarchIntakePopup() {
     pathname.startsWith('/china-march-2027-intake/') ||
     pathname === '/china-mbbs-2027-intake' ||
     pathname.startsWith('/china-mbbs-2027-intake/') ||
+    pathname === '/malaysia-2027-intake' ||
+    pathname.startsWith('/malaysia-2027-intake/') ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/dashboard');
 
