@@ -5,7 +5,9 @@ import Link from 'next/link';
 import {
   Award,
   Building2,
+  Calendar,
   CheckCircle2,
+  Clock,
   Copy,
   Download,
   ExternalLink,
@@ -73,6 +75,9 @@ interface AgreementRow {
   signedByName: string | null;
   signatoryTitle: string | null;
   signedAt: string | null;
+  approvedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
   status: string;
   agency: {
     id: string;
@@ -90,6 +95,7 @@ interface CertRow {
   agencyLegalName: string;
   country: string;
   validUntil: string;
+  createdAt: string;
   status: string;
   agency: { code: string; name: string };
 }
@@ -105,6 +111,7 @@ interface AgencyRow {
   tier: string;
   status: string;
   walletBalanceUsd: number;
+  createdAt: string;
   users: Array<{ id: string; email: string; fullName: string; lastLoginAt: string | null }>;
   agreements: Array<{ id: string; agreementNo: string; status: string; signedAt: string | null }>;
   certificates: Array<{ certificateCode: string; validUntil: string }>;
@@ -119,6 +126,7 @@ interface PartnerStudentApp {
   intake: string;
   status: string;
   visaStatus: string;
+  createdAt: string;
   updatedAt: string;
   agency: { code: string; name: string };
   student: { firstName: string; lastName: string; nationality: string };
@@ -133,6 +141,23 @@ interface ProvisionedBanner {
   companyName: string;
   inviteMessage: string;
   whatsappInviteUrl: string | null;
+}
+
+function formatDateTimeParts(iso: string | null | undefined): { date: string; time: string; full: string } | null {
+  if (!iso) return null;
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return null;
+  const date = parsed.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+  const time = parsed.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+  return { date, time, full: `${date}, ${time}` };
 }
 
 function statusPill(status: string) {
@@ -615,12 +640,15 @@ export default function AdminB2BWorkspaceClient() {
                     <th className="px-4 py-3 font-semibold">Agency &amp; Contact</th>
                     <th className="px-4 py-3 font-semibold">Location &amp; Track</th>
                     <th className="px-4 py-3 font-semibold">Destinations &amp; Volume</th>
+                    <th className="px-4 py-3 font-semibold">Submitted</th>
                     <th className="px-4 py-3 font-semibold">Status</th>
                     <th className="px-4 py-3 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {applications.map((app) => (
+                  {applications.map((app) => {
+                    const submitted = formatDateTimeParts(app.createdAt);
+                    return (
                     <tr key={app.key} className="hover:bg-slate-50/60">
                       <td className="px-4 py-3.5">
                         <div className="font-bold text-slate-900">{app.companyName}</div>
@@ -643,6 +671,25 @@ export default function AdminB2BWorkspaceClient() {
                           {app.targetCountries.join(', ')}
                         </div>
                         <div className="text-[11px] text-slate-500">{app.volumeLabel}</div>
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap" title={app.createdAt}>
+                        {submitted ? (
+                          <div>
+                            <div className="inline-flex items-center gap-1 font-semibold text-slate-800 tabular-nums">
+                              <Calendar className="h-3 w-3 text-slate-400" />
+                              {submitted.date}
+                            </div>
+                            <div className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 tabular-nums">
+                              <Clock className="h-3 w-3 text-slate-400" />
+                              {submitted.time}
+                            </div>
+                            <div className="mt-0.5 text-[10px] text-slate-400">
+                              {app.source.replace(/_/g, ' ')}
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
                       </td>
                       <td className="px-4 py-3.5">
                         <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusPill(app.status)}`}>
@@ -692,7 +739,8 @@ export default function AdminB2BWorkspaceClient() {
                         )}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -787,7 +835,11 @@ export default function AdminB2BWorkspaceClient() {
               <div className="p-8 text-center text-xs text-slate-500">No agreements issued yet.</div>
             ) : (
               <div className="divide-y divide-slate-100">
-                {agreements.map((ag) => (
+                {agreements.map((ag) => {
+                  const createdDt = formatDateTimeParts(ag.createdAt);
+                  const signedDt = formatDateTimeParts(ag.signedAt);
+                  const approvedDt = formatDateTimeParts(ag.approvedAt);
+                  return (
                   <div
                     key={ag.id}
                     className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs"
@@ -798,9 +850,20 @@ export default function AdminB2BWorkspaceClient() {
                         <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusPill(ag.status)}`}>
                           {ag.status === 'SENT' ? 'Sent · Waiting for Partner Sign' : ag.status}
                         </span>
-                        {ag.signedAt && (
-                          <span className="text-[11px] text-slate-500">
-                            Signed {new Date(ag.signedAt).toLocaleDateString()}
+                        {createdDt && (
+                          <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 tabular-nums" title={ag.createdAt}>
+                            <Clock className="h-3 w-3 text-slate-400" />
+                            Sent {createdDt.full}
+                          </span>
+                        )}
+                        {signedDt && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-800 tabular-nums" title={ag.signedAt || undefined}>
+                            · Signed {signedDt.full}
+                          </span>
+                        )}
+                        {approvedDt && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 tabular-nums" title={ag.approvedAt || undefined}>
+                            · Countersigned {approvedDt.full}
                           </span>
                         )}
                       </div>
@@ -846,7 +909,8 @@ export default function AdminB2BWorkspaceClient() {
                       )}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -859,7 +923,10 @@ export default function AdminB2BWorkspaceClient() {
                 </h3>
               </div>
               <div className="divide-y divide-slate-100">
-                {certificates.map((c) => (
+                {certificates.map((c) => {
+                  const issuedDt = formatDateTimeParts(c.createdAt);
+                  const validUntilDt = formatDateTimeParts(c.validUntil);
+                  return (
                   <div
                     key={c.id}
                     className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-xs"
@@ -867,8 +934,9 @@ export default function AdminB2BWorkspaceClient() {
                     <div>
                       <span className="font-mono font-bold text-emerald-800">{c.certificateCode}</span>{' '}
                       <span className="font-bold text-slate-900">· {c.agencyLegalName}</span> ({c.agency.code})
-                      <div className="text-[11px] text-slate-500">
-                        Valid until {new Date(c.validUntil).toLocaleDateString()} · Status: {c.status}
+                      <div className="text-[11px] text-slate-500 tabular-nums">
+                        {issuedDt ? `Issued ${issuedDt.full} · ` : ''}
+                        Valid until {validUntilDt ? validUntilDt.date : new Date(c.validUntil).toLocaleDateString()} · Status: {c.status}
                       </div>
                     </div>
                     <Link
@@ -879,7 +947,8 @@ export default function AdminB2BWorkspaceClient() {
                       Verify Public Page <ExternalLink className="h-3 w-3" />
                     </Link>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -901,7 +970,11 @@ export default function AdminB2BWorkspaceClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {agencies.map((a) => (
+                {agencies.map((a) => {
+                  const joinedDt = formatDateTimeParts(a.createdAt);
+                  const lastLoginDt = formatDateTimeParts(a.users[0]?.lastLoginAt);
+                  const mouSignedDt = formatDateTimeParts(a.agreements[0]?.signedAt);
+                  return (
                   <tr key={a.id} className="hover:bg-slate-50/60">
                     <td className="px-4 py-3.5">
                       <div className="font-mono text-[11px] font-bold text-[#0f3a5c]">{a.code}</div>
@@ -909,6 +982,12 @@ export default function AdminB2BWorkspaceClient() {
                       <div className="text-[11px] text-slate-500">
                         {a.users[0]?.email || a.contactEmail} · {a.city}, {a.country}
                       </div>
+                      {joinedDt && (
+                        <div className="mt-0.5 text-[10.5px] text-slate-400 tabular-nums">
+                          Joined {joinedDt.full}
+                          {lastLoginDt ? ` · Last login ${lastLoginDt.full}` : ''}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3.5 text-slate-600">
                       <div className="font-bold text-slate-800">{a.tier}</div>
@@ -925,6 +1004,11 @@ export default function AdminB2BWorkspaceClient() {
                           <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase ${statusPill(a.agreements[0].status)}`}>
                             {a.agreements[0].status}
                           </span>
+                          {mouSignedDt && (
+                            <div className="mt-0.5 text-[10px] text-slate-500 tabular-nums">
+                              Signed {mouSignedDt.full}
+                            </div>
+                          )}
                         </div>
                       ) : (
                         <span className="text-slate-400">No MOU sent yet</span>
@@ -974,7 +1058,8 @@ export default function AdminB2BWorkspaceClient() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -996,12 +1081,16 @@ export default function AdminB2BWorkspaceClient() {
                     <th className="px-4 py-3 font-semibold">File &amp; Student</th>
                     <th className="px-4 py-3 font-semibold">Partner Agency</th>
                     <th className="px-4 py-3 font-semibold">University &amp; Program</th>
+                    <th className="px-4 py-3 font-semibold">Submitted</th>
                     <th className="px-4 py-3 font-semibold">Stage / Visa</th>
                     <th className="px-4 py-3 text-right font-semibold">Inspect</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {studentFiles.map((f) => (
+                  {studentFiles.map((f) => {
+                    const submittedDt = formatDateTimeParts(f.createdAt);
+                    const updatedDt = formatDateTimeParts(f.updatedAt);
+                    return (
                     <tr key={f.id} className="hover:bg-slate-50/60">
                       <td className="px-4 py-3.5">
                         <div className="font-mono text-[11px] font-bold text-[#0f3a5c]">
@@ -1022,6 +1111,27 @@ export default function AdminB2BWorkspaceClient() {
                           {f.levelSnapshot} · {f.programNameSnapshot} ({f.intake})
                         </div>
                       </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap" title={f.createdAt}>
+                        {submittedDt ? (
+                          <div>
+                            <div className="inline-flex items-center gap-1 font-semibold text-slate-800 tabular-nums">
+                              <Calendar className="h-3 w-3 text-slate-400" />
+                              {submittedDt.date}
+                            </div>
+                            <div className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 tabular-nums">
+                              <Clock className="h-3 w-3 text-slate-400" />
+                              {submittedDt.time}
+                            </div>
+                            {updatedDt && updatedDt.full !== submittedDt.full && (
+                              <div className="mt-0.5 text-[10px] text-slate-400 tabular-nums">
+                                Upd: {updatedDt.date}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
                       <td className="px-4 py-3.5">
                         <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusPill(f.status)}`}>
                           {f.status.replace(/_/g, ' ')}
@@ -1040,7 +1150,8 @@ export default function AdminB2BWorkspaceClient() {
                         </Link>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

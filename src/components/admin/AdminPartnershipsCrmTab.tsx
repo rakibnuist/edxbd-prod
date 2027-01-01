@@ -571,7 +571,7 @@ const AdminPartnershipsCrmTab = ({
                   Priority
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Date
+                  Submitted
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
@@ -647,8 +647,21 @@ const AdminPartnershipsCrmTab = ({
                         {partnership.priority}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {new Date(partnership.createdAt).toLocaleDateString()}
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700" title={String(partnership.createdAt)}>
+                      <div className="font-medium text-gray-900 tabular-nums">
+                        {new Date(partnership.createdAt).toLocaleDateString('en-GB', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </div>
+                      <div className="text-xs text-gray-500 tabular-nums">
+                        {new Date(partnership.createdAt).toLocaleTimeString('en-US', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          hour12: true,
+                        })}
+                      </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <div className="flex items-center space-x-2">
@@ -757,6 +770,20 @@ const AdminPartnershipsCrmTab = ({
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-900">
                   Partnership Details
+                  <span className="mt-1 block text-xs font-medium text-gray-500 tabular-nums">
+                    Submitted:{' '}
+                    {new Date(selectedPartnership.createdAt).toLocaleDateString('en-GB', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                    })}{' '}
+                    at{' '}
+                    {new Date(selectedPartnership.createdAt).toLocaleTimeString('en-US', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true,
+                    })}
+                  </span>
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
