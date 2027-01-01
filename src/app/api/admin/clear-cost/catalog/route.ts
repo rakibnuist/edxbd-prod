@@ -38,7 +38,6 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const slug = (searchParams.get('slug') || '').trim();
     const q = (searchParams.get('q') || '').trim();
-    const mode = (searchParams.get('mode') || '').trim();
     const countryFilter = (searchParams.get('country') || '').trim();
     const readyFilter = (searchParams.get('filter') || 'all').trim();
 
@@ -120,20 +119,11 @@ export async function GET(request: NextRequest) {
     if (countryFilter && countryFilter !== 'all') {
       whereClause.country = countryFilter;
     }
-    if (q) {
-      whereClause.OR = [
-        { name: { contains: q } },
-        { slug: { contains: q.toLowerCase() } },
-        { city: { contains: q } },
-        { country: { contains: q } },
-      ];
-    }
 
     const [universities, allBlueprints] = await Promise.all([
       prisma.university.findMany({
         where: whereClause,
         orderBy: [{ country: 'asc' }, { name: 'asc' }],
-        take: mode === 'readiness' ? 120 : 30,
         select: {
           id: true,
           slug: true,
@@ -190,6 +180,14 @@ export async function GET(request: NextRequest) {
       bpBySlug.set(bp.universitySlug, list);
     }
 
+    const countryCountsMap = new Map<string, number>();
+    for (const u of universities) {
+      countryCountsMap.set(u.country, (countryCountsMap.get(u.country) || 0) + 1);
+    }
+    const countries = Array.from(countryCountsMap.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([country, count]) => ({ country, count }));
+
     let mapped = universities.map((u) => {
       const bps = bpBySlug.get(u.slug) || [];
       const verifiedCount = bps.filter((b) => b.verificationStatus === 'VERIFIED').length;
@@ -211,26 +209,57 @@ export async function GET(request: NextRequest) {
       };
     });
 
+    const totalActiveUniversities = mapped.length;
+
+    // Case-insensitive search across name, slug, city, country, common aliases (UK, Korea, North Cyprus) & acronyms
+    if (q) {
+      const needle = q.toLowerCase();
+      const aliases: string[] = [needle];
+      if (needle === 'uk') aliases.push('united kingdom');
+      if (needle === 'korea') aliases.push('south korea');
+      if (needle.includes('north cyprus') || needle === 'trnc') aliases.push('cyprus');
+
+      mapped = mapped.filter((u) => {
+        const hay = `${u.name} ${u.slug} ${u.city} ${u.country}`.toLowerCase();
+        if (aliases.some((a) => hay.includes(a))) return true;
+        // Initialism/acronym match (e.g. "nuist", "njupt", "hitsz", "zju")
+        const initials = u.name
+          .split(/[\s,\-()]+/)
+          .filter((w) => w && !/^(of|and|the|in|for|at|to)$/i.test(w))
+          .map((w) => w[0])
+          .join('')
+          .toLowerCase();
+        return initials.includes(needle);
+      });
+    }
+
     if (readyFilter === 'verified') {
       mapped = mapped.filter((u) => u.verifiedBlueprintCount > 0);
     } else if (readyFilter === 'needs_blueprint') {
       mapped = mapped.filter((u) => u.verifiedBlueprintCount === 0);
     }
 
-    // Sort verified blueprints to top in standard search so counselors pick verified schools effortlessly
-    if (mode !== 'readiness') {
-      mapped.sort((a, b) => {
-        if (b.verifiedBlueprintCount !== a.verifiedBlueprintCount) {
-          return b.verifiedBlueprintCount - a.verifiedBlueprintCount;
-        }
-        return a.name.localeCompare(b.name);
-      });
-    }
+    // Always pin Verified Blueprints to the top so counselors find verified schools immediately, then exact slug match, then alphabetical
+    const lowerQ = q.toLowerCase();
+    mapped.sort((a, b) => {
+      if (lowerQ) {
+        const aExact = a.slug.toLowerCase() === lowerQ ? 1 : 0;
+        const bExact = b.slug.toLowerCase() === lowerQ ? 1 : 0;
+        if (bExact !== aExact) return bExact - aExact;
+      }
+      if (b.verifiedBlueprintCount !== a.verifiedBlueprintCount) {
+        return b.verifiedBlueprintCount - a.verifiedBlueprintCount;
+      }
+      return a.name.localeCompare(b.name);
+    });
 
     return NextResponse.json(
       {
         universities: mapped,
+        countries,
         summary: {
+          totalUniversities: totalActiveUniversities,
+          matchedUniversities: mapped.length,
           totalBlueprints: allBlueprints.length,
           verifiedBlueprints: allBlueprints.filter((b) => b.verificationStatus === 'VERIFIED').length,
           draftBlueprints: allBlueprints.filter((b) => b.verificationStatus !== 'VERIFIED').length,

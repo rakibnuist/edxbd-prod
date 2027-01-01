@@ -124,21 +124,24 @@ export default function ClearCostStudioClient() {
   const [loadingRegistry, setLoadingRegistry] = useState(false);
   const [registryTick, setRegistryTick] = useState(0);
 
-  // Blueprint Directory state
+  // Full University Catalog (all active universities across all 12 destinations)
+  const [allUniversities, setAllUniversities] = useState<UniversityReadinessRow[]>([]);
+  const [availableCountries, setAvailableCountries] = useState<Array<{ country: string; count: number }>>([]);
+  const [loadingCatalog, setLoadingCatalog] = useState(true);
+  const [catalogTick, setCatalogTick] = useState(0);
+
+  // Blueprint Directory filters (Tab 2)
   const [bpSearch, setBpSearch] = useState('');
   const [bpCountry, setBpCountry] = useState('all');
   const [bpFilter, setBpFilter] = useState<'all' | 'verified' | 'needs_blueprint'>('all');
-  const [readinessRows, setReadinessRows] = useState<UniversityReadinessRow[]>([]);
-  const [loadingReadiness, setLoadingReadiness] = useState(false);
-  const [readinessTick, setReadinessTick] = useState(0);
 
   // Blueprint Editor Modal state
   const [editingTarget, setEditingTarget] = useState<{ slug: string; degreeLevel?: string } | null>(null);
 
-  // Generator Tab State
+  // Generator Tab State (Step 1)
   const [uniQuery, setUniQuery] = useState('');
-  const [uniHits, setUniHits] = useState<UniversityReadinessRow[]>([]);
-  const [searchingUni, setSearchingUni] = useState(false);
+  const [uniCountry, setUniCountry] = useState('all');
+  const [uniVerifiedOnly, setUniVerifiedOnly] = useState(false);
   const [loadedUni, setLoadedUni] = useState<LoadedCatalogUniversity | null>(null);
   const [loadingUni, setLoadingUni] = useState(false);
   const [selectedProgramId, setSelectedProgramId] = useState('');
@@ -178,7 +181,7 @@ export default function ClearCostStudioClient() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const refreshRegistry = useCallback(() => setRegistryTick((t) => t + 1), []);
-  const refreshReadiness = useCallback(() => setReadinessTick((t) => t + 1), []);
+  const refreshCatalog = useCallback(() => setCatalogTick((t) => t + 1), []);
 
   useEffect(() => {
     let active = true;
@@ -203,53 +206,75 @@ export default function ClearCostStudioClient() {
     };
   }, [registrySearch, registryTick]);
 
+  // Load ALL active universities once (for instant zero-cap Step 1 picker & Tab 2 Blueprint directory)
   useEffect(() => {
-    if (activeTab !== 'blueprints') return;
     let active = true;
-    const t = setTimeout(async () => {
-      setLoadingReadiness(true);
+    const loadAll = async () => {
+      setLoadingCatalog(true);
       try {
-        const params = new URLSearchParams({
-          mode: 'readiness',
-          q: bpSearch,
-          country: bpCountry,
-          filter: bpFilter,
-        });
-        const res = await fetch(`/api/admin/clear-cost/catalog?${params.toString()}`, { cache: 'no-store' });
+        const res = await fetch('/api/admin/clear-cost/catalog', { cache: 'no-store' });
         if (!res.ok || !active) return;
         const json = await res.json();
-        if (active) setReadinessRows(json.universities || []);
+        if (!active) return;
+        setAllUniversities(json.universities || []);
+        setAvailableCountries(json.countries || []);
       } finally {
-        if (active) setLoadingReadiness(false);
+        if (active) setLoadingCatalog(false);
       }
-    }, 100);
+    };
+    loadAll();
     return () => {
       active = false;
-      clearTimeout(t);
     };
-  }, [activeTab, bpSearch, bpCountry, bpFilter, readinessTick]);
+  }, [catalogTick]);
 
-  // Search universities in Generator tab
-  useEffect(() => {
-    let active = true;
-    const t = setTimeout(async () => {
-      setSearchingUni(true);
-      try {
-        const res = await fetch(`/api/admin/clear-cost/catalog?q=${encodeURIComponent(uniQuery)}`, {
-          cache: 'no-store',
-        });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (active) setUniHits(json.universities || []);
-      } finally {
-        if (active) setSearchingUni(false);
+  const matchesUniversityQuery = useCallback((u: UniversityReadinessRow, rawQuery: string) => {
+    const q = rawQuery.trim().toLowerCase();
+    if (!q) return true;
+    const aliases = [q];
+    if (q === 'uk') aliases.push('united kingdom');
+    if (q === 'korea') aliases.push('south korea');
+    if (q.includes('north cyprus') || q === 'trnc') aliases.push('cyprus');
+    const hay = `${u.name} ${u.slug} ${u.city} ${u.country}`.toLowerCase();
+    if (aliases.some((a) => hay.includes(a))) return true;
+    const initials = u.name
+      .split(/[\s,\-()]+/)
+      .filter((w) => w && !/^(of|and|the|in|for|at|to)$/i.test(w))
+      .map((w) => w[0])
+      .join('')
+      .toLowerCase();
+    return initials.includes(q);
+  }, []);
+
+  // Filtered list for Step 1 (ALL matching universities — zero artificial cap!)
+  const uniHits = useMemo(() => {
+    const q = uniQuery.trim().toLowerCase();
+    const list = allUniversities.filter((u) => {
+      if (uniCountry !== 'all' && u.country !== uniCountry) return false;
+      if (uniVerifiedOnly && u.verifiedBlueprintCount === 0) return false;
+      return matchesUniversityQuery(u, q);
+    });
+    if (!q) return list;
+    return [...list].sort((a, b) => {
+      const aExact = a.slug.toLowerCase() === q ? 1 : 0;
+      const bExact = b.slug.toLowerCase() === q ? 1 : 0;
+      if (bExact !== aExact) return bExact - aExact;
+      if (b.verifiedBlueprintCount !== a.verifiedBlueprintCount) {
+        return b.verifiedBlueprintCount - a.verifiedBlueprintCount;
       }
-    }, 180);
-    return () => {
-      active = false;
-      clearTimeout(t);
-    };
-  }, [uniQuery]);
+      return a.name.localeCompare(b.name);
+    });
+  }, [allUniversities, uniCountry, uniVerifiedOnly, uniQuery, matchesUniversityQuery]);
+
+  // Filtered list for Tab 2 Blueprint Directory (ALL matching universities!)
+  const readinessRows = useMemo(() => {
+    return allUniversities.filter((u) => {
+      if (bpCountry !== 'all' && u.country !== bpCountry) return false;
+      if (bpFilter === 'verified' && u.verifiedBlueprintCount === 0) return false;
+      if (bpFilter === 'needs_blueprint' && u.verifiedBlueprintCount > 0) return false;
+      return matchesUniversityQuery(u, bpSearch);
+    });
+  }, [allUniversities, bpCountry, bpFilter, bpSearch, matchesUniversityQuery]);
 
   // Search existing B2C leads when in existing_lead mode
   useEffect(() => {
@@ -659,18 +684,65 @@ export default function ClearCostStudioClient() {
                   type="text"
                   value={uniQuery}
                   onChange={(e) => setUniQuery(e.target.value)}
-                  placeholder="Search university (e.g. NJIT, NUIST, UK, Malaysia)…"
+                  placeholder="Search all universities (HITSZ, NJUPT, NJIT, city, country)…"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-xs font-semibold outline-none focus:border-[#0c3733] focus:bg-white"
                 />
               </div>
 
-              <div className="max-h-48 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200">
-                {searchingUni ? (
-                  <div className="p-3 text-center text-xs text-slate-400">Searching…</div>
+              <div className="flex items-center gap-2">
+                <select
+                  value={uniCountry}
+                  onChange={(e) => setUniCountry(e.target.value)}
+                  aria-label="Filter universities by destination country"
+                  className="flex-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700"
+                >
+                  <option value="all">All Destinations ({allUniversities.length})</option>
+                  {availableCountries.map((c) => (
+                    <option key={c.country} value={c.country}>
+                      {c.country} ({c.count})
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setUniVerifiedOnly((v) => !v)}
+                  className={`shrink-0 rounded-xl border px-2.5 py-1.5 text-[11px] font-extrabold transition ${
+                    uniVerifiedOnly
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  ✓ Verified Only
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between text-[10.5px] font-semibold text-slate-500">
+                <span>
+                  Showing <strong className="text-slate-800">{uniHits.length}</strong> of{' '}
+                  <strong className="text-slate-800">{allUniversities.length}</strong> universities
+                </span>
+                {(uniQuery || uniCountry !== 'all' || uniVerifiedOnly) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUniQuery('');
+                      setUniCountry('all');
+                      setUniVerifiedOnly(false);
+                    }}
+                    className="font-bold text-[#0c3733] hover:underline"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+
+              <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200">
+                {loadingCatalog ? (
+                  <div className="p-3 text-center text-xs text-slate-400">Loading all universities…</div>
                 ) : uniHits.length === 0 ? (
                   <div className="p-3 text-center text-xs text-slate-400">No universities matched.</div>
                 ) : (
-                  uniHits.slice(0, 12).map((u) => {
+                  uniHits.map((u) => {
                     const active = loadedUni?.university.slug === u.slug;
                     return (
                       <button
@@ -1422,13 +1494,12 @@ export default function ClearCostStudioClient() {
               onChange={(e) => setBpCountry(e.target.value)}
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold"
             >
-              <option value="all">All Destinations</option>
-              <option value="China">China (2 Lakh)</option>
-              <option value="United Kingdom">United Kingdom (Free)</option>
-              <option value="Malaysia">Malaysia (Free)</option>
-              <option value="Hungary">Hungary (1 Lakh)</option>
-              <option value="Finland">Finland (1 Lakh)</option>
-              <option value="Cyprus">Cyprus / North Cyprus (1 Lakh)</option>
+              <option value="all">All Destinations ({allUniversities.length})</option>
+              {availableCountries.map((c) => (
+                <option key={c.country} value={c.country}>
+                  {c.country} ({c.count})
+                </option>
+              ))}
             </select>
 
             <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
@@ -1454,6 +1525,26 @@ export default function ClearCostStudioClient() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-4 py-2 text-[11px] font-semibold text-slate-600">
+              <span>
+                Showing <strong className="text-slate-900">{readinessRows.length}</strong> of{' '}
+                <strong className="text-slate-900">{allUniversities.length}</strong> active universities across{' '}
+                {availableCountries.length} destinations
+              </span>
+              {(bpSearch || bpCountry !== 'all' || bpFilter !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBpSearch('');
+                    setBpCountry('all');
+                    setBpFilter('all');
+                  }}
+                  className="font-bold text-[#0c3733] hover:underline"
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left text-xs">
                 <thead>
@@ -1465,7 +1556,7 @@ export default function ClearCostStudioClient() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {loadingReadiness ? (
+                  {loadingCatalog ? (
                     <tr>
                       <td colSpan={4} className="px-4 py-10 text-center text-slate-400">
                         <Loader2 size={16} className="inline animate-spin mr-2" /> Loading universities…
@@ -1674,7 +1765,7 @@ export default function ClearCostStudioClient() {
           onClose={() => setEditingTarget(null)}
           onSaved={() => {
             refreshRegistry();
-            if (activeTab === 'blueprints') refreshReadiness();
+            refreshCatalog();
             if (loadedUni?.university.slug === editingTarget.slug) {
               loadUniversityForGenerator(editingTarget.slug);
             }
