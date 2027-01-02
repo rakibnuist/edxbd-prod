@@ -256,7 +256,6 @@ export function PortalBrandingClient({ user }: { user: SessionUser }) {
   const safeColor = isValidHexColor(primaryColor) ? primaryColor : DEFAULT_BRAND_COLOR;
   const safeDark = darkenHex(safeColor, 0.24);
   const previewBrandName = (displayName || agency?.name || 'Your Agency Name').trim();
-  const previewTagline = (tagline || 'Admissions Partner Portal').trim();
 
   return (
     <PortalShell user={user}>
@@ -648,9 +647,9 @@ export function PortalBrandingClient({ user }: { user: SessionUser }) {
                       }}
                       className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-white"
                     >
-                      <div className="flex min-w-0 items-center gap-2">
+                      <div className="flex min-w-0 items-center">
                         {logoUrl ? (
-                          <div className="flex h-8 max-w-[110px] items-center justify-center rounded-md bg-white/95 px-2 py-1">
+                          <div className="flex h-8 max-w-[140px] items-center justify-center rounded-md bg-white/95 px-2.5 py-1">
                             <img
                               src={logoUrl}
                               alt={previewBrandName}
@@ -662,12 +661,6 @@ export function PortalBrandingClient({ user }: { user: SessionUser }) {
                             {previewBrandName.slice(0, 2).toUpperCase()}
                           </div>
                         )}
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-extrabold">{previewBrandName}</div>
-                          <div className="truncate text-[9px] uppercase tracking-wider text-white/75">
-                            {previewTagline}
-                          </div>
-                        </div>
                       </div>
                       <span className="shrink-0 rounded-md bg-white px-2 py-1 text-[10px] font-extrabold text-slate-900">
                         + Apply now

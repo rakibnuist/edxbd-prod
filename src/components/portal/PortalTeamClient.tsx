@@ -360,7 +360,7 @@ export function PortalTeamClient({
                   </span>
                 </div>
                 <ul className="space-y-1.5 text-xs text-ink-soft">
-                  <li>• Add students, run Course Finder eligibility matches, and file applications</li>
+                  <li>• Add students, run Program Matcher eligibility checks, and file applications</li>
                   <li>• Upload student documents, use Chat System, and check Mailbox bulletins</li>
                   <li>• Request university/embassy appointments and track visa success</li>
                   <li>• Cannot modify white-label branding, bank payout details, or disable users</li>

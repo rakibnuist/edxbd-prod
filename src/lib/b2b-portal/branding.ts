@@ -125,7 +125,7 @@ export function resolvePortalBrand(params: {
     isWhiteLabel: false,
     brandName: 'EduExpress International',
     tagline: 'B2B Partner Portal',
-    logoUrl: '/emblem-icon.png',
+    logoUrl: '/white-logo.png',
     primaryColor,
     primaryDarkColor,
     primaryTintColor,

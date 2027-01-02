@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
         default: `${brand.brandName} | ${brand.tagline}`,
         template: `%s | ${brand.brandName}`,
       },
-      description: `${brand.brandName} — ${brand.tagline}. Student applications, course finder, visa tracking, and admissions workspace.`,
+      description: `${brand.brandName} — ${brand.tagline}. Student applications, program matcher, visa tracking, and admissions workspace.`,
       robots: {
         index: false,
         follow: false,
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: '%s | EduExpress B2B Portal',
     },
     description:
-      'Authorized B2B recruitment partner workspace — student files, course finder, ClearCost bills, online MOU signing, and live visa tracking.',
+      'Authorized B2B recruitment partner workspace — student files, program matcher, ClearCost bills, online MOU signing, and live visa tracking.',
     robots: {
       index: false,
       follow: false,

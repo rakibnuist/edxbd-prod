@@ -184,7 +184,7 @@ export function PortalDashboardClient({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {!brand.logoUrl && user.role !== 'AGENCY_COUNSELOR' && (
+            {!user.branding?.logoUrl && user.role !== 'AGENCY_COUNSELOR' && (
               <Link
                 href={toHref('/branding')}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
@@ -560,7 +560,7 @@ export function PortalDashboardClient({
                   <Plus className="h-3.5 w-3.5" /> Apply now
                 </Link>
                 <Link href={toHref('/course-finder')} className="btn-outline py-1.5 text-xs">
-                  Open Course Finder
+                  Open Program Matcher
                 </Link>
               </div>
             </div>

@@ -77,7 +77,7 @@ const ACCOUNTS_TABS: SubItem[] = [
 
 const COURSES_TABS: SubItem[] = [
   { href: '/courses', label: 'Program Catalog' },
-  { href: '/course-finder', label: 'Course Finder' },
+  { href: '/course-finder', label: 'Program Matcher' },
   { href: '/university-matrix', label: 'Info & Entry Guide' },
 ];
 
@@ -248,10 +248,10 @@ export function PortalShell({
           {
             id: 'course-finder',
             href: '/course-finder',
-            label: 'Course Finder',
+            label: 'Program Matcher',
             icon: Compass,
             badge: 'NEW',
-            keywords: 'eligibility match qualify programs ielts',
+            keywords: 'eligibility match qualify programs ielts finder',
           },
           {
             id: 'visa-success',
@@ -496,38 +496,33 @@ export function PortalShell({
     setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const renderBrandIdentity = (compact = false) => (
+  const renderBrandIdentity = () => (
     <Link
       href={toHref('/')}
-      className="flex min-w-0 items-center gap-2.5 text-white transition hover:opacity-95"
+      className="flex min-w-0 items-center transition hover:opacity-95"
       title={brand.brandName}
+      aria-label={brand.brandName}
     >
-      {brand.logoUrl ? (
-        <div
-          className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/95 px-2 py-1 shadow-xs ${
-            compact ? 'h-8 max-w-[132px]' : 'h-9 max-w-[168px]'
-          }`}
-        >
-          <img
-            src={brand.logoUrl}
-            alt={brand.brandName}
-            className="h-full max-h-7 w-auto max-w-full object-contain"
-          />
-        </div>
+      {brand.isWhiteLabel ? (
+        brand.logoUrl ? (
+          <div className="flex h-9 max-w-[180px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/95 px-2.5 py-1 shadow-xs">
+            <img
+              src={brand.logoUrl}
+              alt={brand.brandName}
+              className="h-full max-h-7 w-auto max-w-full object-contain"
+            />
+          </div>
+        ) : (
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-xs font-extrabold tracking-wide text-white ring-1 ring-white/25">
+            {getInitials(brand.brandName)}
+          </div>
+        )
       ) : (
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-xs font-extrabold tracking-wide text-white ring-1 ring-white/25">
-          {getInitials(brand.brandName)}
-        </div>
-      )}
-      {(!brand.logoUrl || !compact) && (
-        <div className="min-w-0">
-          <div className="truncate font-display text-[13.5px] font-extrabold leading-tight text-white">
-            {brand.brandName}
-          </div>
-          <div className="truncate text-[9.5px] font-semibold uppercase tracking-[0.11em] text-white/75">
-            {brand.tagline}
-          </div>
-        </div>
+        <img
+          src={brand.logoUrl || '/white-logo.png'}
+          alt={brand.brandName}
+          className="h-8 w-auto max-w-[180px] object-contain"
+        />
       )}
     </Link>
   );
@@ -747,10 +742,10 @@ export function PortalShell({
         }}
         className="sticky top-0 z-40 flex h-[58px] items-center justify-between gap-3 px-3 text-white shadow-sm sm:px-4 print:hidden"
       >
-        {/* Left: Brand Logo + Menu Toggle + Core Quick Actions */}
+        {/* Left: Brand Logo (Logo Only) + Menu Toggle + Core Quick Actions */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <div className="flex w-auto items-center gap-2 lg:w-[236px] lg:shrink-0">
-            {renderBrandIdentity(false)}
+          <div className="flex w-auto items-center lg:w-[236px] lg:shrink-0">
+            {renderBrandIdentity()}
           </div>
 
           <button
@@ -769,7 +764,7 @@ export function PortalShell({
             {mobileOpen ? <X className="h-4 w-4 lg:hidden" /> : <Menu className="h-4 w-4" />}
           </button>
 
-          {/* Primary Quick Actions (Apply Now, Applications, Course Finder NEW) */}
+          {/* Primary Quick Actions (Apply Now, Applications, Program Matcher NEW) */}
           <div className="hidden items-center gap-2 md:flex">
             <Link
               href={toHref('/apply')}
@@ -792,7 +787,7 @@ export function PortalShell({
               className="inline-flex items-center gap-1.5 rounded-lg bg-white/12 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/22"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>Course Finder</span>
+              <span>Program Matcher</span>
               <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-950">
                 NEW
               </span>
@@ -879,7 +874,7 @@ export function PortalShell({
                     className="flex items-center justify-between px-3.5 py-2 font-medium hover:bg-slate-50"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Compass className="h-3.5 w-3.5 text-slate-400" /> Course Finder
+                      <Compass className="h-3.5 w-3.5 text-slate-400" /> Program Matcher
                     </span>
                     <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9.5px] font-extrabold text-amber-800">
                       NEW
@@ -967,7 +962,7 @@ export function PortalShell({
                 onClick={() => setMobileOpen(false)}
                 className="btn-outline py-1.5 text-xs"
               >
-                Finder
+                Matcher
               </Link>
             </div>
             {renderSidebarNav()}

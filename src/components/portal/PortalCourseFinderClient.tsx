@@ -168,7 +168,10 @@ export function PortalCourseFinderClient({
   );
 
   useEffect(() => {
-    void runSearch(page, verdict);
+    const t = setTimeout(() => {
+      void runSearch(page, verdict);
+    }, 0);
+    return () => clearTimeout(t);
   }, [page, verdict, quickFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggleQuickFilter = (id: string) => {
@@ -223,7 +226,7 @@ export function PortalCourseFinderClient({
               Eligibility Matcher
             </span>
             <h1 className="mt-1 font-display text-2xl font-extrabold text-brand-950">
-              Course Finder — Match Student Profile to Verified Programs
+              Program Matcher — Match Student Profile to Verified Programs
             </h1>
             <p className="mt-0.5 text-xs text-ink-soft">
               Shows which Chinese university programs a student qualifies for — and the ones they
