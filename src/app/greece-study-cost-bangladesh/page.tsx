@@ -74,7 +74,7 @@ export async function generateMetadata() {
   return pageMetadata({
     title: 'Cost of Studying in Greece from Bangladesh 2027 | EduExpress',
     description:
-      'Greece study cost breakdown for Bangladeshi students: university tuition (€1,000–€3,500/yr), Type-D visa bank solvency, Athens budget, and student work.',
+      'Greece study cost breakdown for Bangladeshi students: published tuition across our 5 active Greece partners (€6,000–€7,900/yr & USD $9,450–$10,313/yr), tuition-after-visa options, Type-D solvency, and Athens/Thessaloniki budgets.',
     path: PATH,
     locale: 'en_BD',
     image: ogImage('greece', 'Cost of Studying in Greece from Bangladesh — EduExpress International'),
@@ -85,7 +85,7 @@ const faqs = [
   {
     question: 'How much does it cost to study in Greece in Bangladeshi Taka (BDT)?',
     answer:
-      'Greece is one of the most affordable higher education destinations in the European Union. Public university English-taught Master’s degrees range from €1,000 to €3,500 per year (approx. 1.3 lakh to 4.6 lakh BDT at 1 EUR ≈ 132 BDT), with specialized business and shipping Master’s at AUEB costing €4,200 to €7,600 total. International Bachelor’s programs range from €3,500 to €6,000 per year (~4.6 lakh to 7.9 lakh BDT). Monthly living expenses in Athens or Thessaloniki range from €480 to €780 (approx. 63,000 to 103,000 BDT), bringing the typical first-year total budget (tuition + 12 months living) to 9.5 lakh to 16.5 lakh BDT.',
+      'Across EduExpress’s 5 active Greece partner institutions, Foundation programs cost €6,000 (~7.9 Lakh BDT at 1 EUR ≈ 132 BDT), EUR-billed Bachelor’s programs range from €6,500 to €7,900 per year (~8.6 to 10.4 Lakh BDT/yr), and EUR-billed Master’s programs range from €7,500 to €11,000 total (with University of York Europe Campus 1-year Master’s at €7,900). Hellenic American College (US-accredited) charges USD 10,313/year (UG) and USD 9,450/year (PG). Monthly living expenses in Athens, Thessaloniki, or Kozani range from €450 to €820 (approx. 59,000 to 108,000 BDT).',
   },
   {
     question: 'What is the National Type-D visa bank solvency requirement for Greece?',
@@ -123,10 +123,10 @@ export default async function GreeceStudyCostPage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-27',
+        dateModified: '2027-01-02',
         name: 'Cost of Studying in Greece from Bangladesh 2027: Tuition, Solvency & Living | EduExpress',
         description:
-          'Greece study cost breakdown for Bangladeshi students: university tuition (€1,000–€3,500/yr), Type-D visa bank solvency, Athens budget, and student work.',
+          'Greece study cost breakdown for Bangladeshi students: 5 active Greece partner institutions (€6,000–€7,900/yr & HAEC USD $9,450–$10,313/yr), deposits, Type-D bank solvency, and Athens/Thessaloniki budgets.',
         inLanguage: 'en-BD',
         isPartOf: { '@id': `${SITE}/#website` },
         publisher: { '@id': `${SITE}/#organization` },
@@ -137,11 +137,11 @@ export default async function GreeceStudyCostPage() {
     ],
   };
 
-  // Fetch verified Greek partner universities from database
+  // Fetch active Greek partner universities from database
   let universities: { slug: string; name: string; location: string; tuition: string | null }[] = [];
   try {
     universities = await prisma.university.findMany({
-      where: { country: { in: ['Greece', 'greece'] } },
+      where: { country: { in: ['Greece', 'greece'] }, isActive: true },
       select: {
         slug: true,
         name: true,
@@ -166,9 +166,9 @@ export default async function GreeceStudyCostPage() {
           { name: 'Greece', path: '/study-in-greece-from-bangladesh' },
           { name: 'Study Cost Guide' },
         ]}
-        eyebrow="HAHE Accredited · European Union Degree · BDT 0 Upfront File-Opening Fee"
+        eyebrow="5 Active Greece Partners · European Union / Schengen · BDT 0 Upfront File-Opening Fee"
         title="Cost of Studying in Greece from Bangladesh 2027."
-        lead="An itemized, evidence-first financial guide to studying in Greece: public university tuition from €1,000/year, National Type-D visa solvency (€400–€500/month), Athens versus Thessaloniki living expenses, and 20 hours/week student work rights."
+        lead="An itemized, evidence-first financial guide across our 5 active Greece partner institutions: EUR tuition from €6,000–€7,900/year (plus HAEC US-accredited degrees in USD), tuition-after-visa deposit options, Type-D visa solvency (€400–€500/month), and Athens vs. Thessaloniki living costs."
         actions={
           <>
             <Link href="/apply?country=Greece" className="ed-btn ed-btn-signal min-h-[52px] px-7">
@@ -192,10 +192,10 @@ export default async function GreeceStudyCostPage() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                Planning Assumption · November 2026 Rate
+                Planning Assumption · January 2027 Rate
               </span>
               <p className="text-xs text-slate-500">
-                Official Currency Baseline: <strong>1 EUR ≈ 132 BDT</strong> (Euro to Bangladeshi Taka).
+                Official Currency Baseline: <strong>1 EUR ≈ 132 BDT</strong> (and <strong>1 USD ≈ 122 BDT</strong> for HAEC USD tuition).
               </p>
             </div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-800">
@@ -206,10 +206,10 @@ export default async function GreeceStudyCostPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-500">
-                <GraduationCap size={16} className="text-emerald-700" /> Public Master Tuition
+                <GraduationCap size={16} className="text-emerald-700" /> Active Partner Tuition
               </div>
-              <p className="mt-2 text-base font-bold text-petrol-800">€1,000 – €3,500 / yr</p>
-              <p className="mt-1 text-xs text-slate-600">Approx. 1.3L – 4.6L BDT/yr. Top European value.</p>
+              <p className="mt-2 text-base font-bold text-petrol-800">€6,000 – €7,900 / yr</p>
+              <p className="mt-1 text-xs text-slate-600">Approx. 7.9L – 10.4L BDT/yr (HAEC USD $9,450–$10,313/yr).</p>
             </div>
 
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
@@ -258,10 +258,10 @@ export default async function GreeceStudyCostPage() {
               </thead>
               <tbody className="divide-y divide-rule">
                 <tr>
-                  <td className="p-4 font-semibold text-petrol-800">Public University Tuition (English Master's)</td>
-                  <td className="p-4">€1,500 – €3,500</td>
-                  <td className="p-4 font-bold text-petrol-800">1.98 – 4.62 Lakh BDT</td>
-                  <td className="p-4 text-slate-600">Paid to Greek University via bank Student File wire upon admission</td>
+                  <td className="p-4 font-semibold text-petrol-800">Active Partner Tuition (EUR Programs)</td>
+                  <td className="p-4">€6,000 – €7,900 / yr</td>
+                  <td className="p-4 font-bold text-petrol-800">7.92 – 10.43 Lakh BDT</td>
+                  <td className="p-4 text-slate-600">Paid via bank Student File wire (Epsilon &amp; City Unity offer tuition after visa; HAEC billed in USD)</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-petrol-800">Student Accommodation (12 Months)</td>
@@ -318,10 +318,10 @@ export default async function GreeceStudyCostPage() {
                   <td className="p-4 text-emerald-800">Strictly 100% AFTER Visa Approval (BDT 0 Upfront)</td>
                 </tr>
                 <tr className="bg-slate-100 font-bold text-slate-900 text-sm">
-                  <td className="p-4">Total Estimated First-Year Budget</td>
-                  <td className="p-4 text-emerald-800">€8,160 – €12,960</td>
-                  <td className="p-4 text-petrol-800">10.77 – 17.10 Lakh BDT</td>
-                  <td className="p-4 text-xs font-normal text-slate-600">Complete 12-month academic & living investment</td>
+                  <td className="p-4">Total Estimated First-Year Budget (EUR Partner)</td>
+                  <td className="p-4 text-emerald-800">€12,660 – €17,360</td>
+                  <td className="p-4 text-petrol-800">16.71 – 22.92 Lakh BDT</td>
+                  <td className="p-4 text-xs font-normal text-slate-600">Complete 12-month academic, statutory, airfare &amp; living investment</td>
                 </tr>
               </tbody>
             </table>
@@ -329,74 +329,87 @@ export default async function GreeceStudyCostPage() {
         </div>
       </Section>
 
-      {/* Module 2: Tuition Fee Schedules by Institution Type & Study Level */}
+      {/* Module 2: Tuition Fee Schedules by Active Partner Institution */}
       <Section
         id="tuition-schedules"
         tone="sage"
-        title="Tuition Fee Schedules Across Greek Higher Education"
-        intro="Under Article 16 of the Greek Constitution, public undergraduate education for EU citizens is tuition-free. However, public institutions charge competitive, accredited fees for English-taught Master's degrees and international undergraduate programs."
+        title="Published Tuition & Deposit Schedules Across Our 5 Active Greece Partners"
+        intro="Every tuition figure, registration fee, and deposit below comes directly from our current partner institution brochures and admission matrix for Bangladeshi applicants."
       >
         <div className="grid gap-6 md:grid-cols-2">
-          {/* Public Master's */}
+          {/* University of York Europe Campus */}
           <div className="rounded-3xl border border-rule bg-white p-7 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-800">
-              <GraduationCap size={18} /> Public Research Universities (English MSc)
+              <GraduationCap size={18} /> UK Russell Group Degree · Thessaloniki
             </div>
-            <h3 className="mt-2 text-base font-bold text-petrol-800">€1,000 – €3,500 / year (approx. 1.3L – 4.6L BDT)</h3>
+            <h3 className="mt-2 text-base font-bold text-petrol-800">
+              <Link href="/universities/university-of-york-europe-campus" className="hover:underline">
+                University of York Europe Campus
+              </Link>
+            </h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Premier state institutions such as National Technical University of Athens (NTUA), Aristotle University of Thessaloniki (AUTH), and National and Kapodistrian University of Athens (NKUA) offer world-class Master’s degrees in Engineering, Data Science, AI, and Environmental Studies at benchmark low tuition.
+              Awarding official University of York UK degrees (THE #154 World / Top 8% Globally) in Thessaloniki across 11 four-year Bachelor’s and 12 Master’s tracks (Business, CS/AI, Psychology, LLM). Accepts MOI; 5-working-day offer TAT.
             </p>
             <div className="mt-4 rounded-2xl bg-canvas-soft p-4 text-xs text-slate-700 space-y-1.5">
-              <div><strong>NTUA Interdisciplinary Engineering MSc:</strong> €1,000 – €3,000 / year</div>
-              <div><strong>AUTH Applied Informatics & Science MSc:</strong> €1,500 – €3,500 / year</div>
-              <div><strong>NKUA Natural Sciences & Humanities MA:</strong> €2,000 – €4,000 / program</div>
+              <div><strong>Bachelor’s (4 Years · 11 Programs):</strong> €7,900 / year</div>
+              <div><strong>Master’s (1 Year · 11 Programs):</strong> €7,900 total (MA Clinical Neuropsychology 2 yrs: €10,600)</div>
+              <div><strong>Registration &amp; Deposit:</strong> €390 Registration Fee · €3,290 Initial Deposit</div>
             </div>
           </div>
 
-          {/* Specialized Shipping & Business */}
+          {/* Epsilon College & City Unity College */}
           <div className="rounded-3xl border border-rule bg-white p-7 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-800">
-              <Building size={18} /> Specialized Maritime, Shipping & Business (AUEB / Piraeus)
+              <Building size={18} /> Tuition Fee After Visa · UK Partner Degrees
             </div>
-            <h3 className="mt-2 text-base font-bold text-petrol-800">€4,200 – €7,600 / total program (approx. 5.5L – 10.0L BDT)</h3>
+            <h3 className="mt-2 text-base font-bold text-petrol-800">
+              <Link href="/universities/epsilon-college-greece" className="hover:underline">Epsilon College</Link> &amp;{' '}
+              <Link href="/universities/city-unity-college-greece" className="hover:underline">City Unity College</Link>
+            </h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Greece controls over 20% of the world’s merchant fleet deadweight tonnage. Athens University of Economics and Business (AUEB) and University of Piraeus host globally renowned English-medium Master’s programs in International Shipping, Maritime Economics, Finance, and MBA.
+              Both Athens/Thessaloniki UK-validated partner colleges offer 3-working-day offers, Foundation + 3-year Honours UG + Postgraduate tracks, MOI acceptance on eligible levels, and tuition payable after visa approval.
             </p>
             <div className="mt-4 rounded-2xl bg-canvas-soft p-4 text-xs text-slate-700 space-y-1.5">
-              <div><strong>AUEB MSc in Shipping Management:</strong> €7,600 total (1.5 years)</div>
-              <div><strong>AUEB MSc in Financial Management:</strong> €6,800 total (1.5 years)</div>
-              <div><strong>University of Piraeus Maritime Studies:</strong> €5,000 – €6,500 total</div>
+              <div><strong>Epsilon College (Univ. of Northampton UK):</strong> Fdn €6,000 · UG €7,000/yr · PG €7,500 total · Deposit: Tuition After Visa</div>
+              <div><strong>City Unity College (Cardiff Met / UK):</strong> Fdn €6,000 · UG €6,500/yr · PG €11,000 total · Deposit: €300 (Tuition After Visa)</div>
             </div>
           </div>
 
-          {/* English Undergraduate Programs */}
+          {/* University of Western Macedonia */}
           <div className="rounded-3xl border border-rule bg-white p-7 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-800">
-              <BookOpen size={18} /> English-Medium Undergraduate (BA / BSc)
+              <BookOpen size={18} /> HAHE Public State University · Kozani
             </div>
-            <h3 className="mt-2 text-base font-bold text-petrol-800">€3,500 – €6,000 / year (approx. 4.6L – 7.9L BDT)</h3>
+            <h3 className="mt-2 text-base font-bold text-petrol-800">
+              <Link href="/universities/university-of-western-macedonia" className="hover:underline">
+                University of Western Macedonia (UOWM)
+              </Link>
+            </h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Specialized 4-year English bachelor programs designed specifically for international students, such as NKUA’s BA Program in the Archaeology, History, and Literature of Ancient Greece.
+              Greek public state university accredited by HAHE with 1-day offer turnaround and low regional living costs in Kozani. Ideal for Economics applicants with 65%+ marks and IELTS 5.5 (MOI not accepted).
             </p>
             <div className="mt-4 rounded-2xl bg-canvas-soft p-4 text-xs text-slate-700 space-y-1.5">
-              <div><strong>NKUA BA in Archaeology & History:</strong> €6,000 / year</div>
-              <div><strong>AUTH English Bachelor of Medicine (MD):</strong> €12,000 / year (6 Years)</div>
-              <div><strong>NKUA English Medical Degree (MD):</strong> €13,000 / year (6 Years)</div>
+              <div><strong>BSc in Economics and Sustainable Development (4 Years):</strong> €7,000 / year</div>
+              <div><strong>Initial Deposit:</strong> €1,000 · Intake: September · Offer TAT: 1 Day</div>
             </div>
           </div>
 
-          {/* Private Accredited Colleges */}
+          {/* Hellenic American College */}
           <div className="rounded-3xl border border-rule bg-white p-7 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-800">
-              <School size={18} /> Private Colleges & UK Franchise Campuses
+              <School size={18} /> US-Accredited Degrees · Athens
             </div>
-            <h3 className="mt-2 text-base font-bold text-petrol-800">€5,500 – €9,500 / year (approx. 7.2L – 12.5L BDT)</h3>
+            <h3 className="mt-2 text-base font-bold text-petrol-800">
+              <Link href="/universities/hellenic-american-college" className="hover:underline">
+                Hellenic American College (HAEC)
+              </Link>
+            </h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Private institutions in Athens and Thessaloniki operating in franchise partnership with accredited UK universities (such as Metropolitan College, BCA College, and DEI College). Students earn British degrees while studying in Greece.
+              Offers US-accredited degrees in Athens in collaboration with Hellenic American University (USA) across Business, Engineering, Informatics, Psychology, Music, Translation, and MBA. Accepts 55% marks and MOI (UG &amp; PG).
             </p>
             <div className="mt-4 rounded-2xl bg-canvas-soft p-4 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Business, Computing & Maritime UK Dual Degrees:</strong> €6,000 – €8,500 / year</div>
-              <div><strong>Accreditation Body:</strong> UK QAA partner validation + HAHE oversight</div>
+              <div><strong>Bachelor’s (4 Years · 6 Programs):</strong> USD 10,313 / year (Deposit: USD 10,313)</div>
+              <div><strong>Master’s (2 Years · 5 Programs):</strong> USD 9,450 / year (Deposit: USD 9,450)</div>
             </div>
           </div>
         </div>
@@ -536,7 +549,7 @@ export default async function GreeceStudyCostPage() {
                 <td className="p-4 font-bold text-slate-800">€12 – €18 / mo</td>
                 <td className="p-4 font-bold text-slate-800">€12 – €18 / mo</td>
                 <td className="p-4 font-bold text-slate-800">€12 – €18 / mo</td>
-                <td className="p-4 text-slate-600">Cosmote What's Up or Vodafone CU student plans with 25–40 GB monthly 5G data.</td>
+                <td className="p-4 text-slate-600">Cosmote What&apos;s Up or Vodafone CU student plans with 25–40 GB monthly 5G data.</td>
               </tr>
               <tr>
                 <td className="p-4 font-semibold text-petrol-800">Personal Discretionary & Miscellaneous</td>
@@ -645,14 +658,14 @@ export default async function GreeceStudyCostPage() {
         </div>
       </Section>
 
-      {/* Module 7: Verified Greek Universities for Bangladeshi Students */}
+      {/* Module 7: Active Greek Partner Institutions for Bangladeshi Students */}
       {universities.length > 0 && (
         <Section
           id="universities"
-          title="Verified Greek Higher Education Institutions"
-          intro="Accredited Greek public universities certified by the Hellenic Authority for Higher Education (HAHE) offering English-taught degrees."
+          title={`${universities.length} Active Partner Institutions in Greece`}
+          intro="EduExpress currently processes Greece applications exclusively for these verified UK/US partner and HAHE public institutions in Athens, Thessaloniki, and Kozani."
         >
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {universities.map((uni) => (
               <div key={uni.slug} className="flex flex-col justify-between rounded-3xl border border-rule bg-white p-6 shadow-sm">
                 <div>
@@ -661,7 +674,7 @@ export default async function GreeceStudyCostPage() {
                       <MapPin size={14} /> {uni.location}
                     </span>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                      HAHE Certified
+                      Active Partner
                     </span>
                   </div>
                   <h3 className="mt-2 text-base font-bold text-petrol-800">{uni.name}</h3>
@@ -750,8 +763,8 @@ export default async function GreeceStudyCostPage() {
                 </div>
                 <div className="text-right text-xs text-slate-500">
                   <span>Last Verified Date: </span>
-                  <time dateTime="2026-11-27" className="font-bold text-petrol-800">November 27, 2026</time>
-                  <span className="block text-[11px] text-slate-400">Baseline review: 2026-11-27</span>
+                  <time dateTime="2027-01-02" className="font-bold text-petrol-800">January 2, 2027</time>
+                  <span className="block text-[11px] text-slate-400">Baseline review: 2027-01-02</span>
                 </div>
               </div>
 

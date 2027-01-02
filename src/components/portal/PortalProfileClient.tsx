@@ -5,18 +5,24 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Award,
+  Bell,
   CheckCircle2,
   ExternalLink,
   FileSignature,
+  KeyRound,
   Loader2,
+  Palette,
   Users,
   X,
 } from 'lucide-react';
 import type { SessionUser } from '@/lib/b2b-portal/auth';
+import { isBrowserPortalHost, portalPath } from '@/lib/b2b-portal/portal-host';
 import { PortalShell } from '@/components/portal/PortalShell';
 
 export function PortalProfileClient({ user }: { user: SessionUser }) {
   const router = useRouter();
+  const [isPortalHost] = useState<boolean>(() => isBrowserPortalHost());
+  const toHref = (subpath: string) => portalPath(subpath, isPortalHost);
   const [loading, setLoading] = useState(true);
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingBank, setSavingBank] = useState(false);
@@ -27,6 +33,18 @@ export function PortalProfileClient({ user }: { user: SessionUser }) {
   const [agencyCode, setAgencyCode] = useState(user.agencyCode || 'EE-PARTNER');
   const [stats, setStats] = useState({ studentsCount: 0, visaApprovedCount: 0, enrolledCount: 0 });
   const [showUsdEstimate, setShowUsdEstimate] = useState(user.showUsdEstimate);
+
+  // Notification preferences
+  const [notifyEmailUpdates, setNotifyEmailUpdates] = useState(true);
+  const [notifyDeadlineAlerts, setNotifyDeadlineAlerts] = useState(true);
+  const [notifyCommissionAlerts, setNotifyCommissionAlerts] = useState(true);
+  const [savingNotifs, setSavingNotifs] = useState(false);
+
+  // Change password state
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
 
   // Business details
   const [ownerName, setOwnerName] = useState(user.fullName);
@@ -74,6 +92,9 @@ export function PortalProfileClient({ user }: { user: SessionUser }) {
         setBankBranch(a.bankBranch || '');
         setSwiftCode(a.swiftCode || '');
         setIbanOrIfsc(a.ibanOrIfsc || '');
+        setNotifyEmailUpdates(a.notifyEmailUpdates !== false);
+        setNotifyDeadlineAlerts(a.notifyDeadlineAlerts !== false);
+        setNotifyCommissionAlerts(a.notifyCommissionAlerts !== false);
       })
       .finally(() => setLoading(false));
   }, [user.fullName]);
@@ -158,6 +179,60 @@ export function PortalProfileClient({ user }: { user: SessionUser }) {
     }
   };
 
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedback(null);
+    if (newPassword.length < 8) {
+      setFeedback({ tone: 'err', text: 'New password must be at least 8 characters long.' });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setFeedback({ tone: 'err', text: 'New password and confirmation do not match.' });
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      const res = await fetch('/api/portal/profile/password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({ tone: 'err', text: data.error || 'Could not update password.' });
+        return;
+      }
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setFeedback({ tone: 'ok', text: 'Portal password updated successfully.' });
+    } finally {
+      setSavingPassword(false);
+    }
+  };
+
+  const updateNotificationPref = async (
+    key: 'notifyEmailUpdates' | 'notifyDeadlineAlerts' | 'notifyCommissionAlerts',
+    next: boolean
+  ) => {
+    if (key === 'notifyEmailUpdates') setNotifyEmailUpdates(next);
+    if (key === 'notifyDeadlineAlerts') setNotifyDeadlineAlerts(next);
+    if (key === 'notifyCommissionAlerts') setNotifyCommissionAlerts(next);
+    setSavingNotifs(true);
+    try {
+      const res = await fetch('/api/portal/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [key]: next }),
+      });
+      if (res.ok) {
+        setFeedback({ tone: 'ok', text: 'Notification preference saved.' });
+      }
+    } finally {
+      setSavingNotifs(false);
+    }
+  };
+
   const tierTitle =
     tier.charAt(0).toUpperCase() + tier.slice(1).toLowerCase() + ' partner';
 
@@ -217,6 +292,46 @@ export function PortalProfileClient({ user }: { user: SessionUser }) {
                 </button>
               </div>
             )}
+
+            {/* White-Label Branding & Logo Quick Banner */}
+            <div className="ap-card flex flex-wrap items-center justify-between gap-4 border-[var(--ap-brand)]/25 bg-[var(--ap-tint)]/35 p-5">
+              <div className="flex items-center gap-3.5">
+                {user.branding?.logoUrl ? (
+                  <div className="flex h-12 max-w-[130px] items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 shadow-2xs">
+                    <img
+                      src={user.branding.logoUrl}
+                      alt={user.branding.displayName || companyName || 'Agency Logo'}
+                      className="max-h-9 w-auto object-contain"
+                    />
+                  </div>
+                ) : (
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--ap-brand)] shadow-2xs">
+                    <Palette className="h-5 w-5" />
+                  </span>
+                )}
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-bold text-ink">White-Label Portal &amp; Custom Logo</span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                        user.branding?.whiteLabelEnabled || user.branding?.logoUrl
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-slate-200 text-slate-600'
+                      }`}
+                    >
+                      {user.branding?.whiteLabelEnabled || user.branding?.logoUrl ? 'Active' : 'Default'}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-ink-soft">
+                    Upload your agency logo, set your brand color, and customize your white-labeled
+                    portal &amp; student intake page.
+                  </p>
+                </div>
+              </div>
+              <Link href={toHref('/branding')} className="btn-primary py-2 text-xs">
+                <Palette className="h-3.5 w-3.5" /> Open Branding Studio
+              </Link>
+            </div>
 
             {/* Converted Estimate Toggle Switch (pure international B2B: CNY official + optional ≈ USD) */}
             <div className="ap-card flex items-center justify-between gap-4 p-5">
@@ -499,10 +614,145 @@ export function PortalProfileClient({ user }: { user: SessionUser }) {
               </div>
             </form>
 
+            {/* Change Password Card (#password) */}
+            <form
+              id="password"
+              onSubmit={handleChangePassword}
+              className="ap-card scroll-mt-20 space-y-4 p-6"
+            >
+              <div className="flex items-center gap-2">
+                <KeyRound className="h-4 w-4 text-[var(--ap-brand)]" />
+                <div>
+                  <h2 className="font-display text-base font-bold text-ink">Change password</h2>
+                  <p className="text-xs text-ink-soft">
+                    Update your partner portal login password. Minimum 8 characters required.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="label-text" htmlFor="pw-current">
+                    Current password *
+                  </label>
+                  <input
+                    id="pw-current"
+                    type="password"
+                    required
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    className="input-field"
+                  />
+                </div>
+                <div>
+                  <label className="label-text" htmlFor="pw-new">
+                    New password *
+                  </label>
+                  <input
+                    id="pw-new"
+                    type="password"
+                    required
+                    minLength={8}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    className="input-field"
+                  />
+                </div>
+                <div>
+                  <label className="label-text" htmlFor="pw-confirm">
+                    Confirm new password *
+                  </label>
+                  <input
+                    id="pw-confirm"
+                    type="password"
+                    required
+                    minLength={8}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="input-field"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <button type="submit" disabled={savingPassword} className="btn-primary text-xs">
+                  {savingPassword ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> Updating password…
+                    </>
+                  ) : (
+                    'Update password'
+                  )}
+                </button>
+              </div>
+            </form>
+
+            {/* Notification Settings Card (#notifications) */}
+            <div id="notifications" className="ap-card scroll-mt-20 space-y-4 p-6">
+              <div className="flex items-center gap-2">
+                <Bell className="h-4 w-4 text-[var(--ap-brand)]" />
+                <div>
+                  <h2 className="font-display text-base font-bold text-ink">
+                    Notification settings
+                  </h2>
+                  <p className="text-xs text-ink-soft">
+                    Choose which operational and deadline alerts your agency receives.
+                  </p>
+                </div>
+              </div>
+
+              <div className="divide-y divide-slate-100">
+                {[
+                  {
+                    key: 'notifyEmailUpdates' as const,
+                    title: 'Application status & offer letter updates',
+                    desc: 'Receive alerts whenever an offer letter, JW202, or document request is logged.',
+                    value: notifyEmailUpdates,
+                  },
+                  {
+                    key: 'notifyDeadlineAlerts' as const,
+                    title: 'University intake deadlines & mailbox bulletins',
+                    desc: 'Stay notified about upcoming Spring/Autumn intake cutoffs and scholarship alerts.',
+                    value: notifyDeadlineAlerts,
+                  },
+                  {
+                    key: 'notifyCommissionAlerts' as const,
+                    title: 'Commission claims & invoice settlement alerts',
+                    desc: 'Track wallet credits, commission approvals, and wire transfer confirmations.',
+                    value: notifyCommissionAlerts,
+                  },
+                ].map((pref) => (
+                  <div
+                    key={pref.key}
+                    className="flex items-center justify-between gap-4 py-3 first:pt-1 last:pb-0"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-ink">{pref.title}</div>
+                      <div className="text-[11.5px] text-ink-soft">{pref.desc}</div>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={pref.value}
+                      disabled={savingNotifs}
+                      onClick={() => void updateNotificationPref(pref.key, !pref.value)}
+                      className={`ap-switch ${pref.value ? 'bg-emerald-600' : 'bg-slate-300'}`}
+                    >
+                      <span
+                        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                          pref.value ? 'translate-x-5' : 'translate-x-0.5'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* Quick Links to Governance Modules */}
             <div className="grid gap-4 sm:grid-cols-2">
               <Link
-                href="/portal/agreement"
+                href={toHref('/agreement')}
                 className="ap-card flex items-center justify-between p-4 transition hover:border-brand-300"
               >
                 <div className="flex items-center gap-3">
@@ -519,7 +769,7 @@ export function PortalProfileClient({ user }: { user: SessionUser }) {
               </Link>
 
               <Link
-                href="/portal/team"
+                href={toHref('/team')}
                 className="ap-card flex items-center justify-between p-4 transition hover:border-brand-300"
               >
                 <div className="flex items-center gap-3">

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
 import { dispatchWebhook } from '@/lib/b2b-portal/webhook';
-import { localToUsd } from '@/lib/b2b-portal/currency';
+import { commissionToUsd, localToUsd } from '@/lib/b2b-portal/currency';
 
 const CreateApplicationSchema = z.object({
   studentId: z.string().min(1, 'Please select a student'),
@@ -24,12 +24,21 @@ export async function GET(request: NextRequest) {
 
   const admin = isAdminRole(user.role);
   const status = (request.nextUrl.searchParams.get('status') || '').trim();
+  const offer = (request.nextUrl.searchParams.get('offer') || '').trim().toLowerCase();
   const q = (request.nextUrl.searchParams.get('q') || '').trim();
+
+  const OFFER_STATUSES = [
+    'CONDITIONAL_OFFER',
+    'DEPOSIT_PAID',
+    'OFFICIAL_OFFER_JW',
+    'VISA_APPROVED',
+    'ENROLLED',
+  ];
 
   const applications = await prisma.application.findMany({
     where: {
       ...(admin ? {} : { agencyId: user.agencyId ?? '__none__' }),
-      ...(status ? { status } : {}),
+      ...(status ? { status } : offer === 'issued' ? { status: { in: OFFER_STATUSES } } : {}),
       ...(q
         ? {
             OR: [
@@ -110,8 +119,13 @@ export async function POST(request: NextRequest) {
     program?.applicationFeeLocal ?? university.applicationFeeLocal ?? (isChina ? 400 : 0);
   const serviceFeeUsd =
     effectiveCommercialModel === 'NET_SERVICE_FEE' ? (program?.b2bServiceFeeUsd ?? 350) : 0;
+  const rawCommissionVal =
+    effectiveCommercialModel === 'COMMISSIONABLE' ? (program?.b2bCommissionValue ?? null) : null;
+  const commissionType = program?.b2bCommissionType ?? 'FIXED_USD';
   const commissionUsd =
-    effectiveCommercialModel === 'COMMISSIONABLE' ? (program?.b2bCommissionValue ?? 750) : null;
+    rawCommissionVal != null
+      ? commissionToUsd(rawCommissionVal, commissionType, university.destination.localPerUsd)
+      : null;
 
   const appCount = await prisma.application.count();
   const applicationNo = `APP-2027-${String(appCount + 101).padStart(4, '0')}`;
@@ -178,6 +192,7 @@ export async function POST(request: NextRequest) {
 
   // Bucket 2: Commercial Track — EduExpress B2B Service Charge OR Partner Commission
   if (effectiveCommercialModel === 'COMMISSIONABLE' && commissionUsd && commissionUsd > 0) {
+    const isEurCommission = commissionType === 'FIXED_EUR' && rawCommissionVal != null;
     await prisma.ledgerEntry.create({
       data: {
         entryNo: nextEntryNo(),
@@ -186,12 +201,14 @@ export async function POST(request: NextRequest) {
         entryType: 'PARTNER_COMMISSION',
         direction: 'PAYABLE_TO_AGENCY',
         description: `Partner Commission (${university.destination.name}) — ${student.firstName} ${student.lastName} · ${university.name}`,
-        currencyCode: 'USD',
-        amount: commissionUsd,
+        currencyCode: isEurCommission ? 'EUR' : 'USD',
+        amount: isEurCommission ? rawCommissionVal : commissionUsd,
         amountUsd: commissionUsd,
         status: 'PENDING',
-        billingTrigger: 'After Enrolment',
-        referenceNote: 'Payable upon verified student enrollment & first-semester tuition settlement.',
+        billingTrigger: program?.serviceFeeTrigger || 'After Enrolment',
+        referenceNote: isEurCommission
+          ? `Partner Commission (€${rawCommissionVal.toLocaleString()} EUR · est. $${commissionUsd.toLocaleString()} USD). ${program?.serviceFeeTrigger || 'Payable upon verified student enrollment & tuition settlement.'}`
+          : 'Payable upon verified student enrollment & first-semester tuition settlement.',
       },
     });
   } else if (serviceFeeUsd > 0) {

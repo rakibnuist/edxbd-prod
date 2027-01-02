@@ -1,0 +1,1879 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02",
+  "country": "Cyprus",
+  "destinationSlug": "cyprus",
+  "jurisdiction": "Republic of Cyprus (EU Member State · CYQAA Accredited)",
+  "currencyCode": "EUR",
+  "currencySymbol": "€",
+  "commissionSplit": {
+    "eduexpressRetainedPct": 30,
+    "partnerSharePct": 70
+  },
+  "universities": [
+    {
+      "slug": "university-of-limassol",
+      "legacySlugs": [
+        "university-of-limassol-uol"
+      ],
+      "name": "University of Limassol (UoL)",
+      "aliases": [
+        "UoL",
+        "University of Limassol",
+        "CIIM"
+      ],
+      "city": "Limassol",
+      "location": "Limassol, Republic of Cyprus (EU)",
+      "institutionType": "Private University (EU · CYQAA)",
+      "officialUrl": "https://uol.ac.cy",
+      "logo": "/images/universities/logos/university-of-limassol.webp",
+      "intakes": [
+        "October (Fall)",
+        "February (Spring)"
+      ],
+      "openIntakeLabel": "Fall (Oct)",
+      "levels": [
+        "Foundation",
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 5,500 – EUR 6,500 / year",
+      "tuitionMinLocal": 5500,
+      "tuitionMaxLocal": 6500,
+      "depositLocal": 3290,
+      "nonRefundableMigrationFeeEur": 290,
+      "minAcademicPercent": 60,
+      "maxStudyGapYears": 5,
+      "ieltsOverall": 5,
+      "ieltsMinBand": 4.5,
+      "moiAccepted": false,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 1,
+      "offerTatLabel": "1 day",
+      "commissionTatLabel": "Cut & Pay",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "Cut & Pay · Partner receives €1,050 EUR (Foundation) or €1,400 EUR (Bachelor/Master).",
+      "commissionClawbackNote": "Cut & Pay settlement under Republic of Cyprus B2B partner terms; verified student enrolment & tuition deposit required.",
+      "deadlineApplication": "Apply 10–14 weeks before Fall (October) or Spring (February) intake for CRMD Entry Permit",
+      "badges": [
+        "Republic of Cyprus (EU)",
+        "CYQAA Accredited",
+        "1-Day Offer TAT",
+        "Foundation · Bachelor · Master"
+      ],
+      "majors": "English Foundation, Business Administration, Computing & Business Technologies, Economics, Psychology, MBA & MSc",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "SSC / HSC / A-Level or Bachelor marksheets & certificates (min. 60% HSC/A-Level; min. 55% Bachelor for Foundation; min. 60% in last qualification for Bachelor/Master) attested by MoFA Dhaka",
+        "Official English proficiency: IELTS 4.0 (each 3.5) / PTE 43 (each 40) for Foundation; IELTS 5.0 (each 4.5) / PTE 58 (each 53) for Bachelor & Master (MOI not accepted)",
+        "Clean Police Clearance Certificate & 4-panel Medical Report (HIV, Hep B/C, VDRL, Chest X-Ray) attested by MoFA",
+        "Authorized Dealer Bank Solvency Proof (€7,000–€8,000) & Student File SWIFT tuition deposit receipt"
+      ],
+      "tuitionDetails": [
+        "Foundation Programme (English Language, 1 Year): EUR 5,500 / year · Initial Deposit EUR 3,290 (Tuition EUR 3,000 + Migration & Reg. Fees EUR 290; Non-refundable EUR 290).",
+        "Bachelor Programmes (4 Years): EUR 6,500 / year · Initial Deposit EUR 4,040 (Tuition EUR 3,750 + Migration & Reg. Fees EUR 290; Non-refundable EUR 290).",
+        "Master's Programmes: Initial Deposit EUR 4,770 (payable before Entry Permit; confirm exact MSc/MBA tuition schedule on offer letter).",
+        "Entry criteria: Minimum 60% academic score; IELTS 4.0 (each 3.5) for Foundation or IELTS 5.0 (each 4.5) for Bachelor/Master; MOI not accepted; study gap accepted; passport validity ≥ 2.5 years.",
+        "Indicative BDT planning assumption: 1 EUR ≈ 132 BDT (confirm live Authorized Dealer bank TT selling rate before Student File wire).",
+        "EduExpress Republic of Cyprus Consultancy Fee (B2C): BDT 0 file-opening charge; BDT 100,000 payable strictly after Entry Permit approval."
+      ],
+      "notes": [
+        "Jurisdiction Guardrail: Located in Limassol, Republic of Cyprus (EU member state, CYQAA-accredited) — distinct from Northern Cyprus.",
+        "Fast 1-day institutional offer turnaround with clear initial deposit schedule (€3,290 Foundation / €4,040 Bachelor / €4,770 Master) including €290 non-refundable migration & registration fees.",
+        "Study gap accepted; MOI is NOT accepted (official IELTS or PTE required); minimum passport validity 2.5 years."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit — Foundation Programme (Payable Before Entry Permit)",
+          "cost": "EUR 3,290",
+          "amountLocalMin": 3290,
+          "amountLocalMax": 3290,
+          "recipient": "University of Limassol",
+          "refundable": "conditional",
+          "notes": "Includes EUR 3,000 tuition advance + EUR 290 non-refundable migration & registration fees."
+        },
+        {
+          "item": "Initial Deposit — Bachelor Programmes (Payable Before Entry Permit)",
+          "cost": "EUR 4,040",
+          "amountLocalMin": 4040,
+          "amountLocalMax": 4040,
+          "recipient": "University of Limassol",
+          "refundable": "conditional",
+          "notes": "Includes EUR 3,750 tuition advance + EUR 290 non-refundable migration & registration fees."
+        },
+        {
+          "item": "Initial Deposit — Master's Programmes (Payable Before Entry Permit)",
+          "cost": "EUR 4,770",
+          "amountLocalMin": 4770,
+          "amountLocalMax": 4770,
+          "recipient": "University of Limassol",
+          "refundable": "conditional",
+          "notes": "Initial tuition & migration deposit required before CRMD Entry Permit filing."
+        },
+        {
+          "item": "Non-Refundable Migration & Registration Fees",
+          "cost": "EUR 290",
+          "amountLocalMin": 290,
+          "amountLocalMax": 290,
+          "recipient": "University of Limassol / CRMD Cyprus",
+          "refundable": "no",
+          "notes": "Included within the initial deposit above; strictly non-refundable."
+        },
+        {
+          "item": "EduExpress Republic of Cyprus Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after CRMD Entry Permit issuance."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Foundation",
+          "name": "English Language Foundation Programme",
+          "subject": "English Language & Foundation",
+          "duration": "1 year",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 5,500 / year",
+          "tuitionMinLocal": 5500,
+          "tuitionMaxLocal": 5500,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 4,
+          "ieltsMinBand": 3.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum 60% in HSC / A-Level or minimum 55% in Bachelor's degree",
+            "English: IELTS 4.0 (each band 3.5) or PTE 43 (each 40) — MOI not accepted",
+            "Initial Deposit: EUR 3,290 (Tuition EUR 3,000 + Non-refundable Migration & Reg. Fees EUR 290)",
+            "Study gap accepted · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Bachelor of Business Administration",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 4040,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum 60% in last qualification (HSC / A-Level)",
+            "English: IELTS 5.0 (each band 4.5) or PTE 58 (each 53) — MOI not accepted",
+            "Initial Deposit: EUR 4,040 (Tuition EUR 3,750 + Non-refundable Migration & Reg. Fees EUR 290)",
+            "Study gap accepted · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1400,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,040."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc Computing and Business Technologies",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 4040,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum 60% in last qualification (HSC / A-Level)",
+            "English: IELTS 5.0 (each band 4.5) or PTE 58 (each 53) — MOI not accepted",
+            "Initial Deposit: EUR 4,040 (Tuition EUR 3,750 + Non-refundable Migration & Reg. Fees EUR 290)",
+            "Study gap accepted · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1400,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,040."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc Economics",
+          "subject": "Economics & Finance",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 4040,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum 60% in last qualification (HSC / A-Level)",
+            "English: IELTS 5.0 (each band 4.5) or PTE 58 (each 53) — MOI not accepted",
+            "Initial Deposit: EUR 4,040 (Tuition EUR 3,750 + Non-refundable Migration & Reg. Fees EUR 290)",
+            "Study gap accepted · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1400,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,040."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc Psychology",
+          "subject": "Psychology & Social Sciences",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 4040,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum 60% in last qualification (HSC / A-Level)",
+            "English: IELTS 5.0 (each band 4.5) or PTE 58 (each 53) — MOI not accepted",
+            "Initial Deposit: EUR 4,040 (Tuition EUR 3,750 + Non-refundable Migration & Reg. Fees EUR 290)",
+            "Study gap accepted · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1400,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,040."
+        },
+        {
+          "level": "Master",
+          "name": "Master's Programmes (MBA / MSc Business & Technology)",
+          "subject": "Business & Data",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "Initial Deposit EUR 4,770 (Confirm exact MSc/MBA fee schedule on offer)",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": 4770,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum 60% in recognized Bachelor's degree",
+            "English: IELTS 5.0 (each band 4.5) — MOI not accepted",
+            "Initial Deposit: EUR 4,770 (payable before CRMD Entry Permit)",
+            "Study gap accepted · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1400,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,770."
+        }
+      ]
+    },
+    {
+      "slug": "neapolis-university-pafos",
+      "legacySlugs": [],
+      "name": "Neapolis University Pafos (NUP)",
+      "aliases": [
+        "NUP",
+        "Neapolis University Pafos",
+        "Neapolis University"
+      ],
+      "city": "Pafos",
+      "location": "Pafos, Republic of Cyprus (EU)",
+      "institutionType": "Private University (EU · CYQAA)",
+      "officialUrl": "https://nup.ac.cy",
+      "logo": "/images/universities/logos/neapolis-university-pafos.webp",
+      "intakes": [
+        "October (Fall)",
+        "February (Spring)"
+      ],
+      "openIntakeLabel": "Fall (Oct)",
+      "levels": [
+        "Foundation",
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 6,000 – EUR 8,000 / year",
+      "tuitionMinLocal": 6000,
+      "tuitionMaxLocal": 8000,
+      "depositLocal": 3350,
+      "nonRefundableMigrationFeeEur": 350,
+      "minAcademicPercent": 65,
+      "maxStudyGapYears": 5,
+      "ieltsOverall": 5.5,
+      "ieltsMinBand": 5,
+      "moiAccepted": false,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 1,
+      "offerTatLabel": "1 day",
+      "commissionTatLabel": "Cut & Pay",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "Cut & Pay · Partner receives €1,050 EUR across all levels (Foundation, Bachelor, Master, LLB & LLM).",
+      "commissionClawbackNote": "Cut & Pay settlement under Republic of Cyprus B2B partner terms; verified student enrolment & tuition deposit required.",
+      "deadlineApplication": "Apply 10–14 weeks before Fall (October) or Spring (February) intake for CRMD Entry Permit",
+      "badges": [
+        "Republic of Cyprus (EU)",
+        "CYQAA Accredited",
+        "University of Reading Law Degrees",
+        "1-Day Offer TAT"
+      ],
+      "majors": "English Foundation, Business Administration, Accounting & Finance, Civil Engineering, Product Design Engineering, International Relations, Communication & PR, MBA, Data Analytics & FinTech, Law (LLB / LLM)",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "All Academic Marksheets & Certificates (Foundation: 70% in A-Level/Bachelor; Bachelor: 65%–70% in HSC/A-Level; Master: 65% in Bachelor — without any E or F grade in any level)",
+        "English Proficiency: Foundation IELTS 4.0 / Password 4 / PTE 43 / TOEFL iBT 42; Bachelor & Master IELTS 5.5 / Password 6 / PTE 58 / TOEFL iBT 71 (MOI not accepted)",
+        "Experience Certificate (applicable for Master's applicants with long study gap)",
+        "MoFA-attested Police Clearance, 4-panel Medical Report & Bank Solvency Proof (€7,000–€8,000)"
+      ],
+      "tuitionDetails": [
+        "Foundation Programme (1 Year): EUR 6,000 / year · Initial Deposit EUR 3,350 (Tuition EUR 3,000 + Non-refundable Immigration Fee EUR 350).",
+        "Bachelor Programmes (4 Years): EUR 6,000 / year · Initial Deposit EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350).",
+        "Master Programmes (1.5 Years): EUR 7,000 total programme fee · Initial Deposit EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350).",
+        "University of Reading Degrees: LLB in Law EUR 8,000 / year (Deposit EUR 5,850 = EUR 5,500 + EUR 350) · LLM in International Commercial Law EUR 9,000 total (Deposit EUR 6,850 = EUR 6,500 + EUR 350).",
+        "A non-refundable EUR 350 immigration fee must be paid with the initial deposit before visa approval.",
+        "EduExpress Republic of Cyprus Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after Entry Permit approval."
+      ],
+      "notes": [
+        "Jurisdiction Guardrail: Located in Pafos, Republic of Cyprus (EU member state, CYQAA-accredited) — distinct from Northern Cyprus.",
+        "Offers Foundation, 4-year Bachelor's (€6,000/yr), 1.5-year Master's (€7,000 total), plus University of Reading LLB & LLM Law degrees.",
+        "Strict academic clean-record rule: no E or F grade in any level; MOI not accepted; passport validity ≥ 2.5 years; 1-day offer TAT."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit — Foundation (Payable Before Visa Approval)",
+          "cost": "EUR 3,350",
+          "amountLocalMin": 3350,
+          "amountLocalMax": 3350,
+          "recipient": "Neapolis University Pafos",
+          "refundable": "conditional",
+          "notes": "Tuition EUR 3,000 + Non-refundable Immigration Fee EUR 350."
+        },
+        {
+          "item": "Initial Deposit — Bachelor (Payable Before Visa Approval)",
+          "cost": "EUR 3,850",
+          "amountLocalMin": 3850,
+          "amountLocalMax": 3850,
+          "recipient": "Neapolis University Pafos",
+          "refundable": "conditional",
+          "notes": "Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350."
+        },
+        {
+          "item": "Initial Deposit — Master's (Payable Before Visa Approval)",
+          "cost": "EUR 4,850",
+          "amountLocalMin": 4850,
+          "amountLocalMax": 4850,
+          "recipient": "Neapolis University Pafos",
+          "refundable": "conditional",
+          "notes": "Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350."
+        },
+        {
+          "item": "Initial Deposit — University of Reading LLB / LLM",
+          "cost": "EUR 5,850 (LLB) / EUR 6,850 (LLM)",
+          "amountLocalMin": 5850,
+          "amountLocalMax": 6850,
+          "recipient": "Neapolis University Pafos",
+          "refundable": "conditional",
+          "notes": "LLB: EUR 5,500 tuition + EUR 350 immigration fee; LLM: EUR 6,500 tuition + EUR 350 immigration fee."
+        },
+        {
+          "item": "Non-Refundable Immigration Fee",
+          "cost": "EUR 350",
+          "amountLocalMin": 350,
+          "amountLocalMax": 350,
+          "recipient": "Neapolis University Pafos / CRMD Cyprus",
+          "refundable": "no",
+          "notes": "Included within initial deposit above; strictly non-refundable."
+        },
+        {
+          "item": "EduExpress Republic of Cyprus Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after CRMD Entry Permit issuance."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Foundation",
+          "name": "English Language Foundation Programme",
+          "subject": "English Language & Foundation",
+          "duration": "1 year",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3350,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 4,
+          "ieltsMinBand": 3.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 70% in A-Level / Bachelor (without any E or F grade in any level)",
+            "English: IELTS 4.0, Password Skills Plus Test 4, PTE Academic 43, or TOEFL iBT 42 (MOI not accepted)",
+            "Initial Deposit: EUR 3,350 (Tuition EUR 3,000 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,350."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Business Administration",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65%–70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,850."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Accounting, Banking and Finance",
+          "subject": "Accounting & Finance",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65%–70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,850."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Civil Engineering",
+          "subject": "Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65%–70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,850."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Product Design Engineering",
+          "subject": "Engineering & Design",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65%–70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,850."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in International Relations and Security",
+          "subject": "International Relations & Social Sciences",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65%–70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,850."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Communication, Marketing and Public Relations",
+          "subject": "Marketing & Communication",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 3850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65%–70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 3,850 (Tuition EUR 3,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,850."
+        },
+        {
+          "level": "Master",
+          "name": "MBA",
+          "subject": "Business & Management",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350); experience certificate required for long study gap"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MBA in Tourism",
+          "subject": "Hospitality & Tourism",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Banking, Investment and Finance",
+          "subject": "Banking & Finance",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Digital Marketing",
+          "subject": "Digital Marketing",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Information Systems and Digital Innovation",
+          "subject": "Computer Science & IT",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Data Analytics and Financial Technology",
+          "subject": "Data Science & FinTech",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Environmental Impact Assessment and Sustainability Mgt",
+          "subject": "Environment & Sustainability",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in International Relations, Strategy and Security",
+          "subject": "International Relations & Security",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 7,000 total (1.5-year programme)",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 4850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 4,850 (Tuition EUR 4,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,850."
+        },
+        {
+          "level": "Bachelor",
+          "name": "LLB in Law (University of Reading Degree)",
+          "subject": "Law",
+          "duration": "4 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 8,000 / year",
+          "tuitionMinLocal": 8000,
+          "tuitionMaxLocal": 8000,
+          "depositLocal": 5850,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "University of Reading validated LLB degree delivered at Neapolis University Pafos",
+            "Academic: 70% in HSC / A-Level (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 5,850 (Tuition EUR 5,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 5,850."
+        },
+        {
+          "level": "Master",
+          "name": "LLM in International Commercial Law (University of Reading Degree)",
+          "subject": "Law",
+          "duration": "1.5 years",
+          "intakes": [
+            "October",
+            "February"
+          ],
+          "tuition": "EUR 9,000 total (University of Reading Degree)",
+          "tuitionMinLocal": 9000,
+          "tuitionMaxLocal": 9000,
+          "depositLocal": 6850,
+          "minAcademicPercent": 65,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "University of Reading validated LLM degree delivered at Neapolis University Pafos",
+            "Academic: 65% in Bachelor's degree (without any E or F grade in any level)",
+            "English: IELTS 5.5, Password Skills Plus Test 6, PTE Academic 58, or TOEFL iBT 71 (MOI not accepted)",
+            "Initial Deposit: EUR 6,850 (Tuition EUR 6,500 + Non-refundable Immigration Fee EUR 350)"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 6,850."
+        }
+      ]
+    },
+    {
+      "slug": "pa-college-cyprus",
+      "legacySlugs": [
+        "p-a-college",
+        "pa-college"
+      ],
+      "name": "P.A. College",
+      "aliases": [
+        "PA College",
+        "P.A. College Cyprus",
+        "PA College Executive Business School"
+      ],
+      "city": "Larnaca",
+      "location": "Larnaca, Republic of Cyprus (EU)",
+      "institutionType": "Private Higher Education Institution (EU · CYQAA)",
+      "officialUrl": "https://www.pacollege.ac.cy",
+      "logo": "/images/universities/logos/pa-college-cyprus.webp",
+      "intakes": [
+        "February (Spring)",
+        "October (Fall)"
+      ],
+      "openIntakeLabel": "Spring",
+      "levels": [
+        "Bachelor"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 4,000 – EUR 5,000 / year",
+      "tuitionMinLocal": 5000,
+      "tuitionMaxLocal": 5000,
+      "depositLocal": 3400,
+      "nonRefundableMigrationFeeEur": 400,
+      "minAcademicPercent": 60,
+      "maxStudyGapYears": 5,
+      "ieltsOverall": 5,
+      "ieltsMinBand": 4.5,
+      "moiAccepted": false,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 1,
+      "offerTatLabel": "1 day",
+      "commissionTatLabel": "Cut & Pay",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "Cut & Pay · Partner receives €1,050 EUR (Partner Commission) on all Bachelor's tracks.",
+      "commissionClawbackNote": "Cut & Pay settlement under Republic of Cyprus B2B partner terms; verified student enrolment & tuition deposit required.",
+      "deadlineApplication": "Spring intake closes December · Fall intake closes June/July (confirm exact CRMD cutoff)",
+      "badges": [
+        "Republic of Cyprus (EU)",
+        "CYQAA Accredited",
+        "45% Scholarship (€5,000 Yr 1 · €4,000 Yr 2+)",
+        "1-Day Offer TAT"
+      ],
+      "majors": "Business Administration (General), Business Administration (Marketing Management), Business Computing",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "All Academic Marksheets & Certificates (Minimum GPA 60%–65%; A-Levels: Minimum Grade C in all subjects) attested by MoFA Dhaka",
+        "English Proficiency: IELTS 5.0 (each 4.5) / PTE 58 (each 50) / Password 5.5 (each 5.0) — MOI not accepted",
+        "MoFA-attested Police Clearance, 4-panel Medical Report & Authorized Dealer Bank Solvency Proof (€7,000–€8,000)"
+      ],
+      "tuitionDetails": [
+        "45% Scholarship Structure: Published First Year tuition EUR 9,300 reduced to EUR 5,000 / year (First Year — After Scholarship).",
+        "Second Year Onwards: EUR 4,000 / year (subject to continuous academic progression).",
+        "Initial Deposit (Payable Before Visa Approval): EUR 3,400 (Tuition Fee EUR 3,000 + Non-refundable Immigration Fee EUR 400).",
+        "Entry Requirements: Minimum GPA 60%–65% (A-Levels: Grade C in all subjects); IELTS 5.0 (each 4.5) / PTE 58 (each 50) / Password 5.5 (each 5.0); MOI not accepted; passport validity ≥ 2.5 years.",
+        "Campus Location: Faneromenis & Kalvou, Larnaca 6031, Republic of Cyprus (EU).",
+        "EduExpress Republic of Cyprus Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after Entry Permit approval."
+      ],
+      "notes": [
+        "Jurisdiction Guardrail: Located in Larnaca, Republic of Cyprus (EU member state, CYQAA-accredited) — distinct from Northern Cyprus.",
+        "43+ years Executive Business School offering 45% scholarship (€5,000 Year 1, €4,000 Year 2+) across Honours Business and Business Computing degrees.",
+        "Fast 1-day offer turnaround; study gap accepted; MOI not accepted; passport validity ≥ 2.5 years."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit — Bachelor's Programmes (Payable Before Visa Approval)",
+          "cost": "EUR 3,400",
+          "amountLocalMin": 3400,
+          "amountLocalMax": 3400,
+          "recipient": "P.A. College",
+          "refundable": "conditional",
+          "notes": "Tuition Fee EUR 3,000 + Non-refundable Immigration Fee EUR 400."
+        },
+        {
+          "item": "Non-Refundable Immigration Fee",
+          "cost": "EUR 400",
+          "amountLocalMin": 400,
+          "amountLocalMax": 400,
+          "recipient": "P.A. College / CRMD Cyprus",
+          "refundable": "no",
+          "notes": "Included within the EUR 3,400 initial deposit; strictly non-refundable."
+        },
+        {
+          "item": "EduExpress Republic of Cyprus Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after CRMD Entry Permit issuance."
+        }
+      ],
+      "scholarships": [
+        {
+          "title": "P.A. College 45% International Student Tuition Scholarship",
+          "type": "Partial Tuition Waiver",
+          "amount": "45% Waiver — EUR 5,000 Year 1 (from EUR 9,300); EUR 4,000/year from Year 2 onwards",
+          "coverage": "Reduces published annual tuition from EUR 9,300 to EUR 5,000 in Year 1 and EUR 4,000/year from Year 2 onwards",
+          "condition": "Meet published academic (60%–65% / A-Level Grade C) and English requirements (IELTS 5.0 with 4.5 each)",
+          "renewal": "Year 2 onwards billed at EUR 4,000/year subject to satisfactory academic progression",
+          "deadline": "Assessed upon admission application",
+          "eligiblePrograms": [
+            "Bachelor"
+          ],
+          "sourceUrl": "https://www.pacollege.ac.cy"
+        }
+      ],
+      "programs": [
+        {
+          "level": "Bachelor",
+          "name": "B.A. (Hons) in Business Administration (General)",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 5,000 / year",
+          "tuitionAfterScholarship": "EUR 5,000 Year 1 (after 45% scholarship from €9,300) · EUR 4,000/yr Year 2+",
+          "tuitionMinLocal": 5000,
+          "tuitionMaxLocal": 5000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 60%–65% (A-Levels: Minimum Grade C in all subjects)",
+            "English: IELTS 5.0 (each 4.5) / PTE 58 (each 50) / Password 5.5 (each 5.0) — MOI not accepted",
+            "Initial Deposit: EUR 3,400 (Tuition EUR 3,000 + Non-refundable Immigration Fee EUR 400)",
+            "45% Scholarship: EUR 5,000 Year 1 (from EUR 9,300); EUR 4,000/year from Year 2 onwards"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "B.A. (Hons) in Business Administration (Specialization - Marketing Management)",
+          "subject": "Marketing & Business",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 5,000 / year",
+          "tuitionAfterScholarship": "EUR 5,000 Year 1 (after 45% scholarship from €9,300) · EUR 4,000/yr Year 2+",
+          "tuitionMinLocal": 5000,
+          "tuitionMaxLocal": 5000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 60%–65% (A-Levels: Minimum Grade C in all subjects)",
+            "English: IELTS 5.0 (each 4.5) / PTE 58 (each 50) / Password 5.5 (each 5.0) — MOI not accepted",
+            "Initial Deposit: EUR 3,400 (Tuition EUR 3,000 + Non-refundable Immigration Fee EUR 400)",
+            "45% Scholarship: EUR 5,000 Year 1 (from EUR 9,300); EUR 4,000/year from Year 2 onwards"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "B.Sc. (Hons) in Business Computing",
+          "subject": "Business Computing & IT",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 5,000 / year",
+          "tuitionAfterScholarship": "EUR 5,000 Year 1 (after 45% scholarship from €9,300) · EUR 4,000/yr Year 2+",
+          "tuitionMinLocal": 5000,
+          "tuitionMaxLocal": 5000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 60,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 60%–65% (A-Levels: Minimum Grade C in all subjects)",
+            "English: IELTS 5.0 (each 4.5) / PTE 58 (each 50) / Password 5.5 (each 5.0) — MOI not accepted",
+            "Initial Deposit: EUR 3,400 (Tuition EUR 3,000 + Non-refundable Immigration Fee EUR 400)",
+            "45% Scholarship: EUR 5,000 Year 1 (from EUR 9,300); EUR 4,000/year from Year 2 onwards"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,400."
+        }
+      ]
+    },
+    {
+      "slug": "frederick-university-cyprus",
+      "legacySlugs": [
+        "frederick-university"
+      ],
+      "name": "Frederick University",
+      "aliases": [
+        "Frederick University Cyprus",
+        "Frederick University Nicosia"
+      ],
+      "city": "Nicosia",
+      "location": "Nicosia, Republic of Cyprus (EU)",
+      "institutionType": "Private University (EU · CYQAA)",
+      "officialUrl": "https://www.frederick.ac.cy",
+      "logo": "/images/universities/logos/frederick-university-cyprus.webp",
+      "intakes": [
+        "February (Spring)",
+        "October (Fall)"
+      ],
+      "openIntakeLabel": "Spring",
+      "levels": [
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 6,500 / year (UG) · EUR 8,000 total (Master)",
+      "tuitionMinLocal": 6500,
+      "tuitionMaxLocal": 8000,
+      "depositLocal": 3400,
+      "nonRefundableMigrationFeeEur": 400,
+      "minAcademicPercent": 70,
+      "maxStudyGapYears": 5,
+      "ieltsOverall": 6,
+      "ieltsMinBand": 5.5,
+      "moiAccepted": false,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 1,
+      "offerTatLabel": "1 day",
+      "commissionTatLabel": "Claimed after verified enrolment",
+      "commissionBasis": "NET_TUITION",
+      "commissionAoaNote": "$800–$1,800 USD/student Partner Commission — claimed after verified student enrolment & remaining tuition settlement (not Cut & Pay).",
+      "commissionClawbackNote": "Commission shall be claimed after verified student enrolment and full post-entry-permit tuition settlement.",
+      "deadlineApplication": "Apply 10–14 weeks before Spring (February) or Fall (October) intake for CRMD Entry Permit",
+      "badges": [
+        "Republic of Cyprus (EU)",
+        "CYQAA Accredited",
+        "Engineering, CS, Design & MBA",
+        "1-Day Offer TAT"
+      ],
+      "majors": "Civil Engineering, Electrical Engineering, Computer Science, Computer Engineering, Mechanical Engineering, Automotive Engineering, Business Administration, Fashion & Image Design, Interior Design, Visual Communication, Energy & Structural Engineering, MBA",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "Academic Marksheets & Certificates (Undergraduate: Minimum GPA 70% or A-Levels Grade C in all subjects; Postgraduate: Minimum CGPA 70%) attested by MoFA Dhaka",
+        "English Proficiency: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+        "MoFA-attested Police Clearance, 4-panel Medical Report & Authorized Dealer Bank Solvency Proof (€7,000–€8,000)"
+      ],
+      "tuitionDetails": [
+        "Bachelor's Degree (4 Years): First Year Tuition Fee EUR 6,500 / year · Initial Deposit EUR 3,400 (includes EUR 400 non-refundable fee) · Remaining Payment After Entry Permit EUR 3,500.",
+        "Master's Degree (1.5 Years): Total Programme Fee EUR 8,000 · Initial Deposit EUR 3,400 (includes EUR 400 non-refundable fee) · Remaining Payment After Entry Permit EUR 5,000.",
+        "Entry Requirements: Minimum 70% academic GPA/CGPA (A-Levels Grade C in all subjects); IELTS 6.0 / PTE 58 / Password 6.5; MOI not accepted; study gap accepted; passport validity ≥ 2.5 years.",
+        "Nicosia Campus — Capital City of the Republic of Cyprus (EU).",
+        "EduExpress Republic of Cyprus Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after Entry Permit approval."
+      ],
+      "notes": [
+        "Jurisdiction Guardrail: Located in Nicosia, Republic of Cyprus (EU member state, CYQAA-accredited) — distinct from Northern Cyprus.",
+        "Strong Engineering, Computer Science, Architecture/Design, and MBA faculty with clear staged tuition schedule (EUR 3,400 initial deposit; balance paid after Entry Permit).",
+        "Requires minimum 70% GPA/CGPA and IELTS 6.0 (or PTE 58 / Password 6.5); MOI not accepted; 1-day offer TAT."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit — Bachelor's & Master's (Payable Before Entry Permit)",
+          "cost": "EUR 3,400",
+          "amountLocalMin": 3400,
+          "amountLocalMax": 3400,
+          "recipient": "Frederick University",
+          "refundable": "conditional",
+          "notes": "Includes EUR 400 non-refundable registration/immigration fee."
+        },
+        {
+          "item": "Non-Refundable Fee (Within Initial Deposit)",
+          "cost": "EUR 400",
+          "amountLocalMin": 400,
+          "amountLocalMax": 400,
+          "recipient": "Frederick University / CRMD Cyprus",
+          "refundable": "no",
+          "notes": "Non-refundable portion of the EUR 3,400 initial deposit."
+        },
+        {
+          "item": "Remaining Payment After Entry Permit — Bachelor's / Master's",
+          "cost": "EUR 3,500 (Bachelor) / EUR 5,000 (Master)",
+          "amountLocalMin": 3500,
+          "amountLocalMax": 5000,
+          "recipient": "Frederick University",
+          "refundable": "conditional",
+          "notes": "Balance payable after CRMD Entry Permit is issued."
+        },
+        {
+          "item": "EduExpress Republic of Cyprus Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after CRMD Entry Permit issuance."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Bachelor",
+          "name": "BSc in Civil Engineering",
+          "subject": "Civil Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Electrical Engineering",
+          "subject": "Electrical Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Computer Science",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Computer Engineering",
+          "subject": "Computer Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Mechanical Engineering",
+          "subject": "Mechanical Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Automotive Engineering",
+          "subject": "Automotive Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Business Administration",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Fashion and Image Design",
+          "subject": "Arts & Design",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Interior Design",
+          "subject": "Arts & Design",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Visual Communication",
+          "subject": "Arts & Design",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum GPA 70% | A-Levels: Minimum Grade C in all subjects",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 3,500"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Electrical Engineering",
+          "subject": "Electrical Engineering",
+          "duration": "1.5 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 8,000 total (Full Programme)",
+          "tuitionMinLocal": 8000,
+          "tuitionMaxLocal": 8000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum CGPA 70% in recognized Bachelor's degree",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 5,000"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Manufacturing Engineering Design",
+          "subject": "Mechanical & Manufacturing Engineering",
+          "duration": "1.5 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 8,000 total (Full Programme)",
+          "tuitionMinLocal": 8000,
+          "tuitionMaxLocal": 8000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum CGPA 70% in recognized Bachelor's degree",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 5,000"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Master",
+          "name": "MBA (Master of Business Administration)",
+          "subject": "Business & Management",
+          "duration": "1.5 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 8,000 total (Full Programme)",
+          "tuitionMinLocal": 8000,
+          "tuitionMaxLocal": 8000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum CGPA 70% in recognized Bachelor's degree",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 5,000"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Energy Engineering",
+          "subject": "Energy Engineering",
+          "duration": "1.5 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 8,000 total (Full Programme)",
+          "tuitionMinLocal": 8000,
+          "tuitionMaxLocal": 8000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum CGPA 70% in recognized Bachelor's degree",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 5,000"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Structural Engineering",
+          "subject": "Civil & Structural Engineering",
+          "duration": "1.5 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 8,000 total (Full Programme)",
+          "tuitionMinLocal": 8000,
+          "tuitionMaxLocal": 8000,
+          "depositLocal": 3400,
+          "minAcademicPercent": 70,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: Minimum CGPA 70% in recognized Bachelor's degree",
+            "English: IELTS 6.0 / PTE 58 / Password 6.5 (MOI not accepted)",
+            "Initial Deposit: EUR 3,400 (Non-refundable EUR 400); Remaining payment after Entry Permit: EUR 5,000"
+          ],
+          "b2bCommissionType": null,
+          "b2bCommissionValue": null,
+          "b2bNotes": "$800–$1,800 USD/student Partner Commission — claimed after verified enrolment. Deposit: EUR 3,400."
+        }
+      ]
+    },
+    {
+      "slug": "american-university-of-cyprus",
+      "legacySlugs": [
+        "american-university-of-cyprus-aucy"
+      ],
+      "name": "American University of Cyprus (AUCY)",
+      "aliases": [
+        "AUCY",
+        "American University of Cyprus"
+      ],
+      "city": "Larnaca",
+      "location": "Larnaca, Republic of Cyprus (EU)",
+      "institutionType": "Private University (EU · CYQAA)",
+      "officialUrl": "https://aucy.ac.cy",
+      "logo": "/images/universities/logos/american-university-of-cyprus.webp",
+      "intakes": [
+        "February (Spring)",
+        "October (Fall)"
+      ],
+      "openIntakeLabel": "Spring",
+      "levels": [
+        "Bachelor"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 6,650 / year",
+      "tuitionMinLocal": 6650,
+      "tuitionMaxLocal": 6650,
+      "depositLocal": 4000,
+      "nonRefundableMigrationFeeEur": null,
+      "minAcademicPercent": 55,
+      "maxStudyGapYears": 5,
+      "ieltsOverall": 5,
+      "ieltsMinBand": 4.5,
+      "moiAccepted": false,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 3,
+      "offerTatLabel": "3 Working Days",
+      "commissionTatLabel": "Cut & Pay",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "Cut & Pay · Partner receives €1,295 EUR (Partner Commission) on all Bachelor's tracks.",
+      "commissionClawbackNote": "Cut & Pay settlement under Republic of Cyprus B2B partner terms; verified student enrolment & tuition deposit required.",
+      "deadlineApplication": "Apply 10–14 weeks before Spring (February) or Fall (October) intake for CRMD Entry Permit",
+      "badges": [
+        "Republic of Cyprus (EU)",
+        "CYQAA Accredited",
+        "55% Academic Entry",
+        "3-Day Offer TAT"
+      ],
+      "majors": "Business Administration, Advertising & Marketing, Finance and Investment, Accounting, Computer Science, Management Information Systems",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "All Academic Marksheets & Certificates (Minimum 55% academic score) attested by MoFA Dhaka",
+        "English Proficiency: IELTS 5.0 / Password Skills Plus Test 5.5 / PTE Academic 58 (MOI not accepted)",
+        "MoFA-attested Police Clearance, 4-panel Medical Report & Authorized Dealer Bank Solvency Proof (€7,000–€8,000)"
+      ],
+      "tuitionDetails": [
+        "Bachelor's Programmes (4 Years): EUR 6,650 / year across Business Administration, Advertising & Marketing, Finance & Investment, Accounting, Computer Science, and Management Information Systems.",
+        "Initial Deposit (Payable Before Visa Approval): EUR 4,000.",
+        "Entry Requirements: Minimum 55% academic score; IELTS 5.0 / Password Skills Plus Test 5.5 / PTE Academic 58; MOI not accepted; study gap accepted; passport validity ≥ 2.5 years.",
+        "Offer Turnaround: 3 Working Days.",
+        "EduExpress Republic of Cyprus Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after Entry Permit approval."
+      ],
+      "notes": [
+        "Jurisdiction Guardrail: Located in Larnaca, Republic of Cyprus (EU member state, CYQAA-accredited) — distinct from Northern Cyprus.",
+        "Accessible 55% academic threshold and IELTS 5.0 (or Password 5.5 / PTE 58) entry across 6 American-style CYQAA-accredited Bachelor's programmes.",
+        "Study gap accepted; MOI not accepted; passport validity ≥ 2.5 years; 3 working days offer TAT."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit — Bachelor's Programme (Payable Before Visa Approval)",
+          "cost": "EUR 4,000",
+          "amountLocalMin": 4000,
+          "amountLocalMax": 4000,
+          "recipient": "American University of Cyprus (AUCY)",
+          "refundable": "conditional",
+          "notes": "Initial tuition & entry-permit deposit payable via Student File SWIFT wire before visa approval."
+        },
+        {
+          "item": "EduExpress Republic of Cyprus Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after CRMD Entry Permit issuance."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Bachelor",
+          "name": "BA in Business Administration",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,650 / year",
+          "tuitionMinLocal": 6650,
+          "tuitionMaxLocal": 6650,
+          "depositLocal": 4000,
+          "minAcademicPercent": 55,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in HSC / A-Level",
+            "English: IELTS 5.0, Password Skills Plus Test 5.5, or PTE Academic 58 (MOI not accepted)",
+            "Initial Deposit: EUR 4,000 (payable before visa approval) · Study gap accepted · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1295,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,000."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Advertising & Marketing",
+          "subject": "Marketing & Advertising",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,650 / year",
+          "tuitionMinLocal": 6650,
+          "tuitionMaxLocal": 6650,
+          "depositLocal": 4000,
+          "minAcademicPercent": 55,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in HSC / A-Level",
+            "English: IELTS 5.0, Password Skills Plus Test 5.5, or PTE Academic 58 (MOI not accepted)",
+            "Initial Deposit: EUR 4,000 (payable before visa approval) · Study gap accepted · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1295,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,000."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Finance and Investment",
+          "subject": "Finance & Investment",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,650 / year",
+          "tuitionMinLocal": 6650,
+          "tuitionMaxLocal": 6650,
+          "depositLocal": 4000,
+          "minAcademicPercent": 55,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in HSC / A-Level",
+            "English: IELTS 5.0, Password Skills Plus Test 5.5, or PTE Academic 58 (MOI not accepted)",
+            "Initial Deposit: EUR 4,000 (payable before visa approval) · Study gap accepted · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1295,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,000."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Accounting",
+          "subject": "Accounting",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,650 / year",
+          "tuitionMinLocal": 6650,
+          "tuitionMaxLocal": 6650,
+          "depositLocal": 4000,
+          "minAcademicPercent": 55,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in HSC / A-Level",
+            "English: IELTS 5.0, Password Skills Plus Test 5.5, or PTE Academic 58 (MOI not accepted)",
+            "Initial Deposit: EUR 4,000 (payable before visa approval) · Study gap accepted · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1295,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,000."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Computer Science",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,650 / year",
+          "tuitionMinLocal": 6650,
+          "tuitionMaxLocal": 6650,
+          "depositLocal": 4000,
+          "minAcademicPercent": 55,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in HSC / A-Level",
+            "English: IELTS 5.0, Password Skills Plus Test 5.5, or PTE Academic 58 (MOI not accepted)",
+            "Initial Deposit: EUR 4,000 (payable before visa approval) · Study gap accepted · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1295,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,000."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Management Information Systems",
+          "subject": "Information Systems & IT",
+          "duration": "4 years",
+          "intakes": [
+            "February",
+            "October"
+          ],
+          "tuition": "EUR 6,650 / year",
+          "tuitionMinLocal": 6650,
+          "tuitionMaxLocal": 6650,
+          "depositLocal": 4000,
+          "minAcademicPercent": 55,
+          "ieltsOverall": 5,
+          "ieltsMinBand": 4.5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in HSC / A-Level",
+            "English: IELTS 5.0, Password Skills Plus Test 5.5, or PTE Academic 58 (MOI not accepted)",
+            "Initial Deposit: EUR 4,000 (payable before visa approval) · Study gap accepted · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1295,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 4,000."
+        }
+      ]
+    }
+  ]
+}

@@ -4,8 +4,10 @@ import { cookies } from 'next/headers';
 import { prisma } from './prisma';
 import mainPrisma from '@/lib/prisma';
 import { isAdminRole as isMainAdminRole, verifyToken as verifyMainAdminToken } from '@/lib/auth';
+import { EMPTY_BRANDING, type AgencyAccountManager, type AgencyBranding } from './branding';
 
 export const SESSION_COOKIE_NAME = 'ee_b2b_portal_session';
+export const PREVIEW_AGENCY_COOKIE_NAME = 'ee_b2b_preview_agency';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 export type UserRole = 'SUPER_ADMIN' | 'OPS_ADMIN' | 'AGENCY_ADMIN' | 'AGENCY_COUNSELOR';
@@ -20,6 +22,47 @@ export interface SessionUser {
   agencyCode: string | null;
   agencyTier: string | null;
   showUsdEstimate: boolean;
+  branding: AgencyBranding;
+  accountManager: AgencyAccountManager;
+  previewAgencyId?: string | null;
+}
+
+function extractAgencyBranding(agency: {
+  whiteLabelEnabled?: boolean;
+  brandLogoUrl?: string | null;
+  brandDisplayName?: string | null;
+  brandTagline?: string | null;
+  brandPrimaryColor?: string | null;
+  brandSupportEmail?: string | null;
+  brandSupportPhone?: string | null;
+  brandFooterText?: string | null;
+} | null | undefined): AgencyBranding {
+  if (!agency) return { ...EMPTY_BRANDING };
+  return {
+    whiteLabelEnabled: Boolean(agency.whiteLabelEnabled),
+    logoUrl: agency.brandLogoUrl ?? null,
+    displayName: agency.brandDisplayName ?? null,
+    tagline: agency.brandTagline ?? null,
+    primaryColor: agency.brandPrimaryColor ?? null,
+    supportEmail: agency.brandSupportEmail ?? null,
+    supportPhone: agency.brandSupportPhone ?? null,
+    footerText: agency.brandFooterText ?? null,
+  };
+}
+
+function extractAccountManager(agency: {
+  accountManagerName?: string | null;
+  accountManagerEmail?: string | null;
+  accountManagerWhatsapp?: string | null;
+  accountManagerWechat?: string | null;
+} | null | undefined): AgencyAccountManager {
+  return {
+    name: agency?.accountManagerName || 'EduExpress Global B2B Desk',
+    email: agency?.accountManagerEmail || 'info@eduexpressint.com',
+    whatsapp: agency?.accountManagerWhatsapp || '+86 185 5062 9808',
+    phone: agency?.accountManagerWhatsapp || '+880 1983-333566',
+    wechat: agency?.accountManagerWechat || 'rakib_yzu',
+  };
 }
 
 interface JwtPayload {
@@ -101,16 +144,29 @@ export async function getSessionUser(): Promise<SessionUser | null> {
 
       if (user && user.isActive) {
         if (!user.agency || user.agency.status === 'ACTIVE' || isAdminRole(user.role)) {
+          const previewAgencyId =
+            isAdminRole(user.role) && !user.agencyId
+              ? cookieStore.get(PREVIEW_AGENCY_COOKIE_NAME)?.value || null
+              : null;
+          const activeAgency =
+            user.agency ??
+            (previewAgencyId
+              ? await prisma.agency.findUnique({ where: { id: previewAgencyId } })
+              : null);
+
           return {
             id: user.id,
             email: user.email,
             fullName: user.fullName,
             role: user.role as UserRole,
             agencyId: user.agencyId,
-            agencyName: user.agency?.name ?? null,
-            agencyCode: user.agency?.code ?? null,
-            agencyTier: user.agency?.tier ?? null,
-            showUsdEstimate: user.agency?.showUsdEstimate ?? false,
+            agencyName: activeAgency?.name ?? null,
+            agencyCode: activeAgency?.code ?? null,
+            agencyTier: activeAgency?.tier ?? null,
+            showUsdEstimate: activeAgency?.showUsdEstimate ?? false,
+            branding: extractAgencyBranding(activeAgency),
+            accountManager: extractAccountManager(activeAgency),
+            previewAgencyId: previewAgencyId && activeAgency ? activeAgency.id : null,
           };
         }
       }
@@ -131,16 +187,24 @@ export async function getSessionUser(): Promise<SessionUser | null> {
         isMainAdminRole(liveMainAdmin.role) &&
         liveMainAdmin.tokenVersion === decodedMain.tokenVersion
       ) {
+        const previewAgencyId = cookieStore.get(PREVIEW_AGENCY_COOKIE_NAME)?.value || null;
+        const previewAgency = previewAgencyId
+          ? await prisma.agency.findUnique({ where: { id: previewAgencyId } })
+          : null;
+
         return {
           id: liveMainAdmin.id,
           email: liveMainAdmin.email,
           fullName: liveMainAdmin.name || 'EduExpress HQ Admin',
           role: 'SUPER_ADMIN',
           agencyId: null,
-          agencyName: null,
-          agencyCode: null,
-          agencyTier: null,
-          showUsdEstimate: true,
+          agencyName: previewAgency?.name ?? null,
+          agencyCode: previewAgency?.code ?? null,
+          agencyTier: previewAgency?.tier ?? null,
+          showUsdEstimate: previewAgency?.showUsdEstimate ?? true,
+          branding: extractAgencyBranding(previewAgency),
+          accountManager: extractAccountManager(previewAgency),
+          previewAgencyId: previewAgency?.id ?? null,
         };
       }
     }

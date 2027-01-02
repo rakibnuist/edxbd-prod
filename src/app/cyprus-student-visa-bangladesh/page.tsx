@@ -124,7 +124,7 @@ export default async function CyprusStudentVisaPage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-27',
+        dateModified: '2027-01-02',
         name: 'Cyprus Student Visa from Bangladesh 2027: Republic of Cyprus (EU) CRMD Entry Permit Guide',
         description:
           'Republic of Cyprus (EU) student Entry Permit guide for Bangladeshi students: CRMD €7,000–€8,000 solvency, MoFA attestation, Pink Slip, and 6-mo work.',
@@ -184,7 +184,7 @@ export default async function CyprusStudentVisaPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-500">
                 <Globe size={16} className="text-emerald-700" /> Statutory Authority
@@ -233,7 +233,7 @@ export default async function CyprusStudentVisaPage() {
               step: 'Stage 01',
               title: 'CYQAA Admission & Pre-Visa Interview',
               timeline: '12–16 Weeks Before Intake',
-              body: 'Apply to a CYQAA-accredited public or private university in the Republic of Cyprus (minimum IELTS 5.5+ for Bachelor/Master). Pass the university’s online academic compliance interview.',
+              body: 'Apply to one of our 5 active CYQAA-accredited partner institutions in the Republic of Cyprus (IELTS 4.0 for Foundation, IELTS 5.0–6.0 for Bachelor/Master — PTE or Password accepted per institution; MOI not accepted; passport valid ≥ 2.5 years).',
             },
             {
               step: 'Stage 02',
@@ -301,7 +301,7 @@ export default async function CyprusStudentVisaPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 size={18} className="mt-1 shrink-0 text-emerald-700" />
-                <span><strong>Verified Institutions:</strong> Includes University of Cyprus (UCY), Cyprus University of Technology (CUT), University of Nicosia (UNIC), European University Cyprus (EUC), and UCLan Cyprus.</span>
+                <span><strong>Active Partner Institutions:</strong> University of Limassol (UoL), Neapolis University Pafos (NUP), P.A. College, Frederick University, and American University of Cyprus (AUCY).</span>
               </li>
             </ul>
           </div>
@@ -336,15 +336,15 @@ export default async function CyprusStudentVisaPage() {
         <Section
           id="cyprus-universities"
           tone="white"
-          title="Verified Republic of Cyprus (EU) universities in our directory."
-          intro="Compare CYQAA-accredited public and private universities in Nicosia, Limassol, and Larnaca."
+          title="Active Republic of Cyprus (EU) partner universities in our directory."
+          intro="Compare our 5 active CYQAA-accredited partner universities across Limassol, Pafos, Larnaca, and Nicosia."
           action={
             <Link href="/universities?country=cyprus" className="ed-btn ed-btn-outline min-h-[48px] px-6">
               Browse all Cyprus universities <ArrowRight size={16} />
             </Link>
           }
         >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {universities.map((uni) => (
               <Link
                 key={uni.id}

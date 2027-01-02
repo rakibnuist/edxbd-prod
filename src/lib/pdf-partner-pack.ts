@@ -110,7 +110,7 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
   });
 
   const introText =
-    'EduExpress International partners with vetted education agencies and sub-agents across our 5 active B2B launch markets: China, Malaysia, Cyprus, North Cyprus, and Greece. To protect agency margins, wholesale net-fee tracks and commission splits are issued confidentially inside your approved Partner Portal (Live Schedule A) and bilateral MOU — never published on public B2C pages.';
+    'EduExpress International partners with vetted education agencies and partner desks across our 5 active B2B launch markets: China, Malaysia, Cyprus, North Cyprus, and Greece. To protect agency margins, wholesale net-fee tracks and partner commission schedules ($800 - $1,800 USD/student) are issued confidentially inside your approved Partner Portal (Live Schedule A) and bilateral MOU — never published on public B2C pages.';
   const introLines = wrapText(introText, fontRegular, 8.5, contentWidth - 28);
   let introY = cursorY - 32;
   for (const line of introLines) {
@@ -140,14 +140,14 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
     {
       tag: 'COMMISSION',
       title: 'Malaysia, Cyprus & North Cyprus Commission Desk',
-      badge: 'Commission Split',
-      desc: 'Direct university, EMGS/eVAL, CYQAA EU & YÖDAK scholarship tracks with transparent partner commission sharing inside your Portal.',
+      badge: '$800-$1,800 USD',
+      desc: 'Direct university, EMGS/eVAL, CYQAA EU & YÖDAK scholarship tracks with $800 - $1,800 USD/student partner commissions inside your Portal.',
     },
     {
       tag: 'COMMISSION',
       title: 'Greece Schengen Admissions & Type-D Visa Desk',
-      badge: 'Commission Split',
-      desc: 'English-taught Greek universities & Schengen Type-D visa guidance with transparent partner commission sharing inside your Portal.',
+      badge: '$800-$1,800 USD',
+      desc: 'English-taught Greek universities & Schengen Type-D visa guidance with $800 - $1,800 USD/student partner commissions inside your Portal.',
     },
     {
       tag: 'VERIFIED',

@@ -398,7 +398,9 @@ export async function GET(request: NextRequest) {
                 b2bServiceFeeUsd: allowServiceCharge ? p.b2bServiceFeeUsd : null,
                 serviceFeeTrigger: allowServiceCharge
                   ? p.serviceFeeTrigger || 'Due on JW201/202'
-                  : null,
+                  : allowCommission
+                    ? p.serviceFeeTrigger || 'After Enrolment'
+                    : null,
                 b2bCommissionType: allowCommission ? p.b2bCommissionType : null,
                 b2bCommissionValue: allowCommission ? p.b2bCommissionValue : null,
                 b2bNotes: p.b2bNotes,

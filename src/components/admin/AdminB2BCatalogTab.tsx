@@ -232,7 +232,7 @@ export default function AdminB2BCatalogTab() {
             B2B Portal Universities &amp; Country-Wise Commercial Controls
           </h3>
           <p className="mt-0.5 text-xs text-slate-600">
-            Manually choose which universities appear inside <span className="font-mono">/portal</span> and independently control whether <strong>Service Charges</strong> and/or <strong>Commission Split</strong> details are visible for each individual country.
+            Manually choose which universities appear inside <span className="font-mono">/portal</span> and independently control whether <strong>Service Charges</strong> and/or <strong>Partner Commission</strong> details are visible for each individual country.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -391,10 +391,7 @@ export default function AdminB2BCatalogTab() {
                         )}
                         {dest.showCommission && (
                           <div className="font-semibold text-emerald-700">
-                            {dest.pricing.commissionShareMinPct != null &&
-                            dest.pricing.commissionShareMaxPct != null
-                              ? `Commission: ${dest.pricing.commissionShareMinPct}%–${dest.pricing.commissionShareMaxPct}% share`
-                              : dest.pricing.commissionLabel}
+                            {dest.pricing.commissionLabel || '$800–$1,800 USD/student'}
                           </div>
                         )}
                         {!dest.showServiceCharge && !dest.showCommission && (
@@ -517,40 +514,14 @@ export default function AdminB2BCatalogTab() {
                                 </>
                               )}
 
-                              <div>
+                              <div className="sm:col-span-2">
                                 <label className="mb-1 block text-[11px] font-bold text-slate-600">
-                                  Commission Share Min (%)
+                                  Partner Commission Band
                                 </label>
                                 <input
-                                  type="number"
-                                  min={0}
-                                  max={100}
-                                  value={destForm.commissionShareMinPct ?? 30}
-                                  onChange={(e) =>
-                                    setDestForm({
-                                      ...destForm,
-                                      commissionShareMinPct: Number(e.target.value || 0),
-                                    })
-                                  }
-                                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
-                                />
-                              </div>
-                              <div>
-                                <label className="mb-1 block text-[11px] font-bold text-slate-600">
-                                  Commission Share Max (%)
-                                </label>
-                                <input
-                                  type="number"
-                                  min={0}
-                                  max={100}
-                                  value={destForm.commissionShareMaxPct ?? 70}
-                                  onChange={(e) =>
-                                    setDestForm({
-                                      ...destForm,
-                                      commissionShareMaxPct: Number(e.target.value || 0),
-                                    })
-                                  }
-                                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                                  value="$800–$1,800 USD/student"
+                                  readOnly
+                                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-emerald-700"
                                 />
                               </div>
                               <div>

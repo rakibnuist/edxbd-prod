@@ -101,6 +101,12 @@ try {
   console.log('Syncing Malaysia to active 60-university catalog (removes non-partner campuses & updates 2026/2027 fees/QS)...');
   execSync('node scripts/sync-malaysia-gaconnt-60.mjs', { stdio: 'inherit' });
 
+  console.log('Syncing Cyprus (Republic of Cyprus) to active 5-university partner catalog (B2C)...');
+  execSync('node scripts/sync-cyprus-active-5.mjs --b2c-only', { stdio: 'inherit' });
+
+  console.log('Syncing Greece to active 5-university partner catalog (B2C)...');
+  execSync('node scripts/sync-greece-active-5.mjs --b2c-only', { stdio: 'inherit' });
+
   console.log('Syncing private Tier-2 InternalSourceWatch vault...');
   execSync('node scripts/seed-hidden-sources.mjs', { stdio: 'inherit' });
 

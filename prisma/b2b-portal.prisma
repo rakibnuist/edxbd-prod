@@ -314,6 +314,19 @@ model Agency {
   counselorHideCommissions Boolean  @default(false)
   maxCounselors            Int      @default(3)
 
+  // White-Label Partner Branding & Notification Settings
+  whiteLabelEnabled        Boolean  @default(false)
+  brandLogoUrl             String?
+  brandDisplayName         String?
+  brandTagline             String?
+  brandPrimaryColor        String?  // Validated #RRGGBB hex accent
+  brandSupportEmail        String?
+  brandSupportPhone        String?
+  brandFooterText          String?
+  notifyEmailUpdates       Boolean  @default(true)
+  notifyDeadlineAlerts     Boolean  @default(true)
+  notifyCommissionAlerts   Boolean  @default(true)
+
   notes                    String?
   commercialTermsJson      String?  // JSON: per-agency negotiated Schedule A overrides
   createdAt                DateTime @default(now())
@@ -332,6 +345,8 @@ model Agency {
   activityLogs           ActivityLog[]
   eventRequests          UniversityEventRequest[]
   alliedServiceRequests  AlliedServiceRequest[]
+  appointmentRequests    AppointmentRequest[]
+  chatMessages           PortalChatMessage[]
 }
 
 model User {
@@ -688,19 +703,79 @@ model PartnerCertificate {
 }
 
 model PortalAnnouncement {
-  id            String       @id @default(cuid())
+  id            String              @id @default(cuid())
   destinationId String?
-  destination   Destination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
-  category      String       @default("UPDATE") // DEADLINE | FEE_WAIVER | SCHOLARSHIP | POLICY | UPDATE
+  destination   Destination?        @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+  category      String              @default("UPDATE") // DEADLINE | FEE_WAIVER | SCHOLARSHIP | POLICY | UPDATE
+  senderName    String              @default("Admissions Desk")
   title         String
   summary       String
   body          String
   intakeLabel   String?
   deadlineDate  DateTime?
-  isPinned      Boolean      @default(false)
-  createdAt     DateTime     @default(now())
+  attachmentUrl String?
+  isPinned      Boolean             @default(false)
+  createdAt     DateTime            @default(now())
+  states        AnnouncementState[]
 
   @@index([category, createdAt])
+}
+
+model AnnouncementState {
+  id             String             @id @default(cuid())
+  announcementId String
+  announcement   PortalAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  userId         String
+  isRead         Boolean            @default(false)
+  isStarred      Boolean            @default(false)
+  readAt         DateTime?
+  updatedAt      DateTime           @updatedAt
+
+  @@unique([announcementId, userId])
+  @@index([userId, isRead])
+}
+
+model AppointmentRequest {
+  id              String   @id @default(cuid())
+  requestNo       String   @unique
+  agencyId        String
+  agency          Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  applicationId   String?
+  studentName     String
+  passportNumber  String?
+  studentEmail    String?
+  studentPhone    String?
+  universityName  String
+  programName     String?
+  intake          String?
+  appointmentType String   @default("ADMISSIONS_INTERVIEW") // ADMISSIONS_INTERVIEW | VISA_EMBASSY | PRE_DEPARTURE | UNIVERSITY_REP
+  preferredDate   String?
+  preferredSlot   String?
+  status          String   @default("REQUESTED") // REQUESTED | CONFIRMED | COMPLETED | CANCELLED
+  regionalManager String?
+  notes           String?
+  opsReply        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([agencyId, status])
+  @@index([createdAt])
+}
+
+model PortalChatMessage {
+  id         String   @id @default(cuid())
+  agencyId   String
+  agency     Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  channel    String   // SUPPORT | UNIVERSITY | STUDENT
+  roomKey    String
+  roomTitle  String
+  authorId   String?
+  authorName String
+  authorRole String
+  body       String
+  createdAt  DateTime @default(now())
+
+  @@index([agencyId, channel, roomKey, createdAt])
 }
 
 model PartnerResource {

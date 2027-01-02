@@ -27,9 +27,24 @@ interface LogEntry {
   createdAt: string;
 }
 
-export function PortalTeamClient({ user }: { user: SessionUser }) {
+export function PortalTeamClient({
+  user,
+  initialTab,
+  initialLogScope,
+  highlightAddUser = false,
+}: {
+  user: SessionUser;
+  initialTab?: string;
+  initialLogScope?: string;
+  highlightAddUser?: boolean;
+}) {
   const canManage = user.role !== 'AGENCY_COUNSELOR';
-  const [tab, setTab] = useState<'members' | 'logs'>('members');
+  const resolvedTab: 'members' | 'roles' | 'logs' =
+    initialTab === 'roles' ? 'roles' : initialTab === 'logs' ? 'logs' : 'members';
+  const [tab, setTab] = useState<'members' | 'roles' | 'logs'>(resolvedTab);
+  const [logScope, setLogScope] = useState<'all' | 'mine' | 'staff'>(
+    initialLogScope === 'mine' ? 'mine' : initialLogScope === 'staff' ? 'staff' : 'all'
+  );
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [hideCommissions, setHideCommissions] = useState(false);
@@ -62,8 +77,29 @@ export function PortalTeamClient({ user }: { user: SessionUser }) {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    Promise.all([fetch('/api/portal/team'), fetch('/api/portal/activity')])
+      .then(async ([tRes, lRes]) => {
+        if (!active) return;
+        if (tRes.ok) {
+          const d = await tRes.json();
+          if (!active) return;
+          setMembers(d.members || []);
+          if (d.agency) {
+            setHideCommissions(Boolean(d.agency.counselorHideCommissions));
+            setMaxCounselors(d.agency.maxCounselors || 3);
+          }
+        }
+        if (lRes.ok) {
+          const d = await lRes.json();
+          if (active) setLogs(d.logs || []);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const inviteMember = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,21 +152,30 @@ export function PortalTeamClient({ user }: { user: SessionUser }) {
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-rule bg-white p-1">
+        <div className="inline-flex flex-wrap rounded-lg border border-rule bg-white p-1">
           <button
             type="button"
             onClick={() => setTab('members')}
             className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-bold ${
-              tab === 'members' ? 'bg-brand-700 text-white' : 'text-ink-soft'
+              tab === 'members' ? 'bg-[var(--ap-brand)] text-white' : 'text-ink-soft'
             }`}
           >
-            <Users className="h-3.5 w-3.5" /> Team &amp; Counselors ({members.length})
+            <Users className="h-3.5 w-3.5" /> User Accounts ({members.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('roles')}
+            className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-bold ${
+              tab === 'roles' ? 'bg-[var(--ap-brand)] text-white' : 'text-ink-soft'
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5" /> Role &amp; Permission
           </button>
           <button
             type="button"
             onClick={() => setTab('logs')}
             className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-bold ${
-              tab === 'logs' ? 'bg-brand-700 text-white' : 'text-ink-soft'
+              tab === 'logs' ? 'bg-[var(--ap-brand)] text-white' : 'text-ink-soft'
             }`}
           >
             <Activity className="h-3.5 w-3.5" /> Activity Logs ({logs.length})
@@ -141,7 +186,12 @@ export function PortalTeamClient({ user }: { user: SessionUser }) {
           <div className="grid gap-6 lg:grid-cols-12">
             {canManage && user.agencyId && (
               <div className="space-y-4 lg:col-span-4">
-                <form onSubmit={inviteMember} className="card space-y-3 p-5">
+                <form
+                  onSubmit={inviteMember}
+                  className={`card space-y-3 p-5 ${
+                    highlightAddUser ? 'border-2 border-[var(--ap-brand)] ring-4 ring-[var(--ap-tint)]' : ''
+                  }`}
+                >
                   <h2 className="font-display text-base font-bold text-ink">
                     Add Agency Counselor
                   </h2>
@@ -284,30 +334,125 @@ export function PortalTeamClient({ user }: { user: SessionUser }) {
               </div>
             </div>
           </div>
-        ) : (
-          <div className="card overflow-hidden">
-            {logs.length === 0 ? (
-              <div className="p-10 text-center text-sm text-ink-soft">
-                No audit events logged yet.
+        ) : tab === 'roles' ? (
+          <div className="space-y-4">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="card space-y-3 p-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-base font-bold text-ink">Agency Admin</h2>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-700">
+                    Full Agency Control
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-ink-soft">
+                  <li>• Submit &amp; manage all student profiles, applications, and appointments</li>
+                  <li>• View live Schedule A rate cards, partner wallet, and commission claims</li>
+                  <li>• Configure White-Label Portal Branding &amp; upload agency logo</li>
+                  <li>• Sign Master MOU agreements &amp; download Partner Certificate</li>
+                  <li>• Add/disable counselors, edit payout bank details, and inspect staff logs</li>
+                </ul>
               </div>
-            ) : (
-              <div className="divide-y divide-rule">
-                {logs.map((l) => (
-                  <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs">
-                    <div>
-                      <span className="rounded bg-brand-50 px-2 py-0.5 font-mono text-[10px] font-bold text-brand-800">
-                        {l.action}
-                      </span>{' '}
-                      <strong className="text-ink">{l.actorName}</strong> —{' '}
-                      <span className="text-ink-soft">{l.summary}</span>
-                    </div>
-                    <span className="text-[11px] text-ink-mute">
-                      {new Date(l.createdAt).toLocaleString()}
+              <div className="card space-y-3 p-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-base font-bold text-ink">Branch Counselor</h2>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10.5px] font-bold text-slate-700">
+                    Student &amp; Admissions Desk
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-ink-soft">
+                  <li>• Add students, run Course Finder eligibility matches, and file applications</li>
+                  <li>• Upload student documents, use Chat System, and check Mailbox bulletins</li>
+                  <li>• Request university/embassy appointments and track visa success</li>
+                  <li>• Cannot modify white-label branding, bank payout details, or disable users</li>
+                  <li>
+                    • Commission rate visibility:{' '}
+                    <strong className="text-ink">
+                      {hideCommissions ? 'Hidden from counselors' : 'Visible to counselors'}
+                    </strong>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {canManage && user.agencyId && (
+              <div className="card p-5 text-xs">
+                <label className="flex cursor-pointer items-start gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={hideCommissions}
+                    onChange={(e) => void toggleHideCommissions(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 rounded border-rule text-brand-700"
+                  />
+                  <span>
+                    <strong className="flex items-center gap-1 text-ink">
+                      <ShieldCheck className="h-3.5 w-3.5 text-brand-700" /> Hide Commission Rates
+                      from Branch Counselors
+                    </strong>
+                    <span className="mt-0.5 block text-[11px] text-ink-soft">
+                      When enabled, Branch Counselors can match &amp; submit students while only
+                      Agency Admins view commission amounts and payout splits.
                     </span>
-                  </div>
-                ))}
+                  </span>
+                </label>
               </div>
             )}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { key: 'all', label: 'All Logs' },
+                  { key: 'mine', label: 'My Log' },
+                  { key: 'staff', label: 'Staff Logs' },
+                ] as const
+              ).map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  onClick={() => setLogScope(s.key)}
+                  className={`rounded-full px-3.5 py-1 text-xs font-bold transition ${
+                    logScope === s.key
+                      ? 'bg-[var(--ap-brand)] text-white'
+                      : 'border border-rule bg-white text-ink-soft hover:bg-surface-subtle'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <div className="card overflow-hidden">
+              {(() => {
+                const scopedLogs =
+                  logScope === 'mine'
+                    ? logs.filter((l) => l.actorName === user.fullName)
+                    : logScope === 'staff'
+                      ? logs.filter((l) => l.actorName !== user.fullName)
+                      : logs;
+                return scopedLogs.length === 0 ? (
+                  <div className="p-10 text-center text-sm text-ink-soft">
+                    No audit events logged in this view yet.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-rule">
+                    {scopedLogs.map((l) => (
+                      <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs">
+                        <div>
+                          <span className="rounded bg-brand-50 px-2 py-0.5 font-mono text-[10px] font-bold text-brand-800">
+                            {l.action}
+                          </span>{' '}
+                          <strong className="text-ink">{l.actorName}</strong> —{' '}
+                          <span className="text-ink-soft">{l.summary}</span>
+                        </div>
+                        <span className="text-[11px] text-ink-mute">
+                          {new Date(l.createdAt).toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
           </div>
         )}
       </div>

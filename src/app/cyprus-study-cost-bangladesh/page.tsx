@@ -100,9 +100,9 @@ const CYPRUS_COST_FAQS = [
       'Yes, but with statutory restrictions. Under Cypriot immigration and labour regulations, full-time non-EU degree students in the Republic of Cyprus are legally entitled to work up to 20 hours per week during academic semesters and up to 38 hours per week during institutional vacation breaks. However, by law, this work entitlement activates strictly AFTER completing your first six consecutive months of physical residence and full-time studies in Cyprus. Furthermore, student employment is restricted to designated economic sectors specified by the Ministry of Labour—principally food services, restaurants, bars, fast food delivery, hotel housekeeping, retail distribution, and gas stations. Wages typically range from EUR 5.00 to EUR 7.00 per hour (~EUR 450–600/month for 20 hrs/week).',
   },
   {
-    question: 'How do tuition fees compare between public and private universities in Cyprus?',
+    question: 'How do tuition fees and initial deposits compare across our 5 active Cyprus partner institutions?',
     answer:
-      'In the Republic of Cyprus, public research universities charge standardized government-regulated tuition for non-EU students: the University of Cyprus (Nicosia) and Cyprus University of Technology (CUT, Limassol) charge EUR 6,834 per year (~9.0 Lakh BDT) for undergraduate degrees, while Master’s programs cost between EUR 4,100 and EUR 10,250 for the entire degree. Private CYQAA-accredited institutions—such as the University of Nicosia (UNIC) and European University Cyprus (EUC)—charge EUR 8,500 to EUR 11,820 per year (~11.2L–15.6L BDT) for Bachelor’s degrees and EUR 8,000 to EUR 10,000 for Master’s programs (medical MD programs cost EUR 23,000–24,000/yr). Private vocational colleges offer Higher National Diplomas and Bachelor’s pathways from EUR 3,500 to EUR 5,500/year (~4.6L–7.3L BDT).',
+      'Across our 5 active CYQAA-accredited partner institutions in the Republic of Cyprus, published annual tuition ranges from EUR 4,000 to EUR 8,000/year: P.A. College (Larnaca) offers a 45% scholarship reducing Year 1 tuition from EUR 9,300 to EUR 5,000 (and EUR 4,000/year from Year 2 onwards, deposit EUR 3,400); University of Limassol charges EUR 5,500/year for Foundation (deposit EUR 3,290) and EUR 6,500/year for Bachelor’s (deposit EUR 4,040); Neapolis University Pafos charges EUR 6,000/year for Foundation/Bachelor’s (deposits EUR 3,350/3,850), EUR 7,000 total for Master’s (deposit EUR 4,850), and EUR 8,000/year for University of Reading LLB; Frederick University charges EUR 6,500 Year 1 for Bachelor’s and EUR 8,000 total for Master’s (deposit EUR 3,400); and American University of Cyprus (AUCY) charges EUR 6,650/year for Bachelor’s (deposit EUR 4,000).',
   },
   {
     question: 'How do students remit tuition to Cypriot universities from Bangladesh via Student File?',
@@ -141,10 +141,10 @@ export default async function CyprusStudyCostPage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-27',
+        dateModified: '2027-01-02',
         name: 'Cost of Studying in Cyprus from Bangladesh | Full BDT & EUR Breakdown (2027)',
         description:
-          'Comprehensive tuition fee schedules across University of Cyprus, CUT, UNIC, and EUC, CRMD Entry Permit solvency requirements, monthly living expenses, and part-time work rights in the Republic of Cyprus.',
+          'Comprehensive tuition and initial deposit schedules across University of Limassol, Neapolis University Pafos, P.A. College, Frederick University, and American University of Cyprus, plus CRMD solvency and monthly living costs.',
         inLanguage: 'en-BD',
         isPartOf: { '@id': `${SITE}/#website` },
         publisher: { '@id': `${SITE}/#organization` },
@@ -169,7 +169,7 @@ export default async function CyprusStudyCostPage() {
         eyebrow="Transparent Cost Planning · Planning Assumption: 1 EUR ≈ 132 BDT · BDT 0 Upfront Fee"
         title="Cost of Studying in Cyprus from Bangladesh."
         lead="A comprehensive, evidence-first financial guide for studying in the Republic of Cyprus (European Union): tuition fee schedules across CYQAA-accredited public and private universities (EUR 3,500–10,000/yr), Civil Registry and Migration Department (CRMD) solvency requirements (EUR 7,000–8,000 in liquid bank deposits), monthly living budgets in Nicosia and Limassol (EUR & BDT), 20 hrs/week student work rights after 6 months, and essential legal distinctions between the EU Republic of Cyprus and Northern Cyprus."
-        reviewed="November 2026"
+        reviewed="January 2027"
         actions={
           <>
             <Link href="/apply?country=Cyprus" className="ed-btn ed-btn-signal min-h-[52px] px-7">
@@ -467,95 +467,99 @@ export default async function CyprusStudyCostPage() {
             <tbody className="divide-y divide-rule text-slate-700">
               <tr>
                 <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/university-of-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    University of Cyprus (UCY)
-                  </Link>
-                </td>
-                <td className="p-4">Nicosia</td>
-                <td className="p-4">Bachelor’s (Non-EU UG)</td>
-                <td className="p-4 font-semibold">€6,834 / year</td>
-                <td className="p-4 font-bold text-petrol-800">~9.02 Lakh BDT</td>
-                <td className="p-4 text-slate-600">Top-ranked public research university · QS #450 · CYQAA Accredited</td>
-              </tr>
-              <tr>
-                <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/university-of-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    University of Cyprus (UCY)
-                  </Link>
-                </td>
-                <td className="p-4">Nicosia</td>
-                <td className="p-4">Master’s (MSc / MA)</td>
-                <td className="p-4 font-semibold">€4,100 – €10,250 total</td>
-                <td className="p-4 font-bold text-petrol-800">~5.41L – 13.53L BDT (total)</td>
-                <td className="p-4 text-slate-600">Computer Science, Civil Engineering, MBA, Finance · 90–120 ECTS</td>
-              </tr>
-              <tr>
-                <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/cyprus-university-of-technology" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    Cyprus University of Technology (CUT)
+                  <Link href="/universities/university-of-limassol" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    University of Limassol (UoL)
                   </Link>
                 </td>
                 <td className="p-4">Limassol</td>
-                <td className="p-4">Bachelor’s (STEM / Tech)</td>
-                <td className="p-4 font-semibold">€6,834 / year</td>
-                <td className="p-4 font-bold text-petrol-800">~9.02 Lakh BDT</td>
-                <td className="p-4 text-slate-600">Public technological flagship · Leading maritime, AI &amp; engineering labs</td>
+                <td className="p-4">Foundation (1 Year)</td>
+                <td className="p-4 font-semibold">€5,500 / year</td>
+                <td className="p-4 font-bold text-petrol-800">~7.26 Lakh BDT</td>
+                <td className="p-4 text-slate-600">Deposit €3,290 (incl. €290 non-refundable) · IELTS 4.0 (3.5 each) · 1-day offer</td>
               </tr>
               <tr>
                 <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/cyprus-university-of-technology" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    Cyprus University of Technology (CUT)
+                  <Link href="/universities/university-of-limassol" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    University of Limassol (UoL)
                   </Link>
                 </td>
                 <td className="p-4">Limassol</td>
-                <td className="p-4">Master’s Degrees</td>
-                <td className="p-4 font-semibold">€5,125 total</td>
-                <td className="p-4 font-bold text-petrol-800">~6.76 Lakh BDT (total)</td>
-                <td className="p-4 text-slate-600">Highly cost-effective European Master’s degree schedule</td>
+                <td className="p-4">Bachelor’s (4 Years) / Master’s</td>
+                <td className="p-4 font-semibold">€6,500 / year (UG)</td>
+                <td className="p-4 font-bold text-petrol-800">~8.58 Lakh BDT</td>
+                <td className="p-4 text-slate-600">Deposit €4,040 (UG) / €4,770 (PG) · IELTS 5.0 (4.5 each) · CYQAA Accredited</td>
               </tr>
               <tr>
                 <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/university-of-nicosia" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    University of Nicosia (UNIC)
+                  <Link href="/universities/neapolis-university-pafos" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    Neapolis University Pafos (NUP)
                   </Link>
                 </td>
-                <td className="p-4">Nicosia</td>
-                <td className="p-4">Bachelor’s (Business / Tech)</td>
-                <td className="p-4 font-semibold">€9,000 – €11,820 / year</td>
-                <td className="p-4 font-bold text-petrol-800">~11.88L – 15.60L BDT</td>
-                <td className="p-4 text-slate-600">Largest university in Cyprus · Global leader in Blockchain &amp; Digital Currency</td>
+                <td className="p-4">Pafos</td>
+                <td className="p-4">Foundation &amp; Bachelor’s</td>
+                <td className="p-4 font-semibold">€6,000 / year</td>
+                <td className="p-4 font-bold text-petrol-800">~7.92 Lakh BDT</td>
+                <td className="p-4 text-slate-600">Deposit €3,350 (Fdn) / €3,850 (UG) incl. €350 immig. fee · LLB €8,000/yr</td>
               </tr>
               <tr>
                 <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/university-of-nicosia" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    University of Nicosia (UNIC)
+                  <Link href="/universities/neapolis-university-pafos" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    Neapolis University Pafos (NUP)
                   </Link>
                 </td>
-                <td className="p-4">Nicosia</td>
-                <td className="p-4">Doctor of Medicine (MD)</td>
-                <td className="p-4 font-semibold">€24,000 / year</td>
-                <td className="p-4 font-bold text-petrol-800">~31.68 Lakh BDT</td>
-                <td className="p-4 text-slate-600">6-year EU medical degree · Affiliated with St George’s, University of London</td>
+                <td className="p-4">Pafos</td>
+                <td className="p-4">Master’s (1.5 Years)</td>
+                <td className="p-4 font-semibold">€7,000 total (LLM €9,000)</td>
+                <td className="p-4 font-bold text-petrol-800">~9.24 Lakh BDT (total)</td>
+                <td className="p-4 text-slate-600">Deposit €4,850 (LLM €6,850) · IELTS 5.5 / PTE 58 / Password 6</td>
               </tr>
               <tr>
                 <td className="p-4 font-bold text-petrol-800">
-                  <Link href="/universities/european-university-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
-                    European University Cyprus (EUC)
+                  <Link href="/universities/pa-college-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    P.A. College
+                  </Link>
+                </td>
+                <td className="p-4">Larnaca</td>
+                <td className="p-4">Bachelor’s (4 Years, Hons)</td>
+                <td className="p-4 font-semibold">€5,000 Yr 1 · €4,000 Yr 2+</td>
+                <td className="p-4 font-bold text-petrol-800">~6.60L Yr 1 · ~5.28L Yr 2+</td>
+                <td className="p-4 text-slate-600">45% Scholarship (from €9,300) · Deposit €3,400 (incl. €400 immig. fee)</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-bold text-petrol-800">
+                  <Link href="/universities/frederick-university-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    Frederick University
                   </Link>
                 </td>
                 <td className="p-4">Nicosia</td>
-                <td className="p-4">Bachelor’s / Master’s</td>
-                <td className="p-4 font-semibold">€8,910 – €9,240 / year</td>
-                <td className="p-4 font-bold text-petrol-800">~11.76L – 12.20L BDT</td>
-                <td className="p-4 text-slate-600">Part of Galileo Global Education · QS 5-Star institution · CYQAA Accredited</td>
+                <td className="p-4">Bachelor’s (4 Years)</td>
+                <td className="p-4 font-semibold">€6,500 / year</td>
+                <td className="p-4 font-bold text-petrol-800">~8.58 Lakh BDT</td>
+                <td className="p-4 text-slate-600">Deposit €3,400 (incl. €400 non-refundable) · Balance €3,500 after Entry Permit</td>
               </tr>
               <tr>
-                <td className="p-4 font-bold text-petrol-800">CYQAA-Accredited Private Colleges</td>
-                <td className="p-4">Nicosia / Larnaca / Paphos</td>
-                <td className="p-4">Higher Diplomas &amp; Bachelor’s</td>
-                <td className="p-4 font-semibold">€3,500 – €5,500 / year</td>
-                <td className="p-4 font-bold text-petrol-800">~4.62L – 7.26L BDT</td>
-                <td className="p-4 text-slate-600">Vocational Hospitality, Business Administration, Culinary Arts · MQF 5/6</td>
+                <td className="p-4 font-bold text-petrol-800">
+                  <Link href="/universities/frederick-university-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    Frederick University
+                  </Link>
+                </td>
+                <td className="p-4">Nicosia</td>
+                <td className="p-4">Master’s / MBA (1.5 Years)</td>
+                <td className="p-4 font-semibold">€8,000 total</td>
+                <td className="p-4 font-bold text-petrol-800">~10.56 Lakh BDT (total)</td>
+                <td className="p-4 text-slate-600">Deposit €3,400 · Balance €5,000 after Entry Permit · Min 70% &amp; IELTS 6.0</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-bold text-petrol-800">
+                  <Link href="/universities/american-university-of-cyprus" className="text-petrol-800 hover:text-emerald-800 hover:underline">
+                    American University of Cyprus (AUCY)
+                  </Link>
+                </td>
+                <td className="p-4">Larnaca</td>
+                <td className="p-4">Bachelor’s (4 Years)</td>
+                <td className="p-4 font-semibold">€6,650 / year</td>
+                <td className="p-4 font-bold text-petrol-800">~8.78 Lakh BDT</td>
+                <td className="p-4 text-slate-600">Deposit €4,000 · Min 55% Academic · IELTS 5.0 / Password 5.5 / PTE 58</td>
               </tr>
             </tbody>
           </table>

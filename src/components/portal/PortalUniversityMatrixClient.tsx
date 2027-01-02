@@ -12,7 +12,13 @@ interface MatrixRow {
   name: string;
   city: string;
   logo: string | null;
-  destination: { name: string; currencyCode: string; currencySymbol: string; localPerUsd: number };
+  destination: {
+    slug?: string;
+    name: string;
+    currencyCode: string;
+    currencySymbol: string;
+    localPerUsd: number;
+  };
   isCscDesignated: boolean;
   intakes: string[];
   minAcademicPercent: number | null;
@@ -27,17 +33,22 @@ interface MatrixRow {
   jwTatDays: number | null;
   prospectusUrl: string | null;
   commercialModel: string;
+  commissionAoaNote?: string | null;
+  commissionCoaNote?: string | null;
   programCount: number;
 }
 
 export function PortalUniversityMatrixClient({
   user,
+  destinations = [],
   cities,
 }: {
   user: SessionUser;
+  destinations?: Array<{ slug: string; name: string }>;
   cities: string[];
 }) {
   const [q, setQ] = useState('');
+  const [destination, setDestination] = useState('');
   const [city, setCity] = useState('');
   const [commercialModel, setCommercialModel] = useState('');
   const [rows, setRows] = useState<MatrixRow[]>([]);
@@ -48,6 +59,7 @@ export function PortalUniversityMatrixClient({
     try {
       const sp = new URLSearchParams();
       if (q.trim()) sp.set('q', q.trim());
+      if (destination) sp.set('destination', destination);
       if (city) sp.set('city', city);
       if (commercialModel) sp.set('commercialModel', commercialModel);
       const res = await fetch(`/api/portal/university-matrix?${sp.toString()}`);
@@ -57,7 +69,7 @@ export function PortalUniversityMatrixClient({
     } finally {
       setLoading(false);
     }
-  }, [q, city, commercialModel]);
+  }, [q, destination, city, commercialModel]);
 
   useEffect(() => {
     const t = setTimeout(() => void load(), 180);
@@ -95,7 +107,7 @@ export function PortalUniversityMatrixClient({
           </div>
         </div>
 
-        <div className="card grid gap-3 p-4 md:grid-cols-4 print:hidden">
+        <div className="card grid gap-3 p-4 md:grid-cols-5 print:hidden">
           <div className="relative md:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-ink-mute" />
             <input
@@ -105,6 +117,18 @@ export function PortalUniversityMatrixClient({
               className="input-field pl-9"
             />
           </div>
+          <select
+            value={destination}
+            onChange={(e) => setDestination(e.target.value)}
+            className="input-field"
+          >
+            <option value="">All Destinations</option>
+            {destinations.map((d) => (
+              <option key={d.slug} value={d.slug}>
+                {d.name}
+              </option>
+            ))}
+          </select>
           <select value={city} onChange={(e) => setCity(e.target.value)} className="input-field">
             <option value="">All Cities</option>
             {cities.map((c) => (
@@ -191,21 +215,46 @@ export function PortalUniversityMatrixClient({
                       </td>
                       <td className="px-3 py-3">
                         <div className="font-semibold text-ink">
-                          App: {formatDualSingle(u.applicationFeeLocal, u.destination, 'LOCAL')}
+                          App: {u.applicationFeeLocal === 0
+                            ? `${u.destination.currencyCode} 0 (Free)`
+                            : formatDualSingle(u.applicationFeeLocal, u.destination, 'LOCAL')}
                         </div>
                         <div className="text-[10px] text-ink-mute">
-                          Dep: {formatDualSingle(u.depositLocal, u.destination, 'LOCAL')}
+                          Dep:{' '}
+                          {u.depositLocal != null
+                            ? formatDualSingle(u.depositLocal, u.destination, 'LOCAL')
+                            : u.commissionCoaNote && /Deposit:/i.test(u.commissionCoaNote)
+                              ? u.commissionCoaNote.match(/Deposit:\s*[^·]+/i)?.[0]?.replace(/^Deposit:\s*/i, '').trim()
+                              : 'After Visa / N/A'}
                         </div>
                       </td>
                       <td className="px-3 py-3 text-ink-soft">
                         <div>Offer: ~{u.offerTatDays ?? 14}d</div>
-                        <div className="text-[10px] text-ink-mute">JW202: ~{u.jwTatDays ?? 21}d</div>
+                        <div className="text-[10px] text-ink-mute">
+                          {u.destination.slug === 'china'
+                            ? `JW202: ~${u.jwTatDays ?? 21}d`
+                            : u.destination.slug === 'cyprus' || u.destination.slug === 'greece'
+                              ? u.commissionAoaNote?.startsWith('Cut & Pay')
+                                ? 'Comm: Cut & Pay'
+                                : u.commissionAoaNote?.startsWith('30 Days')
+                                  ? 'Comm: 30 Days'
+                                  : 'Comm: Claimed post-enrol'
+                              : `Process: ~${u.jwTatDays ?? 21}d`}
+                        </div>
                       </td>
                       <td className="px-3 py-3">
                         {u.commercialModel === 'COMMISSIONABLE' ? (
-                          <span className="rounded bg-jade-50 px-2 py-0.5 text-[10px] font-bold text-jade-700">
-                            Self-Funded Comm.
-                          </span>
+                          <div>
+                            <span className="rounded bg-jade-50 px-2 py-0.5 text-[10px] font-bold text-jade-700">
+                              Partner Commission
+                            </span>
+                            {(u.destination.slug === 'cyprus' || u.destination.slug === 'greece') &&
+                              u.commissionAoaNote && (
+                                <div className="mt-1 max-w-[210px] text-[10px] leading-snug text-ink-mute">
+                                  {u.commissionAoaNote}
+                                </div>
+                              )}
+                          </div>
                         ) : (
                           <span className="rounded bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-800">
                             Net Service Fee

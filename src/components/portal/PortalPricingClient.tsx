@@ -153,7 +153,7 @@ export function PortalPricingClient({
               )}
             </div>
             <p className="mt-1 max-w-2xl text-sm text-ink-soft">
-              Governed by Section 6.1 of your Master MOU ({schedule.effectiveLabel}). Country-wise service charges and commission splits updated here apply cleanly to future intakes without needing to re-sign your Master MOU.
+              Governed by Section 6.1 of your Master MOU ({schedule.effectiveLabel}). Country-wise service charges and partner commission schedules updated here apply cleanly to future intakes without needing to re-sign your Master MOU.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -245,7 +245,7 @@ export function PortalPricingClient({
               </div>
               <a
                 href={`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(
-                  `Hi EduExpress Partner Desk (${user.agencyCode || 'Partner'}), I would like to discuss volume B2B pricing or custom commission splits.`,
+                  `Hi EduExpress Partner Desk (${user.agencyCode || 'Partner'}), I would like to discuss volume B2B pricing or custom partner commission rates.`,
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -296,7 +296,7 @@ export function PortalPricingClient({
                     <div className="mt-2 font-display text-xl font-extrabold text-ink ap-num">
                       {hideCommissionsForCounselor
                         ? `${formatBdt(schedule.otherCountriesPartnerBdt)} Partner Rate`
-                        : `${schedule.commissionShareMinPct}%–${schedule.commissionShareMaxPct}% Commission Share`}
+                        : '$800–$1,800 USD/student'}
                     </div>
                     <div className="mt-1 text-xs font-semibold text-brand-800">
                       Other {formatBdt(schedule.otherCountriesB2cBdt)} B2C countries → {formatBdt(schedule.otherCountriesPartnerBdt)}
@@ -419,7 +419,7 @@ export function PortalPricingClient({
                       key: 'STANDARD',
                       name: 'Standard Partner',
                       req: '0–4 approved visas / year',
-                      perk: `China wholesale from $${schedule.chinaStandardUsd} USD + ${schedule.commissionShareMinPct}%–${schedule.commissionShareMaxPct}% commission share.`,
+                      perk: `China wholesale from $${schedule.chinaStandardUsd} USD + $800–$1,800 USD/student partner commission.`,
                       hue: 'ap-hue-petrol',
                     },
                     {
@@ -569,7 +569,7 @@ export function PortalPricingClient({
                         {dest.showCommission && (
                           <div className="rounded-lg border border-jade-600/25 bg-jade-50/60 p-3">
                             <div className="text-[10.5px] font-bold uppercase tracking-wider text-jade-700">
-                              Partner Commission Share
+                              Partner Commission
                             </div>
                             <div className="mt-1 font-bold text-jade-700">
                               {dest.pricing.commissionLabel}
@@ -681,7 +681,7 @@ export function PortalPricingClient({
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-jade-600/25 bg-jade-50/70 px-4 py-3 text-xs text-jade-700">
               <span className="flex items-center gap-2 font-medium">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                Commission-based destinations share {schedule.commissionShareMinPct}%–{schedule.commissionShareMaxPct}% (or mutually agreed split) once university enrollment &amp; tuition are verified.
+                Commission-based destinations pay $800–$1,800 USD/student (per published university schedule) once student enrollment &amp; tuition are verified.
               </span>
               <Link
                 href="/portal/finance"

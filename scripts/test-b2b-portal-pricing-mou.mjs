@@ -39,6 +39,12 @@ const {
   verifyAgreementDownloadToken,
 } = await import('../src/lib/b2b-portal/agreement-pdf.ts');
 
+const {
+  formatCommissionAmount,
+  formatCommissionShareRange,
+  commissionToUsd,
+} = await import('../src/lib/b2b-portal/currency.ts');
+
 const { buildLiveScheduleAPdf } = await import('../src/lib/b2b-portal/schedule-a-pdf.ts');
 const { buildCertificateOfAgentshipPdf } = await import('../src/lib/b2b-portal/certificate-pdf.ts');
 
@@ -107,8 +113,36 @@ test('Country-wise pricing defaults and visibility flags work per destination', 
   assert.equal(greece.showServiceCharge, false);
   assert.equal(greece.showCommission, true);
   assert.equal(greece.bdServiceFeeBdt, 0);
-  assert.equal(greece.commissionShareMinPct, 30);
+  assert.equal(greece.commissionShareMinPct, 70);
   assert.equal(greece.commissionShareMaxPct, 70);
+  assert.equal(formatCommissionAmount(1050, 'FIXED_EUR'), '€1,050 EUR');
+  assert.equal(formatCommissionAmount(700, 'FIXED_EUR'), '€700 EUR');
+  assert.equal(formatCommissionAmount(1050, 'FIXED_USD'), '$1,050 USD');
+  assert.equal(commissionToUsd(1050, 'FIXED_USD', 0.92), 1050);
+  assert.equal(commissionToUsd(700, 'FIXED_EUR', 0.92), 761);
+
+  const cyprus = getDefaultDestinationPricing('cyprus');
+  assert.equal(cyprus.showServiceCharge, false);
+  assert.equal(cyprus.showCommission, true);
+  assert.equal(cyprus.bdServiceFeeBdt, 0);
+  assert.equal(cyprus.commissionShareMinPct, 70);
+  assert.equal(cyprus.commissionShareMaxPct, 70);
+  assert.equal(formatCommissionAmount(1400, 'FIXED_EUR'), '€1,400 EUR');
+  assert.equal(formatCommissionAmount(1050, 'FIXED_EUR'), '€1,050 EUR');
+  assert.equal(formatCommissionAmount(1295, 'FIXED_EUR'), '€1,295 EUR');
+  assert.equal(formatCommissionShareRange(70, 70), '$800–$1,800 USD/student');
+  assert.equal(formatCommissionShareRange(30, 70), '$800–$1,800 USD/student');
+  assert.equal(commissionToUsd(1400, 'FIXED_EUR', 0.92), 1522);
+
+  // Verify NO destination default exposes legacy 30%-70% or percentage share text
+  for (const slug of ['china', 'malaysia', 'cyprus', 'north-cyprus', 'greece', 'united-kingdom', 'hungary']) {
+    const cfg = getDefaultDestinationPricing(slug);
+    const joined = `${cfg.commissionLabel} ${cfg.usdSummary} ${cfg.partnerNotes}`;
+    assert.ok(!/30%\s*[–-]\s*70%|commission share|partner share/i.test(joined), `Unexpected share wording in ${slug}: ${joined}`);
+  }
+  assert.ok(malaysia.commissionLabel.includes('$800–$1,800 USD/student'));
+  assert.ok(greece.commissionLabel.includes('$800–$1,800 USD/student'));
+  assert.ok(cyprus.commissionLabel.includes('$800–$1,800 USD/student'));
 
   const uk = getDefaultDestinationPricing('united-kingdom');
   assert.equal(uk.showServiceCharge, true);

@@ -65,7 +65,7 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
   const pdfDoc = await PDFDocument.create();
   pdfDoc.setTitle(`EduExpress B2B Schedule A Rate Card - ${input.agencyCode}`);
   pdfDoc.setAuthor('EduExpress International');
-  pdfDoc.setSubject('Live Commercial Schedule A — B2B Partner Service Charges & Commission Splits');
+  pdfDoc.setSubject('Live Commercial Schedule A — B2B Partner Service Charges & Partner Commissions');
 
   const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
@@ -333,7 +333,7 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
     if (!input.hideCommissions) {
       summaryRows.push([
         'Commission-Based Countries (Malaysia, Cyprus, North Cyprus, Greece, eligible UK / Partner Unis)',
-        `${sched.commissionShareMinPct}% - ${sched.commissionShareMaxPct}% Commission Share (or mutually discussed)`,
+        '$800 - $1,800 USD/student',
         'Settled after verified student enrollment & first-semester/year tuition clearance.',
       ]);
     }
@@ -343,7 +343,7 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
       'Payable upon student visa approval / written milestone. Third-party fees paid separately.',
     ]);
     drawTable(
-      ['Category', 'Partner Rate / Split', 'Billing & Settlement Trigger'],
+      ['Category', 'Partner Rate / Commission', 'Billing & Settlement Trigger'],
       summaryRows,
       [contentWidth * 0.36, contentWidth * 0.28, contentWidth * 0.36],
     );
@@ -362,7 +362,7 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
           : [
               [
                 'Commissionable Destinations (Malaysia, Cyprus, North Cyprus, Greece, UK)',
-                `${sched.commissionShareMinPct}% - ${sched.commissionShareMaxPct}% Commission Share`,
+                '$800 - $1,800 USD/student',
                 'Payable after verified enrollment & tuition settlement.',
               ],
             ]),
@@ -388,15 +388,13 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
       const commCol =
         input.hideCommissions || !d.showCommission
           ? '-'
-          : d.pricing.commissionShareMinPct != null && d.pricing.commissionShareMaxPct != null
-            ? `${d.pricing.commissionShareMinPct}% - ${d.pricing.commissionShareMaxPct}% Commission Share`
-            : d.pricing.commissionLabel;
+          : d.pricing.commissionLabel || '$800 - $1,800 USD/student';
 
       return [`${d.name} (${d.uniCount} unis)`, serviceCol, commCol];
     });
 
     drawTable(
-      ['Active Destination', 'Partner Service Charge', 'Partner Commission Share'],
+      ['Active Destination', 'Partner Service Charge', 'Partner Commission'],
       destRows,
       [contentWidth * 0.28, contentWidth * 0.4, contentWidth * 0.32],
     );

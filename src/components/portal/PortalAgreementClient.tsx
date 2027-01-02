@@ -75,7 +75,7 @@ interface ActiveAgencyOption {
 const CLAUSES = [
   '1. Strictly academic higher-education counseling & admissions coordination (zero job, work, or tourist visas).',
   '2. Written Non-Poaching Covenant & 2-year Confidentiality: every partner student file remains 100% attributed to your agency ID.',
-  '3. Master MOU + Live Schedule A Governance: country-wise service charges & commission splits in your Partner Portal govern future intakes without re-signing the Master MOU.',
+  '3. Master MOU + Live Schedule A Governance: country-wise service charges & partner commission rates in your Partner Portal govern future intakes without re-signing the Master MOU.',
   '4. ClearCost™ separation of third-party university/embassy fees, 15-day settlement window, transparent refund rules & voluntary cancellation penalties (20,000 / 30,000 / 50,000 BDT).',
   '5. Honest outcome boundaries (final admission/visa decisions rest with universities/embassies), Force Majeure protection, and Bangladesh governing law (Dhaka arbitration).',
 ];
@@ -387,7 +387,7 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
 
         {/* Verifiable Certificate of Agentship Showcase */}
         {activeCert && (
-          <div className="relative overflow-hidden rounded-2xl border-4 border-[#0f3a5c] bg-[#fcfbf6] p-8 text-center shadow-sm">
+          <div id="certificate" className="relative scroll-mt-20 overflow-hidden rounded-2xl border-4 border-[#0f3a5c] bg-[#fcfbf6] p-8 text-center shadow-sm">
             <div className="pointer-events-none absolute inset-2 rounded-xl border border-[#c59b27]/70" />
             <div className="relative">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#c59b27] bg-[#0f3a5c] text-[#f4e4b8]">
@@ -531,16 +531,16 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
                       <div className="rounded-lg border border-jade-600/25 bg-jade-50/50 p-3">
                         <div className="font-bold text-ink">Commission &amp; Other Countries</div>
                         <div className="mt-1 text-xs font-extrabold text-jade-700">
-                          {sched.commissionShareMinPct}%–{sched.commissionShareMaxPct}% Commission Share
+                          $800–$1,800 USD/student
                         </div>
                         <div className="mt-1 text-[11px] text-ink-soft">
-                          On commission-based countries (or discussed). Other {formatBdt(sched.otherCountriesB2cBdt)} B2C countries offered to partners at <strong>{formatBdt(sched.otherCountriesPartnerBdt)}</strong>.
+                          Partner commission on commission-based countries (per university schedule). Other {formatBdt(sched.otherCountriesB2cBdt)} B2C countries offered to partners at <strong>{formatBdt(sched.otherCountriesPartnerBdt)}</strong>.
                         </div>
                       </div>
                     </div>
                   ) : (
                     <p className="mt-2 text-ink-soft">
-                      Country-by-country service charges, commission splits ({sched.commissionShareMinPct}%–{sched.commissionShareMaxPct}%), and negotiated rates are governed dynamically via your authenticated Partner Portal Schedule A (<span className="font-mono">/portal/pricing</span>) without needing to re-sign the Master MOU.
+                      Country-by-country service charges, partner commissions ($800–$1,800 USD/student), and negotiated rates are governed dynamically via your authenticated Partner Portal Schedule A (<span className="font-mono">/portal/pricing</span>) without needing to re-sign the Master MOU.
                     </p>
                   )}
                   <p className="mt-2.5 text-[11px] text-ink-mute">

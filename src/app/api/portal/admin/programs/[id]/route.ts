@@ -7,7 +7,7 @@ const Schema = z.object({
   commercialModel: z.enum(['NET_SERVICE_FEE', 'COMMISSIONABLE', 'HYBRID']),
   b2bServiceFeeUsd: z.number().int().min(0).max(10000).nullable().optional(),
   serviceFeeTrigger: z.string().trim().max(120).nullable().optional(),
-  b2bCommissionType: z.enum(['FIXED_USD', 'PERCENT_TUITION']).nullable().optional(),
+  b2bCommissionType: z.enum(['FIXED_USD', 'FIXED_EUR', 'PERCENT_TUITION']).nullable().optional(),
   b2bCommissionValue: z.number().min(0).max(10000).nullable().optional(),
   b2bNotes: z.string().max(500).nullable().optional(),
 });

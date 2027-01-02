@@ -15,7 +15,12 @@ import {
 import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { QUICK_FILTER_CHIPS, type CriterionEvaluation } from '@/lib/b2b-portal/eligibility';
-import { formatDualRange, formatUsd, type CurrencyConfig } from '@/lib/b2b-portal/currency';
+import {
+  formatCommissionAmount,
+  formatDualRange,
+  formatUsd,
+  type CurrencyConfig,
+} from '@/lib/b2b-portal/currency';
 
 interface MatchedProgram {
   id: string;
@@ -32,6 +37,7 @@ interface MatchedProgram {
   cscaRequired: boolean;
   commercialModel: string;
   b2bServiceFeeUsd: number | null;
+  b2bCommissionType?: string | null;
   b2bCommissionValue: number | null;
   university: {
     id: string;
@@ -634,7 +640,13 @@ export function PortalCourseFinderClient({
                             {p.commercialModel === 'COMMISSIONABLE' ? (
                               <span className="inline-flex items-center gap-0.5 font-bold text-jade-700">
                                 <HandCoins className="h-3 w-3" /> Commission Eligible
-                                {p.b2bCommissionValue ? ` (${formatUsd(p.b2bCommissionValue)})` : ''}
+                                {(() => {
+                                  const comm = formatCommissionAmount(
+                                    p.b2bCommissionValue,
+                                    p.b2bCommissionType
+                                  );
+                                  return comm ? ` (${comm})` : '';
+                                })()}
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-0.5 font-semibold text-brand-800">

@@ -14,7 +14,12 @@ import {
 import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { FUNDING_TRACKS } from '@/lib/b2b-portal/constants';
-import { formatUniversityFee, formatUsd, type CurrencyConfig } from '@/lib/b2b-portal/currency';
+import {
+  formatCommissionAmount,
+  formatUniversityFee,
+  formatUsd,
+  type CurrencyConfig,
+} from '@/lib/b2b-portal/currency';
 
 interface StudentOption {
   id: string;
@@ -54,6 +59,7 @@ interface ProgramOption {
   commercialModel: string;
   b2bServiceFeeUsd: number | null;
   serviceFeeTrigger: string | null;
+  b2bCommissionType?: string | null;
   b2bCommissionValue: number | null;
 }
 
@@ -151,6 +157,7 @@ export function PortalApplyClient({
           commercialModel: String(p.commercialModel || 'NET_SERVICE_FEE'),
           b2bServiceFeeUsd: (p.b2bServiceFeeUsd as number | null) ?? null,
           serviceFeeTrigger: (p.serviceFeeTrigger as string | null) ?? 'Due on JW201/202',
+          b2bCommissionType: (p.b2bCommissionType as string | null) ?? null,
           b2bCommissionValue: (p.b2bCommissionValue as number | null) ?? null,
         }));
         setPrograms(list);
@@ -191,7 +198,10 @@ export function PortalApplyClient({
   const previewAppFee =
     selectedProgram?.applicationFeeLocal ?? selectedUni?.applicationFeeLocal ?? (isChina ? 400 : 0);
   const previewServiceFee = isCommissionTrack ? 0 : selectedProgram?.b2bServiceFeeUsd ?? 350;
-  const previewCommission = selectedProgram?.b2bCommissionValue ?? 750;
+  const previewCommissionLabel = formatCommissionAmount(
+    selectedProgram?.b2bCommissionValue,
+    selectedProgram?.b2bCommissionType
+  );
   const previewTrigger = selectedProgram?.serviceFeeTrigger || 'Due on JW201/202';
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -548,15 +558,20 @@ export function PortalApplyClient({
 
                   <div className="rounded-lg border border-rule bg-white p-3">
                     <div className="text-[11px] font-semibold text-ink-mute">
-                      Bucket 2 · Partner B2B term (USD)
+                      Bucket 2 · Partner B2B term
                     </div>
                     {isCommissionTrack ? (
                       <>
                         <div className="mt-1 text-sm font-extrabold text-jade-700 ap-num">
-                          Commission: You earn {formatUsd(previewCommission)}
+                          {previewCommissionLabel
+                            ? `Commission: You earn ${previewCommissionLabel}`
+                            : 'Commission: $800–$1,800 USD/student'}
                         </div>
                         <div className="text-xs text-ink-soft">
-                          Credited after verified student enrolment &amp; tuition settlement
+                          {selectedProgram?.serviceFeeTrigger &&
+                          selectedProgram.serviceFeeTrigger !== 'After Enrolment'
+                            ? selectedProgram.serviceFeeTrigger
+                            : 'Credited after verified student enrolment & tuition settlement'}
                         </div>
                       </>
                     ) : (

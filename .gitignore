@@ -150,3 +150,6 @@ data/research/*leads*.json
 
 # Generated standalone open-data export & archives (built by scripts/export-open-datasets.mjs)
 /open-data/
+
+# Runtime partner branding & document uploads (persisted in Docker volume)
+/public/uploads/

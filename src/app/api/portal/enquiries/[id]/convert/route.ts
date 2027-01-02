@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
 import { logActivity } from '@/lib/b2b-portal/activity';
+import { commissionToUsd } from '@/lib/b2b-portal/currency';
 
 export async function POST(
   request: NextRequest,
@@ -66,13 +67,25 @@ export async function POST(
     studentId = stu.id;
   }
 
+  const isChina = university.destination.slug === 'china';
   const isSelfFunded = enquiry.fundingPreference.toLowerCase().includes('self');
-  const effectiveModel =
-    (program?.commercialModel || university.commercialModel) === 'COMMISSIONABLE' && isSelfFunded
+  const rawModel = program?.commercialModel || university.commercialModel;
+  const effectiveModel = isChina
+    ? rawModel === 'COMMISSIONABLE' && isSelfFunded
+      ? 'COMMISSIONABLE'
+      : 'NET_SERVICE_FEE'
+    : rawModel === 'COMMISSIONABLE'
       ? 'COMMISSIONABLE'
       : 'NET_SERVICE_FEE';
   const serviceFeeUsd = effectiveModel === 'NET_SERVICE_FEE' ? (program?.b2bServiceFeeUsd ?? 350) : 0;
-  const commissionUsd = effectiveModel === 'COMMISSIONABLE' ? (program?.b2bCommissionValue ?? 300) : null;
+  const commissionUsd =
+    effectiveModel === 'COMMISSIONABLE' && program?.b2bCommissionValue != null
+      ? commissionToUsd(
+          program.b2bCommissionValue,
+          program.b2bCommissionType,
+          university.destination.localPerUsd
+        )
+      : null;
 
   const appCount = await prisma.application.count();
   const appNo = `APP-2027-${String(appCount + 101).padStart(4, '0')}`;

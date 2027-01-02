@@ -74,7 +74,7 @@ export const B2B_SERVICE_TRACKS: readonly B2BServiceTrack[] = [
       'ClearCost™ breakdown separating official vs agency charges',
       'Entry Permit, Residence Permit & Schengen Type-D visa checklists',
     ],
-    commercialModel: 'Bilateral MOU · Commission share terms confirmed in Live Schedule A',
+    commercialModel: 'Bilateral MOU · Partner commission schedule confirmed in Live Schedule A',
   },
   {
     id: 'b2b_institutional',

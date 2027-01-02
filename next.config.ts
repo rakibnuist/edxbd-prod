@@ -252,8 +252,7 @@ const nextConfig: NextConfig = {
       // Redirect legacy /portal/admin & retired orphan portal routes
       { source: '/portal/admin', destination: '/admin/partnerships', permanent: false },
       { source: '/portal/admin/:path*', destination: '/admin/partnerships', permanent: false },
-      { source: '/portal/mailbox', destination: '/portal/updates', permanent: false },
-      { source: '/portal/visa-tracker', destination: '/portal/applications', permanent: false },
+      { source: '/portal/visa-tracker', destination: '/portal/visa-success', permanent: false },
       { source: '/admin/b2b', destination: '/admin/partnerships', permanent: false },
       { source: '/admin/b2b/:path*', destination: '/admin/partnerships', permanent: false },
       {

@@ -2144,17 +2144,18 @@ body:has([data-compare-tray="open"]) .sticky-disha-dock {
    Harmonized to EduExpress International's Deep Petrol Navy + Emerald + Gold
    ============================================================================ */
 .b2b-portal-scope {
-  --ap-brand: #12436b;
-  --ap-brand-dark: #0b2b45;
+  --ap-brand: #0f3a5c;
+  --ap-brand-dark: #071c2e;
+  --ap-brand-rgb: 15, 58, 92;
   --ap-tint: #e3f0f9;
   --ap-ink: #14212e;
   --ap-text: #334155;
   --ap-muted: #64748b;
   --ap-faint: #94a3b8;
-  --ap-canvas: #f5f8fb;
+  --ap-canvas: #f5f7fb;
   --ap-surface: #ffffff;
-  --ap-line: #dbe5f0;
-  --ap-line-soft: #edf3f8;
+  --ap-line: #e2e8f0;
+  --ap-line-soft: #eef2f7;
   --ap-gold: #fbbf24;
   --ap-wa: #0b7a53;
   --ap-wa-hover: #08573a;
@@ -2206,8 +2207,8 @@ body:has([data-compare-tray="open"]) .sticky-disha-dock {
   font-size: 0.875rem;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, #0b2b45 0%, #175180 100%);
-  box-shadow: 0 4px 12px -4px rgba(11, 43, 69, 0.35);
+  background: linear-gradient(135deg, var(--ap-brand-dark) 0%, var(--ap-brand) 100%);
+  box-shadow: 0 4px 12px -4px rgba(var(--ap-brand-rgb), 0.38);
   transition: filter 150ms ease, transform 150ms ease;
 }
 
@@ -2309,8 +2310,8 @@ body:has([data-compare-tray="open"]) .sticky-disha-dock {
 
 .b2b-portal-scope .input-field:focus {
   outline: none;
-  border-color: #175180;
-  box-shadow: 0 0 0 3px rgba(23, 81, 128, 0.14);
+  border-color: var(--ap-brand);
+  box-shadow: 0 0 0 3px rgba(var(--ap-brand-rgb), 0.14);
 }
 
 .b2b-portal-scope .label-text {

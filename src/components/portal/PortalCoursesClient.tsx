@@ -19,7 +19,13 @@ import {
 import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { SITE_CONFIG } from '@/lib/b2b-portal/constants';
-import { formatUniversityFee, formatUsd, type CurrencyConfig } from '@/lib/b2b-portal/currency';
+import {
+  formatCommissionAmount,
+  formatUniversityFee,
+  formatUsd,
+  PARTNER_COMMISSION_BAND,
+  type CurrencyConfig,
+} from '@/lib/b2b-portal/currency';
 import { formatBdt, type DestinationPricingConfig } from '@/lib/b2b-portal/commercial-schedule';
 
 interface DestinationTab {
@@ -171,6 +177,7 @@ export function PortalCoursesClient({
   const [editServiceFee, setEditServiceFee] = useState('350');
   const [editTrigger, setEditTrigger] = useState('Due on JW201/202');
   const [editCommission, setEditCommission] = useState('800');
+  const [editCommissionType, setEditCommissionType] = useState<'FIXED_USD' | 'FIXED_EUR'>('FIXED_USD');
   const [savingEdit, setSavingEdit] = useState(false);
 
   const buildParams = useCallback(
@@ -264,6 +271,7 @@ export function PortalCoursesClient({
     setEditServiceFee(String(p.b2bServiceFeeUsd ?? 350));
     setEditTrigger(p.serviceFeeTrigger || 'Due on JW201/202');
     setEditCommission(String(p.b2bCommissionValue ?? 800));
+    setEditCommissionType(p.b2bCommissionType === 'FIXED_EUR' ? 'FIXED_EUR' : 'FIXED_USD');
   };
 
   const saveEdit = async (programId: string) => {
@@ -276,7 +284,7 @@ export function PortalCoursesClient({
           commercialModel: editModel,
           b2bServiceFeeUsd: editModel === 'COMMISSIONABLE' ? 0 : Number(editServiceFee || 0),
           serviceFeeTrigger: editModel === 'COMMISSIONABLE' ? 'After Enrolment' : editTrigger,
-          b2bCommissionType: editModel === 'COMMISSIONABLE' ? 'FIXED_USD' : null,
+          b2bCommissionType: editModel === 'COMMISSIONABLE' ? editCommissionType : null,
           b2bCommissionValue: editModel === 'COMMISSIONABLE' ? Number(editCommission || 0) : null,
         }),
       });
@@ -428,7 +436,7 @@ export function PortalCoursesClient({
                 type="text"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search course, university, city, or country (e.g. UNIC, EMU, MBBS, Computer Science)..."
+                placeholder="Search course, university, city, or country (e.g. UoL, Neapolis, Frederick, MBBS, Computer Science)..."
                 className="input-field pl-10"
               />
             </div>
@@ -618,8 +626,7 @@ export function PortalCoursesClient({
 
                 const isCommission =
                   allowCommission &&
-                  (p.commercialModel === 'COMMISSIONABLE' ||
-                    (!allowService && Boolean(destPricing?.commissionShareMinPct)));
+                  (p.commercialModel === 'COMMISSIONABLE' || !allowService);
                 const isAskDesk =
                   (!allowService && !allowCommission) ||
                   (!isCommission &&
@@ -687,7 +694,11 @@ export function PortalCoursesClient({
                       <div className="text-[11px] text-ink-mute ap-num">
                         {p.depositLocal
                           ? `Deposit: ${cur.currencyCode} ${p.depositLocal.toLocaleString()}`
-                          : 'University portal fee'}
+                          : p.b2bNotes && /deposit:/i.test(p.b2bNotes)
+                            ? p.b2bNotes.match(/Deposit:\s*[^.]+/i)?.[0] || 'Tuition after visa'
+                            : p.b2bNotes && /tuition fee after visa/i.test(p.b2bNotes)
+                              ? 'Tuition fee after visa'
+                              : 'University portal fee'}
                       </div>
                     </div>
 
@@ -729,13 +740,25 @@ export function PortalCoursesClient({
                           </select>
 
                           {editModel === 'COMMISSIONABLE' ? (
-                            <input
-                              type="number"
-                              value={editCommission}
-                              onChange={(e) => setEditCommission(e.target.value)}
-                              placeholder="Commission USD"
-                              className="input-field py-1.5 text-xs"
-                            />
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <input
+                                type="number"
+                                value={editCommission}
+                                onChange={(e) => setEditCommission(e.target.value)}
+                                placeholder="Commission"
+                                className="input-field py-1.5 text-xs"
+                              />
+                              <select
+                                value={editCommissionType}
+                                onChange={(e) =>
+                                  setEditCommissionType(e.target.value as 'FIXED_USD' | 'FIXED_EUR')
+                                }
+                                className="input-field py-1.5 text-xs"
+                              >
+                                <option value="FIXED_USD">USD ($)</option>
+                                <option value="FIXED_EUR">EUR (€)</option>
+                              </select>
+                            </div>
                           ) : (
                             <div className="grid grid-cols-2 gap-1.5">
                               <input
@@ -783,15 +806,20 @@ export function PortalCoursesClient({
                             {isCommission ? (
                               <>
                                 <div className="text-sm font-extrabold text-jade-700 ap-num">
-                                  {(p.b2bCommissionValue ?? 0) > 0
-                                    ? `You earn ${formatUsd(p.b2bCommissionValue ?? 0, false)}`
-                                    : destPricing?.commissionShareMinPct != null &&
-                                        destPricing?.commissionShareMaxPct != null
-                                      ? `${destPricing.commissionShareMinPct}%–${destPricing.commissionShareMaxPct}% Comm. Share`
-                                      : 'Commissionable'}
+                                  {(() => {
+                                    const formattedComm = formatCommissionAmount(
+                                      p.b2bCommissionValue,
+                                      p.b2bCommissionType,
+                                      { withCode: true }
+                                    );
+                                    if (formattedComm) return `You earn ${formattedComm}`;
+                                    return PARTNER_COMMISSION_BAND;
+                                  })()}
                                 </div>
                                 <div className="text-[11px] font-medium text-jade-600">
-                                  After verified enrolment
+                                  {p.serviceFeeTrigger && p.serviceFeeTrigger !== 'After Enrolment'
+                                    ? p.serviceFeeTrigger
+                                    : 'After verified enrolment'}
                                 </div>
                               </>
                             ) : isAskDesk ? (

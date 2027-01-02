@@ -9,7 +9,14 @@ export const dynamic = 'force-dynamic';
 export default async function PortalApplicationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ new?: string; studentId?: string; universityId?: string; programId?: string }>;
+  searchParams: Promise<{
+    new?: string;
+    studentId?: string;
+    universityId?: string;
+    programId?: string;
+    status?: string;
+    offer?: string;
+  }>;
 }) {
   const user = await getSessionUser();
   if (!user) return await redirectToPortalLogin();
@@ -32,6 +39,7 @@ export default async function PortalApplicationsPage({
         name: true,
         city: true,
         commercialModel: true,
+        destination: { select: { slug: true, name: true, currencyCode: true } },
         programs: {
           where: { isActive: true },
           orderBy: [{ level: 'asc' }, { name: 'asc' }],
@@ -41,7 +49,9 @@ export default async function PortalApplicationsPage({
             level: true,
             commercialModel: true,
             b2bServiceFeeUsd: true,
+            b2bCommissionType: true,
             b2bCommissionValue: true,
+            serviceFeeTrigger: true,
             applicationFeeLocal: true,
           },
         },
@@ -58,6 +68,8 @@ export default async function PortalApplicationsPage({
       initialStudentId={sp.studentId || ''}
       initialUniversityId={sp.universityId || ''}
       initialProgramId={sp.programId || ''}
+      initialStatus={sp.status || ''}
+      initialOffer={sp.offer || ''}
     />
   );
 }

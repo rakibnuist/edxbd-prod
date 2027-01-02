@@ -32,6 +32,49 @@ export function formatUsd(amount: number, withCode = true): string {
   return withCode ? `${formatted} USD` : formatted;
 }
 
+export function formatEur(amount: number, withCode = true): string {
+  const formatted = `€${formatNumber(amount)}`;
+  return withCode ? `${formatted} EUR` : formatted;
+}
+
+export function formatCommissionAmount(
+  amount: number | null | undefined,
+  commissionType?: string | null,
+  options?: { withCode?: boolean }
+): string | null {
+  if (amount == null || !Number.isFinite(amount) || amount <= 0) return null;
+  const withCode = options?.withCode ?? true;
+  const type = (commissionType || 'FIXED_USD').toUpperCase();
+  if (type === 'FIXED_EUR') return formatEur(amount, withCode);
+  if (type === 'PERCENT_TUITION') return `${amount}% tuition`;
+  return formatUsd(amount, withCode);
+}
+
+export function commissionToUsd(
+  amount: number | null | undefined,
+  commissionType?: string | null,
+  localPerUsd = 0.92
+): number | null {
+  if (amount == null || !Number.isFinite(amount) || amount <= 0) return null;
+  const type = (commissionType || 'FIXED_USD').toUpperCase();
+  if (type === 'FIXED_EUR') {
+    return localToUsd(amount, localPerUsd > 0 ? localPerUsd : 0.92);
+  }
+  return Math.round(amount);
+}
+
+export const PARTNER_COMMISSION_BAND = '$800–$1,800 USD/student';
+export const PARTNER_COMMISSION_BAND_ASCII = '$800 - $1,800 USD/student';
+
+export function formatCommissionShareRange(
+  minPct: number | null | undefined,
+  maxPct: number | null | undefined,
+  sep = '–'
+): string | null {
+  if (minPct == null && maxPct == null) return null;
+  return sep === '-' ? PARTNER_COMMISSION_BAND_ASCII : PARTNER_COMMISSION_BAND;
+}
+
 /**
  * Pure International B2B University Fee Formatter:
  * Official CNY primary for Chinese university fees; optional ≈ USD estimate only when requested.

@@ -69,9 +69,9 @@ const DESTINATIONS = [
       serviceChargeTrigger: 'No B2B service fee',
       commissionShareMinPct: 30,
       commissionShareMaxPct: 70,
-      commissionLabel: '30%–70% Commission Share (or discussed per university & intake volume)',
+      commissionLabel: '$800–$1,800 USD/student',
       commissionTrigger: 'Payable after verified student enrollment & first-semester tuition clearance',
-      usdSummary: 'Commission share 30%–70% · Zero B2B desk fee',
+      usdSummary: '$800–$1,800 USD/student partner commission · Zero B2B desk fee',
       partnerNotes: 'Student self-pays direct university fees, EMGS/eVAL, medical, SEV, and air ticket.',
     },
   },
@@ -82,8 +82,8 @@ const DESTINATIONS = [
     currencyCode: 'EUR',
     currencySymbol: '€',
     localPerUsd: 0.92,
-    tagline: 'EU Member State CYQAA-accredited degrees & UK dual awards.',
-    visaType: 'Republic of Cyprus Entry Permit',
+    tagline: 'EU Member State CYQAA-accredited degrees — 5 verified partner institutions.',
+    visaType: 'Republic of Cyprus CRMD Entry Permit (Blue Slip)',
     defaultCommercialModel: 'COMMISSIONABLE',
     showServiceCharge: false,
     showCommission: true,
@@ -97,14 +97,16 @@ const DESTINATIONS = [
       bdServiceFeeBdt: 0,
       b2cReferenceBdt: null,
       includesAppFeesCount: null,
-      serviceChargeLabel: '0 BDT Service Charge on commissionable tracks',
+      serviceChargeLabel: '0 BDT Service Charge on commissionable university tracks',
       serviceChargeTrigger: 'No B2B service fee',
-      commissionShareMinPct: 30,
+      commissionShareMinPct: 70,
       commissionShareMaxPct: 70,
-      commissionLabel: '30%–70% Commission Share (or $800–$1,800 USD/student)',
-      commissionTrigger: 'Payable after verified enrollment & full tuition settlement',
-      usdSummary: 'EU CYQAA · $800–$1,800 USD or 30%–70% commission share',
-      partnerNotes: 'Republic of Cyprus (EU Member State · CYQAA accredited).',
+      commissionLabel: '$800–$1,800 USD/student (€1,050–€1,400 EUR/student on Cut & Pay tracks)',
+      commissionTrigger:
+        'Cut & Pay on UoL, NUP, P.A. College & AUCY; claimed after verified enrolment on Frederick University',
+      usdSummary: 'EU CYQAA · $800–$1,800 USD/student (€1,050–€1,400 EUR) · Zero B2B desk fee',
+      partnerNotes:
+        'Republic of Cyprus (EU Member State · CYQAA accredited). Currently active for 5 verified partner institutions: University of Limassol, Neapolis University Pafos, P.A. College, Frederick University & American University of Cyprus. Minimum passport validity 2.5 years; MOI not accepted.',
     },
   },
   {
@@ -133,9 +135,9 @@ const DESTINATIONS = [
       serviceChargeTrigger: 'No B2B service fee',
       commissionShareMinPct: 30,
       commissionShareMaxPct: 70,
-      commissionLabel: '30%–70% Commission Share (or $550–$1,500 USD/student)',
+      commissionLabel: '$800–$1,800 USD/student',
       commissionTrigger: 'Payable after verified enrollment & full tuition settlement',
-      usdSummary: 'YÖDAK · $550–$1,500 USD or 30%–70% commission share',
+      usdSummary: 'YÖDAK · $800–$1,800 USD/student partner commission · Zero B2B desk fee',
       partnerNotes: 'North Cyprus (TRNC · YÖDAK/YÖK accredited). Separate jurisdiction from EU Republic of Cyprus.',
     },
   },
@@ -146,7 +148,7 @@ const DESTINATIONS = [
     currencyCode: 'EUR',
     currencySymbol: '€',
     localPerUsd: 0.92,
-    tagline: 'Schengen EU universities with affordable English-taught programs.',
+    tagline: 'Schengen EU UK/US partner & public degrees — 5 verified institutions.',
     visaType: 'Greece National Type-D Student Visa',
     defaultCommercialModel: 'COMMISSIONABLE',
     showServiceCharge: false,
@@ -163,13 +165,14 @@ const DESTINATIONS = [
       includesAppFeesCount: null,
       serviceChargeLabel: '0 BDT EduExpress Service Charge (Commission-based destination)',
       serviceChargeTrigger: 'No B2B service fee',
-      commissionShareMinPct: 30,
+      commissionShareMinPct: 70,
       commissionShareMaxPct: 70,
-      commissionLabel: '30%–70% Commission Share (or discussed per university & intake volume)',
-      commissionTrigger: 'Payable after verified student enrollment & tuition settlement',
-      usdSummary: 'Commission share 30%–70% · Zero B2B desk fee',
+      commissionLabel: '$800–$1,800 USD/student (€700–€1,050 EUR / $1,050 USD per student)',
+      commissionTrigger:
+        'Cut & Pay on University of York Europe Campus & UOWM; 30-day post-enrolment settlement on Epsilon College, City Unity College & HAEC',
+      usdSummary: 'Schengen EU · $800–$1,800 USD/student (€700–€1,050 EUR / $1,050 USD) · Zero B2B desk fee',
       partnerNotes:
-        'Schengen EU destination (HAHE-accredited Greek universities & partner colleges). Student self-pays direct university tuition, apostille/attestation, Type-D visa fees, and air ticket. Commission split confirmed per university in Partner Portal.',
+        'Schengen EU destination. Currently active for 5 verified partner institutions: University of York Europe Campus, Epsilon College, City Unity College, University of Western Macedonia & Hellenic American College. Minimum passport validity 2.5 years.',
     },
   },
   {
@@ -198,9 +201,9 @@ const DESTINATIONS = [
       serviceChargeTrigger: 'Due upon UK Student Visa approval',
       commissionShareMinPct: 30,
       commissionShareMaxPct: 70,
-      commissionLabel: '30%–70% Commission Share on direct partner UK universities (or discussed)',
+      commissionLabel: '$800–$1,800 USD/student on partner UK universities',
       commissionTrigger: 'After verified UK university enrollment & CAS tuition settlement',
-      usdSummary: 'Hybrid: 30%–70% commission share or 60,000 BDT B2B fee',
+      usdSummary: 'Hybrid: $800–$1,800 USD/student on partner UK universities; 60,000 BDT B2B fee',
       partnerNotes: 'Commissionable UK universities carry zero B2B service fee.',
     },
   },
@@ -238,9 +241,9 @@ const DESTINATIONS = [
       serviceChargeTrigger: 'Due upon visa approval / written admission milestone',
       commissionShareMinPct: 30,
       commissionShareMaxPct: 70,
-      commissionLabel: '30%–70% Commission Share (where university pays outbound commission)',
+      commissionLabel: '$800–$1,800 USD/student (where university offers outbound partner commission)',
       commissionTrigger: 'After verified enrollment & tuition settlement',
-      usdSummary: '60,000 BDT partner fee (vs 1,00,000 BDT B2C) · Commission 30%–70% where applicable',
+      usdSummary: '60,000 BDT partner fee (vs 1,00,000 BDT B2C) · $800–$1,800 USD/student where applicable',
       partnerNotes: 'Student self-pays official university fees, VFS/embassy fees, insurance, and air ticket.',
     },
   })),
@@ -310,7 +313,11 @@ async function main() {
         destinationsCreated += 1;
         destBySlug.set(meta.slug, created);
       } else {
-        if (!existing.b2bPricingJson) {
+        const legacyShareRegex = /30%\s*[–-]\s*70%|70%\s*partner\s*(?:commission\s*)?share|commission\s+share|commission\s+split|partner\s+share/i;
+        const hasLegacyShare = legacyShareRegex.test(
+          `${existing.b2bPricingJson || ''} ${existing.commercialSummary || ''}`,
+        );
+        if (!existing.b2bPricingJson || hasLegacyShare) {
           const updated = await b2bPrisma.destination.update({
             where: { id: existing.id },
             data: {
@@ -328,6 +335,28 @@ async function main() {
           destBySlug.set(meta.slug, updated);
         } else {
           destBySlug.set(meta.slug, existing);
+        }
+      }
+    }
+
+    // Scrub any legacy 30%-70% commission share text stored in PartnerAgreement or Agency JSON
+    const legacyShareRegex = /30%\s*[–-]\s*70%|70%\s*partner\s*(?:commission\s*)?share|commission\s+share|commission\s+split|partner\s+share/i;
+    const cleanCommissionNote =
+      '$800–$1,800 USD/student partner commission depending on destination, university, and program (exact payout confirmed in Live Schedule A).';
+    const agreements = await b2bPrisma.partnerAgreement.findMany({
+      select: { id: true, commercialTermsJson: true },
+    });
+    for (const ag of agreements) {
+      if (ag.commercialTermsJson && legacyShareRegex.test(ag.commercialTermsJson)) {
+        try {
+          const parsed = JSON.parse(ag.commercialTermsJson);
+          parsed.commissionNegotiableNote = cleanCommissionNote;
+          await b2bPrisma.partnerAgreement.update({
+            where: { id: ag.id },
+            data: { commercialTermsJson: JSON.stringify(parsed) },
+          });
+        } catch {
+          // ignore invalid json
         }
       }
     }

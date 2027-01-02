@@ -15,7 +15,7 @@ import {
 import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { APPLICATION_STATUSES, FUNDING_TRACKS } from '@/lib/b2b-portal/constants';
-import { formatUsd } from '@/lib/b2b-portal/currency';
+import { formatCommissionAmount, formatUsd } from '@/lib/b2b-portal/currency';
 
 interface AppRow {
   id: string;
@@ -41,13 +41,16 @@ interface UniOption {
   name: string;
   city: string;
   commercialModel: string;
+  destination?: { slug: string; name: string; currencyCode: string };
   programs: Array<{
     id: string;
     name: string;
     level: string;
     commercialModel: string;
     b2bServiceFeeUsd: number | null;
+    b2bCommissionType?: string | null;
     b2bCommissionValue: number | null;
+    serviceFeeTrigger?: string | null;
     applicationFeeLocal: number | null;
   }>;
 }
@@ -68,6 +71,8 @@ export function PortalApplicationsClient({
   initialStudentId,
   initialUniversityId,
   initialProgramId,
+  initialStatus = '',
+  initialOffer = '',
 }: {
   user: SessionUser;
   students: StudentOption[];
@@ -76,12 +81,15 @@ export function PortalApplicationsClient({
   initialStudentId: string;
   initialUniversityId: string;
   initialProgramId: string;
+  initialStatus?: string;
+  initialOffer?: string;
 }) {
   const router = useRouter();
   const isAdmin = user.role === 'SUPER_ADMIN' || user.role === 'OPS_ADMIN';
   const [apps, setApps] = useState<AppRow[]>([]);
   const [q, setQ] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState(initialStatus);
+  const [offerFilter, setOfferFilter] = useState(initialOffer);
   const [loading, setLoading] = useState(true);
 
   const [showNew, setShowNew] = useState(initialNew);
@@ -106,9 +114,13 @@ export function PortalApplicationsClient({
   const selectedUni = universities.find((u) => u.id === universityId);
   const selectedProgram = selectedUni?.programs.find((p) => p.id === programId);
 
-  const previewCommercialModel =
-    (selectedProgram?.commercialModel || selectedUni?.commercialModel) === 'COMMISSIONABLE' &&
-    fundingTrack === 'SELF_FUNDED'
+  const isChinaSelected = (selectedUni?.destination?.slug || 'china') === 'china';
+  const previewCommercialModel = isChinaSelected
+    ? (selectedProgram?.commercialModel || selectedUni?.commercialModel) === 'COMMISSIONABLE' &&
+      fundingTrack === 'SELF_FUNDED'
+      ? 'COMMISSIONABLE'
+      : 'NET_SERVICE_FEE'
+    : (selectedProgram?.commercialModel || selectedUni?.commercialModel) === 'COMMISSIONABLE'
       ? 'COMMISSIONABLE'
       : 'NET_SERVICE_FEE';
 
@@ -118,6 +130,7 @@ export function PortalApplicationsClient({
       const sp = new URLSearchParams();
       if (q.trim()) sp.set('q', q.trim());
       if (statusFilter) sp.set('status', statusFilter);
+      if (offerFilter) sp.set('offer', offerFilter);
       const res = await fetch(`/api/portal/applications?${sp.toString()}`);
       if (!res.ok) return;
       const data = await res.json();
@@ -125,7 +138,7 @@ export function PortalApplicationsClient({
     } finally {
       setLoading(false);
     }
-  }, [q, statusFilter]);
+  }, [q, statusFilter, offerFilter]);
 
   useEffect(() => {
     const t = setTimeout(() => void load(), 150);
@@ -208,16 +221,31 @@ export function PortalApplicationsClient({
           </div>
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              if (e.target.value) setOfferFilter('');
+            }}
             className="input-field"
           >
-            <option value="">All Statuses</option>
+            <option value="">{offerFilter === 'issued' ? 'Offers Issued Only' : 'All Statuses'}</option>
             {APPLICATION_STATUSES.map((st) => (
               <option key={st.code} value={st.code}>
                 {st.label}
               </option>
             ))}
           </select>
+          {offerFilter === 'issued' && (
+            <div className="flex items-center justify-between rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-800 md:col-span-3">
+              <span>Showing applications with offers issued</span>
+              <button
+                type="button"
+                onClick={() => setOfferFilter('')}
+                className="underline hover:no-underline"
+              >
+                Show all applications
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Table */}
@@ -439,16 +467,25 @@ export function PortalApplicationsClient({
                 >
                   <div className="font-bold">
                     {previewCommercialModel === 'COMMISSIONABLE'
-                      ? `Commission-Eligible Self-Funded Track: Est. ${formatUsd(
-                          selectedProgram?.b2bCommissionValue ?? 300
-                        )} Partner Commission`
+                      ? (() => {
+                          const commLabel = formatCommissionAmount(
+                            selectedProgram?.b2bCommissionValue,
+                            selectedProgram?.b2bCommissionType
+                          );
+                          return commLabel
+                            ? `Commission-Eligible Track: Partner earns ${commLabel}`
+                            : 'Commission-Eligible Track: $800–$1,800 USD/student';
+                        })()
                       : `Standard China Net Service Fee Track: Wholesale Processing ${formatUsd(
                           selectedProgram?.b2bServiceFeeUsd ?? 350
                         )} + Univ. App Fee (CNY ${selectedProgram?.applicationFeeLocal ?? 400})`}
                   </div>
                   <p className="mt-1 text-[11px] opacity-90">
                     {previewCommercialModel === 'COMMISSIONABLE'
-                      ? 'Commission becomes approved upon verified student enrollment and full tuition settlement.'
+                      ? selectedProgram?.serviceFeeTrigger &&
+                        selectedProgram.serviceFeeTrigger !== 'After Enrolment'
+                        ? selectedProgram.serviceFeeTrigger
+                        : 'Commission becomes approved upon verified student enrollment and full tuition settlement.'
                       : 'Most China public & scholarship applications operate on net application + wholesale processing charges; your agency sets its own retail student service fee.'}
                   </p>
                 </div>

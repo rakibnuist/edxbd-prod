@@ -105,9 +105,23 @@ const CLAIM_STATUSES = [
   'WITHDRAWN',
 ] as const;
 
-export function PortalFinanceClient({ user }: { user: SessionUser }) {
+export function PortalFinanceClient({
+  user,
+  initialTab,
+}: {
+  user: SessionUser;
+  initialTab?: string;
+}) {
   const isAdmin = user.role === 'SUPER_ADMIN' || user.role === 'OPS_ADMIN';
-  const [tab, setTab] = useState<'fees' | 'wallet' | 'structure' | 'claims' | 'payout'>('fees');
+  const validInitialTab =
+    initialTab === 'fees' ||
+    initialTab === 'wallet' ||
+    initialTab === 'structure' ||
+    initialTab === 'claims' ||
+    initialTab === 'payout'
+      ? initialTab
+      : 'fees';
+  const [tab, setTab] = useState<'fees' | 'wallet' | 'structure' | 'claims' | 'payout'>(validInitialTab);
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState('');
 

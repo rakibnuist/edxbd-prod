@@ -124,7 +124,7 @@ export default async function GreeceStudentVisaPage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-27',
+        dateModified: '2027-01-02',
         name: 'Greece Student Visa from Bangladesh 2027: Type D Visa, Solvency & e-Permit Guide',
         description:
           'Greece Type D student visa guide for Bangladeshi students: Hellenic Ministry of Migration rules, €4,800–€6,000 bank solvency, e-Permit, and 20hr work.',
@@ -150,9 +150,9 @@ export default async function GreeceStudentVisaPage() {
           { name: 'Greece', path: '/study-in-greece-from-bangladesh' },
           { name: 'Student Visa' },
         ]}
-        eyebrow="Hellenic National Type D Visa (Law 5038/2023) · HAHE Public Universities · BDT 0 Upfront Fee"
+        eyebrow="Hellenic National Type D Visa (Law 5038/2023) · 5 Active Greece Partners · BDT 0 Upfront Fee"
         title="Greece Student Visa from Bangladesh 2027."
-        lead="A complete regulatory and financial guide for Bangladeshi students applying for the Greek National Long-Stay (Type D) Study Visa: verifying HAHE public university admission, structuring EUR 4,800–6,000+ bank solvency, consular interview preparation, and post-arrival e-Permit and AFM registration."
+        lead="A complete regulatory and financial guide for Bangladeshi students applying for the Greek National Long-Stay (Type D) Study Visa across our 5 active Greece partners: structuring EUR 4,800–6,000+ bank solvency, passport validity (2.5+ years), consular interview preparation, and post-arrival e-Permit and AFM registration."
         actions={
           <>
             <Link href="/apply?country=Greece" className="ed-btn ed-btn-signal min-h-[52px] px-7">
@@ -173,7 +173,7 @@ export default async function GreeceStudentVisaPage() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                Planning Assumption · November 2026 Baseline
+                Planning Assumption · January 2027 Baseline
               </span>
               <p className="text-xs text-slate-500">
                 Exchange Rate Baseline: <strong>1 EUR (€) ≈ 132 BDT</strong> (European Union &amp; Eurozone Member State).
@@ -203,10 +203,10 @@ export default async function GreeceStudentVisaPage() {
 
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-500">
-                <FileCheck2 size={16} className="text-emerald-700" /> Accreditation Body
+                <FileCheck2 size={16} className="text-emerald-700" /> Active Greece Partners
               </div>
-              <p className="mt-2 text-base font-bold text-petrol-800">HAHE (ETHAAE)</p>
-              <p className="mt-1 text-xs text-slate-600">Public universities in Athens (NKUA, AUEB, NTUA), Thessaloniki &amp; Crete.</p>
+              <p className="mt-2 text-base font-bold text-petrol-800">5 Verified Institutions</p>
+              <p className="mt-1 text-xs text-slate-600">York Europe Campus, Epsilon, City Unity, UOWM &amp; HAEC in Athens, Thessaloniki &amp; Kozani.</p>
             </div>
 
             <div className="rounded-2xl border border-rule bg-canvas-soft p-5">
@@ -225,21 +225,21 @@ export default async function GreeceStudentVisaPage() {
         id="visa-process"
         tone="white"
         title="6-stage Greece National Type D student visa process from Bangladesh."
-        intro="Greek public universities offer some of the lowest tuition fees in the European Union (€1,000–€3,500/yr for many Master’s), making early consular preparation essential."
+        intro="Our 5 active Greece partner institutions issue admission offers in 1 to 5 working days (including Tuition Fee After Visa options at Epsilon and City Unity), giving you a clear runway for attestation and Type D visa filing."
       >
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[
             {
               step: 'Stage 01',
-              title: 'HAHE University Admission & Interview',
-              timeline: '12–16 Weeks Before Intake',
-              body: 'Apply to an English-taught Bachelor’s or Master’s program at a Greek public university (such as NKUA, AUEB, AUTh, or University of Crete) and clear the faculty academic interview.',
+              title: 'Partner Institution Admission & Offer',
+              timeline: '1–5 Working Days Offer TAT',
+              body: 'Apply to an English-taught Foundation, Bachelor’s, or Master’s track at University of York Europe Campus, Epsilon College, City Unity College, University of Western Macedonia (UOWM), or Hellenic American College (HAEC).',
             },
             {
               step: 'Stage 02',
-              title: 'Student File Tuition Wire (SWIFT MT103)',
+              title: 'Student File Deposit / Tuition Confirmation',
               timeline: '10–12 Weeks Before Intake',
-              body: 'Open a Student File at an Authorized Dealer bank in Bangladesh and remit your first-year (or first-semester) tuition in EUR directly to the Greek university’s institutional IBAN.',
+              body: 'Remit the required institutional deposit (from €300 at City Unity or €1,000–€3,290 at UOWM/York; Epsilon offers tuition after visa) through an Authorized Dealer bank Student File directly to the institution’s official account.',
             },
             {
               step: 'Stage 03',
@@ -293,7 +293,7 @@ export default async function GreeceStudentVisaPage() {
             <ul className="mt-4 space-y-3 text-[14.5px] leading-6 text-ink-soft">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 size={18} className="mt-1 shrink-0 text-emerald-700" />
-                <span><strong>Public University Charter Knowledge:</strong> Know the exact department, ECTS credit structure, and syllabus of your English-taught program at NKUA, AUEB, AUTh, or your admitting institution.</span>
+                <span><strong>Program &amp; Awarding-Body Knowledge:</strong> Know the exact syllabus, credit structure, and awarding body (UK, US, or Greek public HAHE) of your admitted program at York Europe Campus, Epsilon College, City Unity College, UOWM, or HAEC.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 size={18} className="mt-1 shrink-0 text-emerald-700" />
@@ -331,20 +331,20 @@ export default async function GreeceStudentVisaPage() {
         </div>
       </Section>
 
-      {/* Module 3: Verified Greek Universities */}
+      {/* Module 3: Active Greece Partner Institutions */}
       {universities.length > 0 && (
         <Section
           id="greece-universities"
           tone="white"
-          title="Verified Greek universities in the EduExpress directory."
-          intro="Compare HAHE-accredited Greek public universities in Athens, Thessaloniki, and Crete."
+          title={`${universities.length} active Greece partner institutions in our directory.`}
+          intro="Compare our 5 active Greece partner institutions in Athens, Thessaloniki, and Kozani."
           action={
             <Link href="/universities?country=greece" className="ed-btn ed-btn-outline min-h-[48px] px-6">
               Browse all Greece universities <ArrowRight size={16} />
             </Link>
           }
         >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {universities.map((uni) => (
               <Link
                 key={uni.id}
@@ -422,7 +422,7 @@ export default async function GreeceStudentVisaPage() {
 
         <div className="mt-6 rounded-2xl border border-petrol-800/10 bg-canvas-soft p-5 text-xs leading-relaxed text-slate-600">
           <p>
-            <strong>Editorial &amp; Compliance Review:</strong> Reviewed by <Link href="/author/abdullah-al-rakib" className="font-bold text-petrol-800 underline underline-offset-4 hover:text-emerald-700">Abdullah Al Rakib</Link> (Founder &amp; CEO, EduExpress International) and the Senior Counseling Desk at Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209. Verified against Hellenic Ministry of Migration and Asylum (Law 5038/2023), HAHE accreditation standards, and Study in Greece statutory guidelines on <time dateTime="2026-11-27" className="font-bold text-petrol-800">27 November 2026</time>.
+            <strong>Editorial &amp; Compliance Review:</strong> Reviewed by <Link href="/author/abdullah-al-rakib" className="font-bold text-petrol-800 underline underline-offset-4 hover:text-emerald-700">Abdullah Al Rakib</Link> (Founder &amp; CEO, EduExpress International) and the Senior Counseling Desk at Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209. Verified against Hellenic Ministry of Migration and Asylum (Law 5038/2023), HAHE accreditation standards, and active Greece partner admissions checklists on <time dateTime="2027-01-02" className="font-bold text-petrol-800">2 January 2027</time>.
           </p>
           <p className="mt-2 text-amber-900">
             <strong>Mandatory Standard Disclaimer:</strong> EduExpress International provides admission and visa-application guidance under written service terms. Final admission, scholarship award, and Type D visa or e-Permit decisions rest solely with the respective Greek universities and Hellenic consular/immigration authorities.
@@ -435,10 +435,10 @@ export default async function GreeceStudentVisaPage() {
         <div className={kit.wrap}>
           <div className="mx-auto max-w-3xl">
             <div className="mb-8 text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">HAHE &amp; Type D Visa Audit</span>
-              <h2 className="mt-1 text-2xl font-bold sm:text-3xl text-petrol-800">Check Your Greece Public University &amp; Visa Eligibility</h2>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">Greece Admission &amp; Type D Visa Audit</span>
+              <h2 className="mt-1 text-2xl font-bold sm:text-3xl text-petrol-800">Check Your Greece Partner University &amp; Visa Eligibility</h2>
               <p className="mt-2 text-sm text-slate-600">
-                Share your academic results, IELTS score, and budget. Our Dhanmondi team will match you with low-tuition Greek public universities and audit your Type D visa file within one working day.
+                Share your academic results, IELTS/MOI status, and budget. Our Dhanmondi team will match you with our 5 active Greece partner institutions and audit your Type D visa file within one working day.
               </p>
             </div>
             <div className="rounded-3xl border border-rule bg-white p-6 shadow-sm sm:p-10">

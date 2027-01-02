@@ -54,7 +54,7 @@ export const MOU_LEGAL_CLAUSES: ReadonlyArray<{ title: string; body: string }> =
   },
   {
     title: '3. Schedule A Commercial Model & Live Portal Rate Governance',
-    body: 'This Master MOU establishes the permanent legal framework, while destination-specific Service Charges, China wholesale packages, Commission Split ratios, and any partner-specific negotiated volume discounts are published dynamically inside the authenticated Partner Portal (portal.eduexpressint.com/pricing) as Live Schedule A. Rate updates or mutually negotiated offers published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU, while previously submitted dossiers remain locked at their submission-time rates.',
+    body: 'This Master MOU establishes the permanent legal framework, while destination-specific Service Charges, China wholesale packages, Partner Commission schedules ($800 - $1,800 USD/student), and any partner-specific negotiated volume discounts are published dynamically inside the authenticated Partner Portal (portal.eduexpressint.com/pricing) as Live Schedule A. Rate updates or mutually negotiated offers published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU, while previously submitted dossiers remain locked at their submission-time rates.',
   },
   {
     title: '4. Payment Milestones, ClearCost™ Separation & Refunds',
@@ -766,7 +766,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
 
   drawSubheading('6.1 Live Schedule A Governance (Flexible Rates Without Re-Signing Master MOU)');
   drawParagraph(
-    'Because university quotas, airline fares, embassy tariffs, and destination commission structures may evolve or be mutually negotiated per intake, both parties agree that this Master MOU governs the permanent legal relationship, while country-by-country Service Charges, Commission Split percentages, and custom agency overrides published inside the authenticated EduExpress B2B Partner Portal (portal.eduexpressint.com/pricing) constitute the live Schedule A. Rate updates or custom partner discounts published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU; student files already submitted remain locked at the written rate active on their submission date.',
+    'Because university quotas, airline fares, embassy tariffs, and destination commission schedules may evolve or be mutually negotiated per intake, both parties agree that this Master MOU governs the permanent legal relationship, while country-by-country Service Charges, Partner Commission rates ($800 - $1,800 USD/student), and custom agency overrides published inside the authenticated EduExpress B2B Partner Portal (portal.eduexpressint.com/pricing) constitute the live Schedule A. Rate updates or custom partner discounts published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU; student files already submitted remain locked at the written rate active on their submission date.',
   );
 
   if (embedSchedule) {
@@ -815,7 +815,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
         [
           [
             'Commission-Based Countries (e.g., Malaysia, Cyprus, North Cyprus, Greece, eligible UK / Partner Universities)',
-            `${schedule.commissionShareMinPct}% - ${schedule.commissionShareMaxPct}% Commission Share (or mutually discussed)`,
+            '$800 - $1,800 USD/student',
             schedule.commissionNegotiableNote,
           ],
           [
@@ -829,7 +829,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
     } else {
       drawSubheading(`6.2 International Partner Wholesale Schedule (${schedule.effectiveLabel})`);
       drawTable(
-        ['Destination / Track', 'Wholesale Rate / Commission Split', 'Milestone & Governance'],
+        ['Destination / Track', 'Wholesale Rate / Partner Commission', 'Milestone & Governance'],
         [
           [
             'China Net-Fee Processing (Standard / Silver / Gold Tier)',
@@ -838,7 +838,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
           ],
           [
             'Commission-Based Destinations (Malaysia, Cyprus, North Cyprus, Greece, UK, Partner Unis)',
-            `${schedule.commissionShareMinPct}% - ${schedule.commissionShareMaxPct}% Commission Share (or fixed USD table in Portal)`,
+            '$800 - $1,800 USD/student (exact program table in Portal)',
             'Payable after verified student enrollment and full first-year/semester tuition clearance.',
           ],
         ],
@@ -848,7 +848,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
   } else {
     // Live Portal Schedule A Only Mode (zero hardcoded tariffs or commission percentages)
     const boxLines = wrapText(
-      'By mutual agreement, specific country Service Charges, China package tariffs, Commission Split ratios, and partner volume discounts are NOT hardcoded inside this Master MOU PDF. All live commercial figures, country-wise visibility settings, and partner-specific negotiated rates are published inside the authenticated EduExpress B2B Partner Portal (portal.eduexpressint.com/pricing) and confirmed in writing on each student ClearCost sheet prior to filing.',
+      'By mutual agreement, specific country Service Charges, China package tariffs, Partner Commission rates, and partner volume discounts are NOT hardcoded inside this Master MOU PDF. All live commercial figures, country-wise visibility settings, and partner-specific negotiated rates are published inside the authenticated EduExpress B2B Partner Portal (portal.eduexpressint.com/pricing) and confirmed in writing on each student ClearCost sheet prior to filing.',
       fontRegular,
       8.1,
       contentWidth - 22,
@@ -893,7 +893,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
 
   drawSubheading('7.1 Payment Triggers & 15-Day Settlement Window');
   drawParagraph(
-    'Party B shall settle applicable invoices within fifteen (15) calendar days of reaching the contractual milestone (JW202 issuance for the China JW202 Package; Visa approval strictly prior to air ticket purchase for the China Full Package; Visa approval for other service-charge destinations). For commission-based destinations, Party A settles Party B’s verified commission share within 15 business days after receiving cleared commission remittance from the host institution. Party A shall issue written reminder notice before placing any overdue account on temporary hold.',
+    'Party B shall settle applicable invoices within fifteen (15) calendar days of reaching the contractual milestone (JW202 issuance for the China JW202 Package; Visa approval strictly prior to air ticket purchase for the China Full Package; Visa approval for other service-charge destinations). For commission-based destinations, Party A settles Party B’s verified partner commission within 15 business days after confirmed student enrollment and tuition clearance. Party A shall issue written reminder notice before placing any overdue account on temporary hold.',
   );
 
   drawSubheading('7.2 University Application Fees, Tuition & Security Deposits (ClearCost Separation)');
@@ -945,7 +945,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
   // =========================================================================
   drawSectionHeading('8', 'Non-Poaching & Confidentiality');
   drawParagraph(
-    'Every student dossier submitted under Party B’s registered agency code remains exclusively attributed to Party B. Party A covenants not to independently market to, solicit, bypass, or reassign Party B’s students without Party B’s prior written authorization. Both parties shall treat all non-public commercial schedules, commission splits, university contacts, operational SOPs, and student records as strictly confidential during the term of this MOU and for two (2) years following expiration or termination.',
+    'Every student dossier submitted under Party B’s registered agency code remains exclusively attributed to Party B. Party A covenants not to independently market to, solicit, bypass, or reassign Party B’s students without Party B’s prior written authorization. Both parties shall treat all non-public commercial schedules, partner commission schedules, university contacts, operational SOPs, and student records as strictly confidential during the term of this MOU and for two (2) years following expiration or termination.',
   );
 
   drawSectionHeading('9', 'Data Protection & Student Privacy');

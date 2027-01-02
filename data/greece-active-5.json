@@ -1,0 +1,2094 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02",
+  "country": "Greece",
+  "destinationSlug": "greece",
+  "jurisdiction": "Hellenic Republic (EU & Schengen Member State)",
+  "currencyCode": "EUR",
+  "currencySymbol": "€",
+  "commissionSplit": {
+    "eduexpressRetainedPct": 30,
+    "partnerSharePct": 70
+  },
+  "universities": [
+    {
+      "slug": "university-of-york-europe-campus",
+      "legacySlugs": [
+        "university-of-york-greece",
+        "city-college-thessaloniki"
+      ],
+      "name": "University of York Europe Campus",
+      "aliases": [
+        "University of York, Greece",
+        "CITY College",
+        "York Europe Campus"
+      ],
+      "city": "Thessaloniki",
+      "location": "Thessaloniki, Greece (EU / Schengen)",
+      "institutionType": "UK Russell Group Europe Campus (Thessaloniki)",
+      "rankingWorld": 154,
+      "officialUrl": "https://yorkeuropecampus.eu",
+      "logo": "/images/universities/logos/university-of-york-europe-campus.webp",
+      "intakes": [
+        "October (Fall)"
+      ],
+      "openIntakeLabel": "Fall",
+      "levels": [
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 7,900 / year",
+      "tuitionMinLocal": 7900,
+      "tuitionMaxLocal": 10600,
+      "applicationFeeLocal": 390,
+      "depositLocal": 3290,
+      "depositDisplay": "EUR 3,290",
+      "minAcademicPercent": 60,
+      "maxStudyGapYears": 10,
+      "ieltsOverall": 5.5,
+      "ieltsMinBand": 5,
+      "moiAccepted": true,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 5,
+      "offerTatLabel": "5 Working Days",
+      "commissionTatLabel": "Cut & Pay",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "Cut & Pay · Partner receives €1,050 EUR across all levels (Bachelor & Master).",
+      "commissionClawbackNote": "Cut & Pay settlement under Greece B2B partner terms; verified student enrolment & deposit settlement required.",
+      "deadlineApplication": "Apply 12–16 weeks before Fall (October) intake for Greece National Type-D Visa",
+      "badges": [
+        "Schengen EU · Greece",
+        "UK Russell Group Degree",
+        "THE World #154 (2026)",
+        "MOI Accepted"
+      ],
+      "majors": "Business Studies (Accounting & Finance, Hospitality, Management, Marketing), Computer Science (AI & Data Science, Business Informatics, Web Technologies), Psychology, Communication & Digital Media, English Literature, Business Analytics, Digital Marketing, Finance & Risk, Neuromarketing, Clinical Neuropsychology, Counselling, TESOL, European & International Business Law (LLM)",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "Undergraduate: Minimum 60% (GPA 3.00/5.00 in HSC / A-Levels / Equivalent) attested by MoFA Dhaka; Study gap up to 5 years",
+        "Postgraduate: Minimum 2.60/4.00 (60%) in recognized Bachelor's degree; Study gap up to 10 years",
+        "English Proficiency: UG IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI; PG IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI",
+        "MoFA-attested Police Clearance, Medical Fitness Certificate, EUR 30,000 travel insurance & Type-D Visa bank solvency (€4,800–€6,000+)"
+      ],
+      "tuitionDetails": [
+        "Bachelor's Programmes (4 Years, UK University of York Degree): EUR 7,900 / year · Registration Fee: EUR 390 · Initial Deposit: EUR 3,290.",
+        "Master's Programmes (1 Year, UK University of York Degree): EUR 7,900 total programme fee (Clinical Neuropsychology MA with Practicum, 2 Years: EUR 10,600) · Registration Fee: EUR 390 · Initial Deposit: EUR 3,290.",
+        "Rankings & Degree Award: University of York (UK Russell Group · Top 8% Globally · No. 154 in THE World University Rankings 2026) awarded at the Thessaloniki Europe Campus.",
+        "MOI Accepted (Bachelor & Master) · Study gap accepted up to 5 years (UG) / 10 years (PG) · Offer TAT: 5 working days.",
+        "Indicative BDT planning assumption: 1 EUR ≈ 132 BDT (confirm live Authorized Dealer bank TT selling rate before Student File SWIFT wire).",
+        "EduExpress Greece Consultancy Fee (B2C): BDT 0 upfront file-opening charge; BDT 100,000 payable strictly after National Type-D Visa approval."
+      ],
+      "notes": [
+        "Earn a full UK Russell Group degree from the University of York (THE #154 World, 2026) at its Europe Campus in Thessaloniki, Greece (EU & Schengen).",
+        "MOI accepted at both Bachelor's and Master's levels; generous study gap acceptance (up to 5 years UG, up to 10 years PG); 5 working days offer TAT.",
+        "Transparent EUR 7,900 tuition across 11 Bachelor's and 11 one-year Master's tracks (Clinical Neuropsychology 2-year MA: EUR 10,600) with EUR 390 registration fee and EUR 3,290 deposit."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit (Bachelor's & Master's)",
+          "cost": "EUR 3,290",
+          "amountLocalMin": 3290,
+          "amountLocalMax": 3290,
+          "recipient": "University of York Europe Campus",
+          "refundable": "conditional",
+          "notes": "Payable via Bangladesh Bank Student File SWIFT transfer."
+        },
+        {
+          "item": "Registration Fee",
+          "cost": "EUR 390",
+          "amountLocalMin": 390,
+          "amountLocalMax": 390,
+          "recipient": "University of York Europe Campus",
+          "refundable": "no",
+          "notes": "Official institutional registration fee for Bachelor's and Master's programmes."
+        },
+        {
+          "item": "Greece National Type-D Visa & Biometric e-Permit",
+          "cost": "EUR 90 (Visa) + EUR 166 (e-Permit)",
+          "amountLocalMin": 256,
+          "amountLocalMax": 256,
+          "recipient": "Embassy of Greece / Ministry of Migration",
+          "refundable": "no",
+          "notes": "Statutory consular visa fee (€90) and post-arrival residence permit fee (€150 + €16 card)."
+        },
+        {
+          "item": "EduExpress Greece Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after Type-D visa approval."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Bachelor",
+          "name": "Business Studies (Accounting & Finance) – BA (Hons)",
+          "subject": "Accounting & Finance",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Business Studies (Hotel & Hospitality Management) – BA (Hons)",
+          "subject": "Hospitality & Tourism",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Business Studies (Management) – BA (Hons)",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Business Studies (Marketing) – BA (Hons)",
+          "subject": "Marketing & Business",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Computer Science (Artificial Intelligence and Data Science) – BSc (Hons)",
+          "subject": "Computer Science & AI",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Computer Science (Business Informatics) – BSc (Hons)",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Computer Science (General) – BSc (Hons)",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Computer Science (Web Technologies) – BSc (Hons)",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Psychology – BSc (Hons)",
+          "subject": "Psychology",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Communication and Digital Media – BA (Hons)",
+          "subject": "Communication & Media",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Bachelor",
+          "name": "English Language, Linguistics and Literature – BA (Hons)",
+          "subject": "Languages & Humanities",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels / Equivalent) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290 · Passport validity ≥ 2.5 years"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Business Analytics and Decision Sciences – MSc",
+          "subject": "Business Analytics & Data",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Digital Marketing and Social Media – MA",
+          "subject": "Digital Marketing",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Finance and Risk Management – MSc",
+          "subject": "Finance & Risk",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Marketing, Advertising and Public Relations – MA",
+          "subject": "Marketing & PR",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Neuromarketing – MSc",
+          "subject": "Marketing & Psychology",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Artificial Intelligence and Data Science – MSc",
+          "subject": "Computer Science & AI",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Web and Mobile Development – MSc",
+          "subject": "Computer Science & IT",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Clinical Neuropsychology – MA (with Practicum)",
+          "subject": "Psychology",
+          "duration": "2 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 10,600 total (2 years)",
+          "tuitionMinLocal": 10600,
+          "tuitionMaxLocal": 10600,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Counselling and Psychotherapy – MSc",
+          "subject": "Psychology",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Applied Linguistics with TESOL – MA",
+          "subject": "Education & Languages",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "Clinical Psychology – MSc",
+          "subject": "Psychology",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        },
+        {
+          "level": "Master",
+          "name": "European & International Business Law – LLM",
+          "subject": "Law",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 7,900 / year",
+          "tuitionMinLocal": 7900,
+          "tuitionMaxLocal": 7900,
+          "depositLocal": 3290,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.5 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "Registration Fee: EUR 390 · Initial Deposit: EUR 3,290"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 3,290."
+        }
+      ]
+    },
+    {
+      "slug": "epsilon-college-greece",
+      "legacySlugs": [
+        "epsilon-college"
+      ],
+      "name": "Epsilon College",
+      "aliases": [
+        "Epsilon College, Greece",
+        "Epsilon College Athens",
+        "Epsilon College Thessaloniki"
+      ],
+      "city": "Athens",
+      "location": "Athens & Thessaloniki, Greece (EU / Schengen)",
+      "institutionType": "Private College — University of Northampton UK Degrees",
+      "rankingWorld": null,
+      "officialUrl": "https://epsiloncollege.gr",
+      "logo": "/images/universities/logos/epsilon-college-greece.webp",
+      "intakes": [
+        "March",
+        "May",
+        "October"
+      ],
+      "openIntakeLabel": "March, May",
+      "levels": [
+        "Foundation",
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 6,000 – EUR 7,000 / year",
+      "tuitionMinLocal": 6000,
+      "tuitionMaxLocal": 7500,
+      "applicationFeeLocal": 0,
+      "depositLocal": null,
+      "depositDisplay": "Tuition Fee After Visa",
+      "minAcademicPercent": 55,
+      "maxStudyGapYears": 10,
+      "ieltsOverall": 5.5,
+      "ieltsMinBand": 5,
+      "moiAccepted": true,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 3,
+      "offerTatLabel": "3 Working Days",
+      "commissionTatLabel": "30 days",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "30 Days Settlement · Partner receives €1,050 EUR across all levels (Foundation, Bachelor & Master).",
+      "commissionClawbackNote": "Commission paid within 30 days of verified student enrolment & post-visa tuition settlement.",
+      "deadlineApplication": "Open for March, May & October intakes (apply 10–14 weeks ahead for Type-D visa)",
+      "badges": [
+        "Schengen EU · Greece",
+        "University of Northampton UK Degree",
+        "Tuition Fee After Visa",
+        "MOI Accepted (PG)"
+      ],
+      "majors": "English Foundation, Web Development & Cyber Security, Computer Science, Business Computing, Business Studies, International Tourism Management, Computing (Internet Tech & Security), Business Information Systems, Computer Network Engineering, HRM, Accounting & Finance, International Hotel Management, MBA",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "Foundation: Min 55% in last qualification · IELTS 4.5 (min 4.0 each) / PTE 43 / TOEFL iBT 42 / Duolingo 90 (MOI not accepted)",
+        "Undergraduate: Min 55% (GPA 2.75/5.0 in HSC / A-Levels) · IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 (MOI not accepted; gap up to 5 yrs)",
+        "Postgraduate: Min 2.2/4.0 (55%) in Bachelor's · IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted (gap up to 10 yrs)",
+        "MoFA-attested Police Clearance, Medical Certificate & Type-D Visa bank solvency (€4,800–€6,000+)"
+      ],
+      "tuitionDetails": [
+        "Foundation Program (1 Year — English Language): EUR 6,000 total tuition.",
+        "Undergraduate Programmes (3 Years — University of Northampton UK Degree): EUR 7,000 / year.",
+        "Postgraduate Programmes (1.5 Years — University of Northampton UK Degree): EUR 7,500 total tuition fee.",
+        "Key Advantage: Tuition Fee After Visa (no large upfront tuition deposit required before visa approval) · Campuses in Athens & Thessaloniki.",
+        "Entry Criteria: 55% minimum academics; MOI accepted for Postgraduate; Study gap up to 5 years (Fdn/UG) & 10 years (PG); Offer TAT 3 working days.",
+        "EduExpress Greece Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after National Type-D Visa approval."
+      ],
+      "notes": [
+        "Campuses in both Athens and Thessaloniki awarding British degrees in partnership with the University of Northampton (UK).",
+        "Tuition Fee After Visa model reduces pre-visa financial risk for Bangladeshi families.",
+        "MOI accepted for Postgraduate tracks; 3-working-day offer turnaround; flexible March & May intakes."
+      ],
+      "fees": [
+        {
+          "item": "Pre-Visa Tuition Deposit",
+          "cost": "EUR 0 (Tuition Fee After Visa)",
+          "amountLocalMin": 0,
+          "amountLocalMax": 0,
+          "recipient": "Epsilon College",
+          "refundable": "yes",
+          "notes": "Tuition fee payable after Type-D visa approval."
+        },
+        {
+          "item": "Greece National Type-D Visa & Biometric e-Permit",
+          "cost": "EUR 90 (Visa) + EUR 166 (e-Permit)",
+          "amountLocalMin": 256,
+          "amountLocalMax": 256,
+          "recipient": "Embassy of Greece / Ministry of Migration",
+          "refundable": "no",
+          "notes": "Statutory consular visa fee (€90) and post-arrival residence permit fee (€150 + €16 card)."
+        },
+        {
+          "item": "EduExpress Greece Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after Type-D visa approval."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Foundation",
+          "name": "Foundation in English Language",
+          "subject": "English Language & Foundation",
+          "duration": "1 year",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 4.5,
+          "ieltsMinBand": 4,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% in last academic qualification · Study gap up to 5 years",
+            "English: IELTS 4.5 (min 4.0 each) / PTE 43 / TOEFL iBT 42 / Duolingo 90 (MOI not accepted)",
+            "Tuition Fee After Visa · Campuses in Athens & Thessaloniki · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc (Hons) Web Development & Cyber Security",
+          "subject": "Computer Science & Cyber Security",
+          "duration": "3 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,000 / year",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% (GPA 2.75/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 (MOI not accepted)",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc (Hons) Computer Science",
+          "subject": "Computer Science & IT",
+          "duration": "3 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,000 / year",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% (GPA 2.75/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 (MOI not accepted)",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc (Hons) Business Computing",
+          "subject": "Business Computing & IT",
+          "duration": "3 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,000 / year",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% (GPA 2.75/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 (MOI not accepted)",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA (Hons) Business Studies",
+          "subject": "Business & Management",
+          "duration": "3 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,000 / year",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% (GPA 2.75/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 (MOI not accepted)",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA (Hons) International Tourism Management",
+          "subject": "Hospitality & Tourism",
+          "duration": "3 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,000 / year",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 55% (GPA 2.75/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 5.5 (5 each) / PTE 51 (46 each) / TOEFL iBT 63 / Duolingo 95 (MOI not accepted)",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MSc Computing (Internet Technology & Security)",
+          "subject": "Computer Science & Cyber Security",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MSc Business Information Systems",
+          "subject": "Information Systems & IT",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MSc Computer Network Engineering",
+          "subject": "Network Engineering",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MSc Human Resource Management",
+          "subject": "Human Resource Management",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MSc Accounting and Finance",
+          "subject": "Accounting & Finance",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MA International Hotel Management",
+          "subject": "Hospitality & Tourism",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        },
+        {
+          "level": "Master",
+          "name": "MBA (Master of Business Administration)",
+          "subject": "Business & Management",
+          "duration": "1.5 years",
+          "intakes": [
+            "March",
+            "May",
+            "October"
+          ],
+          "tuition": "EUR 7,500 total (1.5 years)",
+          "tuitionMinLocal": 7500,
+          "tuitionMaxLocal": 7500,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.2/4.0 (55%) in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0 (5.5 each) / PTE 55 / TOEFL iBT 87 / Duolingo 110 / MOI Accepted",
+            "University of Northampton UK Degree · Tuition Fee After Visa"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Tuition fee after visa."
+        }
+      ]
+    },
+    {
+      "slug": "city-unity-college-greece",
+      "legacySlugs": [
+        "city-unity-college"
+      ],
+      "name": "City Unity College",
+      "aliases": [
+        "City Unity College, Greece",
+        "CityU Greece"
+      ],
+      "city": "Athens",
+      "location": "Athens, Greece (EU / Schengen)",
+      "institutionType": "Private College — UK Degree Partner (Cardiff Met / Coventry / London Met)",
+      "rankingWorld": null,
+      "officialUrl": "https://www.cityu.gr",
+      "logo": "/images/universities/logos/city-unity-college-greece.webp",
+      "intakes": [
+        "October (Fall)"
+      ],
+      "openIntakeLabel": "Fall",
+      "levels": [
+        "Foundation",
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 6,000 – EUR 6,500 / year",
+      "tuitionMinLocal": 6000,
+      "tuitionMaxLocal": 11000,
+      "applicationFeeLocal": 0,
+      "depositLocal": 300,
+      "depositDisplay": "EUR 300",
+      "minAcademicPercent": 60,
+      "maxStudyGapYears": 10,
+      "ieltsOverall": 6,
+      "ieltsMinBand": 5.5,
+      "moiAccepted": true,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 3,
+      "offerTatLabel": "3 Working Days",
+      "commissionTatLabel": "30 Days",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "30 Days Settlement · Partner receives €700 EUR across all levels (Foundation, Bachelor & Master).",
+      "commissionClawbackNote": "Commission paid within 30 days of verified student enrolment & tuition settlement.",
+      "deadlineApplication": "Apply 12–16 weeks before Fall (October) intake for Greece National Type-D Visa",
+      "badges": [
+        "Schengen EU · Athens",
+        "Cardiff Met UK Degree",
+        "EUR 300 Deposit · Tuition After Visa",
+        "MOI Accepted (UG & PG)"
+      ],
+      "majors": "English Foundation, Business & Management, Hospitality and Events Management, Psychology, Computer Science, MBA, Health Psychology, LLM International Business",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "Foundation: Min 60% in last qualification · IELTS 4.5 (min 4.0 each) / PTE 43 / TOEFL iBT 42 (MOI not accepted; gap up to 5–10 yrs)",
+        "Undergraduate: Min 60% (GPA 3.0/5.0 in HSC / A-Levels) · IELTS 6.0 (min 5.5 each) / PTE 59 / TOEFL iBT 72 / MOI Accepted (gap up to 5 yrs)",
+        "Postgraduate: Min 2.6/4.0 (60%) in Bachelor's · MOI / IELTS 6.5 / Oxford Placement Test if no certificate (gap up to 10 yrs)",
+        "MoFA-attested Police Clearance, Medical Certificate & Type-D Visa bank solvency (€4,800–€6,000+)"
+      ],
+      "tuitionDetails": [
+        "Foundation Program (1 Year — English Language): EUR 6,000 / year · Initial Deposit: EUR 300.",
+        "Bachelor's Programs (3 Years — UK Partner Degree): EUR 6,500 / year · Initial Deposit: EUR 300 (Tuition Fee After Visa).",
+        "Master's Programs (1.5 Years MBA / MSc Health Psychology; 1 Year LLM International Business): EUR 11,000 total programme fee · Initial Deposit: EUR 300.",
+        "Campus in Athens · Earn UK Degrees (Cardiff Metropolitan University & UK partners) · MOI Accepted (UG & PG) · Offer TAT 3 working days.",
+        "EduExpress Greece Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after National Type-D Visa approval."
+      ],
+      "notes": [
+        "25+ years institution in central Athens partnering with UK universities (including Cardiff Metropolitan University) for internationally recognized degrees.",
+        "Minimal EUR 300 initial deposit with Tuition Fee After Visa policy; MOI accepted for Undergraduate & Postgraduate (plus Oxford Placement Test option for PG).",
+        "Study gap up to 5 years (UG) and 10 years (PG); 3-working-day offer turnaround."
+      ],
+      "fees": [
+        {
+          "item": "Initial Deposit (Foundation, Bachelor & Master)",
+          "cost": "EUR 300",
+          "amountLocalMin": 300,
+          "amountLocalMax": 300,
+          "recipient": "City Unity College",
+          "refundable": "conditional",
+          "notes": "Minimal initial deposit; full tuition payable after Type-D visa approval."
+        },
+        {
+          "item": "Greece National Type-D Visa & Biometric e-Permit",
+          "cost": "EUR 90 (Visa) + EUR 166 (e-Permit)",
+          "amountLocalMin": 256,
+          "amountLocalMax": 256,
+          "recipient": "Embassy of Greece / Ministry of Migration",
+          "refundable": "no",
+          "notes": "Statutory consular visa fee (€90) and post-arrival residence permit fee (€150 + €16 card)."
+        },
+        {
+          "item": "EduExpress Greece Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after Type-D visa approval."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Foundation",
+          "name": "Foundation in English Language",
+          "subject": "English Language & Foundation",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 6,000 / year",
+          "tuitionMinLocal": 6000,
+          "tuitionMaxLocal": 6000,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 4.5,
+          "ieltsMinBand": 4,
+          "moiAccepted": false,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 60% in last qualification · Study gap up to 5–10 years",
+            "English: IELTS 4.5 (min 4.0 each) / PTE 43 / TOEFL iBT 42 (MOI not accepted)",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · Offer TAT: 3 working days"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BA in Business & Management",
+          "subject": "Business & Management",
+          "duration": "3 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 6.0 (min 5.5 each) / PTE 59 / TOEFL iBT 72 / MOI Accepted",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc (Hons) Hospitality and Events Mgt",
+          "subject": "Hospitality & Tourism",
+          "duration": "3 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 6.0 (min 5.5 each) / PTE 59 / TOEFL iBT 72 / MOI Accepted",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc (Hons) Psychology",
+          "subject": "Psychology",
+          "duration": "3 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 6.0 (min 5.5 each) / PTE 59 / TOEFL iBT 72 / MOI Accepted",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BSc in Computer Science",
+          "subject": "Computer Science & IT",
+          "duration": "3 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 6,500 / year",
+          "tuitionMinLocal": 6500,
+          "tuitionMaxLocal": 6500,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 60% (GPA 3.0/5.0 in HSC / A-Levels) · Study gap up to 5 years",
+            "English: IELTS 6.0 (min 5.5 each) / PTE 59 / TOEFL iBT 72 / MOI Accepted",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Master",
+          "name": "Master's in Business Administration",
+          "subject": "Business & Management",
+          "duration": "1.5 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 11,000 total (1.5 years)",
+          "tuitionMinLocal": 11000,
+          "tuitionMaxLocal": 11000,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: MOI Accepted / IELTS 6.5 / Oxford Placement Test if no certificate",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Master",
+          "name": "MSc in Health Psychology",
+          "subject": "Psychology & Health",
+          "duration": "1.5 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 11,000 total (1.5 years)",
+          "tuitionMinLocal": 11000,
+          "tuitionMaxLocal": 11000,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: MOI Accepted / IELTS 6.5 / Oxford Placement Test if no certificate",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        },
+        {
+          "level": "Master",
+          "name": "LLM International Business",
+          "subject": "Law",
+          "duration": "1 year",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "EUR 11,000 total (1 year)",
+          "tuitionMinLocal": 11000,
+          "tuitionMaxLocal": 11000,
+          "depositLocal": 300,
+          "minAcademicPercent": 60,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6.5,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 3,
+          "eligibility": [
+            "Academic: Minimum 2.6/4.0 (60%) in Bachelor's degree · Study gap up to 10 years",
+            "English: MOI Accepted / IELTS 6.5 / Oxford Placement Test if no certificate",
+            "Initial Deposit: EUR 300 · Tuition Fee After Visa · UK Partner Degree"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 700,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: EUR 300."
+        }
+      ]
+    },
+    {
+      "slug": "university-of-western-macedonia",
+      "legacySlugs": [
+        "uowm"
+      ],
+      "name": "University of Western Macedonia (UOWM)",
+      "aliases": [
+        "UOWM",
+        "University of Western Macedonia"
+      ],
+      "city": "Kozani",
+      "location": "Kozani, Western Macedonia, Greece (EU / Schengen)",
+      "institutionType": "Public University (EU · HAHE)",
+      "rankingWorld": null,
+      "officialUrl": "https://www.uowm.gr",
+      "logo": "/images/universities/logos/university-of-western-macedonia.webp",
+      "intakes": [
+        "September"
+      ],
+      "openIntakeLabel": "September",
+      "levels": [
+        "Bachelor"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "EUR 7,000 / year",
+      "tuitionMinLocal": 7000,
+      "tuitionMaxLocal": 7000,
+      "applicationFeeLocal": 0,
+      "depositLocal": 1000,
+      "depositDisplay": "EUR 1,000",
+      "minAcademicPercent": 65,
+      "maxStudyGapYears": 5,
+      "ieltsOverall": 5.5,
+      "ieltsMinBand": 5,
+      "moiAccepted": false,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 1,
+      "offerTatLabel": "1 Day",
+      "commissionTatLabel": "Cut & Pay",
+      "commissionBasis": "FIXED_EUR",
+      "commissionAoaNote": "Cut & Pay · Partner receives €1,050 EUR.",
+      "commissionClawbackNote": "Cut & Pay settlement under Greece B2B partner terms; verified student enrolment & deposit required.",
+      "deadlineApplication": "Apply 12–16 weeks before September intake for Greece National Type-D Visa",
+      "badges": [
+        "Schengen EU · Public State University",
+        "HAHE Accredited",
+        "1-Day Offer TAT",
+        "EUR 1,000 Deposit"
+      ],
+      "majors": "Economics and Sustainable Development",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "Academic Marksheets & Certificates (Minimum GPA 65%; A-Levels: minimum Grade C in all subjects) attested by MoFA Dhaka; Study gap up to 5 years",
+        "English Proficiency: IELTS 5.5 / TOEFL iBT 72 / PTE 59 / Duolingo 100 / Password 6.0 (MOI not accepted)",
+        "MoFA-attested Police Clearance, Medical Certificate & Type-D Visa bank solvency (€4,800–€6,000+)"
+      ],
+      "tuitionDetails": [
+        "BSc in Economics and Sustainable Development (4 Years — Public Greek State University Degree): First Year Tuition Fee EUR 7,000 / year.",
+        "Initial Deposit: EUR 1,000.",
+        "Entry Requirements: Minimum GPA 65% (A-Levels minimum Grade C in all subjects); IELTS 5.5 / TOEFL iBT 72 / PTE 59 / Duolingo 100 / Password 6.0; MOI not accepted; Study gap up to 5 years; Passport validity ≥ 2.5 years.",
+        "Fast 1-day offer turnaround.",
+        "EduExpress Greece Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after National Type-D Visa approval."
+      ],
+      "notes": [
+        "HAHE-accredited Greek public state university in Western Macedonia (EU & Schengen Member State) awarding full European Bologna ECTS degrees.",
+        "Fast 1-day offer turnaround and modest EUR 1,000 initial deposit.",
+        "MOI is NOT accepted (official IELTS 5.5 / TOEFL 72 / PTE 59 / Duolingo 100 / Password 6.0 required); study gap up to 5 years."
+      ],
+      "fees": [
+        {
+          "item": "Initial Tuition Deposit",
+          "cost": "EUR 1,000",
+          "amountLocalMin": 1000,
+          "amountLocalMax": 1000,
+          "recipient": "University of Western Macedonia",
+          "refundable": "conditional",
+          "notes": "Initial deposit payable via Bangladesh Bank Student File SWIFT wire."
+        },
+        {
+          "item": "Greece National Type-D Visa & Biometric e-Permit",
+          "cost": "EUR 90 (Visa) + EUR 166 (e-Permit)",
+          "amountLocalMin": 256,
+          "amountLocalMax": 256,
+          "recipient": "Embassy of Greece / Ministry of Migration",
+          "refundable": "no",
+          "notes": "Statutory consular visa fee (€90) and post-arrival residence permit fee (€150 + €16 card)."
+        },
+        {
+          "item": "EduExpress Greece Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after Type-D visa approval."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Bachelor",
+          "name": "BSc in Economics and Sustainable Development",
+          "subject": "Economics & Sustainability",
+          "duration": "4 years",
+          "intakes": [
+            "September"
+          ],
+          "tuition": "EUR 7,000 / year",
+          "tuitionMinLocal": 7000,
+          "tuitionMaxLocal": 7000,
+          "depositLocal": 1000,
+          "minAcademicPercent": 65,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": false,
+          "offerTatDays": 1,
+          "eligibility": [
+            "Academic: GPA minimum 65% | A-Levels minimum Grade C in all subjects · Study gap up to 5 years",
+            "English: IELTS 5.5 / TOEFL iBT 72 / PTE 59 / Duolingo 100 / Password 6.0 (MOI not accepted)",
+            "Initial Deposit: EUR 1,000 · Passport validity ≥ 2.5 years · Offer TAT: 1 day"
+          ],
+          "b2bCommissionType": "FIXED_EUR",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "Cut & Pay · Partner commission /student. Deposit: EUR 1,000."
+        }
+      ]
+    },
+    {
+      "slug": "hellenic-american-college",
+      "legacySlugs": [
+        "haec",
+        "hellenic-american-university"
+      ],
+      "name": "Hellenic American College (HAEC)",
+      "aliases": [
+        "HAEC",
+        "Hellenic American College",
+        "Hellenic American University"
+      ],
+      "city": "Athens",
+      "location": "Athens, Greece (EU / Schengen)",
+      "institutionType": "American-Accredited College in Greece (Hellenic American University)",
+      "rankingWorld": null,
+      "officialUrl": "https://haec.gr",
+      "logo": "/images/universities/logos/hellenic-american-college.webp",
+      "intakes": [
+        "October (Fall)"
+      ],
+      "openIntakeLabel": "Fall",
+      "levels": [
+        "Bachelor",
+        "Master"
+      ],
+      "languages": [
+        "English"
+      ],
+      "tuitionSummary": "USD 9,450 – USD 10,313 / year",
+      "tuitionMinLocal": null,
+      "tuitionMaxLocal": null,
+      "applicationFeeLocal": 0,
+      "depositLocal": null,
+      "depositDisplay": "USD 10,313 (UG) / USD 9,450 (PG)",
+      "minAcademicPercent": 55,
+      "maxStudyGapYears": 10,
+      "ieltsOverall": 5.5,
+      "ieltsMinBand": 5,
+      "moiAccepted": true,
+      "passportValidityYears": 2.5,
+      "offerTatDays": 5,
+      "offerTatLabel": "5 Working Days",
+      "commissionTatLabel": "30 Days",
+      "commissionBasis": "FIXED_USD",
+      "commissionAoaNote": "30 Days Settlement · Partner receives $1,050 USD across all levels (Bachelor & Master).",
+      "commissionClawbackNote": "Commission paid in USD within 30 days of verified student enrolment & tuition settlement.",
+      "deadlineApplication": "Apply 12–16 weeks before Fall (October) intake for Greece National Type-D Visa",
+      "badges": [
+        "Schengen EU · Athens",
+        "US-Accredited Degree (HAU)",
+        "MOI Accepted",
+        "55% Academic Entry"
+      ],
+      "majors": "English Language & Literature, Music, Business Administration, Engineering, Informatics, Psychology, MBA, Stress and Health Management, Sales Management",
+      "documents": [
+        "Valid passport (minimum 2.5 years validity)",
+        "Undergraduate: Minimum 55% marks · IELTS 5.5–6.0 or MOI Accepted · Study gap up to 5 years",
+        "Postgraduate: Minimum 55% marks in Bachelor's · IELTS 6.0–6.5 or MOI Accepted · Study gap up to 10 years",
+        "MoFA-attested Police Clearance, Medical Certificate & Type-D Visa bank solvency (€4,800–€6,000+)"
+      ],
+      "tuitionDetails": [
+        "Undergraduate Programmes (4 Years — Hellenic American University US Degree in Athens): USD 10,313 / year (Initial Deposit: USD 10,313).",
+        "Postgraduate Programmes (2 Years — Hellenic American University US Degree in Athens): USD 9,450 / year (Initial Deposit: USD 9,450).",
+        "Official tuition and deposits are billed in US Dollars (USD); indicative BDT planning rate 1 USD ≈ 122 BDT.",
+        "Entry Criteria: 55% minimum academic marks; MOI Accepted (both UG & PG); Study gap up to 5 years (UG) & 10 years (PG); Offer TAT 5 working days.",
+        "EduExpress Greece Consultancy Fee (B2C): BDT 0 upfront; BDT 100,000 payable strictly after National Type-D Visa approval."
+      ],
+      "notes": [
+        "Located in central Athens offering US-accredited degrees in partnership with Hellenic American University (New Hampshire, USA).",
+        "Tuition and partner commissions are denominated in USD ($10,313/yr UG, $9,450/yr PG); 55% academic entry with MOI accepted and study gaps up to 5 yrs (UG) / 10 yrs (PG)."
+      ],
+      "fees": [
+        {
+          "item": "Initial Tuition Deposit — Undergraduate / Postgraduate",
+          "cost": "USD 10,313 (UG) / USD 9,450 (PG)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "Hellenic American College (HAEC)",
+          "refundable": "conditional",
+          "notes": "First-year tuition deposit billed in USD via Bangladesh Bank Student File SWIFT wire."
+        },
+        {
+          "item": "Greece National Type-D Visa & Biometric e-Permit",
+          "cost": "EUR 90 (Visa) + EUR 166 (e-Permit)",
+          "amountLocalMin": 256,
+          "amountLocalMax": 256,
+          "recipient": "Embassy of Greece / Ministry of Migration",
+          "refundable": "no",
+          "notes": "Statutory consular visa fee (€90) and post-arrival residence permit fee (€150 + €16 card)."
+        },
+        {
+          "item": "EduExpress Greece Consultancy Service Fee (B2C)",
+          "cost": "BDT 100,000 (100% After Visa)",
+          "amountLocalMin": null,
+          "amountLocalMax": null,
+          "recipient": "EduExpress International",
+          "refundable": "yes",
+          "notes": "BDT 0 upfront file-opening charge; payable strictly after Type-D visa approval."
+        }
+      ],
+      "scholarships": [],
+      "programs": [
+        {
+          "level": "Bachelor",
+          "name": "BA in English Language & Literature",
+          "subject": "Languages & Humanities",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 10,313 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks · Study gap up to 5 years",
+            "English: IELTS 5.5–6.0 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 10,313 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 10,313."
+        },
+        {
+          "level": "Bachelor",
+          "name": "Bachelor of Music",
+          "subject": "Arts & Music",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 10,313 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks · Study gap up to 5 years",
+            "English: IELTS 5.5–6.0 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 10,313 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 10,313."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BS in Business Administration",
+          "subject": "Business & Management",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 10,313 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks · Study gap up to 5 years",
+            "English: IELTS 5.5–6.0 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 10,313 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 10,313."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BS in Engineering",
+          "subject": "Engineering",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 10,313 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks · Study gap up to 5 years",
+            "English: IELTS 5.5–6.0 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 10,313 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 10,313."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BS in Informatics",
+          "subject": "Computer Science & IT",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 10,313 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks · Study gap up to 5 years",
+            "English: IELTS 5.5–6.0 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 10,313 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 10,313."
+        },
+        {
+          "level": "Bachelor",
+          "name": "BS in Psychology",
+          "subject": "Psychology",
+          "duration": "4 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 10,313 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 5,
+          "ieltsOverall": 5.5,
+          "ieltsMinBand": 5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks · Study gap up to 5 years",
+            "English: IELTS 5.5–6.0 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 10,313 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 10,313."
+        },
+        {
+          "level": "Master",
+          "name": "Master of Business Administration",
+          "subject": "Business & Management",
+          "duration": "2 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 9,450 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0–6.5 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 9,450 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 9,450."
+        },
+        {
+          "level": "Master",
+          "name": "MS in Informatics",
+          "subject": "Computer Science & IT",
+          "duration": "2 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 9,450 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0–6.5 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 9,450 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 9,450."
+        },
+        {
+          "level": "Master",
+          "name": "MS in Psychology",
+          "subject": "Psychology",
+          "duration": "2 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 9,450 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0–6.5 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 9,450 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 9,450."
+        },
+        {
+          "level": "Master",
+          "name": "MS in Stress and Health Management",
+          "subject": "Health & Psychology",
+          "duration": "2 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 9,450 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0–6.5 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 9,450 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 9,450."
+        },
+        {
+          "level": "Master",
+          "name": "MS in Sales Management",
+          "subject": "Business & Sales",
+          "duration": "2 years",
+          "intakes": [
+            "October"
+          ],
+          "tuition": "USD 9,450 / year",
+          "tuitionMinLocal": null,
+          "tuitionMaxLocal": null,
+          "depositLocal": null,
+          "minAcademicPercent": 55,
+          "maxStudyGapYears": 10,
+          "ieltsOverall": 6,
+          "ieltsMinBand": 5.5,
+          "moiAccepted": true,
+          "offerTatDays": 5,
+          "eligibility": [
+            "Academic: Minimum 55% marks in Bachelor's degree · Study gap up to 10 years",
+            "English: IELTS 6.0–6.5 or MOI Accepted",
+            "Annual Tuition & Initial Deposit: USD 9,450 / year · Offer TAT: 5 working days"
+          ],
+          "b2bCommissionType": "FIXED_USD",
+          "b2bCommissionValue": 1050,
+          "b2bNotes": "30 Days Settlement · Partner commission /student. Deposit: USD 9,450."
+        }
+      ]
+    }
+  ]
+}

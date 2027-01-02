@@ -7,10 +7,14 @@ export function CopyReferralCard({
   agencyCode,
   registerUrl,
   qrDataUrl,
+  brandName,
+  isWhiteLabel,
 }: {
   agencyCode: string;
   registerUrl: string;
   qrDataUrl: string;
+  brandName?: string;
+  isWhiteLabel?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
@@ -84,7 +88,10 @@ export function CopyReferralCard({
             </p>
             <a
               href={qrDataUrl}
-              download={`eduexpress-intake-${agencyCode}.png`}
+              download={`${(isWhiteLabel && brandName ? brandName : 'partner')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '') || 'partner'}-intake-${agencyCode}.png`}
               className="mt-2 inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline"
             >
               <Download className="h-3.5 w-3.5" /> Download PNG

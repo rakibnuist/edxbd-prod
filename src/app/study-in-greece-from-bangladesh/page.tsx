@@ -60,7 +60,7 @@ export async function generateMetadata() {
   return pageMetadata({
     title: 'Study in Greece from Bangladesh: Costs, Visa & Universities | EduExpress',
     description:
-      'Evidence-first guide to studying in Greece from Bangladesh: HAHE-accredited public universities, English-taught Business, Maritime & Engineering MSc, tuition (€1,000–€7,600), Type D Visa, and living costs.',
+      'Evidence-first guide to studying in Greece from Bangladesh: 5 active partner institutions (UK Russell Group, UK/US partner & HAHE public degrees), tuition (€6,000–€7,900/yr & USD $9,450–$10,313/yr), MOI options, Type D Visa, and living costs.',
     path: PATH,
     locale: 'en_BD',
     image: ogImage('greece', 'Study in Greece from Bangladesh — EduExpress International'),
@@ -71,17 +71,22 @@ const GREECE_FAQS = [
   {
     question: 'Are English-taught degree programs available in Greece for Bangladeshi students?',
     answer:
-      'Yes. Greece has expanded English-medium higher education significantly through public university consortia and accredited departments. Prominent offerings include specialized English Bachelor programs (such as NKUA’s BA in Archaeology & History and 6-Year English MD Medicine), prestigious English-taught Master’s degrees in Shipping, Finance, Logistics, and Data Science at Athens University of Economics and Business (AUEB), and cutting-edge engineering MSc programs at National Technical University of Athens (NTUA). All public programs carry official accreditation from the Hellenic Authority for Higher Education (HAHE).',
+      'Yes. EduExpress currently works with 5 verified active partner institutions in Greece offering 56 English-taught Foundation, Bachelor’s, and Master’s programs across Athens, Thessaloniki, and Kozani: University of York Europe Campus (UK Russell Group degrees), Epsilon College (University of Northampton UK degrees), City Unity College (UK partner degrees), University of Western Macedonia (HAHE-accredited Greek public university), and Hellenic American College (US-accredited degrees).',
   },
   {
-    question: 'How much does it cost to study in Greece for non-EU students?',
+    question: 'How much does it cost to study in Greece for Bangladeshi students?',
     answer:
-      'Greece is one of the most budget-friendly study destinations within the European Union. Tuition for English-taught Master’s programs at top public universities ranges from as low as €1,000 to €3,500 per year at NTUA and €7,000 to €7,600 for specialized shipping and business tracks at AUEB. International Bachelor’s programs generally cost between €3,500 and €6,000 per year (with English MD medicine at €12,000–€17,000/year). Monthly living costs in Athens or Thessaloniki range from €500 to €850 (approximately 65,000 to 110,000 BDT), including student housing, groceries, and transit.',
+      'Across our 5 active Greece partner institutions, Foundation programs start at €6,000 total, EUR-billed Bachelor’s degrees range from €6,500 to €7,900 per year (City Unity College, Epsilon College, University of Western Macedonia, and University of York Europe Campus), and EUR-billed Master’s programs range from €7,500 to €11,000 total (with University of York’s 1-year Master’s at €7,900). Hellenic American College (US-accredited) bills in USD at $10,313/year (Bachelor’s) and $9,450/year (Master’s). Notably, Epsilon College and City Unity College offer Tuition Fee After Visa options (€0 / €300 deposit). Monthly living costs in Athens, Thessaloniki, or Kozani range from €450 to €850 (approx. 60,000 to 112,000 BDT).',
+  },
+  {
+    question: 'Is IELTS mandatory for Greece, or is MOI accepted?',
+    answer:
+      'Medium of Instruction (MOI) is accepted across several of our active Greece partners: University of York Europe Campus (Bachelor’s & Master’s), Hellenic American College (Bachelor’s & Master’s), City Unity College (Bachelor’s & Master’s), and Epsilon College (Master’s only). University of Western Macedonia requires IELTS 5.5 (MOI not accepted), and Foundation tracks require IELTS 4.5. Accepted alternatives at partner campuses also include PTE Academic, TOEFL iBT, and Duolingo English Test.',
   },
   {
     question: 'What is the visa process for Bangladeshi students traveling to Greece?',
     answer:
-      'Bangladeshi students must obtain a National Long-Stay Type D Student Visa before departing. The application is submitted to the Embassy of Greece (or designated VFS Global visa center). Mandatory requirements include an unconditional university acceptance letter, tuition payment receipt, valid passport, attested police clearance certificate, approved medical fitness clearance, international health insurance, and demonstrated financial solvency (typically proving at least €400 to €500 per month for the first year). Once in Greece, students apply online for a biometric Student Residence Permit within 90 days.',
+      'Bangladeshi students must obtain a National Long-Stay Type D Student Visa before departing. The application is submitted to the Embassy of Greece (or designated VFS Global visa center). Mandatory requirements include an unconditional university acceptance letter, deposit/tuition payment confirmation (or tuition-after-visa confirmation where applicable), passport with at least 2.5 years of validity, MOFA-attested academic certificates and police clearance certificate, medical fitness clearance, international health insurance, and demonstrated financial solvency (€400 to €500 per month for Year 1). Once in Greece, students apply online for a biometric Student Residence Permit (e-Permit).',
   },
   {
     question: 'Can international students work part-time in Greece?',
@@ -117,10 +122,10 @@ export default async function StudyInGreecePage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-27',
+        dateModified: '2027-01-02',
         name: 'Study in Greece from Bangladesh: Costs, Visa & Universities (2027 Benchmark)',
         description:
-          'Official 2026/27 guide: HAHE-accredited public universities, English-taught Business, Maritime & Engineering MSc, tuition (€1,000–€7,600), Type D Visa, and living costs in Athens & Thessaloniki.',
+          'Official 2027 guide: 5 active Greece partner institutions (University of York Europe Campus, Epsilon College, City Unity College, University of Western Macedonia & Hellenic American College), published tuition, MOI rules, and Type D Visa steps.',
         inLanguage: 'en-BD',
         isPartOf: { '@id': `${SITE}/#website` },
         publisher: { '@id': `${SITE}/#organization` },
@@ -151,17 +156,17 @@ export default async function StudyInGreecePage() {
       <PageHero
         path={PATH}
         trail={[{ name: 'Destinations', path: '/destinations' }, { name: 'Greece' }]}
-        eyebrow="Active Destination · European Union &amp; Schengen Member · HAHE-Accredited Public Universities"
+        eyebrow="Active Destination · European Union &amp; Schengen Member · 5 Verified Partner Institutions"
         title="Study in Greece from Bangladesh: Costs, Visa & Universities."
-        lead="Greece combines ancient academic heritage with modern, HAHE-accredited European degrees in Athens and Thessaloniki. With affordable public university Master’s tuition (€1,000–€7,600/total), world-renowned Maritime &amp; Shipping disciplines, and full Schengen residency, Greece delivers high European academic value for disciplined Bangladeshi scholars."
-        reviewed="November 2026"
+        lead="Earn an internationally recognized UK, US, or HAHE public European degree in Athens, Thessaloniki, or Kozani with full EU Schengen residency. Our 5 active Greece partners offer 56 English-taught Foundation, Bachelor’s, and Master’s programs from €6,000–€7,900/year — including Russell Group UK degrees, MOI acceptance, and Tuition Fee After Visa tracks."
+        reviewed="January 2027"
         actions={
           <>
             <Link href={applyHref} className="ed-btn ed-btn-signal min-h-[52px] px-7">
               Start Greece Eligibility Assessment <ArrowRight size={18} aria-hidden="true" />
             </Link>
             <a href="#universities" className="ed-btn ed-btn-outline min-h-[52px] px-6">
-              View 4 Verified Institutions
+              View {greeceUnis.length} Active Institutions
             </a>
             <Link href="/greece-study-cost-bangladesh" className="ed-btn ed-btn-outline min-h-[52px] px-6">
               Full Cost Guide
@@ -180,7 +185,7 @@ export default async function StudyInGreecePage() {
         id="who-fits"
         tone="white"
         title="Who Greece fits — and who should reconsider."
-        intro="Greece is an outstanding European option for students seeking low-cost public graduate education, maritime specialization, and Schengen mobility. Read our transparent counseling criteria."
+        intro="Greece is a practical Schengen destination for Bangladeshi students who want UK, US, or public EU degrees taught 100% in English with flexible MOI and tuition-after-visa pathways. Read our transparent counseling criteria."
       >
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-emerald-700/20 bg-emerald-50/50 p-6 sm:p-7">
@@ -191,19 +196,19 @@ export default async function StudyInGreecePage() {
             <ul className="mt-4 space-y-3 text-[14.5px] leading-6 text-slate-800">
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">✓</span>
-                <span><strong>Targeting World-Class Shipping, Maritime &amp; Logistics:</strong> Greece commands the world’s largest merchant marine fleet. Institutions like AUEB offer premier English-taught Master’s in International Shipping, Maritime Economics, and Supply Chain with direct corporate links.</span>
+                <span><strong>Want a UK Russell Group or US Degree Inside the EU Schengen Area:</strong> Earn a University of York UK degree in Thessaloniki (€7,900/yr), a University of Northampton UK degree at Epsilon College (€7,000/yr UG, €7,500 PG), or a US-accredited degree at Hellenic American College in Athens.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">✓</span>
-                <span><strong>Seeking Low-Cost Public University Master’s in the EU:</strong> Prestigious public polytechnics like NTUA offer interdisciplinary engineering and applied mathematics Master’s degrees starting from just €1,000/year (€500/semester).</span>
+                <span><strong>Prefer Low Upfront Risk or MOI Admission Pathways:</strong> Epsilon College (tuition after visa) and City Unity College (€300 deposit, tuition after visa) reduce pre-visa financial exposure, and 4 of our 5 Greece partners accept Medium of Instruction (MOI) certificates on eligible tracks.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">✓</span>
-                <span><strong>Desiring Full EU Schengen Residency &amp; Travel Rights:</strong> A Greek Student Residence Permit grants visa-free travel across all 29 Schengen member states and access to Erasmus+ mobility semesters.</span>
+                <span><strong>Have a Study Gap of Up to 5–10 Years:</strong> Our active Greece partners consider study gaps up to 5 years for Undergraduate programs and up to 10 years for Master’s programs when supported by documented academic/work history.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">✓</span>
-                <span><strong>Looking for Affordable Mediterranean Living:</strong> Monthly living expenses in Athens and Thessaloniki (€500–€850/month) are substantially lower than in Western Europe, the UK, or the Nordics.</span>
+                <span><strong>Desire Full EU Schengen Residency &amp; Affordable Living:</strong> A Greek Student Residence Permit grants visa-free travel across 29 Schengen states while keeping monthly living costs (€450–€850/month) well below Western Europe or the UK.</span>
               </li>
             </ul>
           </div>
@@ -216,7 +221,7 @@ export default async function StudyInGreecePage() {
             <ul className="mt-4 space-y-3 text-[14.5px] leading-6 text-slate-800">
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-amber-600">✕</span>
-                <span><strong>Seeking Full-Ride Government Scholarships:</strong> While Greek public universities maintain modest tuition fees, full government scholarships (State Scholarships Foundation - IKY) are highly competitive and primarily designated for research scholars.</span>
+                <span><strong>Seeking Zero-Tuition or Full-Ride Scholarships:</strong> Our active English-taught partner degrees in Greece range from €6,000–€7,900/yr (or USD 9,450–10,313/yr at HAEC) and do not offer guaranteed full-ride funding.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-amber-600">✕</span>
@@ -224,11 +229,11 @@ export default async function StudyInGreecePage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-amber-600">✕</span>
-                <span><strong>Undergraduate Applicants Seeking 100% English Programs in General Engineering:</strong> At public institutions like NTUA, undergraduate degrees are taught in Greek; English-taught offerings at NTUA are concentrated at the Master’s and PhD levels.</span>
+                <span><strong>Holding a Passport with Under 2.5 Years Validity:</strong> All 5 active Greece partner institutions require at least 2.5 years of remaining passport validity at the time of application and visa filing.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-amber-600">✕</span>
-                <span><strong>Expecting Automatic Post-Study Work Settlement:</strong> Greece does not offer an unconditional post-study job search visa. Graduates must secure employment with a registered Greek company that sponsors a work permit.</span>
+                <span><strong>Expecting Automatic Post-Study Work Settlement:</strong> Greece does not offer an unconditional post-study job search visa. Graduates must secure employment with a registered Greek company that sponsors a work permit or EU Blue Card.</span>
               </li>
             </ul>
           </div>
@@ -242,10 +247,10 @@ export default async function StudyInGreecePage() {
             </div>
             <div>
               <h4 className="text-base font-bold text-white">
-                Statutory Guardrail: HAHE Quality Assurance &amp; Embassy Visa Legalisation
+                Statutory Guardrail: Degree Accreditation &amp; Embassy Visa Legalisation
               </h4>
               <p className="mt-1 text-sm leading-relaxed text-sand-200">
-                All degrees recommended by EduExpress in Greece are recognized under the Hellenic Authority for Higher Education (HAHE) and accredited under European Standards and Guidelines (ESG). Under Greek immigration protocol, Bangladeshi applicants must legalise all academic transcripts, police clearance, and medical fitness documents via the Ministry of Foreign Affairs (MOFA) in Dhaka and the Embassy of Greece. Tuition deposits must be remitted exclusively through Authorized Dealer bank Student Files to official university bank accounts.
+                Our 5 active Greece partners combine HAHE-accredited Greek public university education (University of Western Macedonia) with Ministry-licensed international campuses awarding validated UK and US degrees (University of York, University of Northampton, Cardiff Metropolitan University, and Hellenic American University). Under Greek immigration protocol, Bangladeshi applicants must legalise academic transcripts, police clearance, and medical fitness documents via MOFA Dhaka and the Embassy of Greece. Tuition and deposit wires must be remitted exclusively through Authorized Dealer bank Student Files to official institutional accounts.
               </p>
             </div>
           </div>
@@ -290,8 +295,8 @@ export default async function StudyInGreecePage() {
       <Section
         id="universities"
         tone="white"
-        title="4 verified public universities in Greece."
-        intro="EduExpress International connects Bangladeshi students with top-tier, HAHE-accredited state universities in Athens and Thessaloniki offering verified English-taught degree tracks."
+        title={`${greeceUnis.length} active partner institutions in Greece.`}
+        intro="EduExpress International currently processes applications strictly for these 5 active partner institutions in Greece — spanning UK Russell Group, UK/US validated partner campuses, and HAHE public state education."
       >
         <div className="grid gap-6 md:grid-cols-2">
           {greeceUnis.map((uni) => (
@@ -303,7 +308,7 @@ export default async function StudyInGreecePage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 border border-emerald-600/20">
-                      HAHE Accredited · European Union
+                      Active Greece Partner · EU / Schengen
                     </span>
                     <h3 className="mt-2 font-display text-[20px] font-bold text-petrol-800">
                       <Link href={`/universities/${uni.slug}`} className="hover:underline">
@@ -319,11 +324,11 @@ export default async function StudyInGreecePage() {
                 <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-sand-50/70 p-3 text-[13px]">
                   <div>
                     <span className="text-[11px] uppercase tracking-wider text-ink-soft font-semibold">Tuition Range</span>
-                    <p className="font-bold text-petrol-800">{uni.tuition || '€1,000 – €7,600 / yr'}</p>
+                    <p className="font-bold text-petrol-800">{uni.tuition || '€6,000 – €7,900 / yr'}</p>
                   </div>
                   <div>
                     <span className="text-[11px] uppercase tracking-wider text-ink-soft font-semibold">Intakes</span>
-                    <p className="font-bold text-petrol-800">{uni.intake || 'September / October'}</p>
+                    <p className="font-bold text-petrol-800">{uni.intake || 'Fall / March'}</p>
                   </div>
                 </div>
 
@@ -349,10 +354,10 @@ export default async function StudyInGreecePage() {
                 {uni.fees.length > 0 && (
                   <div className="mt-4 rounded-xl border border-slate-200 bg-sand-50/50 p-3 text-[12.5px] text-slate-700">
                     <span className="flex items-center gap-1 font-bold text-petrol-800">
-                      <Sparkles size={14} className="text-emerald-700" /> Statutory Fee Note:
+                      <Sparkles size={14} className="text-emerald-700" /> Published Deposit / Fee Note:
                     </span>
                     <p className="mt-0.5 leading-5 text-slate-600">
-                      {uni.fees[0].item}: {uni.fees[0].cost} ({uni.fees[0].recipient}). Non-refundable statutory fee.
+                      {uni.fees[0].item}: {uni.fees[0].cost} ({uni.fees[0].recipient}). Verify exact payment timing and refund rules on your written ClearCost Sheet.
                     </p>
                   </div>
                 )}
@@ -391,11 +396,11 @@ export default async function StudyInGreecePage() {
         <div className="grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-petrol-800/15 bg-white p-6 shadow-xs">
             <School className="size-7 text-petrol-800" />
-            <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Undergraduate Admission</h3>
+            <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Foundation &amp; Undergraduate</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-slate-700">
-              <li>• <strong>Academic:</strong> HSC in Science, Commerce, or Humanities with minimum GPA 3.00/5.00, or GCE A-Levels (minimum 2 subjects).</li>
-              <li>• <strong>Recognition:</strong> Certificate of equivalence or General Access Grade calculation via Greek Ministry of Education.</li>
-              <li>• <strong>Medicine Track:</strong> 6-Year English MD requires high grades in Biology/Chemistry and online entrance exam/interview.</li>
+              <li>• <strong>Academic Minimum:</strong> 55%–65% in HSC / A-Levels (e.g., 55% at Epsilon &amp; HAEC; 60% / GPA 3.00 at York &amp; City Unity; 65% at University of Western Macedonia).</li>
+              <li>• <strong>Study Gap:</strong> Accepted up to 5 years for Bachelor’s programs (and up to 5–10 years for City Unity Foundation).</li>
+              <li>• <strong>Fast Offer Turnaround:</strong> 1 working day at UOWM, 3 working days at Epsilon &amp; City Unity, and 5 working days at York Europe Campus &amp; HAEC.</li>
             </ul>
           </div>
 
@@ -403,19 +408,19 @@ export default async function StudyInGreecePage() {
             <GraduationCap className="size-7 text-petrol-800" />
             <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Master’s &amp; Postgraduate</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-slate-700">
-              <li>• <strong>Bachelor’s Degree:</strong> 4-year accredited Bachelor’s degree from a UGC-recognized university in Bangladesh (min CGPA 2.75/4.00).</li>
-              <li>• <strong>Relevant Background:</strong> Business/Economics/Engineering background required for AUEB shipping and NTUA engineering tracks.</li>
-              <li>• <strong>Supporting Dossier:</strong> 2 Academic Recommendation Letters, Statement of Purpose (SOP), and updated CV.</li>
+              <li>• <strong>Bachelor’s Degree:</strong> Accredited Bachelor’s degree from a UGC-recognized university (55% / CGPA 2.2+ at Epsilon &amp; HAEC; 60% / CGPA 2.6+ at York Europe Campus &amp; City Unity).</li>
+              <li>• <strong>Study Gap:</strong> Accepted up to 10 years for postgraduate tracks with documented professional or academic continuity.</li>
+              <li>• <strong>Supporting Dossier:</strong> Academic transcripts, 2 Recommendation Letters, Statement of Purpose (SOP), updated CV, and passport valid ≥ 2.5 years.</li>
             </ul>
           </div>
 
           <div className="rounded-2xl border border-petrol-800/15 bg-white p-6 shadow-xs">
             <FileText className="size-7 text-petrol-800" />
-            <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Language &amp; Attestation</h3>
+            <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">Language, MOI &amp; Attestation</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-slate-700">
-              <li>• <strong>English Proficiency:</strong> IELTS 6.0–6.5, TOEFL iBT 80+, or Medium of Instruction (MOI) certificate for select postgraduate tracks.</li>
-              <li>• <strong>Ministry Attestation:</strong> Board/University transcripts attested by Education Ministry and Ministry of Foreign Affairs (MOFA) Dhaka.</li>
-              <li>• <strong>Greek Embassy Legalisation:</strong> Attested documents must be submitted to the Embassy of Greece for consular authentication.</li>
+              <li>• <strong>IELTS / Equivalents:</strong> IELTS 4.5 (Foundation), 5.5–6.0 (Bachelor’s), 6.0–6.5 (Master’s), plus PTE, TOEFL iBT, or Duolingo where accepted.</li>
+              <li>• <strong>MOI Accepted Tracks:</strong> Medium of Instruction (MOI) accepted at York Europe Campus, HAEC, City Unity (UG/PG), and Epsilon (PG); UOWM requires IELTS 5.5.</li>
+              <li>• <strong>Attestation &amp; Legalisation:</strong> Education Board/University transcripts attested via MOFA Dhaka (e-Apostille) and Greek Embassy consular rules.</li>
             </ul>
           </div>
         </div>
@@ -441,22 +446,22 @@ export default async function StudyInGreecePage() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
-                  <td className="px-5 py-3.5 font-bold text-petrol-800">Public Engineering MSc Tuition (NTUA)</td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€1,000 – €2,500 / year</td>
-                  <td className="px-5 py-3.5 font-semibold text-petrol-800">1.30 – 3.25 Lakh BDT</td>
-                  <td className="px-5 py-3.5 text-ink-soft">Subsidized public polytechnic rate paid per semester</td>
+                  <td className="px-5 py-3.5 font-bold text-petrol-800">Foundation Programs (Epsilon / City Unity)</td>
+                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€6,000 / 1 year</td>
+                  <td className="px-5 py-3.5 font-semibold text-petrol-800">~7.92 Lakh BDT</td>
+                  <td className="px-5 py-3.5 text-ink-soft">Epsilon: Tuition after visa · City Unity: €300 deposit</td>
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 font-bold text-petrol-800">Shipping &amp; Business MSc Tuition (AUEB)</td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€3,500 – €7,600 / total</td>
-                  <td className="px-5 py-3.5 font-semibold text-petrol-800">4.55 – 9.88 Lakh BDT</td>
-                  <td className="px-5 py-3.5 text-ink-soft">Standard international postgraduate program fee</td>
+                  <td className="px-5 py-3.5 font-bold text-petrol-800">EUR Bachelor’s &amp; Master’s (York / Epsilon / City Unity / UOWM)</td>
+                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€6,500 – €7,900 / yr (€7,500–€11,000 PG total)</td>
+                  <td className="px-5 py-3.5 font-semibold text-petrol-800">~8.58 – 10.43 Lakh BDT / yr</td>
+                  <td className="px-5 py-3.5 text-ink-soft">Deposits: €0–€300 (Tuition After Visa) to €1,000–€3,290 (+ €390 reg at York)</td>
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 font-bold text-petrol-800">English Medical Degree Tuition (NKUA/AUTH)</td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€12,000 – €17,000 / year</td>
-                  <td className="px-5 py-3.5 font-semibold text-petrol-800">15.60 – 22.10 Lakh BDT</td>
-                  <td className="px-5 py-3.5 text-ink-soft">Specialized 6-year English MD for international students</td>
+                  <td className="px-5 py-3.5 font-bold text-petrol-800">US-Accredited Degrees (Hellenic American College)</td>
+                  <td className="px-5 py-3.5 font-semibold text-emerald-800">USD 9,450 (PG) – USD 10,313 (UG) / yr</td>
+                  <td className="px-5 py-3.5 font-semibold text-petrol-800">~11.53 – 12.58 Lakh BDT / yr</td>
+                  <td className="px-5 py-3.5 text-ink-soft">US-accredited Hellenic American University degrees in Athens</td>
                 </tr>
                 <tr>
                   <td className="px-5 py-3.5 font-bold text-petrol-800">Student Housing (Shared Flat / Private Room)</td>
@@ -489,10 +494,10 @@ export default async function StudyInGreecePage() {
                   <td className="px-5 py-3.5 text-ink-soft">Annual comprehensive private medical coverage in Greece</td>
                 </tr>
                 <tr className="bg-sand-50/60 font-bold text-petrol-800">
-                  <td className="px-5 py-4">Total Typical First-Year Budget (Master’s)</td>
-                  <td className="px-5 py-4 text-emerald-800">€7,500 – €14,000</td>
-                  <td className="px-5 py-4 text-petrol-800">9.75 – 18.20 Lakh BDT</td>
-                  <td className="px-5 py-4 text-[13px] font-normal text-ink-soft">Includes Master tuition + 12 months comprehensive living</td>
+                  <td className="px-5 py-4">Total Typical First-Year Budget (EUR Partner Degree)</td>
+                  <td className="px-5 py-4 text-emerald-800">€12,500 – €17,500</td>
+                  <td className="px-5 py-4 text-petrol-800">~16.50 – 23.10 Lakh BDT</td>
+                  <td className="px-5 py-4 text-[13px] font-normal text-ink-soft">Includes annual tuition + 12 months realistic living expenses</td>
                 </tr>
               </tbody>
             </table>
@@ -515,7 +520,7 @@ export default async function StudyInGreecePage() {
                 Deep Dive: Greece Study Cost Guide (/greece-study-cost-bangladesh)
               </h3>
               <p className="mt-1 text-xs text-slate-600">
-                Explore comprehensive tuition fee schedules across NTUA, AUTH, NKUA and AUEB, Ministry of Migration Type-D bank solvency rules (€400–€500/mo), Athens vs. Thessaloniki student budgets, and 20 hrs/week part-time work rights.
+                Explore published tuition &amp; deposit schedules across University of York Europe Campus, Epsilon College, City Unity College, University of Western Macedonia, and Hellenic American College, plus Type-D bank solvency rules (€400–€500/mo) and Athens vs. Thessaloniki budgets.
               </p>
             </div>
             <Link
@@ -619,7 +624,7 @@ export default async function StudyInGreecePage() {
             <ul className="mt-4 space-y-3 text-[14px] leading-6 text-slate-800">
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">•</span>
-                <span><strong>Global Maritime &amp; Shipping Hub:</strong> Athens and the port city of Piraeus host one of the world’s most dense maritime clusters. AUEB graduates in shipping economics and logistics are highly sought after by global shipping firms.</span>
+                <span><strong>International UK, US &amp; EU Degree Portability:</strong> Graduates from University of York Europe Campus (UK Russell Group), Epsilon College (University of Northampton), City Unity College (UK partner), UOWM (HAHE public), and HAEC (US-accredited) earn globally recognized qualifications for postgraduate progression and international careers.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">•</span>
@@ -627,11 +632,11 @@ export default async function StudyInGreecePage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">•</span>
-                <span><strong>European Academic Mobility:</strong> An ECTS-accredited degree from NKUA, NTUA, or AUTH provides seamless entry into PhD programs and research institutes across Germany, the Netherlands, France, and Scandinavia.</span>
+                <span><strong>European Academic Mobility:</strong> Bologna ECTS and UK/US-validated degrees earned in Greece support entry into PhD programs and multinational employers across Europe, the UK, and North America.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">•</span>
-                <span><strong>No Automatic PR Guarantee:</strong> EduExpress strictly rejects unverified claims of "guaranteed European permanent residence." Post-study legal stay requires legitimate corporate employment.</span>
+                <span><strong>No Automatic PR Guarantee:</strong> EduExpress strictly rejects unverified claims of &ldquo;guaranteed European permanent residence.&rdquo; Post-study legal stay requires legitimate corporate employment.</span>
               </li>
             </ul>
           </div>
@@ -735,26 +740,26 @@ export default async function StudyInGreecePage() {
                 <td className="px-5 py-3.5">Non-EU (Asian Regional Hub)</td>
               </tr>
               <tr>
-                <td className="px-5 py-3.5 font-bold text-petrol-800">Average Master’s Tuition</td>
-                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">€1,000 – €7,600 / total</td>
+                <td className="px-5 py-3.5 font-bold text-petrol-800">Active Partner Tuition</td>
+                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">€6,000 – €7,900 / yr (HAEC USD 9,450–10,313)</td>
                 <td className="px-5 py-3.5">€6,000 – €11,000 / year</td>
                 <td className="px-5 py-3.5">€3,500 – €6,500 / year</td>
               </tr>
               <tr>
                 <td className="px-5 py-3.5 font-bold text-petrol-800">Monthly Living Cost</td>
-                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">€500 – €850 / month</td>
+                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">€450 – €850 / month</td>
                 <td className="px-5 py-3.5">€650 – €950 / month</td>
                 <td className="px-5 py-3.5">€350 – €550 / month</td>
               </tr>
               <tr>
                 <td className="px-5 py-3.5 font-bold text-petrol-800">Instruction Language</td>
-                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">English for select programs / Greek for general UG</td>
+                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">100% English across all 56 active partner programs (MOI options available)</td>
                 <td className="px-5 py-3.5">100% English (Official co-language)</td>
                 <td className="px-5 py-3.5">100% English medium</td>
               </tr>
               <tr>
                 <td className="px-5 py-3.5 font-bold text-petrol-800">Key Domain Strengths</td>
-                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">Maritime Shipping, Classics, Polytechnic Engineering</td>
+                <td className="px-5 py-3.5 bg-emerald-50/30 font-semibold text-emerald-900">UK/US Business, CS &amp; AI, Cyber Security, Psychology, Hospitality, Economics</td>
                 <td className="px-5 py-3.5">Fintech, iGaming, Hospitality Management</td>
                 <td className="px-5 py-3.5">Computer Science, Business, UK Branch Transfers</td>
               </tr>
@@ -798,7 +803,7 @@ export default async function StudyInGreecePage() {
 
         <div className="mt-6 rounded-2xl border border-petrol-800/10 bg-white p-4 text-[13px] text-ink-soft">
           <p>
-            <strong>Editorial &amp; Review Ownership:</strong> Senior Counseling Desk, EduExpress International (Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209). Content audited against the Hellenic Authority for Higher Education (HAHE) registry, official Study in Greece portals, and Ministry of Migration and Asylum consular regulations. Last verified on 27 November 2026. Next scheduled review: 27 February 2027.
+            <strong>Editorial &amp; Review Ownership:</strong> Senior Counseling Desk, EduExpress International (Evergreen Latif, House 12/1, Road 4/A, Dhanmondi, Dhaka 1209). Content audited against official partner brochures for our 5 active Greece institutions, the Hellenic Authority for Higher Education (HAHE) registry, official Study in Greece portals, and Ministry of Migration and Asylum consular regulations. Last verified on 2 January 2027. Next scheduled review: 2 April 2027.
           </p>
         </div>
       </Section>

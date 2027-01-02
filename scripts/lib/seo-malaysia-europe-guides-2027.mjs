@@ -428,31 +428,32 @@ export const MALAYSIA_EUROPE_2027_GUIDE_SPECS = [
 <p>While Bangladeshi students no longer need a pre-departure <strong>BMDC Eligibility Certificate</strong> to start MBBS/MD in Georgia or another country, you should still confirm your chosen university is WDOMS/NCEQE accredited and verify your SSC+HSC Science GPA and Biology GP &ge; 3.50 for future BMDC RQE licensing. Check your readiness immediately using our <a href="/bmdc-recognized-medical-colleges-abroad">Interactive BMDC Medical Eligibility Checker</a> and review visa steps on <a href="/georgia-student-visa-bangladesh">Georgia Student Visa Guide</a> and <a href="/georgia-study-cost-bangladesh">Georgia Study Cost Guide</a>.</p>`
   }),
 
-  // 12. Cyprus EU Universities (UCY, UNIC, EUC, CUT)
+  // 12. Cyprus EU Partner Universities (UoL, NUP, P.A. College, Frederick, AUCY)
   buildGuideSpec({
     slug: 'study-in-cyprus-eu-universities-nicosia-ucy-euc-bangladesh-2027',
-    title: 'Study in Cyprus (Republic of Cyprus / EU) from Bangladesh 2027: University of Nicosia, EUC, UCY & CUT Tuition Fees & Blue Slip Visa Guide',
-    metaTitle: 'Study in Cyprus (EU) 2027: UNIC, EUC & UCY Guide | EduExpress',
-    metaDescription: 'Study in the Republic of Cyprus (EU) from Bangladesh in 2027: University of Nicosia, European University Cyprus, UCY & CUT tuition in EUR/BDT, scholarships & visa.',
-    excerpt: 'Official 2027 guide to CYQAA-accredited European Union universities in the Republic of Cyprus (South Cyprus) for Bangladeshi students: University of Nicosia (UNIC), European University Cyprus (EUC), University of Cyprus (UCY), and CUT tuition fees, e-Apostille rules, and entry permit timeline.',
+    title: 'Study in Cyprus (Republic of Cyprus / EU) from Bangladesh 2027: University of Limassol, Neapolis, P.A. College, Frederick & AUCY Fees & Blue Slip Guide',
+    metaTitle: 'Study in Cyprus (EU) 2027: 5 Partner Universities | EduExpress',
+    metaDescription: 'Study in the Republic of Cyprus (EU) from Bangladesh in 2027: University of Limassol, Neapolis University Pafos, P.A. College, Frederick University & AUCY tuition, deposits & visa.',
+    excerpt: 'Official 2027 guide to our 5 active CYQAA-accredited European Union partner institutions in the Republic of Cyprus for Bangladeshi students: University of Limassol (UoL), Neapolis University Pafos (NUP), P.A. College, Frederick University, and American University of Cyprus (AUCY).',
     category: 'Europe',
     categories: ['Europe', 'Admissions', 'Costs', 'Visa & Policy'],
-    tags: ['Study in Cyprus from Bangladesh 2027', 'University of Nicosia bangladesh', 'European University Cyprus tuition fees', 'Republic of Cyprus student visa bangladesh', 'EU universities low tuition'],
+    tags: ['Study in Cyprus from Bangladesh 2027', 'University of Limassol bangladesh', 'Neapolis University Pafos tuition fees', 'Frederick University Cyprus', 'PA College Cyprus', 'American University of Cyprus', 'Republic of Cyprus student visa bangladesh'],
     featuredImage: '/images/destinations/cyprus-hero.webp',
-    sourceUrls: ['https://www.dipae.ac.cy/', 'https://www.unic.ac.cy/', 'https://euc.ac.cy/', 'https://www.ucy.ac.cy/?lang=en'],
-    content: `<p class="lede">When Bangladeshi students search for Cyprus, it is critical to distinguish between <strong>internationally recognized European Union universities in the Republic of Cyprus (accredited by CYQAA)</strong> and unaccredited colleges outside EU jurisdiction. EduExpress processes applications <strong>strictly for official Republic of Cyprus (EU) state and CYQAA-accredited universities</strong> where degrees carry full European Credit Transfer (ECTS) recognition.</p>
+    sourceUrls: ['https://www.dipae.ac.cy/', 'https://uol.ac.cy', 'https://nup.ac.cy', 'https://www.pacollege.ac.cy', 'https://www.frederick.ac.cy', 'https://aucy.ac.cy'],
+    content: `<p class="lede">When Bangladeshi students search for Cyprus, it is critical to distinguish between <strong>internationally recognized European Union institutions in the Republic of Cyprus (accredited by CYQAA)</strong> and unaccredited colleges outside EU jurisdiction. EduExpress currently processes applications for <strong>5 verified CYQAA-accredited partner institutions in the Republic of Cyprus (EU)</strong> where degrees carry full European Credit Transfer (ECTS) recognition.</p>
 <aside class="key-facts">
-  <h2>4 Verified Republic of Cyprus (EU) Universities in Our Directory</h2>
+  <h2>5 Active Republic of Cyprus (EU) Partner Universities in Our Directory</h2>
   <table><tbody>
-    <tr><th>University &amp; City</th><th>Status &amp; Recognition</th><th>Annual Tuition (Net EUR)</th><th>Est. Annual BDT</th></tr>
-    <tr><td><strong><a href="/universities/university-of-nicosia">University of Nicosia (UNIC)</a></strong> &middot; Nicosia</td><td>QS World #501–600 &middot; Largest Research University in South Europe</td><td>EUR 6,500 &ndash; 9,400 (after international bursary)</td><td>~BDT 8.4 &ndash; 12.2 Lakh</td></tr>
-    <tr><td><strong><a href="/universities/european-university-cyprus">European University Cyprus (EUC)</a></strong> &middot; Nicosia</td><td>QS 5-Stars &middot; Strong IT, Business, Engineering &amp; Medicine</td><td>EUR 6,500 &ndash; 8,900 (after bursary)</td><td>~BDT 8.4 &ndash; 11.5 Lakh</td></tr>
-    <tr><td><strong><a href="/universities/university-of-cyprus">University of Cyprus (UCY)</a></strong> &middot; Nicosia</td><td>QS World #368 &middot; Flagship Public State Research University</td><td>EUR 5,125 &ndash; 6,920</td><td>~BDT 6.6 &ndash; 9.0 Lakh</td></tr>
-    <tr><td><strong><a href="/universities/cyprus-university-of-technology">Cyprus University of Technology (CUT)</a></strong> &middot; Limassol</td><td>Public State Technical University &middot; Engineering &amp; Applied Sciences</td><td>EUR 5,125 &ndash; 6,830</td><td>~BDT 6.6 &ndash; 8.8 Lakh</td></tr>
+    <tr><th>University &amp; City</th><th>Levels &amp; IELTS / Entry</th><th>Published Tuition (EUR)</th><th>Initial Deposit (Pre-Visa)</th></tr>
+    <tr><td><strong><a href="/universities/university-of-limassol">University of Limassol (UoL)</a></strong> &middot; Limassol</td><td>Foundation, Bachelor &amp; Master &middot; 60% &middot; IELTS 4.0 (Fdn) / 5.0 (UG/PG)</td><td>EUR 5,500 (Fdn) &ndash; EUR 6,500 / yr (UG)</td><td>EUR 3,290 &ndash; 4,770</td></tr>
+    <tr><td><strong><a href="/universities/neapolis-university-pafos">Neapolis University Pafos (NUP)</a></strong> &middot; Pafos</td><td>Foundation, Bachelor, Master &amp; Reading LLB/LLM &middot; 65%&ndash;70% &middot; IELTS 4.0 / 5.5</td><td>EUR 6,000 / yr (Fdn/UG) &middot; EUR 7,000 (PG) &middot; EUR 8,000 (LLB)</td><td>EUR 3,350 &ndash; 6,850</td></tr>
+    <tr><td><strong><a href="/universities/pa-college-cyprus">P.A. College</a></strong> &middot; Larnaca</td><td>Bachelor (Hons) &middot; 60%&ndash;65% &middot; IELTS 5.0 (4.5 each) &middot; 45% Scholarship</td><td>EUR 5,000 Yr 1 (from EUR 9,300) &middot; EUR 4,000 / yr Yr 2+</td><td>EUR 3,400</td></tr>
+    <tr><td><strong><a href="/universities/frederick-university-cyprus">Frederick University</a></strong> &middot; Nicosia</td><td>Bachelor &amp; Master (Engineering, CS, Design, MBA) &middot; 70% &middot; IELTS 6.0</td><td>EUR 6,500 / yr (UG) &middot; EUR 8,000 total (PG)</td><td>EUR 3,400</td></tr>
+    <tr><td><strong><a href="/universities/american-university-of-cyprus">American University of Cyprus (AUCY)</a></strong> &middot; Larnaca</td><td>Bachelor (Business, Finance, CS, MIS) &middot; 55% &middot; IELTS 5.0</td><td>EUR 6,650 / yr</td><td>EUR 4,000</td></tr>
   </tbody></table>
 </aside>
 <h2>1. Blue Slip Entry Permit, Bank Solvency &amp; Attestation Checklist</h2>
-<p>In the Republic of Cyprus, your university submits your attested and <a href="/document-attestation-apostille-bangladesh">e-Apostilled</a> academic file directly to the Civil Registry and Migration Department (CRMD) in Nicosia to issue your Entry Permit ("Blue Slip"). Review full solvency (EUR 7,000+ bank balance) and medical rules in our <a href="/cyprus-student-visa-bangladesh">Cyprus Student Visa Guide</a> and <a href="/cyprus-study-cost-bangladesh">Cyprus Cost Guide</a>.</p>`
+<p>In the Republic of Cyprus, your university submits your attested and <a href="/document-attestation-apostille-bangladesh">e-Apostilled</a> academic file directly to the Civil Registry and Migration Department (CRMD) in Nicosia to issue your Entry Permit ("Blue Slip"). Note that MOI is not accepted across our 5 active Cyprus partners and passports must hold at least 2.5 years of validity. Review full solvency (EUR 7,000+ bank balance) and medical rules in our <a href="/cyprus-student-visa-bangladesh">Cyprus Student Visa Guide</a> and <a href="/cyprus-study-cost-bangladesh">Cyprus Cost Guide</a>.</p>`
   }),
 
   // 13. Malta Schengen English-Medium Universities (UM, MCAST, ITS)
@@ -481,34 +482,35 @@ export const MALAYSIA_EUROPE_2027_GUIDE_SPECS = [
 <p>International degree students in Malta can apply for a Jobsplus 20-hour/week part-time employment license after their first 90 days and receive a 9-month post-study job-seeking extension upon graduation. Check full bank solvency (EUR 8,000–10,000) and VFS details on <a href="/malta-student-visa-bangladesh">Malta Student Visa Guide</a> and <a href="/malta-study-cost-bangladesh">Malta Study Cost Guide</a>.</p>`
   }),
 
-  // 14. Greece & Croatia Low-Tuition Schengen Public Universities
+  // 14. Greece (5 Active Partners) & Croatia Schengen Universities
   buildGuideSpec({
     slug: 'low-tuition-schengen-universities-greece-croatia-bangladesh-2027',
-    title: 'Low-Tuition Schengen Public Universities for Bangladeshi Students (2027): Greece (Athens, Aristotle, AUEB) & Croatia (Zagreb, Split, Rijeka)',
-    metaTitle: 'Low-Tuition Schengen Universities 2027: Greece & Croatia | EduExpress',
-    metaDescription: 'Compare low-tuition Schengen public universities in Greece and Croatia for Bangladeshi students in 2027: EUR 1,500–6,000 tuition, English degrees & visa checklists.',
-    excerpt: '2027 guide to Europe’s lowest-tuition English-taught public Schengen universities for Bangladeshi students: Greece (NKUA Athens, Aristotle University, AUEB, NTUA — from EUR 1,500/yr) and Croatia (University of Zagreb, Split, Rijeka — from EUR 3,000/yr).',
+    title: 'Study in Schengen Europe from Bangladesh (2027): Greece (York Europe Campus, Epsilon, City Unity, UOWM & HAEC) & Croatia (Zagreb, Split, Rijeka)',
+    metaTitle: 'Schengen Universities 2027: Greece & Croatia | EduExpress',
+    metaDescription: 'Compare our 5 active partner institutions in Greece (UK, US & public EU degrees) and Croatian public universities for Bangladeshi students in 2027.',
+    excerpt: '2027 Schengen Europe guide for Bangladeshi students: our 5 active Greece partner institutions (University of York Europe Campus, Epsilon College, City Unity College, University of Western Macedonia & Hellenic American College) alongside Croatia state universities.',
     category: 'Europe',
     categories: ['Europe', 'Costs', 'Admissions', 'Visa & Policy'],
-    tags: ['low tuition universities in europe for bangladeshi students', 'study in greece from bangladesh', 'study in croatia from bangladesh', 'University of Zagreb tuition fee', 'National and Kapodistrian University of Athens'],
+    tags: ['study in greece from bangladesh', 'University of York Europe Campus Greece', 'Epsilon College Greece', 'City Unity College Greece', 'study in croatia from bangladesh'],
     featuredImage: '/images/destinations/greece-hero.webp',
-    sourceUrls: ['https://studyingreece.edu.gr/', 'https://www.studyincroatia.hr/', 'https://en.uoa.gr/', 'https://www.unizg.hr/homepage/'],
-    content: `<p class="lede">Many Bangladeshi graduates assume studying at a historic European Union &amp; Schengen public research university costs EUR 15,000+ per year. In reality, <strong>Greece and Croatia—both full EU, Eurozone, and Schengen Area members—offer English-taught Master’s and select Bachelor’s programs at century-old state universities with annual tuition starting between EUR 1,500 and EUR 6,000 (BDT 2.0 Lakh to BDT 7.8 Lakh / year)</strong>.</p>
+    sourceUrls: ['https://yorkeuropecampus.eu/', 'https://epsiloncollege.gr/', 'https://cityu.gr/', 'https://www.uowm.gr/', 'https://haec.gr/', 'https://www.studyincroatia.hr/'],
+    content: `<p class="lede">Many Bangladeshi students assume earning a UK, US, or European Union degree inside the Schengen Area requires EUR 20,000+ per year. In reality, <strong>Greece and Croatia—both full EU, Eurozone, and Schengen Area members—offer English-taught Bachelor’s and Master’s tracks starting from EUR 3,000 to EUR 7,900/year</strong>, including UK Russell Group degrees in Thessaloniki and tuition-after-visa options in Athens.</p>
 <aside class="key-facts">
-  <h2>7 Verified Greek &amp; Croatian State Universities in Our Directory</h2>
+  <h2>Active Greece Partner Institutions &amp; Croatian State Universities in Our Directory</h2>
   <table><tbody>
-    <tr><th>Country &amp; University</th><th>Global Standing</th><th>English-Taught Tracks</th><th>Annual Tuition (EUR)</th></tr>
-    <tr><td><strong>Greece: <a href="/universities/national-and-kapodistrian-university-of-athens">NKUA (University of Athens)</a></strong></td><td>QS #393 &middot; Founded 1837</td><td>BA Archaeology/History, MSc Data Science, International Medicine, Finance</td><td>EUR 1,500 &ndash; 6,000 (Non-Med)</td></tr>
-    <tr><td><strong>Greece: <a href="/universities/aristotle-university-of-thessaloniki">Aristotle University (AUTh)</a></strong></td><td>QS #508 &middot; Largest Greek Uni</td><td>English MSc STEM/Humanities, 6-Year Medicine</td><td>EUR 2,000 &ndash; 5,000 (MSc)</td></tr>
-    <tr><td><strong>Greece: <a href="/universities/athens-university-of-economics-and-business">AUEB Athens</a></strong></td><td>Triple-Accredited Business School</td><td>MSc International Shipping, Finance, Business Analytics, MBA International</td><td>EUR 4,500 &ndash; 7,500 total</td></tr>
-    <tr><td><strong>Greece: <a href="/universities/national-technical-university-of-athens">NTUA (Athens Polytechnic)</a></strong></td><td>QS Top 350 Engineering</td><td>Postgraduate Engineering, Maritime &amp; Energy Systems</td><td>EUR 3,000 &ndash; 5,500</td></tr>
+    <tr><th>Country &amp; Institution</th><th>Degree / Standing</th><th>English-Taught Tracks &amp; Entry</th><th>Published Tuition</th></tr>
+    <tr><td><strong>Greece: <a href="/universities/university-of-york-europe-campus">University of York Europe Campus</a></strong> (Thessaloniki)</td><td>UK Russell Group &middot; THE #154 World</td><td>11 Bachelor’s &amp; 12 Master’s (Business, CS/AI, Psychology, LLM) &middot; MOI OK</td><td>EUR 7,900 / yr (Deposit EUR 3,290)</td></tr>
+    <tr><td><strong>Greece: <a href="/universities/epsilon-college-greece">Epsilon College</a></strong> (Athens &amp; Thessaloniki)</td><td>University of Northampton UK Degree</td><td>Foundation, 5 UG &amp; 7 PG (CS, Cyber, Business, MBA) &middot; Tuition After Visa</td><td>EUR 6,000&ndash;7,000 / yr &middot; EUR 7,500 PG</td></tr>
+    <tr><td><strong>Greece: <a href="/universities/city-unity-college-greece">City Unity College</a></strong> (Athens)</td><td>Cardiff Met / UK Partner Degrees</td><td>Foundation, 4 UG &amp; 3 PG (Business, CS, Hospitality, LLM) &middot; EUR 300 Deposit</td><td>EUR 6,000&ndash;6,500 / yr &middot; EUR 11,000 PG</td></tr>
+    <tr><td><strong>Greece: <a href="/universities/university-of-western-macedonia">University of Western Macedonia (UOWM)</a></strong> (Kozani)</td><td>HAHE Public State University</td><td>BSc in Economics &amp; Sustainable Development &middot; 1-Day Offer TAT</td><td>EUR 7,000 / yr (Deposit EUR 1,000)</td></tr>
+    <tr><td><strong>Greece: <a href="/universities/hellenic-american-college">Hellenic American College (HAEC)</a></strong> (Athens)</td><td>US-Accredited Degree (HAU)</td><td>6 UG &amp; 5 PG (Business, Engineering, Informatics, MBA) &middot; 55% &amp; MOI OK</td><td>USD 10,313 / yr (UG) &middot; USD 9,450 / yr (PG)</td></tr>
     <tr><td><strong>Croatia: <a href="/universities/university-of-zagreb">University of Zagreb</a></strong></td><td>QS #615 &middot; Founded 1669</td><td>BSc/MSc Business &amp; Economics, Computing (FER), Engineering, Medicine</td><td>EUR 3,000 &ndash; 6,000 (Non-Med)</td></tr>
     <tr><td><strong>Croatia: <a href="/universities/university-of-split">University of Split</a></strong></td><td>Times Top 1000 &middot; Adriatic Hub</td><td>MSc Electronics &amp; Computer Eng, Chemical Tech, Medicine</td><td>EUR 3,000 &ndash; 5,500 (Non-Med)</td></tr>
     <tr><td><strong>Croatia: <a href="/universities/university-of-rijeka">University of Rijeka</a></strong></td><td>YUFE European Alliance Member</td><td>BSc/MSc International Business, Biotechnology, Discrete Math, ICT</td><td>EUR 2,500 &ndash; 5,000</td></tr>
   </tbody></table>
 </aside>
-<h2>1. Visa &amp; AZVO / e-Apostille Requirements from Bangladesh</h2>
-<p>Both Greece and Croatia are contracting parties to the Hague Apostille Convention, meaning Bangladeshi academic certificates are authenticated via <a href="/document-attestation-apostille-bangladesh">MOFA Bangladesh e-Apostille</a>. Croatia also requires online academic recognition through the Croatian Agency for Science and Higher Education (AZVO/ENIC-NARIC). Review full guides: <a href="/greece-student-visa-bangladesh">Greece Student Visa</a>, <a href="/greece-study-cost-bangladesh">Greece Study Cost</a>, <a href="/croatia-student-visa-bangladesh">Croatia Student Visa</a>, and <a href="/croatia-study-cost-bangladesh">Croatia Study Cost</a>.</p>`
+<h2>1. Visa &amp; e-Apostille Requirements from Bangladesh</h2>
+<p>Both Greece and Croatia are contracting parties to the Hague Apostille Convention, meaning Bangladeshi academic certificates are authenticated via <a href="/document-attestation-apostille-bangladesh">MOFA Bangladesh e-Apostille</a>. Review full guides: <a href="/greece-student-visa-bangladesh">Greece Student Visa</a>, <a href="/greece-study-cost-bangladesh">Greece Study Cost</a>, <a href="/croatia-student-visa-bangladesh">Croatia Student Visa</a>, and <a href="/croatia-study-cost-bangladesh">Croatia Study Cost</a>.</p>`
   }),
 
   // 15. Thailand Top Universities & Scholarships (Chulalongkorn, Mahidol, Thammasat, AIT)

@@ -15,6 +15,9 @@ const ProfileUpdateSchema = z.object({
   registrationNumber: z.string().trim().max(80).optional(),
   tradeLicenseUrl: z.string().trim().max(400).optional(),
   showUsdEstimate: z.boolean().optional(),
+  notifyEmailUpdates: z.boolean().optional(),
+  notifyDeadlineAlerts: z.boolean().optional(),
+  notifyCommissionAlerts: z.boolean().optional(),
 });
 
 export async function GET() {
@@ -98,6 +101,9 @@ export async function PATCH(request: NextRequest) {
         : {}),
       ...(d.tradeLicenseUrl !== undefined ? { tradeLicenseUrl: d.tradeLicenseUrl || null } : {}),
       ...(d.showUsdEstimate !== undefined ? { showUsdEstimate: d.showUsdEstimate } : {}),
+      ...(d.notifyEmailUpdates !== undefined ? { notifyEmailUpdates: d.notifyEmailUpdates } : {}),
+      ...(d.notifyDeadlineAlerts !== undefined ? { notifyDeadlineAlerts: d.notifyDeadlineAlerts } : {}),
+      ...(d.notifyCommissionAlerts !== undefined ? { notifyCommissionAlerts: d.notifyCommissionAlerts } : {}),
     },
   });
 

@@ -74,7 +74,7 @@ const CYPRUS_FAQS = [
   {
     question: 'What is the critical distinction between the Republic of Cyprus and Northern Cyprus?',
     answer:
-      'The Republic of Cyprus is an internationally recognized sovereign nation, a full member of the European Union (EU) since 2004, and a member of the Bologna Process. Degrees awarded by CYQAA-accredited universities in the Republic of Cyprus (such as University of Cyprus, University of Nicosia, and European University Cyprus) are European degrees recognized worldwide. In contrast, Northern Cyprus (TRNC) is only recognized by Turkey, is outside the EU legal framework, operates under separate migration rules, and does not provide EU legal residence or automatic European credit transfers.',
+      'The Republic of Cyprus is an internationally recognized sovereign nation, a full member of the European Union (EU) since 2004, and a member of the Bologna Process. Degrees awarded by CYQAA-accredited partner universities in the Republic of Cyprus (such as University of Limassol, Neapolis University Pafos, P.A. College, Frederick University, and American University of Cyprus) are European degrees recognized worldwide. In contrast, Northern Cyprus (TRNC) is only recognized by Turkey, is outside the EU legal framework, operates under separate migration rules, and does not provide EU legal residence or automatic European credit transfers.',
   },
   {
     question: 'How do Bangladeshi students obtain an Entry Permit (Student Visa) for the Republic of Cyprus?',
@@ -120,10 +120,10 @@ export default async function StudyInCyprusPage() {
         '@id': `${canonical}#page`,
         url: canonical,
         mainEntityOfPage: canonical,
-        dateModified: '2026-11-26',
+        dateModified: '2027-01-02',
         name: 'Study in Cyprus from Bangladesh: Costs, Visa & Universities (2027 Benchmark)',
         description:
-          'Official 2026/27 guide: English-taught European degrees, CYQAA accreditation, tuition (EUR 5,000–10,000/yr), Civil Registry and Migration Department entry permit regulations, and work rights.',
+          'Official 2026/27 guide: English-taught European degrees across 5 active CYQAA-accredited partner universities (tuition EUR 4,000–8,000/yr), CRMD entry permit regulations, and work rights.',
         inLanguage: 'en-BD',
         isPartOf: { '@id': `${SITE}/#website` },
         publisher: { '@id': `${SITE}/#organization` },
@@ -156,8 +156,8 @@ export default async function StudyInCyprusPage() {
         trail={[{ name: 'Destinations', path: '/destinations' }, { name: 'Cyprus' }]}
         eyebrow="Wave 2 Active Destination · European Union Member State · Mediterranean Academic Center"
         title="Study in Cyprus from Bangladesh: Costs, Visa & Universities."
-        lead="The Republic of Cyprus (EU) provides accredited European degree qualifications taught 100% in English at moderate Mediterranean tuition rates (EUR 5,000–10,000/year). Bangladeshi students benefit from globally recognized CYQAA institutional accreditation, legal part-time employment rights after 6 months, and streamlined institutional Entry Permit migration processing directly through university-sponsored immigration files."
-        reviewed="November 2026"
+        lead="The Republic of Cyprus (EU) provides accredited European degree qualifications taught 100% in English at moderate Mediterranean tuition rates (EUR 4,000–8,000/year across our 5 active partner institutions). Bangladeshi students benefit from globally recognized CYQAA institutional accreditation, legal part-time employment rights after 6 months, and streamlined institutional Entry Permit migration processing directly through university-sponsored immigration files."
+        reviewed="January 2027"
         actions={
           <>
             <Link href={applyHref} className="ed-btn ed-btn-signal min-h-[52px] px-7">
@@ -195,7 +195,7 @@ export default async function StudyInCyprusPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">✓</span>
-                <span><strong>Targeting Computer Science, Business &amp; Medicine:</strong> Cyprus hosts top faculties in AI, Data Science, Maritime Business, and international medical schools listed in WDOMS (University of Nicosia, European University Cyprus).</span>
+                <span><strong>Targeting Business, Computing, Engineering &amp; Law:</strong> Our 5 active CYQAA-accredited partner institutions across Limassol, Nicosia, Larnaca, and Pafos offer English-taught Foundation, Bachelor’s, Master’s, MBA, and University of Reading LLB/LLM degrees with 1–3 day offer turnarounds.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="font-bold text-emerald-700">✓</span>
@@ -290,8 +290,8 @@ export default async function StudyInCyprusPage() {
       <Section
         id="universities"
         tone="white"
-        title="4 verified higher education institutions in Republic of Cyprus."
-        intro="EduExpress International verifies institutional accreditation on the official CYQAA national registry. Here are the 4 verified universities offering English-taught degrees for Bangladeshi students."
+        title={`${cyprusUnis.length} active partner institutions in Republic of Cyprus.`}
+        intro={`EduExpress International verifies institutional accreditation on the official CYQAA national registry. Below are the ${cyprusUnis.length} active Republic of Cyprus partner universities we currently work with for Bangladeshi students.`}
       >
         <div className="grid gap-6 md:grid-cols-2">
           {cyprusUnis.map((uni) => (
@@ -416,9 +416,9 @@ export default async function StudyInCyprusPage() {
             <FileText className="size-7 text-petrol-800" />
             <h3 className="mt-4 font-display text-[18px] font-bold text-petrol-800">English Language Standards</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-slate-700">
-              <li>• <strong>Standard Requirement:</strong> IELTS 5.5–6.0 (Bachelor's) or 6.0–6.5 (Master's), or equivalent TOEFL/PTE scores.</li>
-              <li>• <strong>Medium of Instruction Waiver:</strong> Available for students from verified English-medium backgrounds (A-Levels / English-medium universities).</li>
-              <li>• <strong>Internal Assessment:</strong> Several universities offer internal online English screening interviews or placement exams upon arrival.</li>
+              <li>• <strong>Foundation Programmes:</strong> IELTS 4.0 (UoL: each band 3.5; NUP: IELTS 4.0 / Password 4 / PTE 43 / TOEFL iBT 42).</li>
+              <li>• <strong>Bachelor’s &amp; Master’s:</strong> IELTS 5.0 (UoL, P.A. College, AUCY), IELTS 5.5 (NUP), or IELTS 6.0 (Frederick University) — PTE Academic and Password Skills Plus are accepted as listed per university.</li>
+              <li>• <strong>Strict MOI Policy:</strong> Medium of Instruction (MOI) certificates are <strong>not accepted</strong> across our 5 active Cyprus partner institutions; an approved English proficiency score and a passport valid for at least 2.5 years are required.</li>
             </ul>
           </div>
         </div>
@@ -444,16 +444,16 @@ export default async function StudyInCyprusPage() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
-                  <td className="px-5 py-3.5 font-bold text-petrol-800">Tuition Fees (Standard UG / PG)</td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€5,000 – €9,500 / year</td>
-                  <td className="px-5 py-3.5 font-semibold text-petrol-800">6.50 – 12.35 Lakh BDT</td>
-                  <td className="px-5 py-3.5 text-ink-soft">Paid semester-wise via AD Bank Student File</td>
+                  <td className="px-5 py-3.5 font-bold text-petrol-800">Tuition Fees (Foundation / Bachelor / Master)</td>
+                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€4,000 – €8,000 / year</td>
+                  <td className="px-5 py-3.5 font-semibold text-petrol-800">5.28 – 10.56 Lakh BDT</td>
+                  <td className="px-5 py-3.5 text-ink-soft">Paid via AD Bank Student File (Master total €7,000–€9,000)</td>
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 font-bold text-petrol-800">Tuition Fees (Medicine / Dentistry)</td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€19,000 – €23,000 / year</td>
-                  <td className="px-5 py-3.5 font-semibold text-petrol-800">24.70 – 29.90 Lakh BDT</td>
-                  <td className="px-5 py-3.5 text-ink-soft">Specialized 6-year European medical degree</td>
+                  <td className="px-5 py-3.5 font-bold text-petrol-800">Initial Tuition + Immigration Deposit (Pre-Visa)</td>
+                  <td className="px-5 py-3.5 font-semibold text-emerald-800">€3,290 – €4,850</td>
+                  <td className="px-5 py-3.5 font-semibold text-petrol-800">4.34 – 6.40 Lakh BDT</td>
+                  <td className="px-5 py-3.5 text-ink-soft">Includes €290–€400 non-refundable migration fee (LLB/LLM €5,850–€6,850)</td>
                 </tr>
                 <tr>
                   <td className="px-5 py-3.5 font-bold text-petrol-800">Student Accommodation (Shared Flat)</td>
@@ -507,7 +507,7 @@ export default async function StudyInCyprusPage() {
                 Need an Itemized BDT &amp; EUR Cost Breakdown for Cyprus?
               </h4>
               <p className="mt-1 text-xs text-ink-soft">
-                Read our complete Cyprus Study Cost Guide: University of Cyprus vs private colleges, CRMD bank solvency rules (€7,000–8,000), monthly living expenses, and 20 hrs/week student work rights.
+                Read our complete Cyprus Study Cost Guide: University of Limassol, Neapolis University Pafos, P.A. College, Frederick University &amp; AUCY fees, initial deposits, CRMD bank solvency (€7,000–8,000), and monthly living costs.
               </p>
             </div>
           </div>

@@ -161,6 +161,7 @@ export async function POST(request: NextRequest) {
         quickTags,
         commercialModel: p.commercialModel,
         b2bServiceFeeUsd: !dest.showServiceCharge || hideCommissions ? null : p.b2bServiceFeeUsd,
+        b2bCommissionType: !dest.showCommission || hideCommissions ? null : p.b2bCommissionType,
         b2bCommissionValue: !dest.showCommission || hideCommissions ? null : p.b2bCommissionValue,
         university: p.university,
         verdict: evaluation.verdict,

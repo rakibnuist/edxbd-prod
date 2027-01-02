@@ -8,6 +8,7 @@ export async function GET(request: NextRequest) {
 
   const sp = request.nextUrl.searchParams;
   const q = (sp.get('q') || '').trim();
+  const destination = (sp.get('destination') || '').trim().toLowerCase();
   const city = (sp.get('city') || '').trim();
   const commercialModel = (sp.get('commercialModel') || '').trim();
   const onlyIncreased = sp.get('onlyIncreased') === 'true';
@@ -26,7 +27,9 @@ export async function GET(request: NextRequest) {
   const universities = await prisma.university.findMany({
     where: {
       isActive: true,
-      destination: { status: 'ACTIVE' },
+      destination: destination
+        ? { status: 'ACTIVE', slug: destination }
+        : { status: 'ACTIVE' },
       ...(q ? { OR: [{ name: { contains: q } }, { city: { contains: q } }] } : {}),
       ...(city ? { city } : {}),
       ...(commercialModel ? { commercialModel } : {}),

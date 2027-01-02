@@ -5,8 +5,13 @@ import { PortalFinanceClient } from '@/components/portal/PortalFinanceClient';
 
 export const dynamic = 'force-dynamic';
 
-export default async function PortalFinancePage() {
+export default async function PortalFinancePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string; new?: string }>;
+}) {
   const user = await getSessionUser();
   if (!user) return await redirectToPortalLogin();
-  return <PortalFinanceClient user={user} />;
+  const sp = await searchParams;
+  return <PortalFinanceClient user={user} initialTab={sp.tab} />;
 }

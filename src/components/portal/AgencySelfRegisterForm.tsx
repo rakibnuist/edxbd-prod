@@ -7,9 +7,15 @@ import { SITE_CONFIG } from '@/lib/b2b-portal/constants';
 export function AgencySelfRegisterForm({
   agencyCode,
   agencyName,
+  isWhiteLabel = false,
+  supportEmail,
+  supportPhone,
 }: {
   agencyCode: string;
   agencyName: string;
+  isWhiteLabel?: boolean;
+  supportEmail?: string | null;
+  supportPhone?: string | null;
 }) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -162,8 +168,17 @@ export function AgencySelfRegisterForm({
         {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Complete Student Registration'}
       </button>
       <p className="flex items-start gap-1.5 text-[11px] text-ink-mute">
-        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
-        {SITE_CONFIG.mandatoryDisclaimer}
+        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ap-brand)]" />
+        <span>
+          {isWhiteLabel
+            ? `${agencyName} provides academic admission and student visa application guidance under written service terms. Final admission, scholarship award, and visa issuance decisions rest solely with the respective universities and embassy authorities.`
+            : SITE_CONFIG.mandatoryDisclaimer}
+          {(supportPhone || supportEmail) && isWhiteLabel && (
+            <span className="mt-1 block text-slate-500">
+              Need help? Contact {[supportPhone, supportEmail].filter(Boolean).join(' · ')}
+            </span>
+          )}
+        </span>
       </p>
     </form>
   );

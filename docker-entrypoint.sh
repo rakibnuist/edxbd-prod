@@ -83,6 +83,12 @@ node scripts/sync-b2b-portal-alignment.mjs
 echo "Syncing University Catalog & Country Commercial Defaults into B2B Portal..."
 node scripts/sync-b2b-portal-catalog.mjs
 
+echo "Syncing Republic of Cyprus Active 5-University Partner Catalog (B2C + B2B 70% Share)..."
+node scripts/sync-cyprus-active-5.mjs
+
+echo "Syncing Greece Active 5-University Partner Catalog (B2C + B2B 70% Share)..."
+node scripts/sync-greece-active-5.mjs
+
 # Provision an independent per-boot revalidation secret when none is
 # supplied via .env so cache warming never reuses JWT_SECRET.
 if [ -z "${REVALIDATE_SECRET:-}" ]; then
