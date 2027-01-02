@@ -121,6 +121,37 @@ async function main() {
   else await prisma.scholarship.create({ data: scholData });
 
   console.log('✓ NJUPT 2027 CSC High-Level Postgraduate data synced.');
+
+  const record = await prisma.intakeCampaign.findUnique({ where: { slug: 'university-profile-details' } });
+  if (record) {
+    const parsed = JSON.parse(record.contentJson);
+    parsed.universities = parsed.universities || [];
+    const idx = parsed.universities.findIndex(u => u.slug === 'njupt');
+    if (idx >= 0) {
+      const prof = parsed.universities[idx];
+      prof.programs = (prof.programs || []).map(prog => {
+        if (String(prog.level).toLowerCase().includes('bachelor')) {
+          const existingDocs = Array.isArray(prog.documents) ? prog.documents : [];
+          const hasCsca = existingDocs.some(d => String(d).toLowerCase().includes('csca'));
+          return {
+            ...prog,
+            documents: hasCsca
+              ? existingDocs
+              : [
+                  ...existingDocs,
+                  'China Scholastic Competency Assessment (CSCA) transcript (Mandatory: Math + Physics for Engineering/CS; Math for Business/E-Commerce)',
+                ],
+          };
+        }
+        return prog;
+      });
+      await prisma.intakeCampaign.update({
+        where: { slug: 'university-profile-details' },
+        data: { contentJson: JSON.stringify(parsed) },
+      });
+      console.log('✓ Updated university-profile-details for NJUPT Bachelor CSCA documents.');
+    }
+  }
 }
 
 main()
