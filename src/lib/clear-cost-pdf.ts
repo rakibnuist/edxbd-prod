@@ -255,12 +255,551 @@ function formatLineAmount(item: ClearCostLineItem): string {
 }
 
 /**
- * Generates an executive, financial-grade A4 ClearCost™ PDF:
- * - Page 1: Full 3-Bucket x 5-Fact Schedule (calculated on lowest dorm option) + Dormitory Room Options (Lowest / 2-Bed / 1-Bed / Year)
- *   + Separate Scholarship Categories (Type A / B / C) with Highlighted Monthly Stipends + 4-Stage Cashflow Timeline.
- * - Page 2 (Official Issued mode): Included in Package vs. Out of the Package, Written Service Terms, Payment Protection, SLA & Issuing Desk details.
+ * Generates a streamlined 1-page A4 Instant Web University & Program Cost Guide (`mode: 'public_preview'`).
+ * - Purely focused on University & Official Host-Country Costs (NO EduExpress service charges or Bucket C).
+ * - Richly branded with EduExpress International logo, full B2C service suite, Dhanmondi Head Office contact
+ *   details, and a clear upgrade callout for the Executive 2-Page Counselor-Issued Official Dossier.
+ */
+async function buildPublicPreviewClearCostPdf(doc: ClearCostSheetDocument): Promise<Uint8Array> {
+  const pdfDoc = await PDFDocument.create();
+  pdfDoc.setTitle(`EduExpress ClearCost University Guide - ${doc.universityName} (${doc.sheetCode})`);
+  pdfDoc.setAuthor(CLEARCOST_OFFICE.legalName);
+  pdfDoc.setSubject(`ClearCost University & Program Cost Guide for ${doc.programName} at ${doc.universityName}`);
+  pdfDoc.setCreator('EduExpress ClearCost Engine');
+
+  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const fontItalic = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
+
+  // Strictly university & official third-party items ONLY (never include EduExpress service charges or package fees!)
+  const universityLineItems: ClearCostLineItem[] = doc.lineItems
+    .filter(
+      (it) =>
+        it.bucket !== 'eduexpress_service' &&
+        !(it.isDeduction && (it.id === 'schol-waiver-deduction' || /scholarship/i.test(it.item))),
+    )
+    .map((it) => {
+      // Convert any China-package-included app-fee row into a clean university application fee row
+      if (it.id === 'bp-china-first-app' || it.id === 'china-first-app-included' || /included in china package/i.test(it.recipient)) {
+        const feeMatch = (it.notes || '').match(/\b(CNY|RMB|USD|EUR|GBP|MYR)\s*([\d,]+)/i);
+        const parsedAmt = feeMatch ? Number(feeMatch[2].replaceAll(',', '')) : null;
+        const parsedCur = (feeMatch ? feeMatch[1].toUpperCase().replace('RMB', 'CNY') : doc.studyCurrency) as ClearCostLineItem['currency'];
+        return {
+          ...it,
+          item: 'University Application Fee (One-Time)',
+          amount: parsedAmt && Number.isFinite(parsedAmt) ? parsedAmt : null,
+          currency: parsedCur,
+          displayAmount: parsedAmt ? undefined : 'Per university portal',
+          recipient: doc.universityName,
+          refundStatus: 'non_refundable' as const,
+          notes: 'Official university application fee (confirm waiver eligibility with EduExpress counselor).',
+        };
+      }
+      return it;
+    });
+
+  const totals = calculateSheetTotals(universityLineItems, doc.studyCurrency, doc.fxRateToBdt);
+  const logoBuffer = readWhiteLogoPng();
+  let logoImage: Awaited<ReturnType<PDFDocument['embedPng']>> | null = null;
+  if (logoBuffer) {
+    try {
+      logoImage = await pdfDoc.embedPng(logoBuffer);
+    } catch {
+      logoImage = null;
+    }
+  }
+  const qrBuffer = await generateQrPng(doc.verifyUrl);
+  const qrImage = qrBuffer ? await pdfDoc.embedPng(qrBuffer) : null;
+
+  const page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+
+  // 1. HIGH-BRANDING EDITORIAL HEADER (Distinct lighter layout vs Dark Executive Gold Counselor Cover)
+  const headerH = 74;
+  page.drawRectangle({ x: 0, y: PAGE_H - 28, width: PAGE_W, height: 28, color: COLORS.petrolDark });
+  page.drawRectangle({ x: 0, y: PAGE_H - 30.5, width: PAGE_W, height: 2.5, color: COLORS.marigold });
+  page.drawRectangle({ x: 0, y: PAGE_H - headerH, width: PAGE_W, height: headerH - 30.5, color: COLORS.chalk });
+  page.drawLine({ start: { x: 0, y: PAGE_H - headerH }, end: { x: PAGE_W, y: PAGE_H - headerH }, thickness: 0.9, color: COLORS.rule });
+
+  if (logoImage) {
+    const dims = logoImage.scaleToFit(94, 18);
+    page.drawImage(logoImage, { x: MARGIN, y: PAGE_H - 23, width: dims.width, height: dims.height });
+  } else {
+    page.drawText('EDUEXPRESS INTERNATIONAL', { x: MARGIN, y: PAGE_H - 18.5, size: 10.5, font: fontBold, color: COLORS.white });
+  }
+  drawRightText(
+    page,
+    'eduexpressint.com  |  WhatsApp: +880 1983-333566  |  Dhanmondi, Dhaka',
+    PAGE_W - MARGIN,
+    PAGE_H - 17.5,
+    7.0,
+    fontBold,
+    COLORS.marigold,
+  );
+
+  drawTextWithTrademark(
+    page,
+    'CLEARCOST',
+    'UNIVERSITY & PROGRAM COST GUIDE',
+    MARGIN,
+    PAGE_H - 49,
+    12.0,
+    fontBold,
+    COLORS.petrolDark,
+    COLORS.petrolMid,
+  );
+
+  const subMeta = [
+    doc.studentName ? `Prepared For: ${doc.studentName}` : 'Instant University Cost Guide',
+    `Ref: ${doc.sheetCode}`,
+    `Date: ${formatDateLabel(doc.issuedAt)}`,
+    'Official University Fee Data Only',
+  ].join('  |  ');
+  page.drawText(sanitizePdfText(subMeta), {
+    x: MARGIN,
+    y: PAGE_H - 63.5,
+    size: 7.0,
+    font: fontRegular,
+    color: COLORS.inkSoft,
+  });
+
+  // Compact QR linking to live university page (right side of light sub-header)
+  if (qrImage) {
+    const qSize = 33;
+    const qx = PAGE_W - MARGIN - qSize;
+    const qy = PAGE_H - headerH + 5;
+    page.drawRectangle({ x: qx - 2, y: qy - 2, width: qSize + 4, height: qSize + 4, color: COLORS.white, borderColor: COLORS.rule, borderWidth: 0.5 });
+    page.drawImage(qrImage, { x: qx, y: qy, width: qSize, height: qSize });
+    drawRightText(page, 'INSTANT WEB GUIDE', qx - 7, PAGE_H - 46, 6.4, fontBold, COLORS.petrolMid);
+    drawRightText(
+      page,
+      doc.fxRateToBdt && doc.fxRateToBdt > 0 && doc.studyCurrency !== 'BDT'
+        ? `FX: 1 ${doc.studyCurrency} = ${doc.fxRateToBdt} BDT`
+        : `Currency: ${doc.studyCurrency}`,
+      qx - 7,
+      PAGE_H - 57,
+      6.4,
+      fontRegular,
+      COLORS.inkMute,
+    );
+  }
+
+  let y = PAGE_H - headerH - 10;
+
+  // 2. UNIVERSITY & PROGRAM PROFILE STRIP
+  const snapH = 42;
+  page.drawRectangle({ x: MARGIN, y: y - snapH, width: CONTENT_W, height: snapH, color: COLORS.white, borderColor: COLORS.rule, borderWidth: 0.75 });
+  const sMid = MARGIN + CONTENT_W * 0.58;
+  page.drawLine({ start: { x: sMid, y }, end: { x: sMid, y: y - snapH }, thickness: 0.5, color: COLORS.rule });
+
+  page.drawText('INSTITUTION & CAMPUS', { x: MARGIN + 9, y: y - 9.8, size: 5.9, font: fontBold, color: COLORS.inkMute });
+  const uniLine = wrapText(
+    `${doc.universityName}${doc.city ? ` (${doc.city}, ${doc.country})` : ` (${doc.country})`}`,
+    fontBold,
+    7.8,
+    CONTENT_W * 0.58 - 18,
+  )[0] || '';
+  page.drawText(uniLine, { x: MARGIN + 9, y: y - 20.5, size: 7.8, font: fontBold, color: COLORS.ink });
+  page.drawText(sanitizePdfText(`Published by EduExpress International Research Desk | ${doc.country}`), {
+    x: MARGIN + 9,
+    y: y - 32.5,
+    size: 6.7,
+    font: fontRegular,
+    color: COLORS.inkSoft,
+  });
+
+  page.drawText('SELECTED PROGRAM & INTAKE', { x: sMid + 9, y: y - 9.8, size: 5.9, font: fontBold, color: COLORS.inkMute });
+  const progTitle = wrapText(
+    `${doc.degreeLevel ? `${doc.degreeLevel} - ` : ''}${doc.programName}`,
+    fontBold,
+    7.6,
+    CONTENT_W * 0.42 - 18,
+  )[0] || '';
+  page.drawText(progTitle, { x: sMid + 9, y: y - 20.5, size: 7.6, font: fontBold, color: COLORS.petrolDark });
+  page.drawText(sanitizePdfText(`Target Intake: ${doc.intake} | Official Gross Schedule`), {
+    x: sMid + 9,
+    y: y - 32.5,
+    size: 6.7,
+    font: fontRegular,
+    color: COLORS.jade,
+  });
+
+  y -= snapH + 8;
+
+  // 3. PURE UNIVERSITY & OFFICIAL HOST-COUNTRY FEE TABLE (NO Bucket C / NO EduExpress Service Charges!)
+  const colX = {
+    item: MARGIN + 6,
+    amountRight: MARGIN + 286,
+    recipient: MARGIN + 296,
+    due: MARGIN + 404,
+    refund: MARGIN + 468,
+  };
+  const colW = { item: 196, recipient: 102, due: 60, refund: 52 };
+
+  page.drawRectangle({ x: MARGIN, y: y - 15.5, width: CONTENT_W, height: 15.5, color: COLORS.petrolMid });
+  page.drawText('UNIVERSITY & OFFICIAL COST ITEM', { x: colX.item, y: y - 10.6, size: 6.5, font: fontBold, color: COLORS.white });
+  drawRightText(page, 'AMOUNT', colX.amountRight, y - 10.6, 6.5, fontBold, COLORS.white);
+  page.drawText('PAID TO', { x: colX.recipient, y: y - 10.6, size: 6.5, font: fontBold, color: COLORS.white });
+  page.drawText('TIMING', { x: colX.due, y: y - 10.6, size: 6.5, font: fontBold, color: COLORS.white });
+  page.drawText('REFUND RULE', { x: colX.refund, y: y - 10.6, size: 6.5, font: fontBold, color: COLORS.white });
+  y -= 16;
+
+  const compactRows = universityLineItems.length >= 8;
+  const uniBuckets: Array<{ key: 'pre_departure_third_party' | 'host_country_university'; heading: string }> = [
+    { key: 'pre_departure_third_party', heading: 'SECTION A: Pre-Departure University & Official Fees' },
+    { key: 'host_country_university', heading: 'SECTION B: Annual Tuition, Dormitory & Host-Country Arrival Costs' },
+  ];
+
+  for (const bMeta of uniBuckets) {
+    const items = universityLineItems.filter((it) => it.bucket === bMeta.key);
+    if (items.length === 0) continue;
+    const subtotalText = formatCurrencyMap(totals.byBucket[bMeta.key]);
+
+    page.drawRectangle({
+      x: MARGIN,
+      y: y - 14,
+      width: CONTENT_W,
+      height: 14,
+      color: COLORS.softRow,
+      borderColor: COLORS.rule,
+      borderWidth: 0.45,
+    });
+    page.drawText(sanitizePdfText(bMeta.heading), {
+      x: MARGIN + 6,
+      y: y - 9.8,
+      size: 6.8,
+      font: fontBold,
+      color: COLORS.petrolDark,
+    });
+    drawRightText(page, `Subtotal: ${subtotalText}`, PAGE_W - MARGIN - 6, y - 9.8, 6.8, fontBold, COLORS.petrolMid);
+    y -= 14.5;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const itemLines = wrapText(item.item, fontBold, compactRows ? 6.8 : 7.1, colW.item).slice(0, 2);
+      const recLines = wrapText(item.recipient, fontRegular, 6.5, colW.recipient).slice(0, 2);
+      const dueLines = wrapText(item.dueLabel || DUE_STAGE_LABELS[item.dueStage].label, fontRegular, 6.5, colW.due).slice(0, 2);
+      const refLines = wrapText(REFUND_STATUS_LABELS[item.refundStatus], fontRegular, 6.3, colW.refund).slice(0, 2);
+      const lineCount = Math.max(itemLines.length, recLines.length, dueLines.length, refLines.length, 1);
+      const rowH = compactRows ? Math.max(14, Math.ceil(lineCount * 8.0 + 4.5)) : Math.max(16, Math.ceil(lineCount * 8.6 + 5.5));
+      if (y - rowH < 275) break;
+
+      page.drawRectangle({
+        x: MARGIN,
+        y: y - rowH,
+        width: CONTENT_W,
+        height: rowH,
+        color: i % 2 === 1 ? COLORS.chalk : COLORS.white,
+        borderColor: COLORS.rule,
+        borderWidth: 0.35,
+      });
+
+      let ty = y - 8.8;
+      for (const ln of itemLines) {
+        page.drawText(ln, { x: colX.item, y: ty, size: compactRows ? 6.8 : 7.1, font: fontBold, color: COLORS.ink });
+        ty -= 8.0;
+      }
+      drawRightText(
+        page,
+        formatLineAmount(item),
+        colX.amountRight,
+        y - 9.0,
+        7.3,
+        fontBold,
+        item.isDeduction || item.amount === 0 ? COLORS.jade : COLORS.ink,
+      );
+
+      let ry = y - 8.8;
+      for (const rl of recLines) {
+        page.drawText(rl, { x: colX.recipient, y: ry, size: 6.5, font: fontRegular, color: COLORS.inkSoft });
+        ry -= 8.0;
+      }
+      let dy = y - 8.8;
+      for (const dl of dueLines) {
+        page.drawText(dl, { x: colX.due, y: dy, size: 6.5, font: fontRegular, color: COLORS.inkSoft });
+        dy -= 8.0;
+      }
+      let fy = y - 8.8;
+      for (const fl of refLines) {
+        page.drawText(fl, {
+          x: colX.refund,
+          y: fy,
+          size: 6.3,
+          font: fontBold,
+          color: item.refundStatus === 'non_refundable' ? COLORS.clay : COLORS.jade,
+        });
+        fy -= 8.0;
+      }
+      y -= rowH;
+    }
+  }
+
+  y -= 7;
+
+  // 4. DORMITORY ROOM OPTIONS STRIP (Lowest + 2-Bed + 1-Bed)
+  const dormOptions = doc.dormitoryOptions || [];
+  if (dormOptions.length > 0 && y > 245) {
+    const dormH = 33;
+    page.drawRectangle({ x: MARGIN, y: y - dormH, width: CONTENT_W, height: dormH, color: COLORS.chalk, borderColor: COLORS.rule, borderWidth: 0.6 });
+    page.drawText('CAMPUS DORMITORY OPTIONS (ESTIMATE USES LOWEST TIER - 2-BED & 1-BED AVAILABLE)', {
+      x: MARGIN + 8,
+      y: y - 9.6,
+      size: 6.1,
+      font: fontBold,
+      color: COLORS.petrolDark,
+    });
+    const visibleDorms = dormOptions.slice(0, 3);
+    const dGap = 8;
+    const dW = (CONTENT_W - 16 - dGap * (visibleDorms.length - 1)) / visibleDorms.length;
+    visibleDorms.forEach((opt, idx) => {
+      const dx = MARGIN + 8 + idx * (dW + dGap);
+      page.drawRectangle({
+        x: dx,
+        y: y - 29,
+        width: dW,
+        height: 15,
+        color: opt.isCalculatedLowest ? COLORS.jadeBg : COLORS.white,
+        borderColor: opt.isCalculatedLowest ? COLORS.jade : COLORS.rule,
+        borderWidth: 0.45,
+      });
+      const priceText =
+        opt.displayAmount ||
+        (opt.amount !== null ? `${formatMoney(opt.amount, opt.currency)} ${opt.periodLabel || '/ Year'}` : 'Confirm tier');
+      const priceW = fontBold.widthOfTextAtSize(sanitizePdfText(priceText), 6.3);
+      const labelTxt = wrapText(opt.label, fontBold, 5.9, Math.max(40, dW - priceW - 12))[0] || '';
+      page.drawText(labelTxt, { x: dx + 5, y: y - 23.6, size: 5.9, font: fontBold, color: opt.isCalculatedLowest ? COLORS.jade : COLORS.inkSoft });
+      drawRightText(page, priceText, dx + dW - 5, y - 23.6, 6.3, fontBold, COLORS.ink);
+    });
+    y -= dormH + 7;
+  }
+
+  // 5. ESTIMATED FIRST-YEAR UNIVERSITY COST BAR (Pure University Total — ZERO EduExpress Service Fee!)
+  const baseBarH = 30;
+  page.drawRectangle({
+    x: MARGIN,
+    y: y - baseBarH,
+    width: CONTENT_W,
+    height: baseBarH,
+    color: COLORS.softRow,
+    borderColor: COLORS.petrolMid,
+    borderWidth: 0.9,
+  });
+  page.drawText('ESTIMATED FIRST-YEAR UNIVERSITY & CAMPUS COST (SELF-FUNDED BASE)', {
+    x: MARGIN + 10,
+    y: y - 11.4,
+    size: 6.8,
+    font: fontBold,
+    color: COLORS.petrolDark,
+  });
+  page.drawText('Direct university & host-country fees only (lowest dorm included; excludes personal flights & consultancy).', {
+    x: MARGIN + 10,
+    y: y - 22.0,
+    size: 6.1,
+    font: fontRegular,
+    color: COLORS.inkSoft,
+  });
+  drawRightText(page, formatCurrencyMap(totals.grandTotalsByCurrency), PAGE_W - MARGIN - 10, y - 12.2, 9.8, fontBold, COLORS.petrolDark);
+  if (totals.grandTotalBdtEquivalent !== null && doc.studyCurrency !== 'BDT') {
+    drawRightText(
+      page,
+      `Planning BDT Equivalent: ~ BDT ${totals.grandTotalBdtEquivalent.toLocaleString('en-US')}`,
+      PAGE_W - MARGIN - 10,
+      y - 23.2,
+      6.7,
+      fontBold,
+      COLORS.jade,
+    );
+  }
+  y -= baseBarH + 7;
+
+  // 6. SCHOLARSHIP AVAILABILITY TEASER BAR
+  const scholTiers = doc.scholarshipTiers || [];
+  if (scholTiers.length > 0 && y > 205) {
+    const hasStipend = scholTiers.some((t) => Boolean(t.stipend && !/^none$|^no$|^n\/a$|^0$/i.test(t.stipend.trim())));
+    const tierNames = scholTiers.slice(0, 4).map((t) => t.category).join(', ');
+    const teaserText = `SCHOLARSHIPS AVAILABLE (${scholTiers.length} Track${scholTiers.length > 1 ? 's' : ''}: ${tierNames}) - Up to ${scholTiers[0].tuitionCoverage}${hasStipend ? ' + Monthly Living Stipend' : ''}. Contact an EduExpress counselor for your personalized GPA-matched Net Payable & Year 2+ Renewal Rules.`;
+    const tLines = wrapText(teaserText, fontBold, 6.4, CONTENT_W - 18).slice(0, 2);
+    const tH = Math.max(20, tLines.length * 8.2 + 8);
+    page.drawRectangle({ x: MARGIN, y: y - tH, width: CONTENT_W, height: tH, color: COLORS.marigoldSoft, borderColor: COLORS.marigoldBorder, borderWidth: 0.7 });
+    page.drawRectangle({ x: MARGIN, y: y - tH, width: 3.5, height: tH, color: COLORS.marigold });
+    let ty = y - 9.6;
+    for (const ln of tLines) {
+      page.drawText(ln, { x: MARGIN + 9, y: ty, size: 6.4, font: fontBold, color: COLORS.petrolDark });
+      ty -= 8.2;
+    }
+    y -= tH + 8;
+  }
+
+  // 7. COMPACT PROGRAM ENTRY SNAPSHOT & CSCA PREP NOTE (Uses remaining middle space cleanly with real program data!)
+  const previewReqs = (doc.programRequirements || []).map((r) => sanitizePdfText(r)).filter(Boolean).slice(0, 4);
+  const previewCsca = doc.cscaRequirement?.trim() ? sanitizePdfText(doc.cscaRequirement) : null;
+  if ((previewReqs.length > 0 || previewCsca) && y > 228) {
+    const reqHalfW = (CONTENT_W - 24) / 2;
+    const reqLeft = previewReqs.slice(0, Math.ceil(previewReqs.length / 2));
+    const reqRight = previewReqs.slice(Math.ceil(previewReqs.length / 2));
+    const wrapCol = (arr: string[]) => arr.map((item) => wrapText(`- ${item}`, fontRegular, 6.4, reqHalfW).slice(0, 2));
+    const wL = wrapCol(reqLeft);
+    const wR = wrapCol(reqRight);
+    const colH = (w: string[][]) => w.reduce((acc, lns) => acc + lns.length * 8.0 + 2.4, 0);
+    const reqBodyH = previewReqs.length > 0 ? Math.max(colH(wL), colH(wR)) + 4 : 0;
+    const cscaLns = previewCsca ? wrapText(`CSCA EXAM NOTICE: ${previewCsca}`, fontBold, 6.2, CONTENT_W - 20).slice(0, 3) : [];
+    const cscaH = cscaLns.length > 0 ? cscaLns.length * 7.8 + 8 : 0;
+    const boxH = 16 + reqBodyH + (cscaH > 0 ? cscaH + 4 : 0) + 5;
+
+    if (y - boxH > 176) {
+      page.drawRectangle({ x: MARGIN, y: y - boxH, width: CONTENT_W, height: boxH, color: COLORS.white, borderColor: COLORS.rule, borderWidth: 0.7 });
+      page.drawRectangle({ x: MARGIN, y: y - 15.5, width: CONTENT_W, height: 15.5, color: COLORS.softRow, borderColor: COLORS.rule, borderWidth: 0.45 });
+      page.drawText(sanitizePdfText(`PROGRAM ENTRY SNAPSHOT - ${doc.degreeLevel ? `${doc.degreeLevel.toUpperCase()} ` : ''}${doc.programName.toUpperCase()}`).slice(0, 92), {
+        x: MARGIN + 8,
+        y: y - 10.6,
+        size: 6.4,
+        font: fontBold,
+        color: COLORS.petrolDark,
+      });
+
+      let ry = y - 24;
+      const drawRCol = (sx: number, w: string[][]) => {
+        let cy = ry;
+        for (const lns of w) {
+          for (const ln of lns) {
+            page.drawText(ln, { x: sx, y: cy, size: 6.4, font: fontRegular, color: COLORS.ink });
+            cy -= 8.0;
+          }
+          cy -= 2.4;
+        }
+      };
+      if (previewReqs.length > 0) {
+        drawRCol(MARGIN + 8, wL);
+        if (wR.length > 0) drawRCol(MARGIN + CONTENT_W / 2 + 4, wR);
+        ry -= reqBodyH;
+      }
+
+      if (cscaLns.length > 0) {
+        const cTop = ry + 2;
+        page.drawRectangle({
+          x: MARGIN + 6,
+          y: cTop - cscaH,
+          width: CONTENT_W - 12,
+          height: cscaH,
+          color: COLORS.marigoldSoft,
+          borderColor: COLORS.marigoldBorder,
+          borderWidth: 0.65,
+        });
+        let cy = cTop - 9.0;
+        for (const ln of cscaLns) {
+          page.drawText(ln, { x: MARGIN + 10, y: cy, size: 6.2, font: fontBold, color: COLORS.petrolDark });
+          cy -= 7.8;
+        }
+      }
+      y -= boxH + 8;
+    }
+  }
+
+  // 8. HIGH-BRANDING EDUEXPRESS INTERNATIONAL SERVICES & COUNSELOR CONTACT SHOWCASE CARD
+  // Ensures students see EVERY service EduExpress provides & can reach Dhanmondi Desk immediately!
+  const servicesLeft = [
+    '1. Free Profile & Education Fit Assessment (Diploma, Bachelor, Master, PhD)',
+    '2. Accredited University & Major Shortlisting (MOE / MQA / UKVI Verified)',
+    '3. Scholarship Strategy & Filing (CSC, Provincial, University Merit + Free CSCA Master Pro on cscamaster.com)',
+  ];
+  const servicesRight = [
+    '4. Admission Notice, JW201/JW202, EMGS/eVAL & Student Visa Processing',
+    '5. Pre-Departure Briefing, Travel Coordination & Airport Pickup',
+    '6. Official 2-Page Counselor ClearCost Dossier (GPA-Matched Net Payable, Year 2+ Renewal Rules, Full Docs & Live QR)',
+  ];
+
+  const brandBoxH = 114;
+  const brandTopY = Math.max(166, Math.min(y - 2, 224));
+  page.drawRectangle({
+    x: MARGIN,
+    y: brandTopY - brandBoxH,
+    width: CONTENT_W,
+    height: brandBoxH,
+    color: COLORS.white,
+    borderColor: COLORS.petrolDark,
+    borderWidth: 1.05,
+  });
+  page.drawRectangle({ x: MARGIN, y: brandTopY - 18, width: CONTENT_W, height: 18, color: COLORS.petrolDark });
+  page.drawRectangle({ x: MARGIN, y: brandTopY - 18, width: 4.5, height: 18, color: COLORS.marigold });
+  page.drawText('APPLY WITH EDUEXPRESS INTERNATIONAL - COMPLETE HIGHER-EDUCATION SERVICES', {
+    x: MARGIN + 10,
+    y: brandTopY - 12.0,
+    size: 7.0,
+    font: fontBold,
+    color: COLORS.marigold,
+  });
+  drawRightText(page, '12 Destinations | Est. 2018', PAGE_W - MARGIN - 8, brandTopY - 12.0, 6.4, fontBold, COLORS.white);
+
+  const sColW = (CONTENT_W - 26) / 2;
+  const drawServiceCol = (startX: number, items: string[]) => {
+    let sy = brandTopY - 28;
+    for (const item of items) {
+      const wrapped = wrapText(item, fontBold, 6.3, sColW).slice(0, 2);
+      for (const ln of wrapped) {
+        page.drawText(ln, { x: startX, y: sy, size: 6.3, font: fontBold, color: COLORS.ink });
+        sy -= 8.0;
+      }
+      sy -= 2.8;
+    }
+  };
+  drawServiceCol(MARGIN + 10, servicesLeft);
+  drawServiceCol(MARGIN + CONTENT_W / 2 + 6, servicesRight);
+
+  // Prominent Contact & Office Bar at the bottom of the Brand Card
+  const contactH = 30;
+  const contactY = brandTopY - brandBoxH + 6;
+  page.drawRectangle({
+    x: MARGIN + 7,
+    y: contactY,
+    width: CONTENT_W - 14,
+    height: contactH,
+    color: COLORS.jadeBg,
+    borderColor: COLORS.jade,
+    borderWidth: 0.65,
+  });
+  page.drawText('NEED HELP APPLYING OR WANT YOUR OFFICIAL 2-PAGE COUNSELOR CLEARCOST DOSSIER? CONTACT US NOW:', {
+    x: MARGIN + 13,
+    y: contactY + 20.5,
+    size: 6.3,
+    font: fontBold,
+    color: COLORS.petrolDark,
+  });
+  page.drawText('WhatsApp / Call: +880 1983-333566  |  +880 1329-663505  |  Email: info@eduexpressint.com  |  Web: eduexpressint.com', {
+    x: MARGIN + 13,
+    y: contactY + 11.8,
+    size: 6.6,
+    font: fontBold,
+    color: COLORS.jade,
+  });
+  page.drawText('Dhanmondi Head Office: Evergreen Latif, House 12/1, Road 4/A (Ground Floor), Dhanmondi, Dhaka 1209 | Sat-Thu 11:00 AM-6:00 PM (Fri Closed)', {
+    x: MARGIN + 13,
+    y: contactY + 3.8,
+    size: 5.9,
+    font: fontRegular,
+    color: COLORS.inkSoft,
+  });
+
+  if (brandTopY - brandBoxH > 54) {
+    page.drawText(
+      'Academic higher-education admissions only (Diploma, Language, Bachelor, Master, PhD). No job or tourist visas.',
+      { x: MARGIN + 4, y: brandTopY - brandBoxH - 10, size: 6.0, font: fontItalic, color: COLORS.inkMute },
+    );
+  }
+
+  drawPageFooter(page, 0, 1, doc.sheetCode, fontRegular, fontBold);
+  return pdfDoc.save();
+}
+
+/**
+ * Generates an A4 ClearCost™ PDF:
+ * - `public_preview` (Instant Web Unlock): Streamlined 1-Page Light Study Cost Planning Summary + Counselor Upgrade Callout.
+ * - `official_issued` (Counselor Desk / CRM): Executive 2-Page Dark Petrol & Marigold Gold Official Written Fee Schedule
+ *   with Live Verification QR, Highlighted Scholarships & Stipends, Year 2+ Renewal Rules, Entry Requirements + CSCA Master Pro,
+ *   Page 2 Required Documents Checklist, and Named Issuing Counselor Verification Card.
  */
 export async function buildClearCostPdf(doc: ClearCostSheetDocument): Promise<Uint8Array> {
+  if (doc.mode === 'public_preview') {
+    return buildPublicPreviewClearCostPdf(doc);
+  }
   const pdfDoc = await PDFDocument.create();
   pdfDoc.setTitle(`EduExpress ClearCost Sheet - ${doc.universityName} (${doc.sheetCode})`);
   pdfDoc.setAuthor(CLEARCOST_OFFICE.legalName);

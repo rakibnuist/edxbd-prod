@@ -348,16 +348,17 @@ test('buildAlignedProgramClearCostData aligns lowest dorm range, program-only sc
   assert.equal(aligned.scholarshipTiers[0].stipend, 'CNY 2,500 / Month');
   assert.equal(aligned.scholarshipTiers[0].netFirstYearUniversityCost, 926);
 
-  // Program-specific documents preserved and trigger Page 2 on public preview PDF
+  // Program-specific documents preserved; Public Instant Guide stays strictly 1 page (no Bucket C / Page 2 reserved for Official Counselor Dossier)
   assert.equal(aligned.requiredDocuments.length, 3);
   const chinaPkg = resolveDestinationPackage('China');
   const pdfWithDocs = await buildClearCostPdf({
     mode: 'public_preview',
     status: 'PREVIEW',
-    sheetCode: 'CCS-EST-DOCS',
+    sheetCode: 'CCS-UNI-DOCS',
     version: 1,
     issuedAt: '2027-01-01T00:00:00.000Z',
     verifyUrl: 'https://eduexpressint.com/universities/nuist#clear-cost',
+    studentName: 'Sample Public Student',
     universityName: 'NUIST',
     country: 'China',
     programName: 'Computer Science and Technology',
@@ -365,18 +366,18 @@ test('buildAlignedProgramClearCostData aligns lowest dorm range, program-only sc
     intake: 'September 2027',
     packageTier: 'CHINA_2L',
     packageTitle: chinaPkg.label,
-    serviceFeeBdt: 200000,
+    serviceFeeBdt: 0,
     paymentProtectionOption: 'OPTION_A_DOCS',
     studyCurrency: 'CNY',
     fxRateToBdt: 17.5,
-    lineItems: [...aligned.lineItems, ...buildEduExpressServiceLineItems(chinaPkg, 'OPTION_A_DOCS')],
+    lineItems: aligned.lineItems,
     dormitoryOptions: aligned.dormitoryOptions,
     scholarshipTiers: aligned.scholarshipTiers,
     requiredDocuments: aligned.requiredDocuments,
     counselorName: 'Dhanmondi Admissions Desk',
   });
   const docWithDocs = await PDFDocument.load(pdfWithDocs);
-  assert.equal(docWithDocs.getPageCount(), 2);
+  assert.equal(docWithDocs.getPageCount(), 1);
 });
 
 test('compileBlueprintToClearCost prevents Enrollment Deposit double-counting and auto-calculates Scholarship Tiers', () => {

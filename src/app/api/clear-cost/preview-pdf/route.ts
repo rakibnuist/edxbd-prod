@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { checkRateLimit, rateLimitExceeded } from '@/lib/rate-limit';
 import {
-  buildEduExpressServiceLineItems,
   defaultCurrencyForCountry,
   resolveDestinationPackage,
   type ClearCostCurrency,
@@ -65,6 +64,7 @@ const scholarshipTierSchema = z.object({
 
 const universityPreviewSchema = z.object({
   kind: z.literal('university').default('university'),
+  studentName: z.string().max(120).optional(),
   universityName: z.string().min(2).max(180),
   universitySlug: z.string().min(1).max(140).optional(),
   city: z.string().max(100).optional(),
@@ -171,11 +171,15 @@ export async function POST(request: NextRequest) {
         : 'OPTION_A_DOCS'
       : 'NONE';
 
-    // Strip any client-sent Bucket C rows and replace with authoritative server policy rows
-    const nonServiceItems: ClearCostLineItem[] = input.lineItems.filter(
-      (item) => item.bucket !== 'eduexpress_service',
+    // Strip any EduExpress service-fee rows and scholarship waiver deductions on public web previews:
+    // the Instant 1-Page Web Guide presents pure university & program costs with full EduExpress branding
+    // & services, while EduExpress package fee schedules & GPA-matched net payable belong to the 2-Page
+    // Official Counselor-Issued ClearCost Dossier.
+    const universityOnlyItems: ClearCostLineItem[] = input.lineItems.filter(
+      (item) =>
+        item.bucket !== 'eduexpress_service' &&
+        !(item.isDeduction && (item.id === 'schol-waiver-deduction' || /scholarship/i.test(item.item))),
     );
-    const authoritativeServiceItems = buildEduExpressServiceLineItems(pkg, protectionOption);
     const studyCurrency: ClearCostCurrency = input.studyCurrency || defaultCurrencyForCountry(input.country);
 
     const nowIso = new Date().toISOString();
@@ -183,14 +187,14 @@ export async function POST(request: NextRequest) {
     const doc: ClearCostSheetDocument = {
       mode: 'public_preview',
       status: 'PREVIEW',
-      sheetCode: `CCS-EST-${dateStamp}`,
+      sheetCode: `CCS-UNI-${dateStamp}`,
       version: 1,
       issuedAt: nowIso,
       validUntil: null,
       verifyUrl: input.universitySlug
         ? `${SITE_URL}/universities/${encodeURIComponent(input.universitySlug)}#clear-cost`
-        : `${SITE_URL}/fees-and-transparency`,
-      studentName: null,
+        : `${SITE_URL}/universities`,
+      studentName: input.studentName?.trim() || null,
       leadRef: null,
       universityName: input.universityName,
       universitySlug: input.universitySlug || null,
@@ -206,21 +210,18 @@ export async function POST(request: NextRequest) {
       scholarshipNote: input.scholarshipNote || null,
       packageTier: pkg.tier,
       packageTitle: pkg.label,
-      serviceFeeBdt: pkg.serviceFeeBdt,
+      serviceFeeBdt: 0,
       paymentProtectionOption: protectionOption,
       studyCurrency,
       fxRateToBdt: input.fxRateToBdt ?? null,
       fxRateDate: input.fxRateToBdt ? nowIso.slice(0, 10) : null,
-      lineItems: [...nonServiceItems, ...authoritativeServiceItems],
+      lineItems: universityOnlyItems,
       dormitoryOptions: input.dormitoryOptions || [],
       scholarshipTiers: input.scholarshipTiers || [],
       requiredDocuments: input.requiredDocuments || [],
       programRequirements: input.programRequirements || [],
       cscaRequirement: input.cscaRequirement ?? null,
-      notes: [
-        'Public planning estimate generated from recorded university figures. Request an official counselor-issued ClearCost Sheet before making any payment.',
-        ...(input.notes || []),
-      ],
+      notes: input.notes || [],
       counselorName: 'Dhanmondi Admissions Desk',
       counselorRole: 'EduExpress International',
       counselorPhone: '+880 1983-333566',

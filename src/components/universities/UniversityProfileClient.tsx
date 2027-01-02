@@ -2,21 +2,15 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  BookOpen,
-  Building2,
   CalendarCheck,
   CheckCircle2,
   ChevronRight,
-  Clock,
   ExternalLink,
-  FileCheck2,
   Globe2,
   GraduationCap,
-  Landmark,
-  Languages,
   MapPin,
   MessageCircle,
   PlaneTakeoff,
@@ -65,9 +59,7 @@ const LEVEL_LABELS: Record<ProgramLevel, string> = {
 
 const titleClass = 'font-display text-[26px] font-black leading-tight tracking-[-0.01em] text-petrol-800 sm:text-[32px] lg:text-[36px]';
 const mutedClass = 'text-sm leading-7 text-slate-500';
-const selectClass = 'ed-select mt-2 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:border-[#12436b] focus:ring-2 focus:ring-[#12436b]/10';
 const sheetClass = 'rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-200/90';
-const applyClass = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-petrol-800 px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-petrol-900 shadow-sm';
 
 type Props = {
   faq: { question: string; answer: string }[];
@@ -137,7 +129,6 @@ export default function UniversityProfileClient({
   const [selectedDocLevel, setSelectedDocLevel] = useState<ProgramLevel | null>(null);
   const [logoFailed, setLogoFailed] = useState(false);
   const [scholarshipScenario, setScholarshipScenario] = useState<UniversityScholarshipOption | null>(null);
-  const id = useId();
 
   const isMalaysia = (university.country || '').toLowerCase() === 'malaysia';
   const isChina = (university.country || '').toLowerCase() === 'china';
@@ -599,10 +590,11 @@ export default function UniversityProfileClient({
                   <MessageCircle size={17} /> Ask on WhatsApp
                 </a>
                 <a
-                  href="#programs"
-                  className="inline-flex min-h-[50px] items-center gap-1.5 px-3 text-[15px] font-bold text-white underline-offset-4 hover:underline"
+                  href="#clear-cost"
+                  onClick={() => setPanel('clear-cost')}
+                  className="inline-flex min-h-[50px] items-center gap-1.5 px-3 text-[15px] font-bold text-lime underline-offset-4 hover:underline"
                 >
-                  Explore Programs & Fees ({programs.length})
+                  ClearCost™ Cost Guide &amp; PDF ({programs.length})
                 </a>
               </div>
 
@@ -676,10 +668,10 @@ export default function UniversityProfileClient({
                   </dt>
                   <dd className="mt-2">
                     <span className="font-display text-[20px] font-black text-lime leading-tight block">
-                      {isMalaysia ? 'BDT 0 (Free)' : 'BDT 0 Pre-Visa'}
+                      {isFreeConsultancy ? 'BDT 0 (Free)' : 'BDT 0 Pre-Visa'}
                     </span>
                     <span className="mt-1 block text-[11px] text-white/65">
-                      {isMalaysia ? 'Zero agency charge for Malaysia' : 'Payable only after visa stamp'}
+                      {isFreeConsultancy ? `Zero agency charge for ${university.country}` : 'Payable only after visa stamp'}
                     </span>
                   </dd>
                 </div>
@@ -794,8 +786,8 @@ export default function UniversityProfileClient({
                   <div className="grid grid-cols-1 gap-1 px-5 py-3 sm:grid-cols-[200px_1fr]">
                     <dt className="font-semibold text-slate-500">EduExpress Service Fee</dt>
                     <dd className="font-bold text-emerald-800">
-                      {isMalaysia
-                        ? 'BDT 0 EduExpress Service Fee (Free Application & EMGS Visa Processing)'
+                      {isFreeConsultancy
+                        ? `BDT 0 EduExpress Service Fee (Free ${university.country} Admission & Visa Guidance)`
                         : 'BDT 0 Before Visa (Service fee payable only after visa approval)'}
                     </dd>
                   </div>
@@ -914,7 +906,7 @@ export default function UniversityProfileClient({
 
           {/* 360° Selected Program Complete Dossier */}
           {selected && (
-            <div id="clear-cost" className="mt-8 scroll-mt-24 rounded-2xl border-2 border-emerald-200/90 bg-white p-6 shadow-sm sm:p-7">
+            <div id="selected-program-dossier" className="mt-8 scroll-mt-24 rounded-2xl border-2 border-emerald-200/90 bg-white p-6 shadow-sm sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">

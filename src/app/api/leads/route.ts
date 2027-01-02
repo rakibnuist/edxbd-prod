@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     const rawEmail = getOptionalString(body, 'email', 254);
     const phone = getValidatedPhone(body);
     const country = getRequiredString(body, 'country', 120);
+    const university = getOptionalString(body, 'university', 200);
     const program = getOptionalString(body, 'program', 200);
     const message = getOptionalString(body, 'message', 4000);
     const source = getOptionalString(body, 'source', 100) || 'website';
@@ -157,6 +158,7 @@ export async function POST(request: NextRequest) {
         email: normalizedEmail,
         phone,
         country,
+        university,
         program,
         message,
         source: resolvedSource,
