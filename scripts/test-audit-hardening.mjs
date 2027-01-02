@@ -67,5 +67,7 @@ test('Phase 3 — Unified EduExpress International portal branding, orphan clean
 
   assert.equal(fs.existsSync('src/app/portal/mailbox/page.tsx'), false, 'orphan /portal/mailbox must be removed');
   assert.equal(fs.existsSync('src/app/portal/visa-tracker/page.tsx'), false, 'orphan /portal/visa-tracker must be removed');
-  assert.match(read('src/proxy.ts'), /portal\.eduexpressint\.com/, 'proxy.ts must support portal.eduexpressint.com subdomain');
+  const proxySrc = read('src/proxy.ts');
+  assert.match(proxySrc, /portal\.eduexpressint\.com/, 'proxy.ts must support portal.eduexpressint.com subdomain');
+  assert.match(proxySrc, /pathname === '\/portal' \|\| pathname\.startsWith\('\/portal\/'\)/, 'proxy.ts must 301-redirect legacy /portal paths to canonical portal.eduexpressint.com root');
 });

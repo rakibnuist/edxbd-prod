@@ -4,15 +4,16 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import LightHeader from './LightHeader';
 import { isStandaloneCampaignRoute } from '@/lib/campaign-routes';
+import { isBrowserPortalHost } from '@/lib/b2b-portal/portal-host';
 
 type ConditionalHeaderOffice = { phonePrimary: string; phoneSecondary?: string | null; hours: string };
 
 const ConditionalHeader = ({ office }: { office?: ConditionalHeaderOffice }) => {
   const pathname = usePathname();
 
-  // Hide header for admin and dashboard routes
-  // This logic is safe for SSR as usePathname works on initial render
-  const shouldHideHeader = pathname.startsWith('/admin')
+  // Hide header for admin, dashboard, and B2B Partner Portal (both /portal and portal.eduexpressint.com)
+  const shouldHideHeader = isBrowserPortalHost()
+    || pathname.startsWith('/admin')
     || pathname.startsWith('/dashboard')
     || pathname.startsWith('/portal')
     || pathname.startsWith('/login')

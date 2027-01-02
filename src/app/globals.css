@@ -2333,3 +2333,10 @@ body:has([data-compare-tray="open"]) .sticky-disha-dock {
   border: 1px solid transparent;
   transition: background-color 200ms ease;
 }
+
+/* Guarantee zero B2C header/footer/mobile-bar flash on portal.eduexpressint.com SSR */
+body:has(.b2b-portal-scope) > header,
+body:has(.b2b-portal-scope) > #site-footer,
+body:has(.b2b-portal-scope) .mobile-lead-bar {
+  display: none !important;
+}

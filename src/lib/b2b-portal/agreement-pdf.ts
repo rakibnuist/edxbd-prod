@@ -54,7 +54,7 @@ export const MOU_LEGAL_CLAUSES: ReadonlyArray<{ title: string; body: string }> =
   },
   {
     title: '3. Schedule A Commercial Model & Live Portal Rate Governance',
-    body: 'This Master MOU establishes the permanent legal framework, while destination-specific Service Charges, China wholesale packages, Commission Split ratios, and any partner-specific negotiated volume discounts are published dynamically inside the authenticated Partner Portal (eduexpressint.com/portal/pricing) as Live Schedule A. Rate updates or mutually negotiated offers published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU, while previously submitted dossiers remain locked at their submission-time rates.',
+    body: 'This Master MOU establishes the permanent legal framework, while destination-specific Service Charges, China wholesale packages, Commission Split ratios, and any partner-specific negotiated volume discounts are published dynamically inside the authenticated Partner Portal (portal.eduexpressint.com/pricing) as Live Schedule A. Rate updates or mutually negotiated offers published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU, while previously submitted dossiers remain locked at their submission-time rates.',
   },
   {
     title: '4. Payment Milestones, ClearCost™ Separation & Refunds',
@@ -717,7 +717,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
     `This MOU establishes a transparent, ethical, and structured collaboration whereby Party B refers and counsels eligible prospective students and Party A delivers official university admissions processing, scholarship filing, JW201/JW202 or EMGS eVAL documentation, visa readiness support, and post-arrival coordination across the following authorized higher-education destinations: ${authorizedCountriesText} (Language, Foundation, Diploma, Bachelor, Master, PhD, and MBBS programs across March and September intakes).`,
   );
   drawParagraph(
-    'Strict Academic Exclusion: Cooperation under this MOU is restricted exclusively to legitimate academic higher-education programs. Neither party shall solicit, market, or process job visas, work permits, tourist visas, business visas, or employment placement under this Agreement. Upon written acceptance of each student dossier through the EduExpress B2B Partner Portal (eduexpressint.com/portal), all commercial, payment, confidentiality, and non-poaching covenants become legally binding on both parties.',
+    'Strict Academic Exclusion: Cooperation under this MOU is restricted exclusively to legitimate academic higher-education programs. Neither party shall solicit, market, or process job visas, work permits, tourist visas, business visas, or employment placement under this Agreement. Upon written acceptance of each student dossier through the EduExpress B2B Partner Portal (portal.eduexpressint.com), all commercial, payment, confidentiality, and non-poaching covenants become legally binding on both parties.',
   );
 
   // =========================================================================
@@ -737,7 +737,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
   // SECTION 4: PROCESSING STEPS
   // =========================================================================
   drawSectionHeading('4', 'Standard 7-Step Student Processing Workflow');
-  drawBullet('Step 1 - Document Assessment (24-48h)', 'Party B uploads complete student documents via eduexpressint.com/portal; Party A conducts eligibility pre-audit within 24-48 working hours.');
+  drawBullet('Step 1 - Document Assessment (24-48h)', 'Party B uploads complete student documents via portal.eduexpressint.com; Party A conducts eligibility pre-audit within 24-48 working hours.');
   drawBullet('Step 2 - Shortlisting & Commercial Lock', 'Both parties confirm shortlisted accredited universities, official tuition/hostel estimates, and applicable Schedule A terms.');
   drawBullet('Step 3 - University Submission & Provisional Offer', 'Party A files applications on official university portals and provides dated submission proofs and Pre-Admission / Provisional Offer letters.');
   drawBullet('Step 4 - Official University Deposits (If Applicable)', 'Where a university requires a seat/registration deposit, payment is receipted transparently per Section 7.2.');
@@ -766,7 +766,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
 
   drawSubheading('6.1 Live Schedule A Governance (Flexible Rates Without Re-Signing Master MOU)');
   drawParagraph(
-    'Because university quotas, airline fares, embassy tariffs, and destination commission structures may evolve or be mutually negotiated per intake, both parties agree that this Master MOU governs the permanent legal relationship, while country-by-country Service Charges, Commission Split percentages, and custom agency overrides published inside the authenticated EduExpress B2B Partner Portal (eduexpressint.com/portal/pricing) constitute the live Schedule A. Rate updates or custom partner discounts published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU; student files already submitted remain locked at the written rate active on their submission date.',
+    'Because university quotas, airline fares, embassy tariffs, and destination commission structures may evolve or be mutually negotiated per intake, both parties agree that this Master MOU governs the permanent legal relationship, while country-by-country Service Charges, Commission Split percentages, and custom agency overrides published inside the authenticated EduExpress B2B Partner Portal (portal.eduexpressint.com/pricing) constitute the live Schedule A. Rate updates or custom partner discounts published in the Portal apply prospectively to new student files submitted after their effective date without requiring re-execution of this Master MOU; student files already submitted remain locked at the written rate active on their submission date.',
   );
 
   if (embedSchedule) {
@@ -848,7 +848,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
   } else {
     // Live Portal Schedule A Only Mode (zero hardcoded tariffs or commission percentages)
     const boxLines = wrapText(
-      'By mutual agreement, specific country Service Charges, China package tariffs, Commission Split ratios, and partner volume discounts are NOT hardcoded inside this Master MOU PDF. All live commercial figures, country-wise visibility settings, and partner-specific negotiated rates are published inside the authenticated EduExpress B2B Partner Portal (eduexpressint.com/portal/pricing) and confirmed in writing on each student ClearCost sheet prior to filing.',
+      'By mutual agreement, specific country Service Charges, China package tariffs, Commission Split ratios, and partner volume discounts are NOT hardcoded inside this Master MOU PDF. All live commercial figures, country-wise visibility settings, and partner-specific negotiated rates are published inside the authenticated EduExpress B2B Partner Portal (portal.eduexpressint.com/pricing) and confirmed in writing on each student ClearCost sheet prior to filing.',
       fontRegular,
       8.1,
       contentWidth - 22,
@@ -975,7 +975,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
 
   drawSectionHeading('14', 'Implementation, Monitoring & Official Communications');
   drawParagraph(
-    'Within five (5) business days of execution, each party shall designate a primary operational coordinator. Both parties shall review active intakes, visa compliance, and settlement accounts at least once per major intake cycle (March and September). Timestamped records inside the EduExpress B2B Partner Portal (eduexpressint.com/portal) and official email/WhatsApp notices constitute valid written communication under this Agreement.',
+    'Within five (5) business days of execution, each party shall designate a primary operational coordinator. Both parties shall review active intakes, visa compliance, and settlement accounts at least once per major intake cycle (March and September). Timestamped records inside the EduExpress B2B Partner Portal (portal.eduexpressint.com) and official email/WhatsApp notices constitute valid written communication under this Agreement.',
   );
 
   drawSectionHeading('15', 'Duration, Automatic Renewal & Termination');

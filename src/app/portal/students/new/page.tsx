@@ -1,6 +1,6 @@
 import React from 'react';
-import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/b2b-portal/auth';
+import { redirectToPortalLogin } from '@/lib/b2b-portal/portal-nav-server';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { PortalNewStudentClient } from '@/components/portal/PortalNewStudentClient';
 
@@ -12,7 +12,7 @@ export default async function PortalNewStudentPage({
   searchParams: Promise<{ program?: string; university?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) return await redirectToPortalLogin();
 
   const sp = await searchParams;
   let preselectedCourse: {

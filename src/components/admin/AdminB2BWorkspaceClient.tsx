@@ -841,7 +841,7 @@ export default function AdminB2BWorkspaceClient() {
       if (data.resetCredentials) {
         const msg = [
           `Your EduExpress B2B Partner Portal password has been reset.`,
-          `Login: https://eduexpressint.com/portal/login`,
+          `Login: https://portal.eduexpressint.com/login`,
           `Agency Code: ${data.resetCredentials.agencyCode}`,
           `Email: ${data.resetCredentials.email}`,
           `New Temporary Password: ${data.resetCredentials.temporaryPassword}`,
@@ -890,7 +890,7 @@ export default function AdminB2BWorkspaceClient() {
             B2B Partner Approvals, Online Agreements &amp; Portal Desk
           </h2>
           <p className="mt-1 text-xs text-slate-600">
-            Approve agencies from <span className="font-semibold">/b2b</span> &amp; <span className="font-semibold">/partnership</span>, keep CRM &amp; Tracker B2B agents aligned with <span className="font-semibold">/portal</span>, dispatch tailored MOUs, and issue verifiable certificates.
+            Approve agencies from <span className="font-semibold">/b2b</span>, keep CRM &amp; Tracker B2B agents aligned with <span className="font-semibold">portal.eduexpressint.com</span>, dispatch tailored MOUs, and issue verifiable certificates.
           </p>
         </div>
 
@@ -904,13 +904,14 @@ export default function AdminB2BWorkspaceClient() {
             <Link2 className={`h-3.5 w-3.5 ${syncingPortal ? 'animate-spin' : ''}`} />
             {syncingPortal ? 'Syncing Portal…' : 'Sync & Align Portal'}
           </button>
-          <Link
-            href="/portal"
+          <a
+            href="https://portal.eduexpressint.com"
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f3a5c] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0b2b45]"
           >
             Open Partner Portal View <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => void refresh()}

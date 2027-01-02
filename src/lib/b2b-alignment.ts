@@ -182,14 +182,14 @@ export function buildPartnerInviteCredentials(input: {
   const inviteMessage = [
     `Congratulations! Your agency (${input.companyName}) has been approved as an EduExpress International B2B Partner.`,
     '',
-    `Portal Login: https://eduexpressint.com/portal/login`,
+    `Portal Login: https://portal.eduexpressint.com/login`,
     `Agency Code: ${input.agencyCode}`,
     `Email: ${input.email}`,
     input.temporaryPassword
       ? `Temporary Password: ${input.temporaryPassword}`
       : `Password: Use your existing portal password (or ask HQ to reset)`,
     input.agreementNo
-      ? `Your B2B Partner Agreement (${input.agreementNo}) has been sent inside your portal. Please sign in and e-sign online at: https://eduexpressint.com/portal/agreement`
+      ? `Your B2B Partner Agreement (${input.agreementNo}) has been sent inside your portal. Please sign in and e-sign online at: https://portal.eduexpressint.com/agreement`
       : '',
   ]
     .filter(Boolean)
@@ -490,7 +490,7 @@ export async function provisionPortalAccessForPartner(input: {
         commercialTermsJson: JSON.stringify(defaultSchedule),
         reviewNote:
           input.reviewNotes ||
-          'Approved by EduExpress International HQ. Please log in to eduexpressint.com/portal/agreement to review & e-sign your Master MOU. Your live country-wise service charges and commission schedule are maintained inside /portal/pricing.',
+          'Approved by EduExpress International HQ. Please log in to portal.eduexpressint.com/agreement to review & e-sign your Master MOU. Your live country-wise service charges and commission schedule are maintained at portal.eduexpressint.com/pricing.',
         status: 'SENT',
       },
     });

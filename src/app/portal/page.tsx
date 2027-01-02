@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import QRCode from 'qrcode';
 import {
   AlertCircle,
@@ -19,6 +18,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
+import { isServerPortalHost, redirectToPortalLogin } from '@/lib/b2b-portal/portal-nav-server';
+import { portalPath } from '@/lib/b2b-portal/portal-host';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { countUnifiedPendingPartnerApplications } from '@/lib/b2b-alignment';
 import { PortalShell } from '@/components/portal/PortalShell';
@@ -50,8 +51,10 @@ function stagePill(status: string): { label: string; cls: string } {
 
 export default async function PortalDashboardPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) return await redirectToPortalLogin();
 
+  const isPortalHost = await isServerPortalHost();
+  const toPortal = (subpath: string) => portalPath(subpath, isPortalHost);
   const admin = isAdminRole(user.role);
   const scopeWhere = admin ? {} : { agencyId: user.agencyId ?? '__none__' };
 
@@ -188,14 +191,14 @@ export default async function PortalDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <Link href="/portal/apply" className="btn-primary text-xs sm:text-sm">
+            <Link href={toPortal('/apply')} className="btn-primary text-xs sm:text-sm">
               <Plus className="h-4 w-4" /> New application
             </Link>
-            <Link href="/portal/students/new" className="btn-outline text-xs sm:text-sm">
+            <Link href={toPortal('/students/new')} className="btn-outline text-xs sm:text-sm">
               <UserPlus className="h-4 w-4" /> Add a student
             </Link>
             {admin && pendingPartnerApps > 0 && (
-              <Link href="/admin/partnerships" className="btn-marigold text-xs sm:text-sm">
+              <Link href={isPortalHost ? 'https://eduexpressint.com/admin/partnerships' : '/admin/partnerships'} className="btn-marigold text-xs sm:text-sm">
                 {pendingPartnerApps} partner {pendingPartnerApps === 1 ? 'request' : 'requests'}
               </Link>
             )}
@@ -212,7 +215,7 @@ export default async function PortalDashboardPage() {
                 <strong className="font-mono">{openAgreement.agreementNo}</strong>) for online e-signing.
               </span>
             </div>
-            <Link href="/portal/agreement" className="btn-primary py-2 text-xs">
+            <Link href={toPortal('/agreement')} className="btn-primary py-2 text-xs">
               Review &amp; Sign Agreement <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -230,7 +233,7 @@ export default async function PortalDashboardPage() {
               </span>
             </div>
             <Link
-              href="/portal/applications?status=DOCS_REQUIRED"
+              href={toPortal('/applications?status=DOCS_REQUIRED')}
               className="text-xs font-bold text-amberx-600 underline-offset-2 hover:underline"
             >
               Review now →
@@ -246,7 +249,7 @@ export default async function PortalDashboardPage() {
               </span>
             </div>
             <Link
-              href="/portal/profile#payout"
+              href={toPortal('/profile#payout')}
               className="shrink-0 text-xs font-bold text-brand-700 hover:underline"
             >
               Complete profile →
@@ -256,7 +259,7 @@ export default async function PortalDashboardPage() {
 
         {/* 4 Tinted KPI Stat Cards (GAConnt calm rhythm, China-first metrics) */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Link href="/portal/students" className="ap-stat ap-hue-petrol block p-5">
+          <Link href={toPortal('/students')} className="ap-stat ap-hue-petrol block p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-ink-soft">My students</span>
               <span className="ap-chip-icon flex h-8 w-8 items-center justify-center">
@@ -272,7 +275,7 @@ export default async function PortalDashboardPage() {
             </div>
           </Link>
 
-          <Link href="/portal/bills" className="ap-stat ap-hue-amber block p-5">
+          <Link href={toPortal('/bills')} className="ap-stat ap-hue-amber block p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-ink-soft">Payable now</span>
               <span className="ap-chip-icon flex h-8 w-8 items-center justify-center">
@@ -288,7 +291,7 @@ export default async function PortalDashboardPage() {
             </div>
           </Link>
 
-          <Link href="/portal/wallet" className="ap-stat ap-hue-jade block p-5">
+          <Link href={toPortal('/wallet')} className="ap-stat ap-hue-jade block p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-ink-soft">Wallet balance</span>
               <span className="ap-chip-icon flex h-8 w-8 items-center justify-center">
@@ -305,7 +308,7 @@ export default async function PortalDashboardPage() {
             </div>
           </Link>
 
-          <Link href="/portal/applications" className="ap-stat ap-hue-blue block p-5">
+          <Link href={toPortal('/applications')} className="ap-stat ap-hue-blue block p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-ink-soft">Offers &amp; JW201/202</span>
               <span className="ap-chip-icon flex h-8 w-8 items-center justify-center">
@@ -342,7 +345,7 @@ export default async function PortalDashboardPage() {
                   </p>
                 </div>
                 <Link
-                  href="/portal/applications"
+                  href={toPortal('/applications')}
                   className="text-xs font-semibold text-brand-700 hover:underline"
                 >
                   View all →
@@ -363,10 +366,10 @@ export default async function PortalDashboardPage() {
                     charge.
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    <Link href="/portal/students/new" className="btn-primary py-2 text-xs">
+                    <Link href={toPortal('/students/new')} className="btn-primary py-2 text-xs">
                       <UserPlus className="h-3.5 w-3.5" /> Add a student
                     </Link>
-                    <Link href="/portal/courses" className="btn-outline py-2 text-xs">
+                    <Link href={toPortal('/courses')} className="btn-outline py-2 text-xs">
                       Browse courses
                     </Link>
                   </div>
@@ -417,7 +420,7 @@ export default async function PortalDashboardPage() {
                   <h2 className="font-display text-base font-bold text-ink">Recent updates</h2>
                 </div>
                 <Link
-                  href="/portal/updates"
+                  href={toPortal('/updates')}
                   className="text-xs font-semibold text-brand-700 hover:underline"
                 >
                   All updates →
@@ -504,10 +507,10 @@ export default async function PortalDashboardPage() {
                 })}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/portal/courses" className="btn-primary py-2 text-xs">
+                <Link href={toPortal('/courses')} className="btn-primary py-2 text-xs">
                   Browse all courses →
                 </Link>
-                <Link href="/portal/pricing" className="btn-outline py-2 text-xs">
+                <Link href={toPortal('/pricing')} className="btn-outline py-2 text-xs">
                   Schedule A &amp; commissions
                 </Link>
               </div>

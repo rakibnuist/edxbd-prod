@@ -1,6 +1,6 @@
 import React from 'react';
-import { redirect } from 'next/navigation';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
+import { redirectToPortalLogin } from '@/lib/b2b-portal/portal-nav-server';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { parseDestinationPricingConfig } from '@/lib/b2b-portal/commercial-schedule';
 import { PortalCoursesClient } from '@/components/portal/PortalCoursesClient';
@@ -13,7 +13,7 @@ export default async function PortalCoursesPage({
   searchParams: Promise<{ destination?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) return await redirectToPortalLogin();
 
   const sp = await searchParams;
   const [agency, destinations, cityRows, levelRows] = await Promise.all([

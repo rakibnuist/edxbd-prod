@@ -73,7 +73,7 @@ const FOUR_STEPS = [
   {
     num: '2',
     title: 'HQ approves & sends MOU',
-    body: 'Once approved, we activate your eduexpressint.com/portal login and send your tailored B2B Agreement & commercial schedule directly inside the portal.',
+    body: 'Once approved, we activate your portal.eduexpressint.com login and send your tailored B2B Agreement & commercial schedule directly inside the portal.',
   },
   {
     num: '3',
@@ -248,7 +248,7 @@ export default async function B2BPage() {
                   Apply as a partner — it&apos;s free <ArrowRight size={15} aria-hidden="true" />
                 </a>
                 <Link
-                  href="/portal/login"
+                  href="https://portal.eduexpressint.com/login"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-[14px] font-bold text-petrol-900 transition hover:border-petrol-600 hover:bg-slate-50"
                 >
                   <Lock size={15} aria-hidden="true" /> Partner Portal Login
@@ -381,7 +381,7 @@ export default async function B2BPage() {
                     Apply as a partner <ArrowRight size={14} aria-hidden="true" />
                   </a>
                   <Link
-                    href="/portal/login"
+                    href="https://portal.eduexpressint.com/login"
                     className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-petrol-800/20 bg-slate-50 px-3.5 text-xs font-extrabold text-petrol-900 transition hover:border-petrol-700 hover:bg-white"
                   >
                     <Lock size={14} aria-hidden="true" /> Partner Portal Login
@@ -664,7 +664,7 @@ export default async function B2BPage() {
                   <MessageCircle size={17} aria-hidden="true" /> WhatsApp {catalog.partnerDesk.b2bWhatsapp}
                 </a>
                 <Link
-                  href="/portal/login"
+                  href="https://portal.eduexpressint.com/login"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-petrol-800 px-5 text-sm font-bold text-white transition hover:bg-petrol-700"
                 >
                   <Lock size={16} aria-hidden="true" /> Approved Partner Portal Login
@@ -718,7 +718,7 @@ export default async function B2BPage() {
                   Apply as a partner <ArrowRight size={17} aria-hidden="true" />
                 </a>
                 <Link
-                  href="/portal/login"
+                  href="https://portal.eduexpressint.com/login"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-[15px] font-bold text-white backdrop-blur-xs transition hover:bg-white/15"
                 >
                   <Lock size={16} aria-hidden="true" /> Partner Portal Login

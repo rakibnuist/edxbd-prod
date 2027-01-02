@@ -5,6 +5,7 @@ import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { trackAssessmentStart, trackPhoneClick, trackWhatsAppClick } from '@/lib/conversion-events';
+import { isBrowserPortalHost } from '@/lib/b2b-portal/portal-host';
 
 const PHONE = '+8801983333566';
 
@@ -64,6 +65,7 @@ export default function MobileLeadBar() {
   }, [pathname]);
 
   if (
+    isBrowserPortalHost() ||
     pathname === '/' ||
     pathname === '/china-mbbs-2027-intake' ||
     pathname === '/malaysia-2027-intake' ||

@@ -100,9 +100,12 @@ export async function POST(request: NextRequest) {
       role: user.role as UserRole,
     });
 
+    const reqHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase();
+    const isPortalSubdomain = reqHost.startsWith('portal.eduexpressint.com') || reqHost.startsWith('www.portal.eduexpressint.com');
+
     const response = NextResponse.json({
       ok: true,
-      redirectTo: '/portal',
+      redirectTo: isPortalSubdomain ? '/' : '/portal',
       user: {
         id: user.id,
         email: user.email,
@@ -125,11 +128,21 @@ export async function POST(request: NextRequest) {
     // Clear any stale staff admin_session cookie so partner sessions never collide
     response.cookies.set('admin_session', '', {
       httpOnly: true,
-      sameSite: 'strict',
+      sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
       path: '/',
       maxAge: 0,
     });
+    if (process.env.NODE_ENV === 'production' && reqHost.endsWith('eduexpressint.com')) {
+      response.cookies.set('admin_session', '', {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: true,
+        domain: '.eduexpressint.com',
+        path: '/',
+        maxAge: 0,
+      });
+    }
 
     response.headers.set('Cache-Control', 'no-store');
     return response;

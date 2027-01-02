@@ -109,9 +109,9 @@ export default function B2BHomeBanner({
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-canvas-soft px-4 py-3 text-xs font-semibold text-petrol-800">
                 <span>Already an approved agency partner?</span>
-                <Link href="/portal/login" className="font-bold underline underline-offset-4">
+                <a href="https://portal.eduexpressint.com/login" className="font-bold underline underline-offset-4">
                   Sign in to Partner Portal →
-                </Link>
+                </a>
               </div>
             </div>
           </div>

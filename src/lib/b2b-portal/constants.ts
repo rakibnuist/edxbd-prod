@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   brandName: 'EduExpress B2B Partner Desk',
   legalName: 'EduExpress International',
   domain: 'eduexpressint.com',
-  portalDomain: 'eduexpressint.com/portal',
+  portalDomain: 'portal.eduexpressint.com',
   tagline: 'Global Study Abroad Admissions & B2B Partner Network',
   email: 'info@eduexpressint.com',
   whatsappDisplay: B2B_WHATSAPP_DISPLAY,

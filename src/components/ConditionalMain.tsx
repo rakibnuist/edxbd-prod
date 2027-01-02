@@ -2,11 +2,13 @@
 
 import { usePathname } from 'next/navigation';
 import { isStandaloneCampaignRoute } from '@/lib/campaign-routes';
+import { isBrowserPortalHost } from '@/lib/b2b-portal/portal-host';
 
 export default function ConditionalMain({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '';
 
   const hideMobileLeadPadding =
+    isBrowserPortalHost() ||
     pathname === '/' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/dashboard') ||

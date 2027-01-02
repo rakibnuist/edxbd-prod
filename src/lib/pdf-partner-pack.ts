@@ -232,7 +232,7 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
     },
     {
       title: 'Master MOU + Live Schedule A:',
-      body: 'Legal clauses and non-poaching protections stay fixed in your signed Master MOU while country-specific commercial terms remain live and downloadable inside eduexpressint.com/portal.',
+      body: 'Legal clauses and non-poaching protections stay fixed in your signed Master MOU while country-specific commercial terms remain live and downloadable inside portal.eduexpressint.com.',
     },
   ];
 
@@ -261,7 +261,7 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
 
   const stepsList = [
     'Step 1 (Partner Application): Complete the B2B onboarding form at eduexpressint.com/b2b. HQ reviews agency credentials within 1-2 working days.',
-    'Step 2 (Portal Approval & Online MOU): Once approved, HQ activates your eduexpressint.com/portal/login credentials, unlocks Live Schedule A rates, and dispatches your digital MOU.',
+    'Step 2 (Portal Approval & Online MOU): Once approved, HQ activates your portal.eduexpressint.com/login credentials, unlocks Live Schedule A rates, and dispatches your digital MOU.',
     'Step 3 (File Submission & Tracking): Submit student dossiers inside the portal for 24-48h audits, dated university submission proofs, JW201/JW202 or EMGS eVAL milestones, and written settlements.',
   ];
 
@@ -293,7 +293,7 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
     color: petrolHeading,
   });
 
-  page.drawText('B2B Desk: eduexpressint.com/b2b | Partner Login: eduexpressint.com/portal/login | Dhaka: +880 1983-333566', {
+  page.drawText('B2B Desk: eduexpressint.com/b2b | Partner Login: portal.eduexpressint.com/login | Dhaka: +880 1983-333566', {
     x: margin + 12,
     y: 48,
     size: 7.5,

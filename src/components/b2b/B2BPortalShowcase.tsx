@@ -206,7 +206,7 @@ export default function B2BPortalShowcase({
                 Apply for partner access <ArrowRight size={16} aria-hidden="true" />
               </a>
               <Link
-                href="/portal/login"
+                href="https://portal.eduexpressint.com/login"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition hover:bg-white/15"
               >
                 <FileCheck2 size={16} className="text-lime" aria-hidden="true" /> Partner Portal Login
@@ -296,7 +296,7 @@ export default function B2BPortalShowcase({
                     </span>
                   </div>
                   <Link
-                    href="/portal/login"
+                    href="https://portal.eduexpressint.com/login"
                     className="inline-flex items-center gap-1 font-bold text-lime hover:underline"
                   >
                     Launch live B2B portal <ArrowRight size={13} aria-hidden="true" />

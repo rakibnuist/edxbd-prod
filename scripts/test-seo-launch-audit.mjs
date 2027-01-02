@@ -152,9 +152,9 @@ test('Pre-deploy SEO Launch Acceptance Audit across built Next.js artifacts', ()
     b2bHtml.includes('b2b-inquiry') &&
       b2bHtml.includes('FAQPage') &&
       b2bHtml.includes('mainEntityOfPage') &&
-      b2bHtml.includes('/portal/login') &&
+      b2bHtml.includes('https://portal.eduexpressint.com/login') &&
       !/\$800|\$600|\$500|\$450|\$400|\$300/.test(b2bHtml),
-    'b2b.html must include B2B sections, FAQPage schema, mainEntityOfPage, /portal/login link, and no public USD wholesale rate table',
+    'b2b.html must include B2B sections, FAQPage schema, mainEntityOfPage, canonical portal.eduexpressint.com login link, and no public USD wholesale rate table',
   );
 
   const aboutHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'about.html'), 'utf8');
@@ -606,9 +606,9 @@ test('Step 16 built HTML checks — bn visa SERP bounds, homepage WebPage schema
     homeHtml.includes('id="b2b-partner-desk"') &&
       homeHtml.includes('href="/b2b"') &&
       homeHtml.includes('href="/b2b#b2b-inquiry"') &&
-      homeHtml.includes('href="/portal/login"') &&
+      homeHtml.includes('href="https://portal.eduexpressint.com/login"') &&
       !homeHtml.includes('href="/partnership#china-partner-terms"'),
-    'index.html must include the B2B Partner Desk banner linking to /b2b and /portal/login without leaking USD wholesale rates',
+    'index.html must include the B2B Partner Desk banner linking to /b2b and portal.eduexpressint.com without leaking USD wholesale rates',
   );
 
   const dhakaHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'education-consultant-dhaka.html'), 'utf8');

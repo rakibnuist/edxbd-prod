@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -13,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/b2b-portal/constants';
+import { isBrowserPortalHost, portalPath } from '@/lib/b2b-portal/portal-host';
 
 export default function PortalLoginPage() {
   const [email, setEmail] = useState('');
@@ -29,7 +29,7 @@ export default function PortalLoginPage() {
       .then((data) => {
         if (!active) return;
         if (data?.authenticated && data?.user) {
-          window.location.replace('/portal');
+          window.location.replace(portalPath('/', isBrowserPortalHost()));
           return;
         }
         setCheckingSession(false);
@@ -59,7 +59,7 @@ export default function PortalLoginPage() {
         setLoading(false);
         return;
       }
-      window.location.assign(data.redirectTo || '/portal');
+      window.location.assign(data.redirectTo || portalPath('/', isBrowserPortalHost()));
     } catch {
       setError('Unable to reach authentication service. Please retry.');
       setLoading(false);
@@ -82,12 +82,12 @@ export default function PortalLoginPage() {
       {/* Left Branded Petrol Panel */}
       <div className="flex flex-col justify-between bg-[#071c2e] p-8 text-white lg:col-span-5 lg:p-12">
         <div>
-          <Link
-            href="/b2b"
+          <a
+            href="https://eduexpressint.com/b2b"
             className="inline-flex items-center gap-2 text-xs font-semibold text-sky-200 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to EduExpress B2B Desk
-          </Link>
+          </a>
 
           <div className="mt-8 flex items-center gap-3">
             <img src="/white-logo.png" alt="EduExpress International" className="h-9 w-auto" />
@@ -126,7 +126,7 @@ export default function PortalLoginPage() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-5 text-[11px] text-sky-200/70">
-          eduexpressint.com/portal/login · Approved B2B Education Agencies &amp; Sub-Agents Only
+          portal.eduexpressint.com · Approved B2B Education Agencies &amp; Sub-Agents Only
         </div>
       </div>
 
@@ -213,15 +213,15 @@ export default function PortalLoginPage() {
           <div className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-xs text-slate-600">
             <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-center leading-relaxed">
               New education agency or sub-agent?{' '}
-              <Link href="/b2b#b2b-inquiry" className="font-bold text-[#0f3a5c] hover:underline">
+              <a href="https://eduexpressint.com/b2b#b2b-inquiry" className="font-bold text-[#0f3a5c] hover:underline">
                 Apply for B2B Partner Access
-              </Link>
+              </a>
               .
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
               <a
                 href={`https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(
-                  'Hello EduExpress B2B Desk, I need help with my Partner Portal login (/portal/login).',
+                  'Hello EduExpress B2B Desk, I need help with my Partner Portal login (portal.eduexpressint.com).',
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -229,9 +229,9 @@ export default function PortalLoginPage() {
               >
                 <MessageCircle className="h-3.5 w-3.5" /> Forgot password? WhatsApp B2B Desk
               </a>
-              <Link href="/login" className="font-semibold text-slate-400 hover:text-slate-700">
+              <a href="https://eduexpressint.com/login" className="font-semibold text-slate-400 hover:text-slate-700">
                 Staff Console →
-              </Link>
+              </a>
             </div>
           </div>
         </div>

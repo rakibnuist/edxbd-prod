@@ -157,9 +157,9 @@ function LoginForm() {
 
           <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-center text-[11.5px] leading-relaxed text-slate-600">
             B2B Partner Agency or Sub-Agent?{' '}
-            <Link href="/portal/login" className="font-bold text-[#0f3a5c] hover:underline">
-              Sign in at /portal/login →
-            </Link>
+            <a href="https://portal.eduexpressint.com/login" className="font-bold text-[#0f3a5c] hover:underline">
+              Sign in at portal.eduexpressint.com →
+            </a>
           </div>
         </div>
 

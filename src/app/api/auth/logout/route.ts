@@ -17,13 +17,27 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({
       message: 'Logout successful'
     });
+    const reqHost = (request.headers.get('host') || '').toLowerCase();
+    const isProdDomain =
+      process.env.NODE_ENV === 'production' && reqHost.endsWith('eduexpressint.com');
+
     response.cookies.set('admin_session', '', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      sameSite: 'lax',
       path: '/',
       maxAge: 0,
     });
+    if (isProdDomain) {
+      response.cookies.set('admin_session', '', {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'lax',
+        domain: '.eduexpressint.com',
+        path: '/',
+        maxAge: 0,
+      });
+    }
     response.cookies.set(PORTAL_SESSION_COOKIE_NAME, '', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

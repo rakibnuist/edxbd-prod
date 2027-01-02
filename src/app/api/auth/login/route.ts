@@ -90,12 +90,19 @@ export async function POST(request: NextRequest) {
           employeeTeam: employee?.team || null,
         }
       });
+      const reqHost = (request.headers.get('host') || '').toLowerCase();
+      const sharedCookieDomain =
+        process.env.NODE_ENV === 'production' && reqHost.endsWith('eduexpressint.com')
+          ? '.eduexpressint.com'
+          : undefined;
+
       response.cookies.set('admin_session', token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
+        sameSite: 'lax',
         path: '/',
         maxAge: 8 * 60 * 60,
+        ...(sharedCookieDomain ? { domain: sharedCookieDomain } : {}),
       });
       // Clear any previous B2B partner test cookie so admin SSO is never shadowed
       response.cookies.set(PORTAL_SESSION_COOKIE_NAME, '', {

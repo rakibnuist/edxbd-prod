@@ -16,7 +16,7 @@ import { ogImage, pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'B2B Partner Agreement (MOU) — Approved Partner Process | EduExpress',
   description:
-    'How EduExpress International issues online B2B Cooperation & Non-Poaching Agreements: submit your partner application first; once approved by HQ, e-sign directly inside eduexpressint.com/portal.',
+    'How EduExpress International issues online B2B Cooperation & Non-Poaching Agreements: submit your partner application first; once approved by HQ, e-sign directly inside portal.eduexpressint.com.',
   path: '/b2b/agreement',
   image: ogImage('about', 'EduExpress International B2B Partner Agreement Process'),
 });
@@ -30,12 +30,12 @@ const GATED_STEPS = [
   {
     num: '02',
     title: 'HQ Vetting & Agreement Sent in Portal',
-    body: 'Our Dhanmondi & China B2B desk reviews your profile within 1–2 working days. Once approved, we activate your eduexpressint.com/portal login and dispatch your tailored B2B Agreement directly inside your portal.',
+    body: 'Our Dhanmondi & China B2B desk reviews your profile within 1–2 working days. Once approved, we activate your portal.eduexpressint.com login and dispatch your tailored B2B Agreement directly inside your portal.',
   },
   {
     num: '03',
     title: 'E-Sign Online & Unlock Your Certificate',
-    body: 'Sign in to eduexpressint.com/portal/agreement, draw or type your signature, download your stamped PDF copy, and receive your publicly verifiable Authorized Representative Certificate.',
+    body: 'Sign in to portal.eduexpressint.com/agreement, draw or type your signature, download your stamped PDF copy, and receive your publicly verifiable Authorized Representative Certificate.',
   },
 ];
 
@@ -63,7 +63,7 @@ export default function B2BAgreementInfoPage() {
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-lime">
             <Lock size={12} aria-hidden="true" />
-            Issued After Partner Approval · Inside eduexpressint.com/portal
+            Issued After Partner Approval · Inside portal.eduexpressint.com
           </span>
 
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-black leading-[1.06] tracking-[-0.025em] text-white sm:text-4xl lg:text-[44px]">
@@ -73,7 +73,7 @@ export default function B2BAgreementInfoPage() {
 
           <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-sky-100/85 sm:text-base">
             To protect partner quality and issue tailored written commercial terms, EduExpress International does not use open public self-signing. Complete the partner form first — once our HQ team approves your agency, your online agreement is sent straight to your B2B workspace inside{' '}
-            <strong className="text-white">eduexpressint.com/portal</strong>.
+            <strong className="text-white">portal.eduexpressint.com</strong>.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -84,7 +84,7 @@ export default function B2BAgreementInfoPage() {
               Complete Partner Application <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link
-              href="/portal/login"
+              href="https://portal.eduexpressint.com/login"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
             >
               <FileSignature size={15} aria-hidden="true" /> Already Approved? Sign in to Portal
@@ -162,7 +162,7 @@ export default function B2BAgreementInfoPage() {
                   Ready to start? Submit your partner application first.
                 </p>
                 <p className="mt-0.5 text-xs text-sky-100/80">
-                  Vetting takes 1–2 working days. Approved agencies receive their portal login and digital MOU directly inside eduexpressint.com/portal.
+                  Vetting takes 1–2 working days. Approved agencies receive their portal login and digital MOU directly inside portal.eduexpressint.com.
                 </p>
               </div>
               <Link

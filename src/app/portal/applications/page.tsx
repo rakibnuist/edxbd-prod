@@ -1,6 +1,6 @@
 import React from 'react';
-import { redirect } from 'next/navigation';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
+import { redirectToPortalLogin } from '@/lib/b2b-portal/portal-nav-server';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { PortalApplicationsClient } from '@/components/portal/PortalApplicationsClient';
 
@@ -12,7 +12,7 @@ export default async function PortalApplicationsPage({
   searchParams: Promise<{ new?: string; studentId?: string; universityId?: string; programId?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) return await redirectToPortalLogin();
 
   const sp = await searchParams;
   const admin = isAdminRole(user.role);

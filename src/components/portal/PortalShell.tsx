@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { SITE_CONFIG } from '@/lib/b2b-portal/constants';
+import { isBrowserPortalHost, portalPath, stripPortalPrefix } from '@/lib/b2b-portal/portal-host';
 import { AskAiModal } from '@/components/portal/AskAiModal';
 
 interface SubItem {
@@ -36,26 +37,26 @@ interface SubItem {
 }
 
 const ACCOUNTS_TABS: SubItem[] = [
-  { href: '/portal/finance', label: 'Accounts Hub', exact: true },
-  { href: '/portal/bills', label: 'Bills' },
-  { href: '/portal/payments', label: 'Payments' },
-  { href: '/portal/ledger', label: 'Ledger' },
-  { href: '/portal/wallet', label: 'Wallet' },
+  { href: '/finance', label: 'Accounts Hub', exact: true },
+  { href: '/bills', label: 'Bills' },
+  { href: '/payments', label: 'Payments' },
+  { href: '/ledger', label: 'Ledger' },
+  { href: '/wallet', label: 'Wallet' },
 ];
 
 const COURSES_TABS: SubItem[] = [
-  { href: '/portal/courses', label: 'Program Catalog' },
-  { href: '/portal/course-finder', label: 'Eligibility Finder' },
-  { href: '/portal/university-matrix', label: 'Entry Matrix' },
+  { href: '/courses', label: 'Program Catalog' },
+  { href: '/course-finder', label: 'Eligibility Finder' },
+  { href: '/university-matrix', label: 'Entry Matrix' },
 ];
 
 const WORKSPACE_SUB: SubItem[] = [
-  { href: '/portal/updates', label: 'Updates & bulletins' },
-  { href: '/portal/enquiries', label: 'Program enquiries' },
-  { href: '/portal/resources', label: 'Resources & SOPs' },
-  { href: '/portal/team', label: 'Team & activity' },
-  { href: '/portal/services', label: 'Allied services & CSCA' },
-  { href: '/portal/profile', label: 'Profile & payout settings' },
+  { href: '/updates', label: 'Updates & bulletins' },
+  { href: '/enquiries', label: 'Program enquiries' },
+  { href: '/resources', label: 'Resources & SOPs' },
+  { href: '/team', label: 'Team & activity' },
+  { href: '/services', label: 'Allied services & CSCA' },
+  { href: '/profile', label: 'Profile & payout settings' },
 ];
 
 function getInitials(name: string): string {
@@ -72,16 +73,19 @@ export function PortalShell({
   user: SessionUser;
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = stripPortalPrefix(rawPathname);
   const router = useRouter();
   const isAdmin = user.role === 'SUPER_ADMIN' || user.role === 'OPS_ADMIN';
+  const [isPortalHost] = useState<boolean>(() => isBrowserPortalHost());
+  const toHref = (subpath: string) => portalPath(subpath, isPortalHost);
 
   const isInAccounts = ACCOUNTS_TABS.some(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
   const isInCourses =
     COURSES_TABS.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`)) ||
-    pathname === '/portal/catalog';
+    pathname === '/catalog';
   const isInWorkspace = WORKSPACE_SUB.some(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
@@ -100,7 +104,7 @@ export function PortalShell({
     setLoggingOut(true);
     try {
       await fetch('/api/portal/auth/logout', { method: 'POST' });
-      router.replace('/portal/login');
+      router.replace(toHref('/login'));
       router.refresh();
     } finally {
       setLoggingOut(false);
@@ -125,9 +129,9 @@ export function PortalShell({
     <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Partner portal">
       {/* 1. Dashboard */}
       <Link
-        href="/portal"
+        href={toHref('/')}
         onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal', true))}
+        className={topLinkClass(isActive('/', true))}
       >
         <LayoutGrid className="h-[17px] w-[17px] shrink-0" />
         <span>Dashboard</span>
@@ -135,9 +139,9 @@ export function PortalShell({
 
       {/* 2. Students */}
       <Link
-        href="/portal/students"
+        href={toHref('/students')}
         onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/students'))}
+        className={topLinkClass(isActive('/students'))}
       >
         <Users className="h-[17px] w-[17px] shrink-0" />
         <span>Students</span>
@@ -145,9 +149,9 @@ export function PortalShell({
 
       {/* 3. Applications */}
       <Link
-        href="/portal/applications"
+        href={toHref('/applications')}
         onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/applications') || isActive('/portal/apply'))}
+        className={topLinkClass(isActive('/applications') || isActive('/apply'))}
       >
         <FolderKanban className="h-[17px] w-[17px] shrink-0" />
         <span>Applications</span>
@@ -155,7 +159,7 @@ export function PortalShell({
 
       {/* 4. Courses & Eligibility (Unified Discovery Workspace) */}
       <Link
-        href="/portal/courses"
+        href={toHref('/courses')}
         onClick={() => setMobileOpen(false)}
         className={topLinkClass(isInCourses)}
       >
@@ -165,7 +169,7 @@ export function PortalShell({
 
       {/* 5. Accounts & Wallet (Unified Finance Hub) */}
       <Link
-        href="/portal/finance"
+        href={toHref('/finance')}
         onClick={() => setMobileOpen(false)}
         className={topLinkClass(isInAccounts)}
       >
@@ -175,9 +179,9 @@ export function PortalShell({
 
       {/* 6. Live Schedule A Rate Card */}
       <Link
-        href="/portal/pricing"
+        href={toHref('/pricing')}
         onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/pricing'))}
+        className={topLinkClass(isActive('/pricing'))}
       >
         <ReceiptText className="h-[17px] w-[17px] shrink-0" />
         <span>Rate card (Schedule A)</span>
@@ -185,9 +189,9 @@ export function PortalShell({
 
       {/* 7. Master MOU & Certificate of Agentship */}
       <Link
-        href="/portal/agreement"
+        href={toHref('/agreement')}
         onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/agreement'))}
+        className={topLinkClass(isActive('/agreement'))}
       >
         <FileSignature className="h-[17px] w-[17px] shrink-0" />
         <span>Agreement &amp; certificate</span>
@@ -195,9 +199,9 @@ export function PortalShell({
 
       {/* 8. Updates */}
       <Link
-        href="/portal/updates"
+        href={toHref('/updates')}
         onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/updates'))}
+        className={topLinkClass(isActive('/updates'))}
       >
         <Bell className="h-[17px] w-[17px] shrink-0" />
         <span>Updates</span>
@@ -219,10 +223,10 @@ export function PortalShell({
 
         {workspaceOpen && (
           <div className="mt-1 ml-5 space-y-0.5 border-l border-rule">
-            {WORKSPACE_SUB.filter((item) => item.href !== '/portal/updates').map((item) => (
+            {WORKSPACE_SUB.filter((item) => item.href !== '/updates').map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={toHref(item.href)}
                 onClick={() => setMobileOpen(false)}
                 className={`${subLinkClass(isActive(item.href))} -ml-px`}
               >
@@ -245,23 +249,23 @@ export function PortalShell({
         </button>
 
         <Link
-          href="/portal/profile"
+          href={toHref('/profile')}
           onClick={() => setMobileOpen(false)}
-          className={`mt-0.5 ${topLinkClass(isActive('/portal/profile'))}`}
+          className={`mt-0.5 ${topLinkClass(isActive('/profile'))}`}
         >
           <UserCircle2 className="h-[17px] w-[17px] shrink-0" />
           <span>Profile &amp; payouts</span>
         </Link>
 
         {isAdmin && (
-          <Link
-            href="/admin/partnerships"
+          <a
+            href={isPortalHost ? 'https://eduexpressint.com/admin/partnerships' : '/admin/partnerships'}
             onClick={() => setMobileOpen(false)}
             className={`mt-1 ${topLinkClass(false)}`}
           >
             <ShieldAlert className="h-[17px] w-[17px] shrink-0" />
             <span>Admin B2B Desk</span>
-          </Link>
+          </a>
         )}
       </div>
     </nav>
@@ -275,7 +279,7 @@ export function PortalShell({
       <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-rule bg-white lg:flex print:hidden">
         {/* Brand Header */}
         <div className="border-b border-rule px-4 py-4">
-          <Link href="/portal" className="flex items-center gap-2.5">
+          <Link href={toHref('/')} className="flex items-center gap-2.5">
             <img
               src="/emblem-icon.png"
               alt="EduExpress International"
@@ -331,14 +335,14 @@ export function PortalShell({
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>Desk</span>
               </a>
-              <Link
-                href="/b2b"
+              <a
+                href={isPortalHost ? 'https://eduexpressint.com/b2b' : '/b2b'}
                 className="inline-flex items-center gap-0.5 text-ink-mute hover:text-brand-700"
                 title="B2B Partner Desk"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <ExternalLink className="h-2.5 w-2.5" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -348,7 +352,7 @@ export function PortalShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Header Only */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-white px-4 py-3 lg:hidden print:hidden">
-          <Link href="/portal" className="flex items-center gap-2">
+          <Link href={toHref('/')} className="flex items-center gap-2">
             <img src="/emblem-icon.png" alt="EduExpress International" className="h-7 w-7 rounded-md" />
             <div>
               <div className="font-display text-sm font-extrabold leading-tight text-ink">
@@ -397,7 +401,7 @@ export function PortalShell({
                 return (
                   <Link
                     key={tab.href}
-                    href={tab.href}
+                    href={toHref(tab.href)}
                     className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-brand-700 text-white shadow-2xs'

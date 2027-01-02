@@ -1,5 +1,6 @@
 import { NextResponse, NextRequest } from 'next/server';
-import { normalizeHostHeader, resolveProxyRedirect } from '@/lib/proxy-redirect';
+import { isLocalHostname, normalizeHostHeader, resolveProxyRedirect } from '@/lib/proxy-redirect';
+import { PORTAL_ORIGIN, MAIN_ORIGIN } from '@/lib/b2b-portal/portal-host';
 
 const PORTAL_SUBDOMAIN_HOSTS = new Set([
   'portal.eduexpressint.com',
@@ -9,13 +10,26 @@ const PORTAL_SUBDOMAIN_HOSTS = new Set([
 export function proxy(request: NextRequest) {
   const hostHeader = request.headers.get('host');
   const normalizedHost = normalizeHostHeader(hostHeader);
+  const pathname = request.nextUrl.pathname;
+  const search = request.nextUrl.search;
 
-  // Dedicated B2B Partner Portal subdomain support (portal.eduexpressint.com)
-  // Mirrors global industry standard (app.applyboard.com / iagent.cucas.cn)
-  // while keeping eduexpressint.com/portal working seamlessly.
+  // 1. Dedicated canonical B2B Partner Portal subdomain: https://portal.eduexpressint.com
+  //    Clean root paths (/, /login, /students, /courses, /finance, /pricing, /agreement)
+  //    with ZERO redundant `/portal` prefix in the browser URL.
   if (normalizedHost && PORTAL_SUBDOMAIN_HOSTS.has(normalizedHost)) {
-    const pathname = request.nextUrl.pathname;
-    // Public marketing or staff admin links clicked from inside the portal
+    // Strip www.portal.eduexpressint.com -> portal.eduexpressint.com
+    if (normalizedHost === 'www.portal.eduexpressint.com') {
+      const stripped = pathname.replace(/^\/portal(?=\/|$)/, '') || '/';
+      return NextResponse.redirect(`${PORTAL_ORIGIN}${stripped}${search}`, 301);
+    }
+
+    // Strip redundant /portal or /portal/* prefix on the portal subdomain -> clean root URL
+    if (pathname === '/portal' || pathname.startsWith('/portal/')) {
+      const stripped = pathname.replace(/^\/portal(?=\/|$)/, '') || '/';
+      return NextResponse.redirect(`${PORTAL_ORIGIN}${stripped}${search}`, 301);
+    }
+
+    // Public B2B marketing or internal HQ admin links clicked from inside the portal
     // bounce cleanly back to the main eduexpressint.com host instead of 404ing.
     if (
       pathname === '/b2b' ||
@@ -23,13 +37,10 @@ export function proxy(request: NextRequest) {
       pathname === '/admin' ||
       pathname.startsWith('/admin/')
     ) {
-      return NextResponse.redirect(
-        `https://eduexpressint.com${pathname}${request.nextUrl.search}`,
-        307,
-      );
+      return NextResponse.redirect(`${MAIN_ORIGIN}${pathname}${search}`, 307);
     }
+
     if (
-      !pathname.startsWith('/portal') &&
       !pathname.startsWith('/api') &&
       !pathname.startsWith('/verify') &&
       !pathname.startsWith('/register') &&
@@ -44,11 +55,22 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // 2. Canonicalize legacy eduexpressint.com/portal* traffic -> https://portal.eduexpressint.com/*
+  //    (Skip on localhost so local development keeps working without editing /etc/hosts.)
+  if (
+    normalizedHost &&
+    !isLocalHostname(normalizedHost) &&
+    (pathname === '/portal' || pathname.startsWith('/portal/'))
+  ) {
+    const stripped = pathname.replace(/^\/portal(?=\/|$)/, '') || '/';
+    return NextResponse.redirect(`${PORTAL_ORIGIN}${stripped}${search}`, 301);
+  }
+
   const redirectUrl = resolveProxyRedirect({
     hostHeader,
     forwardedProtoHeader: request.headers.get('x-forwarded-proto'),
-    pathname: request.nextUrl.pathname,
-    search: request.nextUrl.search,
+    pathname,
+    search,
   });
 
   if (redirectUrl) {

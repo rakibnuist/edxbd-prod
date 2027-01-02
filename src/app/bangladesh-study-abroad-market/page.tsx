@@ -560,9 +560,9 @@ export default async function BangladeshStudyAbroadMarketPage() {
               <Link href="/b2b" className="ed-btn ed-btn-signal min-h-[46px] px-5">
                 Explore B2B Desk <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href="/portal/login" className="ed-btn ed-btn-outline min-h-[46px] px-5">
+              <a href="https://portal.eduexpressint.com/login" className="ed-btn ed-btn-outline min-h-[46px] px-5">
                 Partner Portal Login
-              </Link>
+              </a>
             </div>
           </div>
         </div>

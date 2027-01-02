@@ -1,6 +1,6 @@
 import React from 'react';
-import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/b2b-portal/auth';
+import { redirectToPortalLogin } from '@/lib/b2b-portal/portal-nav-server';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { PortalUniversityMatrixClient } from '@/components/portal/PortalUniversityMatrixClient';
 
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalUniversityMatrixPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/portal/login');
+  if (!user) return await redirectToPortalLogin();
 
   const cityRows = await prisma.university.findMany({
     where: { isActive: true },
