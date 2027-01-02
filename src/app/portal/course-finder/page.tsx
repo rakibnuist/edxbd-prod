@@ -12,13 +12,13 @@ export default async function PortalCourseFinderPage() {
 
   const [cityRows, levelRows] = await Promise.all([
     prisma.university.findMany({
-      where: { isActive: true, destination: { slug: 'china' } },
+      where: { isActive: true, destination: { status: 'ACTIVE' } },
       select: { city: true },
       distinct: ['city'],
       orderBy: { city: 'asc' },
     }),
     prisma.program.findMany({
-      where: { isActive: true },
+      where: { isActive: true, university: { isActive: true, destination: { status: 'ACTIVE' } } },
       select: { level: true },
       distinct: ['level'],
       orderBy: { level: 'asc' },

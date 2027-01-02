@@ -110,7 +110,7 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
   });
 
   const introText =
-    'EduExpress International partners with vetted education agencies and sub-agents across China, Malaysia, the UK, Europe, and Asia. To protect agency margins, wholesale net-fee tracks and commission splits are issued confidentially inside your approved Partner Portal (Live Schedule A) and bilateral MOU — never published on public B2C pages.';
+    'EduExpress International partners with vetted education agencies and sub-agents across our 5 active B2B launch markets: China, Malaysia, Cyprus, North Cyprus, and Greece. To protect agency margins, wholesale net-fee tracks and commission splits are issued confidentially inside your approved Partner Portal (Live Schedule A) and bilateral MOU — never published on public B2C pages.';
   const introLines = wrapText(introText, fontRegular, 8.5, contentWidth - 28);
   let introY = cursorY - 32;
   for (const line of introLines) {
@@ -139,15 +139,15 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
     },
     {
       tag: 'COMMISSION',
-      title: 'Malaysia, UK & Commission-Based Universities',
+      title: 'Malaysia, Cyprus & North Cyprus Commission Desk',
       badge: 'Commission Split',
-      desc: 'Direct university & EMGS/CAS processing with transparent partner commission sharing defined inside your signed MOU & Portal.',
+      desc: 'Direct university, EMGS/eVAL, CYQAA EU & YÖDAK scholarship tracks with transparent partner commission sharing inside your Portal.',
     },
     {
-      tag: 'EUROPE/ASIA',
-      title: 'Hungary, South Korea, Finland, Malta, Cyprus, Georgia & More',
+      tag: 'EUROPE',
+      title: 'Greece Schengen Admissions & Type-D Visa Desk',
       badge: 'Partner B2B Rate',
-      desc: 'Structured admission & embassy visa guidance with confidential B2B wholesale rates accessible after agency verification.',
+      desc: 'Affordable English-taught Greek universities with Schengen Type-D visa guidance and confidential B2B wholesale rates after verification.',
     },
     {
       tag: 'VERIFIED',

@@ -52,8 +52,8 @@ export async function POST(request: NextRequest) {
     const limit = Math.min(50, Math.max(10, Number(body.limit || 25)));
 
     const dest = await prisma.destination.findUnique({ where: { slug: destinationSlug } });
-    if (!dest) {
-      return NextResponse.json({ error: 'Destination not found' }, { status: 404 });
+    if (!dest || dest.status !== 'ACTIVE') {
+      return NextResponse.json({ error: 'Destination is not currently active for B2B' }, { status: 404 });
     }
 
     // Check counselor commission visibility

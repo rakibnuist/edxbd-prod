@@ -1,24 +1,43 @@
+export const EDUEXPRESS_B2B_LAUNCH_DESTINATIONS: readonly string[] = [
+  'China',
+  'Malaysia',
+  'Cyprus',
+  'North Cyprus',
+  'Greece',
+] as const;
+
 export const EDUEXPRESS_CORE_DESTINATIONS: readonly string[] = [
   'China',
   'Malaysia',
+  'Cyprus',
+  'Greece',
   'United Kingdom',
   'Hungary',
   'Finland',
   'South Korea',
-  'Cyprus',
   'Malta',
   'Georgia',
-  'Greece',
   'Croatia',
   'Thailand',
 ] as const;
 
 export const EDUEXPRESS_ALL_B2B_DESTINATIONS: readonly string[] = [
-  ...EDUEXPRESS_CORE_DESTINATIONS,
+  'China',
+  'Malaysia',
+  'Cyprus',
   'North Cyprus',
+  'Greece',
+  'United Kingdom',
+  'Hungary',
+  'Finland',
+  'South Korea',
+  'Malta',
+  'Georgia',
+  'Croatia',
+  'Thailand',
 ] as const;
 
-export const DEFAULT_ALL_DESTINATIONS_LABEL = EDUEXPRESS_CORE_DESTINATIONS.join(', ');
+export const DEFAULT_ALL_DESTINATIONS_LABEL = EDUEXPRESS_B2B_LAUNCH_DESTINATIONS.join(', ');
 
 export function formatDestinationsList(countries: string[]): string {
   const unique = Array.from(new Set(countries.map((c) => c.trim()).filter(Boolean)));
@@ -26,7 +45,7 @@ export function formatDestinationsList(countries: string[]): string {
 }
 
 export function parseDestinationsList(raw?: string | null): string[] {
-  if (!raw || !raw.trim()) return [...EDUEXPRESS_CORE_DESTINATIONS];
+  if (!raw || !raw.trim()) return [...EDUEXPRESS_B2B_LAUNCH_DESTINATIONS];
   const parts = raw
     .split(/[,;&]+/)
     .map((s) => s.trim())

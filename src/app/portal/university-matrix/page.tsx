@@ -11,7 +11,7 @@ export default async function PortalUniversityMatrixPage() {
   if (!user) return await redirectToPortalLogin();
 
   const cityRows = await prisma.university.findMany({
-    where: { isActive: true },
+    where: { isActive: true, destination: { status: 'ACTIVE' } },
     select: { city: true },
     distinct: ['city'],
     orderBy: { city: 'asc' },

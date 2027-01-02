@@ -26,6 +26,7 @@ export async function GET(request: NextRequest) {
   const universities = await prisma.university.findMany({
     where: {
       isActive: true,
+      destination: { status: 'ACTIVE' },
       ...(q ? { OR: [{ name: { contains: q } }, { city: { contains: q } }] } : {}),
       ...(city ? { city } : {}),
       ...(commercialModel ? { commercialModel } : {}),

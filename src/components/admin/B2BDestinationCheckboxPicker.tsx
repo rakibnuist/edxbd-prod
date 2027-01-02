@@ -4,7 +4,7 @@ import React from 'react';
 import { Check } from 'lucide-react';
 import {
   EDUEXPRESS_ALL_B2B_DESTINATIONS,
-  EDUEXPRESS_CORE_DESTINATIONS,
+  EDUEXPRESS_B2B_LAUNCH_DESTINATIONS,
   formatDestinationsList,
   parseDestinationsList,
 } from '@/lib/b2b-portal/commercial-schedule';
@@ -24,10 +24,10 @@ export function B2BDestinationCheckboxPicker({
 }: B2BDestinationCheckboxPickerProps) {
   const selectedList = parseDestinationsList(value);
   const selectedSet = new Set(selectedList.map((c) => c.toLowerCase()));
-  const selectedCoreCount = EDUEXPRESS_CORE_DESTINATIONS.filter((c) =>
-    selectedSet.has(c.toLowerCase()),
-  ).length;
-  const allCoreSelected = selectedCoreCount === EDUEXPRESS_CORE_DESTINATIONS.length;
+  const launchSet = new Set(EDUEXPRESS_B2B_LAUNCH_DESTINATIONS.map((c) => c.toLowerCase()));
+  const launch5Selected =
+    selectedList.length === EDUEXPRESS_B2B_LAUNCH_DESTINATIONS.length &&
+    EDUEXPRESS_B2B_LAUNCH_DESTINATIONS.every((c) => selectedSet.has(c.toLowerCase()));
   const all13Selected = EDUEXPRESS_ALL_B2B_DESTINATIONS.every((c) =>
     selectedSet.has(c.toLowerCase()),
   );
@@ -53,14 +53,14 @@ export function B2BDestinationCheckboxPicker({
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={() => onChange(formatDestinationsList([...EDUEXPRESS_CORE_DESTINATIONS]))}
+            onClick={() => onChange(formatDestinationsList([...EDUEXPRESS_B2B_LAUNCH_DESTINATIONS]))}
             className={`rounded-md px-2 py-0.5 text-[10.5px] font-bold transition ${
-              allCoreSelected && !all13Selected
+              launch5Selected
                 ? 'bg-[#0f3a5c] text-white'
                 : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
             }`}
           >
-            All 12 Countries
+            Launch 5 (Active B2B)
           </button>
           <button
             type="button"
@@ -71,7 +71,7 @@ export function B2BDestinationCheckboxPicker({
                 : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
             }`}
           >
-            All 13 (+ North Cyprus)
+            All 13 Countries
           </button>
           <button
             type="button"
@@ -95,6 +95,7 @@ export function B2BDestinationCheckboxPicker({
       <div className="flex flex-wrap gap-1.5">
         {EDUEXPRESS_ALL_B2B_DESTINATIONS.map((country) => {
           const checked = selectedSet.has(country.toLowerCase());
+          const isLaunch = launchSet.has(country.toLowerCase());
           return (
             <button
               key={country}
@@ -104,7 +105,9 @@ export function B2BDestinationCheckboxPicker({
               className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
                 checked
                   ? 'border-[#0f3a5c] bg-[#0f3a5c] text-white shadow-2xs'
-                  : 'border-slate-300 bg-white text-slate-600 hover:border-[#0f3a5c]/50 hover:text-slate-900'
+                  : isLaunch
+                    ? 'border-[#0f3a5c]/30 bg-white text-slate-800 hover:border-[#0f3a5c]/60'
+                    : 'border-dashed border-slate-300 bg-white/70 text-slate-500 hover:border-slate-400 hover:text-slate-800'
               }`}
             >
               <span

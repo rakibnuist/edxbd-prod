@@ -63,18 +63,18 @@ export const B2B_SERVICE_TRACKS: readonly B2BServiceTrack[] = [
   {
     id: 'b2b_multi_destination',
     number: '03',
-    title: 'Multi-Destination Co-Placement Desk',
-    audience: 'Consultancies expanding destination coverage',
+    title: 'Cyprus, North Cyprus & Greece Desk',
+    audience: 'Consultancies expanding European & Mediterranean routes',
     turnaround: '2 working days audit',
     summary:
-      'Structured partner support for UK, Hungary, South Korea, Finland, and six active European/Asian routes — using country-specific entry, bank solvency, and visa rules.',
+      'Structured B2B partner processing across Republic of Cyprus (CYQAA EU degrees), North Cyprus (50%–75% tuition waiver tracks), and Greece (Schengen Type-D routes).',
     deliverables: [
-      'Country-specific academic & IELTS/SAT/TOPIK screening',
-      '28-day / Migri / D-2 solvency & apostille checklists',
+      'CYQAA, YÖDAK & Greek university entry & recognition screening',
+      'Scholarship waiver matching & offer letter coordination',
       'ClearCost™ breakdown separating official vs agency charges',
-      'Named country desk coordinator for escalation',
+      'Entry Permit, Residence Permit & Schengen Type-D visa checklists',
     ],
-    commercialModel: 'Bilateral MOU · Destination-specific written annex',
+    commercialModel: 'Bilateral MOU · Commission & partner rate terms in Live Schedule A',
   },
   {
     id: 'b2b_institutional',
@@ -129,16 +129,9 @@ export const B2B_ORGANIZATION_TYPES: readonly {
 export const B2B_DESTINATION_OPTIONS = [
   'China',
   'Malaysia',
-  'United Kingdom',
-  'Hungary',
-  'South Korea',
-  'Finland',
-  'Malta',
   'Cyprus',
-  'Georgia',
+  'North Cyprus',
   'Greece',
-  'Croatia',
-  'Thailand',
 ] as const;
 
 export const B2B_MONTHLY_VOLUMES = [

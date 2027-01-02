@@ -35,7 +35,7 @@ export const revalidate = 3600;
 export const metadata = pageMetadata({
   title: 'B2B Study Abroad Partner Desk for Agencies | EduExpress',
   description:
-    'Turn student referrals into a growing business with EduExpress B2B: 468+ verified universities across China (CNY) & Malaysia (MYR), live visa tracking, written non-poaching protection, and transparent MOU terms.',
+    'Turn student referrals into a growing business with EduExpress B2B: 430+ verified universities across China, Malaysia, Cyprus, North Cyprus & Greece, live visa tracking, written non-poaching protection, and transparent MOU terms.',
   path: PATH,
   image: ogImage('about', 'EduExpress International B2B partner desk in Dhanmondi, Dhaka'),
 });
@@ -125,8 +125,8 @@ export default async function B2BPage() {
     },
     {
       icon: Globe2,
-      title: `${liveCounts.total}+ universities, native currencies`,
-      body: `Access ${liveCounts.china}+ Chinese universities (CNY), ${liveCounts.malaysia}+ Malaysian institutions (MYR), plus UK & European partners — with indicative ৳ BDT family comparisons.`,
+      title: `5 Active B2B Markets · 430+ Universities`,
+      body: `Launch immediately across China (${liveCounts.china}+ universities, CNY), Malaysia (${liveCounts.malaysia}+ universities, MYR), Cyprus, North Cyprus & Greece (EUR) — with indicative ৳ BDT family comparisons.`,
     },
     {
       icon: Headphones,
@@ -168,7 +168,7 @@ export default async function B2BPage() {
         serviceType: 'B2B Study Abroad Admissions Support',
         url: PAGE_URL,
         description:
-          'Structured B2B admissions processing, eligibility verification, portal submission tracking, and visa readiness support for education agencies across China, Malaysia, and 10 active destinations under custom bilateral MOU terms.',
+          'Structured B2B admissions processing, eligibility verification, portal submission tracking, and visa readiness support for education agencies across China, Malaysia, Cyprus, North Cyprus, and Greece under custom bilateral MOU terms.',
         provider: { '@id': 'https://eduexpressint.com/#organization' },
         areaServed: [
           { '@type': 'Country', name: 'Bangladesh' },
@@ -236,7 +236,7 @@ export default async function B2BPage() {
               </h1>
 
               <p className="mt-4 max-w-[54ch] text-[16.5px] leading-[1.6] text-slate-600 sm:text-[18px]">
-                Process China ({liveCounts.china}+ universities, CNY) and Malaysia ({liveCounts.malaysia}+ universities, MYR) student files through one verified Dhanmondi B2B desk — backed by 24–48h file audits, live visa tracking, written non-poaching protection, and transparent bilateral MOU terms.
+                Process China ({liveCounts.china}+ universities), Malaysia ({liveCounts.malaysia}+ universities), Cyprus, North Cyprus &amp; Greece student files through one verified Dhanmondi B2B desk — backed by 24–48h file audits, live visa tracking, written non-poaching protection, and transparent bilateral MOU terms.
               </p>
 
               {/* Primary Action CTA Row: Apply First + Partner Portal Login + B2B WhatsApp */}
