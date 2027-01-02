@@ -12,36 +12,75 @@ async function main() {
     return;
   }
 
+  const docs = [
+    'NJUPT online application form (admission.njupt.edu.cn)',
+    'Notarized highest diploma (or official expected-graduation / student status certificate)',
+    'Academic transcripts (sealed by school/university)',
+    'China Scholastic Competency Assessment (CSCA) transcript — mandatory for all Bachelor’s applicants (Math + Physics for Electronic Information Engineering & Computer Science; Math for Business Administration & E-Commerce)',
+    'Language proficiency certificate (IELTS 5.5+ / TOEFL 72+ / Duolingo 100+ for general degrees; IELTS 6.0 / TOEFL 80 / Duolingo 120 for CSC Type B)',
+    'Passport home page (valid for more than 1 year)',
+    'Resume / CV',
+    'Foreigner Physical Examination Form (valid within 6 months)',
+    'Non-criminal record report (police clearance, valid within 6 months)',
+    'Bank statement (over 2,500 USD)',
+    'Award certificates (if any) & NJUPT Provisional Acceptance Letter (PhD CSC applicants)',
+  ];
+
+  const existingNotes = (() => {
+    try {
+      return JSON.parse(uni.notes || '[]');
+    } catch {
+      return [];
+    }
+  })();
+  const cscaNote = 'Mandatory CSCA for all 2027 Bachelor’s applicants (self-funded & scholarship): Math + Physics for Electronic Information Engineering & Computer Science and Technology; Math for Business Administration & Electronic Commerce.';
+  const updatedNotes = [cscaNote, ...existingNotes.filter(n => !String(n).includes('Mandatory CSCA'))];
+
   await prisma.university.update({
     where: { id: uni.id },
     data: {
       chineseName: '南京邮电大学',
       cscAgencyNumber: '10293',
       isCscDesignated: true,
+      documents: JSON.stringify(docs),
+      notes: JSON.stringify(updatedNotes),
       deadlineApplication: DEADLINE,
       lastVerifiedAt: new Date(),
     },
   });
 
   const programs = [
-    { name: 'Electronic Information (MEng)', level: 'Master', subject: 'Electronic Engineering', languages: 'English', duration: '2 years', intakes: 'September', tuition: 'CNY 25,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Computer Technology (MEng)', level: 'Master', subject: 'Computer Science & Engineering', languages: 'English', duration: '2 years', intakes: 'September', tuition: 'CNY 25,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Artificial Intelligence (MEng)', level: 'Master', subject: 'Artificial Intelligence', languages: 'English', duration: '2 years', intakes: 'September', tuition: 'CNY 25,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Business Administration (MBA)', level: 'Master', subject: 'Business & Management', languages: 'English', duration: '2 years', intakes: 'September', tuition: 'CNY 25,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Information and Communication Engineering', level: 'PhD', subject: 'Information & Communication', languages: 'English, Chinese', duration: '4 years', intakes: 'September', tuition: 'CNY 32,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Cyberspace Security', level: 'PhD', subject: 'Cybersecurity', languages: 'Chinese', duration: '4 years', intakes: 'September', tuition: 'CNY 32,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Control Science and Engineering', level: 'PhD', subject: 'Automation & Control', languages: 'Chinese', duration: '4 years', intakes: 'September', tuition: 'CNY 32,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
-    { name: 'Optical Engineering', level: 'PhD', subject: 'Optics & Photonics', languages: 'Chinese', duration: '4 years', intakes: 'September', tuition: 'CNY 32,000 / year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Electronic Information Engineering', level: 'Bachelor', subject: 'Electronic Engineering', languages: 'English', duration: '4 years', intakes: 'September', tuition: '18,000 CNY/Year', tuitionAfterScholarship: '18,000 CNY/Year', cscaReq: 'Mandatory CSCA subjects (English): Math + Physics' },
+    { name: 'Computer Science and Technology', level: 'Bachelor', subject: 'Computer Science & Engineering', languages: 'English', duration: '4 years', intakes: 'September', tuition: '18,000 CNY/Year', tuitionAfterScholarship: '18,000 CNY/Year', cscaReq: 'Mandatory CSCA subjects (English): Math + Physics' },
+    { name: 'Business Administration', level: 'Bachelor', subject: 'Business & Management', languages: 'English', duration: '4 years', intakes: 'September', tuition: '18,000 CNY/Year', tuitionAfterScholarship: '18,000 CNY/Year', cscaReq: 'Mandatory CSCA subject (English): Math' },
+    { name: 'Electronic Commerce', level: 'Bachelor', subject: 'E-Commerce & Business', languages: 'English', duration: '4 years', intakes: 'September', tuition: '18,000 CNY/Year', tuitionAfterScholarship: '18,000 CNY/Year', cscaReq: 'Mandatory CSCA subject (English): Math' },
+    { name: 'Electronic Information (MEng)', level: 'Master', subject: 'Electronic Engineering', languages: 'English', duration: '2 years', intakes: 'September', tuition: '22,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Computer Technology (MEng)', level: 'Master', subject: 'Computer Science & Engineering', languages: 'English', duration: '2 years', intakes: 'September', tuition: '22,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Artificial Intelligence (MEng)', level: 'Master', subject: 'Artificial Intelligence', languages: 'English', duration: '2 years', intakes: 'September', tuition: '22,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Business Administration (MBA)', level: 'Master', subject: 'Business & Management', languages: 'English', duration: '2 years', intakes: 'September', tuition: '22,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Information and Communication Engineering', level: 'PhD', subject: 'Information & Communication', languages: 'English, Chinese', duration: '4 years', intakes: 'September', tuition: '26,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Cyberspace Security', level: 'PhD', subject: 'Cybersecurity', languages: 'Chinese', duration: '4 years', intakes: 'September', tuition: '26,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Control Science and Engineering', level: 'PhD', subject: 'Automation & Control', languages: 'Chinese', duration: '4 years', intakes: 'September', tuition: '26,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
+    { name: 'Optical Engineering', level: 'PhD', subject: 'Optics & Photonics', languages: 'Chinese', duration: '4 years', intakes: 'September', tuition: '26,000 CNY/Year', tuitionAfterScholarship: 'Full Waiver (CSC Type B)' },
   ];
 
-  for (const p of programs) {
+  for (const { cscaReq, ...p } of programs) {
     const existing = await prisma.program.findFirst({ where: { universityId: uni.id, name: p.name, level: p.level } });
     const elig = JSON.stringify([
-      p.level === 'Master' ? 'Bachelor degree holder, under 35 years old' : 'Master degree holder, under 40 years old',
-      p.languages.includes('English') ? 'English-taught: IELTS 6.0 / TOEFL 80 / Duolingo 120' : 'Chinese-taught: HSK Level 5 or above',
-      'CSC Type B Agency Number: 10293',
+      p.level === 'Bachelor'
+        ? 'High school diploma, under 25 years old'
+        : p.level === 'Master'
+        ? 'Bachelor degree holder, under 35 years old'
+        : 'Master degree holder, under 40 years old',
+      ...(cscaReq ? [cscaReq] : []),
+      p.languages.includes('English')
+        ? p.level === 'Bachelor'
+          ? 'English-taught: IELTS 5.5 / TOEFL 72 / Duolingo 100'
+          : 'English-taught: IELTS 6.0 / TOEFL 80 / Duolingo 120 (CSC Type B)'
+        : 'Chinese-taught: HSK Level 5 or above',
+      ...(p.level !== 'Bachelor' ? ['CSC Type B Agency Number: 10293'] : []),
     ]);
-    const data = { ...p, universityId: uni.id, applicationDeadline: DEADLINE, eligibility: elig, sourceUrl: OFFICIAL, status: 'active' };
+    const data = { ...p, universityId: uni.id, applicationDeadline: p.level === 'Bachelor' ? 'May 31, 2027' : DEADLINE, eligibility: elig, sourceUrl: OFFICIAL, status: 'active' };
     if (existing) await prisma.program.update({ where: { id: existing.id }, data });
     else await prisma.program.create({ data });
   }
