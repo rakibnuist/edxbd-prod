@@ -15,6 +15,19 @@ export function proxy(request: NextRequest) {
   // while keeping eduexpressint.com/portal working seamlessly.
   if (normalizedHost && PORTAL_SUBDOMAIN_HOSTS.has(normalizedHost)) {
     const pathname = request.nextUrl.pathname;
+    // Public marketing or staff admin links clicked from inside the portal
+    // bounce cleanly back to the main eduexpressint.com host instead of 404ing.
+    if (
+      pathname === '/b2b' ||
+      pathname.startsWith('/b2b/') ||
+      pathname === '/admin' ||
+      pathname.startsWith('/admin/')
+    ) {
+      return NextResponse.redirect(
+        `https://eduexpressint.com${pathname}${request.nextUrl.search}`,
+        307,
+      );
+    }
     if (
       !pathname.startsWith('/portal') &&
       !pathname.startsWith('/api') &&

@@ -818,7 +818,7 @@ test('Step 26 built HTML check: all 20 Step 26 routes emit primaryImageOfPage Im
     'privacy.html',
     'terms.html',
     'fees-and-transparency.html',
-    'partnership.html',
+    'b2b.html',
     'proof-library.html',
     'services.html',
     'for-parents.html',
