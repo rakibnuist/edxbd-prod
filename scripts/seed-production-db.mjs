@@ -89,6 +89,9 @@ try {
   console.log('Running 2027 WeChat Batch 7 admissions sync (HEBUT, SWUFE, NJUST)...');
   execSync('node scripts/sync-wechat-batch7-universities.mjs', { stdio: 'inherit' });
 
+  console.log('Running 2027 WeChat Batch 9 NJUPT CSC sync...');
+  execSync('node scripts/sync-wechat-batch9-njupt.mjs', { stdio: 'inherit' });
+
   console.log('Running 2027 WeChat Batch 8 admissions sync (GXNU, SHU, SCNU, CPU, SDU, DUFL)...');
   execSync('node scripts/sync-wechat-batch8-universities.mjs', { stdio: 'inherit' });
 
