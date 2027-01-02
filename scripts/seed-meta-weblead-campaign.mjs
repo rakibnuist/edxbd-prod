@@ -9,8 +9,8 @@ const rawDbUrl = process.env.DATABASE_URL || 'file:prisma/data/edxbd.db';
 const targetDbPath = rawDbUrl.replace(/^file:/, '').split('?')[0] || 'prisma/data/edxbd.db';
 
 if (!fs.existsSync(dataPath)) {
-  console.error(`Campaign leads bundle not found: ${dataPath}`);
-  process.exit(1);
+  console.log(`Skipping Meta campaign lead seed (PII export intentionally excluded from git): ${dataPath}`);
+  process.exit(0);
 }
 
 if (!fs.existsSync(targetDbPath)) {
