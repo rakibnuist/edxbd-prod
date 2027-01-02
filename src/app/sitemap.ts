@@ -58,7 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services',
     '/b2b',
     '/updates',
-    '/partnership',
     '/contact',
     '/education-fit-assessment',
     '/china-march-2027-intake',
@@ -141,7 +140,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/fees-and-transparency',
     '/find-education',
     '/for-parents',
-    '/partnership',
     '/proof-library',
     '/scholarships',
     '/services',
@@ -237,7 +235,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                   route === '/bn/bangladesh-study-abroad-market' ||
                   route === '/press'
                 ? new Date('2026-11-21')
-                : route === '/b2b' || route === '/partnership'
+                : route === '/b2b'
                   ? new Date('2026-11-20')
                   : novemberMidPaths.has(route)
                     ? NOVEMBER_MID_UPDATED

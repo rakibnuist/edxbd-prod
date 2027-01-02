@@ -80,8 +80,6 @@ export default function MobileLeadBar() {
   const isChinaHub = pathname === '/study-in-china-from-bangladesh';
   const isMarchCampaign = pathname === '/china-march-2027-intake';
   const isB2B = pathname === '/b2b' || pathname?.startsWith('/b2b/');
-  const isPartnership = pathname === '/partnership';
-  const isPartnerDesk = isB2B || isPartnership;
   const activePhone = isB2B ? '+8618550629808' : PHONE;
   const hasEmbeddedFitForm = pathname ? EMBEDDED_FIT_FORM_PATHS.has(pathname) : false;
   const assessmentHref = isChinaHub
@@ -92,11 +90,9 @@ export default function MobileLeadBar() {
         ? '#b2b-inquiry'
         : isB2B
           ? '/portal/login'
-          : isPartnership
-            ? '#partnership-form'
-            : hasEmbeddedFitForm
-              ? '#fit-assessment-form'
-              : '/education-fit-assessment';
+          : hasEmbeddedFitForm
+            ? '#fit-assessment-form'
+            : '/education-fit-assessment';
   const whatsappHref =
     `https://wa.me/${activePhone.replace(/\D/g, '')}?text=` +
     encodeURIComponent(
@@ -106,9 +102,7 @@ export default function MobileLeadBar() {
           ? 'Assalamu alaikum. I would like a study plan for China March 2027 intake.'
           : isB2B
             ? 'Hello EduExpress B2B Desk, I would like to discuss agency/sub-agent onboarding and written MOU terms.'
-            : isPartnership
-              ? 'Hello EduExpress Partner Desk, I would like to discuss agency partnership and China USD partner terms.'
-              : 'Assalamu alaikum. I would like counselling for studying abroad.',
+            : 'Assalamu alaikum. I would like counselling for studying abroad.',
     );
   const visible = scrolled && !blocked;
 
@@ -145,25 +139,23 @@ export default function MobileLeadBar() {
               href={assessmentHref}
               onClick={() =>
                 trackAssessmentStart({
-                  destination: isPartnerDesk
+                  destination: isB2B
                     ? 'b2b'
                     : pathname?.includes('malaysia')
                       ? 'malaysia'
                       : pathname?.includes('china')
                         ? 'china'
                         : 'general',
-                  label: isPartnership
-                    ? 'partnership_mobile_apply'
-                    : isB2B
-                      ? 'mobile_bar_b2b'
-                      : hasEmbeddedFitForm
-                        ? 'mobile_bar_fit_form'
-                        : 'mobile_bar_china_assess',
+                  label: isB2B
+                    ? 'mobile_bar_b2b'
+                    : hasEmbeddedFitForm
+                      ? 'mobile_bar_fit_form'
+                      : 'mobile_bar_china_assess',
                 })
               }
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-lime px-2 text-[14px] font-bold text-petrol-800 transition-colors hover:bg-lime-hover"
             >
-              {isPartnership ? 'Apply' : isB2B ? 'B2B Desk' : hasEmbeddedFitForm ? 'Assess' : 'Free Plan'}
+              {isB2B ? 'B2B Desk' : hasEmbeddedFitForm ? 'Assess' : 'Free Plan'}
               <ArrowRight size={14} aria-hidden="true" />
             </a>
           ) : (

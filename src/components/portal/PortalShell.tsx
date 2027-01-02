@@ -9,13 +9,17 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  FileSignature,
+  FolderKanban,
   LayoutGrid,
   LogOut,
   Menu,
   MessageCircle,
+  ReceiptText,
   Search,
   ShieldAlert,
   SlidersHorizontal,
+  Sparkles,
   UserCircle2,
   Users,
   WalletCards,
@@ -31,28 +35,27 @@ interface SubItem {
   exact?: boolean;
 }
 
-const STUDENTS_SUB: SubItem[] = [
-  { href: '/portal/students', label: 'Student list', exact: true },
-  { href: '/portal/applications', label: 'Applications' },
-  { href: '/portal/students/new', label: 'Add a student', exact: true },
-];
-
-const ACCOUNTS_SUB: SubItem[] = [
+const ACCOUNTS_TABS: SubItem[] = [
+  { href: '/portal/finance', label: 'Accounts Hub', exact: true },
   { href: '/portal/bills', label: 'Bills' },
   { href: '/portal/payments', label: 'Payments' },
   { href: '/portal/ledger', label: 'Ledger' },
-  { href: '/portal/pricing', label: 'Service charges' },
   { href: '/portal/wallet', label: 'Wallet' },
 ];
 
-const MORE_TOOLS_SUB: SubItem[] = [
-  { href: '/portal/course-finder', label: 'Eligibility finder' },
+const COURSES_TABS: SubItem[] = [
+  { href: '/portal/courses', label: 'Program Catalog' },
+  { href: '/portal/course-finder', label: 'Eligibility Finder' },
+  { href: '/portal/university-matrix', label: 'Entry Matrix' },
+];
+
+const WORKSPACE_SUB: SubItem[] = [
+  { href: '/portal/updates', label: 'Updates & bulletins' },
   { href: '/portal/enquiries', label: 'Program enquiries' },
-  { href: '/portal/university-matrix', label: 'University entry matrix' },
-  { href: '/portal/resources', label: 'Resources & bulletins' },
-  { href: '/portal/agreement', label: 'Agreement & certificate' },
+  { href: '/portal/resources', label: 'Resources & SOPs' },
   { href: '/portal/team', label: 'Team & activity' },
   { href: '/portal/services', label: 'Allied services & CSCA' },
+  { href: '/portal/profile', label: 'Profile & payout settings' },
 ];
 
 function getInitials(name: string): string {
@@ -73,13 +76,17 @@ export function PortalShell({
   const router = useRouter();
   const isAdmin = user.role === 'SUPER_ADMIN' || user.role === 'OPS_ADMIN';
 
-  const isInMoreTools = MORE_TOOLS_SUB.some(
+  const isInAccounts = ACCOUNTS_TABS.some(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
+  );
+  const isInCourses =
+    COURSES_TABS.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`)) ||
+    pathname === '/portal/catalog';
+  const isInWorkspace = WORKSPACE_SUB.some(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
 
-  const [studentsOpen, setStudentsOpen] = useState(true);
-  const [accountsOpen, setAccountsOpen] = useState(true);
-  const [moreOpen, setMoreOpen] = useState(isInMoreTools);
+  const [workspaceOpen, setWorkspaceOpen] = useState(isInWorkspace);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [showAi, setShowAi] = useState(false);
@@ -103,12 +110,12 @@ export function PortalShell({
   const topLinkClass = (active: boolean) =>
     `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${
       active
-        ? 'bg-brand-700 text-white font-semibold'
+        ? 'bg-brand-700 text-white font-semibold shadow-2xs'
         : 'text-ink-soft hover:bg-brand-50 hover:text-brand-800'
     }`;
 
   const subLinkClass = (active: boolean) =>
-    `block rounded-lg py-1.5 pl-9 pr-3 text-[13px] transition ${
+    `block rounded-lg py-1.5 pl-4 pr-3 text-[12.5px] transition ${
       active
         ? 'bg-brand-700 font-semibold text-white'
         : 'font-medium text-ink-soft hover:bg-brand-50 hover:text-brand-800'
@@ -126,40 +133,67 @@ export function PortalShell({
         <span>Dashboard</span>
       </Link>
 
-      {/* 2. My students (collapsible, expanded by default) */}
-      <div className="pt-0.5">
-        <button
-          type="button"
-          onClick={() => setStudentsOpen((v) => !v)}
-          className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[13.5px] font-medium text-ink-soft transition hover:bg-brand-50 hover:text-brand-800"
-        >
-          <span className="flex items-center gap-2.5">
-            <Users className="h-[17px] w-[17px] shrink-0 text-brand-700" />
-            <span>My students</span>
-          </span>
-          {studentsOpen ? (
-            <ChevronUp className="h-3.5 w-3.5 text-ink-mute" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5 text-ink-mute" />
-          )}
-        </button>
-        {studentsOpen && (
-          <div className="mt-0.5 space-y-0.5 border-l border-rule ml-5 pl-0">
-            {STUDENTS_SUB.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`${subLinkClass(isActive(item.href, item.exact))} -ml-px pl-4`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
+      {/* 2. Students */}
+      <Link
+        href="/portal/students"
+        onClick={() => setMobileOpen(false)}
+        className={topLinkClass(isActive('/portal/students'))}
+      >
+        <Users className="h-[17px] w-[17px] shrink-0" />
+        <span>Students</span>
+      </Link>
 
-      {/* 3. Updates */}
+      {/* 3. Applications */}
+      <Link
+        href="/portal/applications"
+        onClick={() => setMobileOpen(false)}
+        className={topLinkClass(isActive('/portal/applications') || isActive('/portal/apply'))}
+      >
+        <FolderKanban className="h-[17px] w-[17px] shrink-0" />
+        <span>Applications</span>
+      </Link>
+
+      {/* 4. Courses & Eligibility (Unified Discovery Workspace) */}
+      <Link
+        href="/portal/courses"
+        onClick={() => setMobileOpen(false)}
+        className={topLinkClass(isInCourses)}
+      >
+        <Search className="h-[17px] w-[17px] shrink-0" />
+        <span>Courses &amp; finder</span>
+      </Link>
+
+      {/* 5. Accounts & Wallet (Unified Finance Hub) */}
+      <Link
+        href="/portal/finance"
+        onClick={() => setMobileOpen(false)}
+        className={topLinkClass(isInAccounts)}
+      >
+        <WalletCards className="h-[17px] w-[17px] shrink-0" />
+        <span>Accounts &amp; wallet</span>
+      </Link>
+
+      {/* 6. Live Schedule A Rate Card */}
+      <Link
+        href="/portal/pricing"
+        onClick={() => setMobileOpen(false)}
+        className={topLinkClass(isActive('/portal/pricing'))}
+      >
+        <ReceiptText className="h-[17px] w-[17px] shrink-0" />
+        <span>Rate card (Schedule A)</span>
+      </Link>
+
+      {/* 7. Master MOU & Certificate of Agentship */}
+      <Link
+        href="/portal/agreement"
+        onClick={() => setMobileOpen(false)}
+        className={topLinkClass(isActive('/portal/agreement'))}
+      >
+        <FileSignature className="h-[17px] w-[17px] shrink-0" />
+        <span>Agreement &amp; certificate</span>
+      </Link>
+
+      {/* 8. Updates */}
       <Link
         href="/portal/updates"
         onClick={() => setMobileOpen(false)}
@@ -169,103 +203,61 @@ export function PortalShell({
         <span>Updates</span>
       </Link>
 
-      {/* 4. Accounts (collapsible, expanded by default) */}
-      <div className="pt-0.5">
-        <button
-          type="button"
-          onClick={() => setAccountsOpen((v) => !v)}
-          className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[13.5px] font-medium text-ink-soft transition hover:bg-brand-50 hover:text-brand-800"
-        >
-          <span className="flex items-center gap-2.5">
-            <WalletCards className="h-[17px] w-[17px] shrink-0 text-brand-700" />
-            <span>Accounts</span>
-          </span>
-          {accountsOpen ? (
-            <ChevronUp className="h-3.5 w-3.5 text-ink-mute" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5 text-ink-mute" />
-          )}
-        </button>
-        {accountsOpen && (
-          <div className="mt-0.5 space-y-0.5 border-l border-rule ml-5 pl-0">
-            {ACCOUNTS_SUB.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`${subLinkClass(isActive(item.href, item.exact))} -ml-px pl-4`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* 5. Browse courses */}
-      <Link
-        href="/portal/courses"
-        onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/courses') || isActive('/portal/catalog'))}
-      >
-        <Search className="h-[17px] w-[17px] shrink-0" />
-        <span>Browse courses</span>
-      </Link>
-
-      {/* 6. Profile & settings */}
-      <Link
-        href="/portal/profile"
-        onClick={() => setMobileOpen(false)}
-        className={topLinkClass(isActive('/portal/profile'))}
-      >
-        <UserCircle2 className="h-[17px] w-[17px] shrink-0" />
-        <span>Profile &amp; settings</span>
-      </Link>
-
-      {/* Subtle Divider + Collapsible Power Tools & Ops Admin */}
+      {/* Workspace Settings, Team, Resources & AI Copilot */}
       <div className="my-3 border-t border-rule pt-3">
         <button
           type="button"
-          onClick={() => setMoreOpen((v) => !v)}
+          onClick={() => setWorkspaceOpen((v) => !v)}
           className="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold text-ink-mute transition hover:bg-surface-subtle hover:text-ink"
         >
           <span className="flex items-center gap-2">
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>More tools</span>
+            <span>Workspace &amp; settings</span>
           </span>
-          {moreOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          {workspaceOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
 
-        {moreOpen && (
-          <div className="mt-1 space-y-0.5 border-l border-rule ml-5">
-            {MORE_TOOLS_SUB.map((item) => (
+        {workspaceOpen && (
+          <div className="mt-1 ml-5 space-y-0.5 border-l border-rule">
+            {WORKSPACE_SUB.filter((item) => item.href !== '/portal/updates').map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`${subLinkClass(isActive(item.href))} -ml-px pl-4 text-xs`}
+                className={`${subLinkClass(isActive(item.href))} -ml-px`}
               >
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                setShowAi(true);
-              }}
-              className="-ml-px block w-full rounded-lg py-1.5 pl-4 pr-3 text-left text-xs font-medium text-brand-700 transition hover:bg-brand-50"
-            >
-              AI program copilot
-            </button>
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(false);
+            setShowAi(true);
+          }}
+          className="mt-1.5 flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold text-brand-700 transition hover:bg-brand-50"
+        >
+          <Sparkles className="h-[16px] w-[16px] shrink-0" />
+          <span>AI program copilot</span>
+        </button>
+
+        <Link
+          href="/portal/profile"
+          onClick={() => setMobileOpen(false)}
+          className={`mt-0.5 ${topLinkClass(isActive('/portal/profile'))}`}
+        >
+          <UserCircle2 className="h-[17px] w-[17px] shrink-0" />
+          <span>Profile &amp; payouts</span>
+        </Link>
 
         {isAdmin && (
           <Link
             href="/admin/partnerships"
             onClick={() => setMobileOpen(false)}
-            className={`mt-1.5 ${topLinkClass(false)}`}
+            className={`mt-1 ${topLinkClass(false)}`}
           >
             <ShieldAlert className="h-[17px] w-[17px] shrink-0" />
             <span>Admin B2B Desk</span>
@@ -274,6 +266,8 @@ export function PortalShell({
       </div>
     </nav>
   );
+
+  const activeSectionTabs = isInCourses ? COURSES_TABS : isInAccounts ? ACCOUNTS_TABS : null;
 
   return (
     <div className="flex min-h-screen bg-surface-subtle text-ink">
@@ -284,15 +278,15 @@ export function PortalShell({
           <Link href="/portal" className="flex items-center gap-2.5">
             <img
               src="/emblem-icon.png"
-              alt="EduExpress Global"
+              alt="EduExpress International"
               className="h-8 w-8 rounded-lg object-contain"
             />
             <div className="min-w-0">
-              <div className="truncate font-display text-[15px] font-extrabold leading-tight text-ink">
-                EduExpress Global
+              <div className="truncate font-display text-[14.5px] font-extrabold leading-tight text-ink">
+                EduExpress International
               </div>
               <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-700">
-                Partner Portal
+                B2B Partner Portal
               </div>
             </div>
           </Link>
@@ -309,7 +303,7 @@ export function PortalShell({
             <div className="min-w-0 flex-1">
               <div className="truncate text-[13px] font-semibold text-ink">{user.fullName}</div>
               <div className="truncate text-[11.5px] text-ink-mute">
-                {user.agencyName || 'EduExpress Global HQ'}
+                {user.agencyName || 'EduExpress International HQ'}
               </div>
             </div>
           </div>
@@ -338,9 +332,9 @@ export function PortalShell({
                 <span>Desk</span>
               </a>
               <Link
-                href="/"
+                href="/b2b"
                 className="inline-flex items-center gap-0.5 text-ink-mute hover:text-brand-700"
-                title="Public catalog"
+                title="B2B Partner Desk"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <ExternalLink className="h-2.5 w-2.5" />
@@ -355,13 +349,13 @@ export function PortalShell({
         {/* Mobile Header Only */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-white px-4 py-3 lg:hidden print:hidden">
           <Link href="/portal" className="flex items-center gap-2">
-            <img src="/emblem-icon.png" alt="EduExpress" className="h-7 w-7 rounded-md" />
+            <img src="/emblem-icon.png" alt="EduExpress International" className="h-7 w-7 rounded-md" />
             <div>
               <div className="font-display text-sm font-extrabold leading-tight text-ink">
-                EduExpress Global
+                EduExpress International
               </div>
               <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-brand-700">
-                Partner Portal
+                B2B Partner Portal
               </div>
             </div>
           </Link>
@@ -381,7 +375,7 @@ export function PortalShell({
             <div className="flex items-center justify-between border-t border-rule px-4 py-3 text-xs">
               <div>
                 <div className="font-semibold text-ink">{user.fullName}</div>
-                <div className="text-ink-mute">{user.agencyName || 'EduExpress HQ'}</div>
+                <div className="text-ink-mute">{user.agencyName || 'EduExpress International HQ'}</div>
               </div>
               <button
                 type="button"
@@ -390,6 +384,30 @@ export function PortalShell({
               >
                 <LogOut className="h-3.5 w-3.5" /> Log out
               </button>
+            </div>
+          </div>
+        )}
+
+        {/* Unified Sub-Tab Bar for Consolidated Courses & Accounts Modules */}
+        {activeSectionTabs && (
+          <div className="border-b border-rule bg-white/95 px-4 sm:px-7 lg:px-10 print:hidden">
+            <div className="mx-auto flex max-w-[1180px] items-center gap-1 overflow-x-auto py-2">
+              {activeSectionTabs.map((tab) => {
+                const active = isActive(tab.href, tab.exact);
+                return (
+                  <Link
+                    key={tab.href}
+                    href={tab.href}
+                    className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-brand-700 text-white shadow-2xs'
+                        : 'text-ink-soft hover:bg-brand-50 hover:text-brand-800'
+                    }`}
+                  >
+                    {tab.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}

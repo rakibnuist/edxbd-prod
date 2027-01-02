@@ -12,6 +12,22 @@ export async function GET(request: NextRequest) {
   const admin = isAdminRole(user.role);
   const scope = admin ? {} : { agencyId: user.agencyId ?? '__none__' };
 
+  let hideCounselorCommissions = false;
+  if (!admin && user.role === 'AGENCY_COUNSELOR' && user.agencyId) {
+    const ag = await prisma.agency.findUnique({
+      where: { id: user.agencyId },
+      select: { counselorHideCommissions: true },
+    });
+    hideCounselorCommissions = Boolean(ag?.counselorHideCommissions);
+  }
+
+  if (type === 'commissions' && hideCounselorCommissions) {
+    return NextResponse.json(
+      { error: 'Commission exports are restricted for counselor accounts.' },
+      { status: 403, headers: { 'Cache-Control': 'no-store' } },
+    );
+  }
+
   if (type === 'applications') {
     const apps = await prisma.application.findMany({
       where: scope,
@@ -63,8 +79,8 @@ export async function GET(request: NextRequest) {
         a.visaStatus,
         a.commercialModelSnapshot,
         a.universityAppFeeLocal != null ? `${a.destination.currencyCode} ${a.universityAppFeeLocal}` : '',
-        a.b2bServiceFeeUsd ?? '',
-        a.commissionUsd ?? '',
+        admin || a.destination.showServiceCharge ? (a.b2bServiceFeeUsd ?? '') : '',
+        !hideCounselorCommissions && (admin || a.destination.showCommission) ? (a.commissionUsd ?? '') : '',
         a._count.documents,
       ])
     );
@@ -73,13 +89,14 @@ export async function GET(request: NextRequest) {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': 'attachment; filename="eduexpress-applications.csv"',
+        'Cache-Control': 'no-store',
       },
     });
   }
 
   if (type === 'matrix' || type === 'commissions') {
     const unis = await prisma.university.findMany({
-      where: { isActive: true },
+      where: { isActive: true, destination: { status: 'ACTIVE' } },
       orderBy: [{ isFeatured: 'desc' }, { name: 'asc' }],
       include: { destination: true },
     });
@@ -105,37 +122,48 @@ export async function GET(request: NextRequest) {
         'AoA Terms',
         'Clawback / Remarks',
       ],
-      unis.map((u) => [
-        u.name,
-        u.city,
-        u.destination.name,
-        u.destination.currencyCode,
-        u.tuitionMinLocal ?? '',
-        u.tuitionMinLocal != null ? localToUsd(u.tuitionMinLocal, u.destination.localPerUsd) : '',
-        u.applicationFeeLocal ?? '',
-        u.depositLocal ?? '',
-        u.minAcademicPercent ?? '',
-        u.maxStudyGapYears ?? '',
-        u.ieltsOverall ?? '',
-        u.moiAccepted ? 'Yes' : 'No',
-        u.cscaRequired ? 'Yes' : 'No',
-        u.offerTatDays ?? '',
-        u.jwTatDays ?? '',
-        u.commercialModel,
-        u.commissionBasis || '',
-        u.commissionAoaNote || '',
-        u.commissionClawbackNote || '',
-      ])
+      unis.map((u) => {
+        const allowCommission = !hideCounselorCommissions && (admin || u.destination.showCommission);
+        return [
+          u.name,
+          u.city,
+          u.destination.name,
+          u.destination.currencyCode,
+          u.tuitionMinLocal ?? '',
+          u.tuitionMinLocal != null ? localToUsd(u.tuitionMinLocal, u.destination.localPerUsd) : '',
+          u.applicationFeeLocal ?? '',
+          u.depositLocal ?? '',
+          u.minAcademicPercent ?? '',
+          u.maxStudyGapYears ?? '',
+          u.ieltsOverall ?? '',
+          u.moiAccepted ? 'Yes' : 'No',
+          u.cscaRequired ? 'Yes' : 'No',
+          u.offerTatDays ?? '',
+          u.jwTatDays ?? '',
+          u.commercialModel,
+          allowCommission ? (u.commissionBasis || '') : '',
+          allowCommission ? (u.commissionAoaNote || '') : '',
+          allowCommission ? (u.commissionClawbackNote || '') : '',
+        ];
+      })
     );
     return new NextResponse(csv, {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': `attachment; filename="eduexpress-${type}.csv"`,
+        'Cache-Control': 'no-store',
       },
     });
   }
 
   // finance export
+  if (hideCounselorCommissions) {
+    return NextResponse.json(
+      { error: 'Financial ledger exports are restricted for counselor accounts.' },
+      { status: 403, headers: { 'Cache-Control': 'no-store' } },
+    );
+  }
+
   const entries = await prisma.ledgerEntry.findMany({
     where: scope,
     orderBy: { createdAt: 'desc' },
@@ -160,6 +188,7 @@ export async function GET(request: NextRequest) {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': 'attachment; filename="eduexpress-finance-ledger.csv"',
+      'Cache-Control': 'no-store',
     },
   });
 }

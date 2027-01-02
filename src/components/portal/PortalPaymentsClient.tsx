@@ -83,7 +83,7 @@ export function PortalPaymentsClient({ user }: { user: SessionUser }) {
           <div>
             <h1 className="font-display text-2xl font-extrabold text-ink">Payments</h1>
             <p className="mt-0.5 text-sm text-ink-soft">
-              Verified remittances sent to EduExpress Global for university fees, B2B service
+              Verified remittances sent to EduExpress International for university fees, B2B service
               charges, and wallet top-ups.
             </p>
           </div>

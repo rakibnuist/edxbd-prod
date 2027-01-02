@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { getOrSetMemoryCache } from '@/lib/memory-ttl-cache';
 import {
   ArrowRight,
   Check,
@@ -15,7 +16,7 @@ import { openByDeadline, requestTime } from '@/lib/update-deadlines';
 import { pageMetadata } from '@/lib/seo';
 import UniversitiesClient from './UniversitiesClient';
 import { compactDirectory } from '@/lib/university-directory-compact';
-import { getUniversityRankings } from '@/lib/university-rankings';
+import { getUniversityRankingsMap } from '@/lib/university-rankings';
 import { getAllUniversityProfileDetails } from '@/lib/university-profile-details';
 import { getUniversityRecords } from '@/lib/university-records';
 import { filterUniversities, intakeMonths, readDirectoryFilters, type DirectoryUniversity } from '@/lib/university-directory';
@@ -45,65 +46,72 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   });
 }
 
-async function getUniversities() {
-  try {
-    const [records, profiles] = await Promise.all([getUniversityRecords(), getAllUniversityProfileDetails()]);
-    return await Promise.all(records.map(async record => {
-      const rankings = await getUniversityRankings(record.slug);
-      const profile = profiles.find(profile => profile.slug === record.slug);
-      const awards = profile?.scholarshipOptions?.map(prepareUniversityScholarship) || [];
-      const programs: DirectoryUniversity['programs'] = profile?.programs.length ? profile.programs.map(program => {
-        const prior = record.programs.find(item => item.name === program.name && normalizeProgramLevel(item.level) === normalizeProgramLevel(program.level));
-        const tuition = program.fees.find(fee => fee.key === 'tuition' && !fee.optional);
-        const profileTuitionText = tuition ? feeText(tuition) : undefined;
-        const resolvedTuition =
-          record.country.toLowerCase() !== 'china' &&
-          tuition?.currency === 'CNY' &&
-          prior?.tuition &&
-          !/\b(CNY|RMB)\b/i.test(prior.tuition)
-            ? prior.tuition
-            : profileTuitionText || prior?.tuition;
+async function getUniversities(): Promise<DirectoryUniversity[]> {
+  return getOrSetMemoryCache('universities:directory-view', 5 * 60 * 1000, async () => {
+    try {
+      const [records, profiles, rankingsBySlug] = await Promise.all([
+        getUniversityRecords(),
+        getAllUniversityProfileDetails(),
+        getUniversityRankingsMap(),
+      ]);
+      const profileBySlug = new Map(profiles.map(profile => [profile.slug, profile]));
+      return records.map(record => {
+        const rankings = rankingsBySlug.get(record.slug) ?? [];
+        const profile = profileBySlug.get(record.slug);
+        const awards = profile?.scholarshipOptions?.map(prepareUniversityScholarship) || [];
+        const programs: DirectoryUniversity['programs'] = profile?.programs.length ? profile.programs.map(program => {
+          const prior = record.programs.find(item => item.name === program.name && normalizeProgramLevel(item.level) === normalizeProgramLevel(program.level));
+          const tuition = program.fees.find(fee => fee.key === 'tuition' && !fee.optional);
+          const profileTuitionText = tuition ? feeText(tuition) : undefined;
+          const resolvedTuition =
+            record.country.toLowerCase() !== 'china' &&
+            tuition?.currency === 'CNY' &&
+            prior?.tuition &&
+            !/\b(CNY|RMB)\b/i.test(prior.tuition)
+              ? prior.tuition
+              : profileTuitionText || prior?.tuition;
+          return {
+            name: programName(program.name), level: normalizeProgramLevel(program.level), languages: program.languages,
+            subject: programName(program.name), duration: evergreenText(program.duration), intakes: intakeMonths([program.intake || '', ...(prior?.intakes || [])]),
+            tuition: resolvedTuition, eligibility: [...(prior?.eligibility || []), ...program.qualifications, ...program.languageRequirements, ...program.notes],
+            sourceUrl: prior?.sourceUrl || record.officialUrl || (record.sourceUrls && record.sourceUrls[0]),
+            status: prior?.status === 'active' ? 'active' as const : 'planned' as const,
+          };
+        }) : [];
+        // Stored programme records the detailed profile does not cover
+        const covered = new Set((profile?.programs || []).map(program => programMergeKey(program.level, program.name)));
+        programs.push(...record.programs
+          .filter(program => !covered.has(programMergeKey(program.level, program.name)))
+          .map(program => ({ ...program, name: programName(program.name), ...(program.subject ? { subject: programName(program.subject) } : {}), intakes: intakeMonths(program.intakes) })));
+        const { id, slug, name, aliases, city, country, isActive, degree, taught, intake, details, scholarships } = record;
+        const relationshipLabels = { direct_partner: 'Direct university partner', authorized_representative: 'Authorized representative', network_access: 'Network access', public_direct_application: 'Public direct application' } as const;
         return {
-          name: programName(program.name), level: normalizeProgramLevel(program.level), languages: program.languages,
-          subject: programName(program.name), duration: evergreenText(program.duration), intakes: intakeMonths([program.intake || '', ...(prior?.intakes || [])]),
-          tuition: resolvedTuition, eligibility: [...(prior?.eligibility || []), ...program.qualifications, ...program.languageRequirements, ...program.notes],
-          sourceUrl: prior?.sourceUrl || record.officialUrl || (record.sourceUrls && record.sourceUrls[0]),
-          status: prior?.status === 'active' ? 'active' as const : 'planned' as const,
+          id, slug, name, aliases, city, country, isActive, degree, taught, intake, details, scholarships, programs, logo: universityProfileLogo(record),
+          verification: { status: record.verificationStatus, ...(record.lastVerifiedAt ? { lastVerifiedAt: record.lastVerifiedAt } : {}) },
+          ...(record.relationshipType && record.relationshipType !== 'unverified' && relationshipLabels[record.relationshipType] ? { relationship: relationshipLabels[record.relationshipType] } : {}),
+          clearCost: record.costPlans.some(plan => plan.isPublished),
+          publishedRankings: rankings.length
+            ? rankings.map(({ publisher, rank, scope, subject }) => ({ publisher, rank, scope, ...(subject ? { subject } : {}) }))
+            : [
+                ...(record.rankings.world ? [{ publisher: 'QS', rank: String(record.rankings.world), scope: 'world' as const }] : []),
+                ...(record.rankings.country || record.rankings.national
+                  ? [{ publisher: 'National', rank: String(record.rankings.country || record.rankings.national), scope: 'national' as const }]
+                  : []),
+              ],
+          ...(awards.length ? {
+            fundingRoutes: awards.map(award => ({
+              title: award.title, value: scholarshipReductionLabel(award) || award.coverage[0] || '', levels: award.levels,
+              ...(award.languages ? { languages: award.languages } : {}),
+              ...((award.programNames?.length || award.programIds?.length) ? { programNames: [...new Set([...(award.programNames || []), ...(award.programIds || []).flatMap(id => profile?.programs.filter(program => program.id === id).map(program => program.name) || [])])] } : {}),
+            }))
+          } : {}),
         };
-      }) : [];
-      // Stored programme records the detailed profile does not cover
-      const covered = new Set((profile?.programs || []).map(program => programMergeKey(program.level, program.name)));
-      programs.push(...record.programs
-        .filter(program => !covered.has(programMergeKey(program.level, program.name)))
-        .map(program => ({ ...program, name: programName(program.name), ...(program.subject ? { subject: programName(program.subject) } : {}), intakes: intakeMonths(program.intakes) })));
-      const { id, slug, name, aliases, city, country, isActive, degree, taught, intake, details, scholarships } = record;
-      const relationshipLabels = { direct_partner: 'Direct university partner', authorized_representative: 'Authorized representative', network_access: 'Network access', public_direct_application: 'Public direct application' } as const;
-      return {
-        id, slug, name, aliases, city, country, isActive, degree, taught, intake, details, scholarships, programs, logo: universityProfileLogo(record),
-        verification: { status: record.verificationStatus, ...(record.lastVerifiedAt ? { lastVerifiedAt: record.lastVerifiedAt } : {}) },
-        ...(record.relationshipType && record.relationshipType !== 'unverified' && relationshipLabels[record.relationshipType] ? { relationship: relationshipLabels[record.relationshipType] } : {}),
-        clearCost: record.costPlans.some(plan => plan.isPublished),
-        publishedRankings: rankings.length
-          ? rankings.map(({ publisher, rank, scope, subject }) => ({ publisher, rank, scope, ...(subject ? { subject } : {}) }))
-          : [
-              ...(record.rankings.world ? [{ publisher: 'QS', rank: String(record.rankings.world), scope: 'world' as const }] : []),
-              ...(record.rankings.country || record.rankings.national
-                ? [{ publisher: 'National', rank: String(record.rankings.country || record.rankings.national), scope: 'national' as const }]
-                : []),
-            ],
-        ...(awards.length ? {
-          fundingRoutes: awards.map(award => ({
-            title: award.title, value: scholarshipReductionLabel(award) || award.coverage[0] || '', levels: award.levels,
-            ...(award.languages ? { languages: award.languages } : {}),
-            ...((award.programNames?.length || award.programIds?.length) ? { programNames: [...new Set([...(award.programNames || []), ...(award.programIds || []).flatMap(id => profile?.programs.filter(program => program.id === id).map(program => program.name) || [])])] } : {}),
-          }))
-        } : {}),
-      };
-    }));
-  } catch (err) {
-    console.error('getUniversities error in /universities:', err);
-    return [];
-  }
+      });
+    } catch (err) {
+      console.error('getUniversities error in /universities:', err);
+      return [];
+    }
+  });
 }
 
 export default async function UniversitiesPage({ searchParams }: Props) {

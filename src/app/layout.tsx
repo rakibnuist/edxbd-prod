@@ -1,7 +1,5 @@
 import { serializeJsonLd } from '@/lib/json-ld';
 import type { Metadata, Viewport } from "next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
 
 import ConditionalHeader from "@/components/ConditionalHeader";
 import ConditionalMain from "@/components/ConditionalMain";
@@ -16,7 +14,7 @@ import MetaPixel from "@/components/MetaPixel";
 import GoogleTags from "@/components/GoogleTags";
 
 import "./globals.css";
-import { getPublicTrustRecords } from '@/lib/trust-records';
+import { getPrimaryOfficeRecord } from '@/lib/trust-records';
 
 export const viewport: Viewport = {
   themeColor: "#f1f5f9",
@@ -122,9 +120,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { offices } = await getPublicTrustRecords();
-  const office = offices[0];
-  const enableProductionTracking = process.env.NODE_ENV === 'production';
+  const office = await getPrimaryOfficeRecord();
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -392,12 +388,6 @@ export default async function RootLayout({
           <CookieConsent />
           <RevealObserver />
           <ConditionalFooter><Footer /></ConditionalFooter>
-          {enableProductionTracking && process.env.VERCEL === '1' && (
-            <>
-              <Analytics />
-              <SpeedInsights />
-            </>
-          )}
       </body>
     </html>
   );

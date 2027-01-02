@@ -147,32 +147,14 @@ test('Pre-deploy SEO Launch Acceptance Audit across built Next.js artifacts', ()
   const dhakaHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'education-consultant-dhaka.html'), 'utf8');
   assert.ok(dhakaHtml.includes('EduExpress Ltd.') && dhakaHtml.includes('FAQPage'));
 
-  const partnershipHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'partnership.html'), 'utf8');
-  assert.ok(
-    partnershipHtml.includes('institutional-cooperation') &&
-      partnershipHtml.includes('/china-study-report-bangladesh') &&
-      partnershipHtml.includes('$800') &&
-      partnershipHtml.includes('$600') &&
-      partnershipHtml.includes('$500') &&
-      partnershipHtml.includes('$150') &&
-      !partnershipHtml.includes('$450') &&
-      !partnershipHtml.includes('$300') &&
-      !partnershipHtml.includes('Type-D') &&
-      partnershipHtml.includes('FAQPage') &&
-      partnershipHtml.includes('"@type":"Service"'),
-    'partnership.html must emit updated China USD tiers ($800/$600/$500/$150), Service & FAQPage schema, and institutional cooperation links',
-  );
-
   const b2bHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'b2b.html'), 'utf8');
   assert.ok(
-    b2bHtml.includes('b2b-services') &&
-      b2bHtml.includes('b2b-sop') &&
-      b2bHtml.includes('b2b-inquiry') &&
+    b2bHtml.includes('b2b-inquiry') &&
       b2bHtml.includes('FAQPage') &&
       b2bHtml.includes('mainEntityOfPage') &&
-      b2bHtml.includes('/partnership') &&
-      !/\$500|\$450|\$400|\$300/.test(b2bHtml),
-    'b2b.html must include B2B sections, FAQPage schema, mainEntityOfPage, /partnership cross-link, and no public USD rate table',
+      b2bHtml.includes('/portal/login') &&
+      !/\$800|\$600|\$500|\$450|\$400|\$300/.test(b2bHtml),
+    'b2b.html must include B2B sections, FAQPage schema, mainEntityOfPage, /portal/login link, and no public USD wholesale rate table',
   );
 
   const aboutHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'about.html'), 'utf8');
@@ -624,8 +606,9 @@ test('Step 16 built HTML checks — bn visa SERP bounds, homepage WebPage schema
     homeHtml.includes('id="b2b-partner-desk"') &&
       homeHtml.includes('href="/b2b"') &&
       homeHtml.includes('href="/b2b#b2b-inquiry"') &&
-      homeHtml.includes('href="/partnership#china-partner-terms"'),
-    'index.html must include the B2B Partner Desk banner linking to /b2b and /partnership',
+      homeHtml.includes('href="/portal/login"') &&
+      !homeHtml.includes('href="/partnership#china-partner-terms"'),
+    'index.html must include the B2B Partner Desk banner linking to /b2b and /portal/login without leaking USD wholesale rates',
   );
 
   const dhakaHtml = fs.readFileSync(path.join(BUILD_APP_DIR, 'education-consultant-dhaka.html'), 'utf8');

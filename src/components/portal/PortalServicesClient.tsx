@@ -82,7 +82,7 @@ export function PortalServicesClient({ user }: { user: SessionUser }) {
     });
     const d = await res.json();
     if (res.ok) {
-      setFeedback(`Service request ${d.request.requestNo} logged with EduExpress Global Ops.`);
+      setFeedback(`Service request ${d.request.requestNo} logged with EduExpress International Ops.`);
       setStudentName('');
       setDetails('');
       setPreferredDate('');

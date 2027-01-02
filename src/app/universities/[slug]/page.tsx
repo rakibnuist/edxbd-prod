@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 
 import UniversityProfile from '@/components/universities/UniversityProfile';
 import PageConversionBeacon from '@/components/analytics/PageConversionBeacon';
-import { getUniversityRoute, getUniversityRouteSlugs } from '@/lib/university-records';
+import { getFlagshipUniversityRouteSlugs, getUniversityRoute } from '@/lib/university-records';
 import { universityIsIndexable } from '@/lib/university-governance';
 import { getUniversityProfileDetails } from '@/lib/university-profile-details';
 import { profilePrograms } from '@/lib/university-profile-view';
@@ -17,7 +17,7 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   try {
-    const slugs = await getUniversityRouteSlugs();
+    const slugs = await getFlagshipUniversityRouteSlugs(36);
     return slugs.map(slug => ({ slug }));
   } catch (error) {
     console.warn('University static paths skipped because the database is unavailable:', error);

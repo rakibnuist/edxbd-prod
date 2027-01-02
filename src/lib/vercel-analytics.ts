@@ -1,10 +1,6 @@
-import { track } from '@vercel/analytics';
-
 /**
- * Vercel Analytics Event Tracking Utilities
- * 
- * This file provides utility functions for tracking custom events
- * using Vercel Analytics throughout your application.
+ * Lightweight Event Tracking Utilities (Self-Hosted — GA4 dataLayer bridge).
+ * Replaces legacy @vercel/analytics package since production runs on self-hosted VPS.
  */
 
 // Event types for better type safety
@@ -68,15 +64,19 @@ export interface VercelEventProperties {
  */
 export const trackEvent = (name: VercelEventName, properties?: VercelEventProperties) => {
   try {
-    // Filter out undefined values to match Vercel Analytics requirements
-    const cleanProperties = properties ? Object.fromEntries(
-      Object.entries(properties).filter(([, value]) => value !== undefined)
-    ) as Record<string, string | number | boolean> : undefined;
+    if (typeof window === 'undefined') return;
+    const cleanProperties = properties
+      ? (Object.fromEntries(
+          Object.entries(properties).filter(([, value]) => value !== undefined),
+        ) as Record<string, string | number | boolean>)
+      : undefined;
 
-    track(name, cleanProperties);
-    console.log(`Vercel Analytics: Tracked event "${name}"`, cleanProperties);
-  } catch (error) {
-    console.error('Vercel Analytics tracking error:', error);
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', name, cleanProperties ?? {});
+    }
+  } catch {
+    // Analytics must never interrupt user actions
   }
 };
 

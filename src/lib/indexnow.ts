@@ -209,7 +209,7 @@ export async function submitAllImportantPages(): Promise<IndexNowResponse> {
     '/about',
     '/press',
     '/for-parents',
-    '/partnership',
+    '/b2b',
     '/contact',
     '/education-consultant-dhaka',
     '/fees-and-transparency',

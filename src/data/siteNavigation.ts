@@ -100,7 +100,6 @@ export const resourceNavigation: SiteLink[] = [
   { name: 'For parents', href: '/for-parents', note: 'A family view of the complete journey' },
   { name: 'About EduExpress', href: '/about', note: 'Our company and working method' },
   { name: 'B2B Partner Desk', href: '/b2b', note: 'Agency & sub-agent file processing under written MOU' },
-  { name: 'Partner with us', href: '/partnership', note: 'Institutional and referral cooperation' },
   { name: 'Contact the decision desk', href: '/contact', note: 'Dhanmondi office, phone and hours' },
 ];
 
@@ -142,7 +141,6 @@ export const aboutNavigation: SiteLink[] = [
   { name: 'Proof library', href: '/proof-library', note: 'Redacted evidence and company records' },
   { name: 'For parents', href: '/for-parents', note: 'Costs, safety and responsibilities' },
   { name: 'B2B Partner Desk', href: '/b2b', note: 'Agency admissions processing & bilateral MOU terms' },
-  { name: 'Partner with us', href: '/partnership', note: 'Global Partner Programme & regional cooperation' },
   { name: 'বাংলা গাইড (Study in China)', href: '/bn/study-in-china', note: 'চীন পড়াশোনা, খরচ ও ভিসা গাইড (বাংলায়)' },
   { name: 'মালয়েশিয়ায় উচ্চশিক্ষা (বাংলা গাইড)', href: '/bn/study-in-malaysia-from-bangladesh', note: '০ টাকা সার্ভিস ফি ও EMGS ভিসা গাইড (বাংলায়)' },
   { name: 'বিদেশে উচ্চশিক্ষা ২০২৭ মার্কেট গাইড', href: '/bn/bangladesh-study-abroad-market', note: '১২টি দেশের টিউশন ও স্টুডেন্ট ফাইল বাংলা গাইড' },

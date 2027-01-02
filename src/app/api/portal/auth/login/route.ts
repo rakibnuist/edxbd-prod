@@ -35,11 +35,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const email = parsed.data.email.toLowerCase();
-    const users = await prisma.user.findMany({
+    const email = parsed.data.email.trim().toLowerCase();
+    let user = await prisma.user.findUnique({
+      where: { email },
       include: { agency: true },
     });
-    const user = users.find((u) => u.email.trim().toLowerCase() === email) ?? null;
+    if (!user) {
+      // Case-insensitive SQLite fallback for any legacy mixed-case email records without scanning all rows into Node
+      const matches = await prisma.$queryRaw<Array<{ id: string }>>`
+        SELECT id FROM "User" WHERE lower(trim(email)) = ${email} LIMIT 1
+      `;
+      if (matches[0]?.id) {
+        user = await prisma.user.findUnique({
+          where: { id: matches[0].id },
+          include: { agency: true },
+        });
+      }
+    }
 
     if (!user || !user.isActive) {
       return NextResponse.json(

@@ -265,7 +265,6 @@ test('all lead/contact forms and CAPI routes wire Parameter Builder without M-5 
     'src/components/china/ChinaPillarLeadForm.tsx',
     'src/components/EnhancedContactForm.tsx',
     'src/components/china/ChinaCampaignLeadForm.tsx',
-    'src/components/PartnershipForm.tsx',
   ];
   for (const file of formFiles) {
     const content = fs.readFileSync(file, 'utf8');

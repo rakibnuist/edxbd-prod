@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import prisma from '@/lib/prisma';
 
 export type UniversityRanking = {
@@ -36,27 +37,38 @@ function isRanking(value: unknown): value is UniversityRanking {
   }
 }
 
-const getRankingProfiles = cache(async (): Promise<{ slug: string; rankings: UniversityRanking[] }[]> => {
-  try {
-    const campaign = await prisma.intakeCampaign.findUnique({ where: { slug: 'university-rankings' } });
-    if (!campaign?.isPublished) return [];
-    const payload: unknown = JSON.parse(campaign.contentJson);
-    if (!payload || typeof payload !== 'object' || !('universities' in payload) || !Array.isArray(payload.universities)) return [];
-    return payload.universities.flatMap(profile => {
-      if (!profile || typeof profile !== 'object' || typeof profile.slug !== 'string' || !Array.isArray(profile.rankings)) return [];
-      return [{ slug: profile.slug, rankings: profile.rankings.filter(isRanking).map((ranking: UniversityRanking) => ({
-        publisher: ranking.publisher, rankingName: ranking.rankingName, year: ranking.year,
-        rank: ranking.rank, scope: ranking.scope, sourceUrl: ranking.sourceUrl,
-        ...(ranking.subject ? { subject: ranking.subject } : {}), ...(ranking.note ? { note: ranking.note } : {}),
-      })) }];
-    });
-  } catch (error) {
-    console.warn('University rankings unavailable:', error instanceof Error ? error.name : 'Unknown error');
-    return [];
-  }
+const getRankingProfilesCached = unstable_cache(
+  async (): Promise<{ slug: string; rankings: UniversityRanking[] }[]> => {
+    try {
+      const campaign = await prisma.intakeCampaign.findUnique({ where: { slug: 'university-rankings' } });
+      if (!campaign?.isPublished) return [];
+      const payload: unknown = JSON.parse(campaign.contentJson);
+      if (!payload || typeof payload !== 'object' || !('universities' in payload) || !Array.isArray(payload.universities)) return [];
+      return payload.universities.flatMap(profile => {
+        if (!profile || typeof profile !== 'object' || typeof profile.slug !== 'string' || !Array.isArray(profile.rankings)) return [];
+        return [{ slug: profile.slug, rankings: profile.rankings.filter(isRanking).map((ranking: UniversityRanking) => ({
+          publisher: ranking.publisher, rankingName: ranking.rankingName, year: ranking.year,
+          rank: ranking.rank, scope: ranking.scope, sourceUrl: ranking.sourceUrl,
+          ...(ranking.subject ? { subject: ranking.subject } : {}), ...(ranking.note ? { note: ranking.note } : {}),
+        })) }];
+      });
+    } catch (error) {
+      console.warn('University rankings unavailable:', error instanceof Error ? error.name : 'Unknown error');
+      return [];
+    }
+  },
+  ['university-rankings-v1'],
+  { revalidate: 300, tags: ['universities'] },
+);
+
+const getRankingProfiles = cache(async () => getRankingProfilesCached());
+
+export const getUniversityRankingsMap = cache(async (): Promise<Map<string, UniversityRanking[]>> => {
+  const profiles = await getRankingProfiles();
+  return new Map(profiles.map(p => [p.slug, p.rankings]));
 });
 
 export const getUniversityRankings = cache(async (slug: string): Promise<UniversityRanking[]> => {
-  const profiles = await getRankingProfiles();
-  return profiles.find(profile => profile.slug === slug)?.rankings ?? [];
+  const map = await getUniversityRankingsMap();
+  return map.get(slug) ?? [];
 });

@@ -141,8 +141,12 @@ dev.db
 prisma/dev.db
 prisma/*.db
 prisma/data/*.db*
+prisma/data/*.tar.gz
 prisma/data/backups/
 data/*.db*
+data/research/*.tar.gz
+data/research/*campaign-leads*.json
+data/research/*leads*.json
 
 # Generated standalone open-data export & archives (built by scripts/export-open-datasets.mjs)
 /open-data/

@@ -8,10 +8,9 @@ import {
 } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
-  // Keep the live development compiler isolated from `next build`. Without
-  // separate folders, a production build can replace the CSS/chunks currently
-  // being served by localhost and leave the page unstyled until a restart.
-  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
+  // Keep the live development compiler and staged zero-downtime builds isolated
+  // from `.next` so a production build never disrupts currently served chunks.
+  distDir: process.env.NEXT_DIST_DIR || (process.env.NODE_ENV === 'development' ? '.next-dev' : '.next'),
 
   // Development chunk names are stable across restarts. A versioned local
   // prefix prevents browsers that once cached those URLs from mixing an old
@@ -41,8 +40,6 @@ const nextConfig: NextConfig = {
   compress: process.env.DISABLE_NEXT_COMPRESS !== '1',
 
   experimental: {
-    optimizePackageImports: ['framer-motion'],
-
     // Disable interactive upgrade halt so non-interactive CI/Docker builds succeed.
     agentUpgrade: false,
   },
@@ -252,9 +249,11 @@ const nextConfig: NextConfig = {
       { source: '/dashboard/partnerships', destination: '/admin/partnerships', permanent: false },
       { source: '/dashboard/testimonials', destination: '/admin/testimonials', permanent: false },
       { source: '/admin/dashboard', destination: '/admin', permanent: false },
-      // Redirect legacy /portal/admin to unified /admin/partnerships (keep /portal/login dedicated for B2B agents)
+      // Redirect legacy /portal/admin & retired orphan portal routes
       { source: '/portal/admin', destination: '/admin/partnerships', permanent: false },
       { source: '/portal/admin/:path*', destination: '/admin/partnerships', permanent: false },
+      { source: '/portal/mailbox', destination: '/portal/updates', permanent: false },
+      { source: '/portal/visa-tracker', destination: '/portal/applications', permanent: false },
       { source: '/admin/b2b', destination: '/admin/partnerships', permanent: false },
       { source: '/admin/b2b/:path*', destination: '/admin/partnerships', permanent: false },
       {
@@ -307,7 +306,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/become-a-partner',
-        destination: '/partnership',
+        destination: '/b2b',
+        permanent: true,
+      },
+      {
+        source: '/partnership',
+        destination: '/b2b',
         permanent: true,
       },
       {

@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { cache } from 'react';
 import prisma from '@/lib/prisma';
+import { getOrSetMemoryCache } from '@/lib/memory-ttl-cache';
 import { toSafeExternalUrl, toSafeExternalUrlList, toSafeSitePathOrUrl } from './safe-url';
 
 export type CleanUniversityRecord = {
@@ -240,31 +241,29 @@ function mapPrismaToClean(record: any): CleanUniversityRecord {
   };
 }
 
-export const getUniversityRecords = cache(async (country?: string): Promise<CleanUniversityRecord[]> => {
-  const whereClause: any = { isActive: true };
-  if (country) {
-    whereClause.country = { contains: country }; // SQLite doesn't have insensitive regex easily, but contains works for exact matches usually or we can rely on slug.
-  }
-  
-  const records = await prisma.university.findMany({
-    where: whereClause,
-    orderBy: { name: 'asc' },
-    include: {
-      programs: true,
-      fees: true,
-      scholarships: true,
-      costPlans: true,
-    }
+const UNIVERSITIES_TTL_MS = 5 * 60 * 1000;
+
+async function fetchAllUniversityRecordsCached(): Promise<CleanUniversityRecord[]> {
+  return getOrSetMemoryCache('universities:all-records', UNIVERSITIES_TTL_MS, async () => {
+    const records = await prisma.university.findMany({
+      where: { isActive: true },
+      orderBy: { name: 'asc' },
+      include: {
+        programs: true,
+        fees: true,
+        scholarships: true,
+        costPlans: true,
+      },
+    });
+    return records.map(mapPrismaToClean);
   });
+}
 
-  // Filter country case-insensitively in JS if necessary for SQLite
-  let filtered = records;
-  if (country) {
-    const lower = country.toLowerCase();
-    filtered = records.filter(r => r.country.toLowerCase() === lower);
-  }
-
-  return filtered.map(mapPrismaToClean);
+export const getUniversityRecords = cache(async (country?: string): Promise<CleanUniversityRecord[]> => {
+  const records = await fetchAllUniversityRecordsCached();
+  if (!country) return records;
+  const lower = country.toLowerCase();
+  return records.filter(r => r.country.toLowerCase() === lower);
 });
 
 const CURATED_UNIVERSITY_SLUG_ALIASES: Record<string, string> = {
@@ -362,4 +361,51 @@ export const getUniversityRouteSlugs = cache(async () => {
     const legacy = parseJson(r.legacySlugs, []) as string[];
     return [r.slug, ...legacy];
   }).filter(Boolean);
+});
+
+const FLAGSHIP_PREBUILD_SLUGS = [
+  'nuist',
+  'njupt',
+  'nuaa',
+  'njtech',
+  'zzu',
+  'npu',
+  'hit-harbin',
+  'scut',
+  'asia-pacific-university',
+  'taylors-university',
+  'universiti-malaya',
+  'sunway-university',
+  'xiamen-university-malaysia',
+];
+
+/**
+ * Returns only the top flagship university slugs for build-time SSG so `next build`
+ * stays fast (<2 min instead of prebuilding 550+ long-tail profiles). All remaining
+ * universities render on-demand and cache cleanly via ISR (`dynamicParams = true`).
+ */
+export const getFlagshipUniversityRouteSlugs = cache(async (limit = 36) => {
+  const records = await prisma.university.findMany({
+    where: { isActive: true },
+    orderBy: [
+      { verificationStatus: 'desc' },
+      { rankingWorld: 'asc' },
+      { name: 'asc' },
+    ],
+    select: { slug: true },
+    take: Math.max(limit, 40),
+  });
+
+  const activeSet = new Set(records.map(r => r.slug));
+  const picked: string[] = [];
+  for (const slug of FLAGSHIP_PREBUILD_SLUGS) {
+    if (activeSet.has(slug) || !picked.includes(slug)) {
+      picked.push(slug);
+    }
+  }
+  for (const r of records) {
+    if (picked.length >= limit) break;
+    if (!picked.includes(r.slug)) picked.push(r.slug);
+  }
+  return picked;
 });

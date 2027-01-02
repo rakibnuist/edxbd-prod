@@ -19,12 +19,17 @@ import {
 export default function TrackLandingPage() {
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const [verify, setVerify] = useState('');
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const looksLikeDirectToken =
+    query.trim().length >= 16 && /^[a-zA-Z0-9_-]{16,80}$/.test(query.trim()) && !/^lead[-_]/i.test(query.trim());
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     const clean = query.trim();
+    const cleanVerify = verify.trim();
     if (!clean) return;
 
     setError(null);
@@ -37,8 +42,11 @@ export default function TrackLandingPage() {
         return;
       }
 
-      // Check lookup API for token, lead reference, or passport
-      const res = await fetch(`/api/public/track/lookup?q=${encodeURIComponent(clean)}`);
+      const params = new URLSearchParams({ q: clean });
+      if (cleanVerify) params.set('verify', cleanVerify);
+
+      // Check lookup API for token, lead reference, or passport (+ phone/email verification)
+      const res = await fetch(`/api/public/track/lookup?${params.toString()}`);
       const data = await res.json();
 
       if (!res.ok) {
@@ -124,11 +132,25 @@ export default function TrackLandingPage() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="e.g. 676ceccd88741de3df748f4c, LEAD-0448, or Passport No."
+                  placeholder="e.g. Tracking Token, LEAD-0448, or Passport No."
                   className="w-full rounded-2xl border border-white/15 bg-slate-900/90 pl-10 pr-4 py-3.5 text-sm font-medium text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
                   required
                 />
               </div>
+
+              {!looksLikeDirectToken && (
+                <div className="sm:w-56">
+                  <input
+                    id="track-verify"
+                    type="text"
+                    value={verify}
+                    onChange={(e) => setVerify(e.target.value)}
+                    placeholder="Last 4 phone digits"
+                    aria-label="Last 4 digits of registered phone number or email"
+                    className="w-full rounded-2xl border border-white/15 bg-slate-900/90 px-4 py-3.5 text-sm font-medium text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                  />
+                </div>
+              )}
 
               <button
                 type="submit"

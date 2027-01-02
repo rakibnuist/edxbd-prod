@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import prisma from '@/lib/prisma';
+import { getOrSetMemoryCache } from '@/lib/memory-ttl-cache';
 import type { UniversityScholarshipOption } from '@/types/university-scholarship';
 import type { UniversityProfileDetail, UniversityProfileFee, UniversityProgramDetail } from '@/types/university-profile';
 
@@ -83,32 +84,44 @@ function publicScholarship(value: unknown): UniversityScholarshipOption | null {
   return result;
 }
 
-export const getAllUniversityProfileDetails = cache(async (): Promise<UniversityProfileDetail[]> => {
-  try {
-    const record = await prisma.intakeCampaign.findUnique({ where: { slug: 'university-profile-details' } });
-    if (!record?.isPublished) return [];
-    const parsed: unknown = JSON.parse(record.contentJson);
-    if (!parsed || typeof parsed !== 'object' || !('universities' in parsed) || !Array.isArray(parsed.universities)) return [];
-    return parsed.universities.flatMap((value: unknown) => {
-      if (!value || typeof value !== 'object') return [];
-      const profile = value as Record<string, unknown>;
-      if (typeof profile.slug !== 'string' || typeof profile.overview !== 'string' || !Array.isArray(profile.programs)) return [];
-      const programs = profile.programs.map(publicProgram);
-      if (programs.some(program => program === null)) return [];
-      const scholarshipOptions = Array.isArray(profile.scholarshipOptions) ? profile.scholarshipOptions.map(publicScholarship).filter((award): award is UniversityScholarshipOption => award !== null) : undefined;
-      const highlights = Array.isArray(profile.highlights) ? profile.highlights.flatMap(value => {
+async function fetchAllUniversityProfileDetailsCached(): Promise<UniversityProfileDetail[]> {
+  return getOrSetMemoryCache('universities:profile-details', 5 * 60 * 1000, async () => {
+    try {
+      const record = await prisma.intakeCampaign.findUnique({ where: { slug: 'university-profile-details' } });
+      if (!record?.isPublished) return [];
+      const parsed: unknown = JSON.parse(record.contentJson);
+      if (!parsed || typeof parsed !== 'object' || !('universities' in parsed) || !Array.isArray(parsed.universities)) return [];
+      return parsed.universities.flatMap((value: unknown) => {
         if (!value || typeof value !== 'object') return [];
-        const highlight = value as Record<string, unknown>;
-        return typeof highlight.title === 'string' && typeof highlight.description === 'string'
-          ? [{ title: highlight.title, description: highlight.description }] : [];
-      }) : [];
-      return [{ slug: profile.slug, overview: profile.overview, programs: programs as UniversityProgramDetail[], ...(highlights.length ? { highlights } : {}), ...(scholarshipOptions?.length ? { scholarshipOptions } : {}) }];
-    });
-  } catch (error) {
-    console.warn('University programme information unavailable:', error instanceof Error ? error.name : 'Unknown error');
-    return [];
-  }
-});
+        const profile = value as Record<string, unknown>;
+        if (typeof profile.slug !== 'string' || typeof profile.overview !== 'string' || !Array.isArray(profile.programs)) return [];
+        const programs = profile.programs.map(publicProgram);
+        if (programs.some(program => program === null)) return [];
+        const scholarshipOptions = Array.isArray(profile.scholarshipOptions)
+          ? profile.scholarshipOptions.map(publicScholarship).filter((award): award is UniversityScholarshipOption => award !== null)
+          : undefined;
+        const highlights = Array.isArray(profile.highlights) ? profile.highlights.flatMap(entry => {
+          if (!entry || typeof entry !== 'object') return [];
+          const highlight = entry as Record<string, unknown>;
+          return typeof highlight.title === 'string' && typeof highlight.description === 'string'
+            ? [{ title: highlight.title, description: highlight.description }] : [];
+        }) : [];
+        return [{
+          slug: profile.slug,
+          overview: profile.overview,
+          programs: programs as UniversityProgramDetail[],
+          ...(highlights.length ? { highlights } : {}),
+          ...(scholarshipOptions?.length ? { scholarshipOptions } : {}),
+        }];
+      });
+    } catch (error) {
+      console.warn('University programme information unavailable:', error instanceof Error ? error.name : 'Unknown error');
+      return [];
+    }
+  });
+}
+
+export const getAllUniversityProfileDetails = cache(async (): Promise<UniversityProfileDetail[]> => fetchAllUniversityProfileDetailsCached());
 
 export const getUniversityProfileDetails = cache(async (slug: string): Promise<UniversityProfileDetail | null> => {
   const profiles = await getAllUniversityProfileDetails();

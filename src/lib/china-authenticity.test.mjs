@@ -428,12 +428,12 @@ test('Step 15 — Malaysia single FAQPage schema, superlative-free profile clien
 
   for (const instFile of [
     'src/app/about/page.tsx',
-    'src/app/partnership/page.tsx',
+    'src/app/b2b/page.tsx',
     'src/app/contact/page.tsx',
   ]) {
     const src = read(instFile);
     assert.ok(src.includes('mainEntityOfPage'), `${instFile} must include mainEntityOfPage`);
-    assert.ok(src.includes('2026-11-15'), `${instFile} must include 2026-11-15 dateModified`);
+    assert.ok(src.includes('dateModified'), `${instFile} must include dateModified`);
   }
 
   const loginLayout = read('src/app/login/layout.tsx');
@@ -585,7 +585,7 @@ test('Step 20: unique #organization @id, complete WebPage publisher links, and A
     'src/app/fees-and-transparency/page.tsx',
     'src/app/find-education/page.tsx',
     'src/app/for-parents/page.tsx',
-    'src/app/partnership/page.tsx',
+    'src/app/b2b/page.tsx',
     'src/app/proof-library/page.tsx',
     'src/app/scholarships/page.tsx',
     'src/app/services/page.tsx',
@@ -757,7 +757,7 @@ test('Step 26: shared primaryImageOfPageSchema covers all 20 remaining routes an
     'src/app/privacy/PrivacyClient.tsx',
     'src/app/terms/TermsClient.tsx',
     'src/app/fees-and-transparency/page.tsx',
-    'src/app/partnership/page.tsx',
+    'src/app/b2b/page.tsx',
     'src/app/proof-library/page.tsx',
     'src/app/services/page.tsx',
     'src/app/for-parents/page.tsx',

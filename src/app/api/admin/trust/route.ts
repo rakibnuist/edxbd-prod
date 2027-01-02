@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { verifyLiveAdminUser } from '@/lib/auth-user';
 import prisma from '@/lib/prisma';
 import { DEFAULT_OFFICE_RECORD } from '@/lib/office-record';
@@ -9,6 +9,7 @@ import { toSafeExternalUrl, toSafeSitePathOrUrl } from '@/lib/safe-url';
 const NO_STORE = { 'Cache-Control': 'no-store, private' };
 const authorized = async (request: NextRequest) => Boolean(await verifyLiveAdminUser(request));
 const refreshPublicTrustPages = () => {
+  revalidateTag('trust-records', 'max');
   revalidatePath('/', 'layout');
   revalidatePath('/proof-library');
   revalidatePath('/about');

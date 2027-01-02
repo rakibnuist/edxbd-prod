@@ -59,8 +59,8 @@ export async function POST(
     );
   }
 
-  const count = await prisma.student.count();
-  const studentCode = `STU-2027-${String(count + 101).padStart(4, '0')}`;
+  const randomSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
+  const studentCode = `STU-2027-${randomSuffix}`;
 
   const d = parsed.data;
   const student = await prisma.student.create({

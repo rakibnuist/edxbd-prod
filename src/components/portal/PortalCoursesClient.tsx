@@ -878,7 +878,7 @@ export function PortalCoursesClient({
         <div className="ap-card flex flex-wrap items-center justify-between gap-4 px-5 py-4">
           <div>
             <div className="text-sm font-bold text-ink">
-              Partner support — EduExpress Global B2B Desk (China · Cyprus · North Cyprus)
+              Partner support — EduExpress International B2B Desk (China · Malaysia · Europe &amp; Asia)
             </div>
             <p className="text-xs text-ink-soft">
               Need custom CSC / MBBS quota verification or direct Cyprus / North Cyprus scholarship

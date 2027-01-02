@@ -553,15 +553,15 @@ export default async function BangladeshStudyAbroadMarketPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <FileCheck2 size={17} className="mt-1 shrink-0 text-lime-deep" aria-hidden="true" />
-                <span>Bilateral written MOU with clear payout milestones (plus published China partner rates on /partnership)</span>
+                <span>Bilateral written MOU with clear payout milestones &amp; confidential portal Schedule A rates</span>
               </li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/b2b" className="ed-btn ed-btn-signal min-h-[46px] px-5">
                 Explore B2B Desk <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href="/partnership" className="ed-btn ed-btn-outline min-h-[46px] px-5">
-                Global Partner Terms
+              <Link href="/portal/login" className="ed-btn ed-btn-outline min-h-[46px] px-5">
+                Partner Portal Login
               </Link>
             </div>
           </div>

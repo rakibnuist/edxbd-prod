@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import {
   Building2,
   Search,
@@ -471,10 +470,8 @@ const AdminPartnershipsCrmTab = ({
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {stats.statusCounts.map((stat) => (
-          <motion.div
+          <div
             key={stat.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
             className="bg-white p-6 rounded-lg shadow-sm border border-gray-200"
           >
             <div className="flex items-center justify-between">
@@ -488,7 +485,7 @@ const AdminPartnershipsCrmTab = ({
                 <Building2 className="w-6 h-6" />
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
@@ -630,10 +627,8 @@ const AdminPartnershipsCrmTab = ({
                 </tr>
               ) : (
                 partnerships.map((partnership) => (
-                  <motion.tr
+                  <tr
                     key={partnership.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
                     className="hover:bg-gray-50"
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -775,7 +770,7 @@ const AdminPartnershipsCrmTab = ({
                         </button>
                       </div>
                     </td>
-                  </motion.tr>
+                  </tr>
                 ))
               )}
             </tbody>
@@ -834,9 +829,7 @@ const AdminPartnershipsCrmTab = ({
       {/* Partnership Detail Modal */}
       {showModal && selectedPartnership && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+          <div
             className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
           >
             <div className="p-6">
@@ -1029,16 +1022,14 @@ const AdminPartnershipsCrmTab = ({
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
 
       {/* Create Partnership Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+          <div
             className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto"
           >
             <div className="p-6">
@@ -1371,16 +1362,14 @@ const AdminPartnershipsCrmTab = ({
                 </div>
               </form>
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
 
       {/* Edit Partnership Modal */}
       {showEditModal && editingPartnership && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+          <div
             className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto"
           >
             <div className="p-6">
@@ -1712,7 +1701,7 @@ const AdminPartnershipsCrmTab = ({
                 </div>
               </form>
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
     </div>

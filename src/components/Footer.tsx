@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_OFFICE_RECORD } from '@/lib/office-record';
 import { toSafeSitePathOrUrl } from '@/lib/safe-url';
-import { getPublicTrustRecords } from '@/lib/trust-records';
+import { getPrimaryOfficeRecord } from '@/lib/trust-records';
 
 // 3 cleanly organized navigation columns with short, scannable labels that don't wrap awkwardly
 const chinaLinks = [
@@ -77,8 +77,7 @@ const socialLinks = [
 const linkClass = 'text-[13.5px] leading-snug text-white/70 transition-colors hover:text-lime';
 
 export default async function Footer() {
-  const { offices } = await getPublicTrustRecords();
-  const office = offices.find(item => item.isHeadOffice) ?? offices[0];
+  const office = await getPrimaryOfficeRecord();
   const whatsapp = office?.phonePrimary
     ? `https://wa.me/${office.phonePrimary.replace(/\D/g, '')}?text=${encodeURIComponent(
         'Assalamu alaikum. I would like counselling for studying abroad.'
