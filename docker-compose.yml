@@ -20,8 +20,9 @@ services:
     env_file:
       - .env
     environment:
-      # Use a persistent location for the database inside the container
+      # Use a persistent location for both SQLite databases inside the container
       - DATABASE_URL=file:/app/prisma/data/prod.db
+      - B2B_DATABASE_URL=file:/app/prisma/data/b2b-portal.db
       - NODE_ENV=production
       # Required in prod from the VPS .env (never commit secrets or runtime admin passwords).
       - JWT_SECRET=${JWT_SECRET}

@@ -23,6 +23,7 @@ import {
   validateApplicationPatchPayload,
   type ApplicationRowDto,
 } from '@/lib/application-tracker';
+import { getPartnerAgentPickerOptions } from '@/lib/b2b-alignment';
 import prisma from '@/lib/prisma';
 
 const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, private' };
@@ -395,6 +396,12 @@ export async function GET(request: NextRequest) {
     }
 
     const sortedIntakes = Array.from(intakeSet).sort((a, b) => getIntakeSortValue(b) - getIntakeSortValue(a));
+    const partnerPicker = isAdmin
+      ? await getPartnerAgentPickerOptions(referrerSet).catch(() => ({
+          referrers: Array.from(referrerSet).sort(),
+          partnerAgents: [],
+        }))
+      : { referrers: [], partnerAgents: [] };
 
     return NextResponse.json(
       {
@@ -418,7 +425,8 @@ export async function GET(request: NextRequest) {
                   .filter(Boolean)
               : [],
           })),
-          referrers: isAdmin ? Array.from(referrerSet).sort() : [],
+          referrers: partnerPicker.referrers,
+          partnerAgents: partnerPicker.partnerAgents,
           degrees: Array.from(degreeSet),
           promotableLeads: isAdmin
             ? promotableRaw

@@ -167,6 +167,7 @@ export function validateAdminLeadCreate(
     assessBudget?: string;
     nextFollowup?: string;
     channelType?: 'B2C' | 'B2B';
+    referrer?: string;
     riskFlag: boolean;
     medicalProgram: boolean;
     consentTimestamp: Date;
@@ -214,6 +215,7 @@ export function validateAdminLeadCreate(
   const assessLanguage = readOptionalText(body, 'assessLanguage', 120);
   const assessIntake = readOptionalText(body, 'assessIntake', 80);
   const assessBudget = readOptionalText(body, 'assessBudget', 120);
+  const referrer = readOptionalText(body, 'referrer', 200);
   const consentPolicyVersion = readOptionalText(body, 'consentPolicyVersion', 100);
 
   for (const check of [
@@ -232,6 +234,7 @@ export function validateAdminLeadCreate(
     assessLanguage,
     assessIntake,
     assessBudget,
+    referrer,
     consentPolicyVersion,
   ]) {
     if (check.error) return { error: check.error };
@@ -314,6 +317,7 @@ export function validateAdminLeadCreate(
       ...(assessBudget.value ? { assessBudget: assessBudget.value } : {}),
       ...(nextFollowup ? { nextFollowup } : {}),
       ...(channelType ? { channelType } : {}),
+      ...(referrer.value ? { referrer: referrer.value } : {}),
       riskFlag: Boolean(body.riskFlag),
       medicalProgram: Boolean(body.medicalProgram),
       consentTimestamp,

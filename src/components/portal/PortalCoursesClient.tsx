@@ -20,12 +20,16 @@ import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { SITE_CONFIG } from '@/lib/b2b-portal/constants';
 import { formatUniversityFee, formatUsd, type CurrencyConfig } from '@/lib/b2b-portal/currency';
+import { formatBdt, type DestinationPricingConfig } from '@/lib/b2b-portal/commercial-schedule';
 
 interface DestinationTab {
   slug: string;
   name: string;
   currencyCode: string;
   defaultCommercialModel: string;
+  showServiceCharge: boolean;
+  showCommission: boolean;
+  pricing: DestinationPricingConfig;
   uniCount: number;
 }
 
@@ -59,6 +63,9 @@ interface B2bCourseItem {
     currencyCode: string;
     currencySymbol: string;
     localPerUsd: number;
+    showServiceCharge?: boolean;
+    showCommission?: boolean;
+    pricing?: DestinationPricingConfig;
   };
   university: {
     id: string;
@@ -83,7 +90,7 @@ const TRIGGERS = [
   'Ask Partner Desk',
 ];
 
-function marketBadge(slug: string): { label: string; cls: string } {
+function marketBadge(slug: string, name?: string): { label: string; cls: string } {
   if (slug === 'cyprus') {
     return {
       label: 'Cyprus · EU CYQAA',
@@ -96,9 +103,21 @@ function marketBadge(slug: string): { label: string; cls: string } {
       cls: 'bg-jade-50 text-jade-700 border border-jade-600/20',
     };
   }
+  if (slug === 'china') {
+    return {
+      label: 'China · MOE',
+      cls: 'bg-brand-50 text-brand-800 border border-brand-200',
+    };
+  }
+  if (slug === 'malaysia') {
+    return {
+      label: 'Malaysia · EMGS',
+      cls: 'bg-jade-50 text-jade-700 border border-jade-600/20',
+    };
+  }
   return {
-    label: 'China · MOE',
-    cls: 'bg-brand-50 text-brand-800 border border-brand-200',
+    label: name || slug.toUpperCase(),
+    cls: 'bg-surface-subtle text-ink border border-rule',
   };
 }
 
@@ -282,9 +301,8 @@ export function PortalCoursesClient({
               </span>
             </div>
             <p className="mt-1 max-w-2xl text-sm text-ink-soft">
-              Official university fees (<strong className="text-ink">CNY</strong> in China ·{' '}
-              <strong className="text-ink">EUR</strong> in Cyprus &amp; North Cyprus) alongside your
-              exact USD B2B service charge or partner commission.
+              Compare official university fees across{' '}
+              <strong className="text-ink">{destinations.length} active destinations</strong> alongside each country&apos;s live B2B service charge or partner commission terms.
             </p>
           </div>
           <div className="shrink-0 text-right">
@@ -309,13 +327,19 @@ export function PortalCoursesClient({
                 : 'border-rule bg-white text-ink-soft hover:border-brand-300 hover:text-ink'
             }`}
           >
-            <Globe className="h-3.5 w-3.5" /> All Launch Markets
+            <Globe className="h-3.5 w-3.5" /> All Active Markets ({destinations.length})
           </button>
 
           {destinations.map((d) => {
             const active = destination === d.slug;
             const shortModel =
-              d.defaultCommercialModel === 'COMMISSIONABLE' ? 'Commissionable' : 'Service Charge';
+              d.showServiceCharge && d.showCommission
+                ? 'Service + Comm.'
+                : d.showCommission
+                  ? 'Commission'
+                  : d.showServiceCharge
+                    ? 'Service Charge'
+                    : 'Ask Desk';
             return (
               <button
                 key={d.slug}
@@ -338,41 +362,56 @@ export function PortalCoursesClient({
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                     active
                       ? 'bg-white/20 text-white'
-                      : d.defaultCommercialModel === 'COMMISSIONABLE'
+                      : d.showCommission && !d.showServiceCharge
                         ? 'bg-jade-50 text-jade-700'
                         : 'bg-amberx-50 text-amberx-600'
                   }`}
                 >
-                  {d.currencyCode} · {shortModel}
+                  {d.uniCount} · {shortModel}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Jurisdiction clarity bar when viewing Cyprus or North Cyprus */}
-        {(destination === 'cyprus' || destination === 'north-cyprus') && (
-          <div className="rounded-xl border border-brand-200 bg-brand-50/60 px-4 py-3 text-xs text-brand-900">
-            {destination === 'cyprus' ? (
-              <>
-                <strong>Republic of Cyprus (EU Member State · CYQAA Accredited):</strong> Official
-                ECTS EU degrees (including UK dual-award UCLan Cyprus). Requires Entry Permit &amp;
-                bank balance proof (~EUR 7,000+). All listed tracks pay{' '}
-                <strong className="text-jade-700">direct USD partner commission</strong> upon
-                verified enrollment.
-              </>
-            ) : (
-              <>
-                <strong>North Cyprus (Northern Cyprus · YÖDAK / YÖK Accredited):</strong> Separate
-                jurisdiction from EU Republic of Cyprus (does not grant EU Schengen mobility). Fast
-                3–5 day conditional offers, automatic 50%–75% international tuition waivers, zero
-                application fee, and{' '}
-                <strong className="text-jade-700">direct USD partner commission</strong> on
-                enrollment.
-              </>
-            )}
-          </div>
-        )}
+        {/* Dynamic Country-Wise Commercial Banner (respects Admin Show Service Charge / Show Commission toggles) */}
+        {(() => {
+          const activeDestObj =
+            destination !== 'all' ? destinations.find((d) => d.slug === destination) : null;
+          if (!activeDestObj) return null;
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50/60 px-4 py-3 text-xs text-brand-900">
+              <div className="space-y-1">
+                <div className="font-bold text-brand-950">
+                  {activeDestObj.name} · Live B2B Commercial Terms
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-ink-soft">
+                  {activeDestObj.showServiceCharge && (
+                    <span>
+                      <strong className="text-brand-800">Service Charge:</strong>{' '}
+                      {activeDestObj.pricing.serviceChargeLabel}
+                    </span>
+                  )}
+                  {activeDestObj.showCommission && (
+                    <span>
+                      <strong className="text-jade-700">Commission:</strong>{' '}
+                      {activeDestObj.pricing.commissionLabel}
+                    </span>
+                  )}
+                  {!activeDestObj.showServiceCharge && !activeDestObj.showCommission && (
+                    <span>Commercial terms for {activeDestObj.name} are quoted via the B2B Partner Desk.</span>
+                  )}
+                </div>
+              </div>
+              <Link
+                href="/portal/pricing"
+                className="shrink-0 font-bold text-brand-700 hover:underline"
+              >
+                Full Schedule A →
+              </Link>
+            </div>
+          );
+        })()}
 
         {/* Search, Sort & Pill Filter Bar */}
         <div className="ap-card space-y-3 p-4">
@@ -566,15 +605,20 @@ export function PortalCoursesClient({
                   fallback: p.tuitionText || 'On schedule',
                 });
 
-                const badge = marketBadge(p.destination.slug);
+                const badge = marketBadge(p.destination.slug, p.destination.name);
+                const allowService = p.destination.showServiceCharge !== false;
+                const allowCommission = p.destination.showCommission === true;
+                const destPricing = p.destination.pricing;
 
                 const isCommission =
-                  p.commercialModel === 'COMMISSIONABLE' && (p.b2bCommissionValue ?? 0) > 0;
+                  allowCommission &&
+                  (p.commercialModel === 'COMMISSIONABLE' ||
+                    (!allowService && Boolean(destPricing?.commissionShareMinPct)));
                 const isAskDesk =
-                  !isCommission &&
-                  (p.serviceFeeTrigger === 'Ask Partner Desk' ||
-                    (p.commercialModel === 'HYBRID' && !p.b2bServiceFeeUsd) ||
-                    (p.b2bServiceFeeUsd != null && p.b2bServiceFeeUsd === 0));
+                  (!allowService && !allowCommission) ||
+                  (!isCommission &&
+                    (p.serviceFeeTrigger === 'Ask Partner Desk' ||
+                      (p.commercialModel === 'HYBRID' && !p.b2bServiceFeeUsd && !destPricing?.bdServiceFeeBdt)));
                 const serviceFeeAmt = p.b2bServiceFeeUsd ?? 350;
                 const triggerLabel = p.serviceFeeTrigger || 'Due on JW201/202';
                 const isEditing = editingId === p.id;
@@ -733,10 +777,15 @@ export function PortalCoursesClient({
                             {isCommission ? (
                               <>
                                 <div className="text-sm font-extrabold text-jade-700 ap-num">
-                                  You earn {formatUsd(p.b2bCommissionValue ?? 0, false)}
+                                  {(p.b2bCommissionValue ?? 0) > 0
+                                    ? `You earn ${formatUsd(p.b2bCommissionValue ?? 0, false)}`
+                                    : destPricing?.commissionShareMinPct != null &&
+                                        destPricing?.commissionShareMaxPct != null
+                                      ? `${destPricing.commissionShareMinPct}%–${destPricing.commissionShareMaxPct}% Comm. Share`
+                                      : 'Commissionable'}
                                 </div>
                                 <div className="text-[11px] font-medium text-jade-600">
-                                  USD · after enrolment
+                                  After verified enrolment
                                 </div>
                               </>
                             ) : isAskDesk ? (
@@ -750,16 +799,22 @@ export function PortalCoursesClient({
                                   <MessageCircle className="h-3.5 w-3.5" /> Ask desk
                                 </a>
                                 <div className="text-[11px] text-ink-mute">
-                                  Custom quota / scholarship
+                                  Confirm custom partner rate
                                 </div>
                               </>
                             ) : (
                               <>
                                 <div className="text-sm font-extrabold text-brand-800 ap-num">
-                                  Service fee {formatUsd(serviceFeeAmt, false)}
+                                  {p.destination.slug === 'china' && destPricing?.bdJw202Bdt
+                                    ? `From ${formatBdt(destPricing.bdJw202Bdt)}`
+                                    : destPricing?.bdServiceFeeBdt && destPricing.bdServiceFeeBdt > 0
+                                      ? formatBdt(destPricing.bdServiceFeeBdt)
+                                      : `Service fee ${formatUsd(serviceFeeAmt, false)}`}
                                 </div>
                                 <div className="text-[11px] font-medium text-amberx-600">
-                                  USD · {triggerLabel}
+                                  {p.destination.slug === 'china' && destPricing?.bdFullPackageBdt
+                                    ? `Full ${formatBdt(destPricing.bdFullPackageBdt)} · ${triggerLabel}`
+                                    : triggerLabel}
                                 </div>
                               </>
                             )}

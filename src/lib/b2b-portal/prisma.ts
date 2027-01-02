@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { PrismaClient } from '@eduexpress/b2b-prisma';
 
@@ -13,6 +14,10 @@ function resolveB2BDatabaseUrl(): string {
       return `file:${path.resolve(process.cwd(), 'prisma', rel)}`;
     }
     return configured;
+  }
+  const persistentDataPath = path.resolve(process.cwd(), 'prisma', 'data', 'b2b-portal.db');
+  if (fs.existsSync(persistentDataPath)) {
+    return `file:${persistentDataPath}`;
   }
   return `file:${path.resolve(process.cwd(), 'prisma', 'b2b-portal.db')}`;
 }

@@ -8,12 +8,16 @@ import { getClientIp } from '@/lib/b2b-portal/rate-limit';
 const SignSentAgreementSchema = z.object({
   agreementId: z.string().min(1, 'Missing assigned agreement ID'),
   legalName: z.string().trim().min(2).max(160),
+  partnerDescription: z.string().trim().max(200).optional(),
+  selectedPackage: z
+    .enum(['FLEXIBLE_PER_STUDENT', 'JW202_PACKAGE', 'FULL_PACKAGE', 'LIVE_PORTAL_ANNEX'])
+    .optional(),
   ownerName: z.string().trim().min(2).max(120),
   contactName: z.string().trim().min(2).max(120),
   address: z.string().trim().min(5).max(260),
   website: z.string().trim().max(200).optional(),
   socialMediaUrl: z.string().trim().max(200).optional(),
-  recruitmentCountries: z.string().trim().min(2).max(300),
+  recruitmentCountries: z.string().trim().min(2).max(500),
   territorialScope: z.string().trim().max(200).optional(),
   annualGoal: z.number().int().min(1).max(10000).optional(),
   tradeLicenseNumber: z.string().trim().min(2).max(120),
@@ -126,6 +130,8 @@ export async function POST(request: NextRequest) {
     where: { id: existing.id },
     data: {
       legalName: d.legalName,
+      partnerDescription: d.partnerDescription || existing.partnerDescription || null,
+      selectedPackage: d.selectedPackage || existing.selectedPackage || 'FLEXIBLE_PER_STUDENT',
       ownerName: d.ownerName,
       contactName: d.contactName,
       address: d.address,

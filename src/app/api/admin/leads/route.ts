@@ -307,10 +307,12 @@ export async function POST(request: NextRequest) {
     }
 
     const channelType = isAdmin && validated.data.channelType === 'B2B' ? 'B2B' : 'B2C';
+    const safeReferrer = isAdmin ? validated.data.referrer ?? null : null;
     const lead = await prisma.lead.create({
       data: {
         ...validated.data,
         channelType,
+        referrer: safeReferrer,
         leadMarket: 'Bangladesh',
         destinationInterest: validated.data.destinationInterest || validated.data.country.toLowerCase(),
         publicToken: generatePublicToken(),

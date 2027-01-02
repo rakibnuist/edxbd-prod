@@ -1,5 +1,7 @@
 // Shared interfaces to eliminate duplicates across the application
 
+import type { PartnerPortalLinkSummary } from '@/lib/b2b-alignment-shared';
+
 export interface Testimonial {
   id: string;
   name: string;
@@ -228,6 +230,7 @@ export interface Partnership {
   status: 'pending' | 'under_review' | 'approved' | 'rejected' | 'active' | 'suspended' | 'on_hold';
   priority: 'low' | 'medium' | 'high';
   assignedTo?: string;
+  portalLink?: PartnerPortalLinkSummary | null;
   reviewNotes?: string;
   followUpDate?: string;
   

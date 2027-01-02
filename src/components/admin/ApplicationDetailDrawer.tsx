@@ -47,6 +47,7 @@ import {
   type ApplicationRowDto,
 } from '@/lib/application-tracker';
 import type { TrackerEmployeeOption } from '@/components/admin/NewApplicationModal';
+import type { PartnerAgentOption } from '@/lib/b2b-alignment-shared';
 
 interface UniAppItem {
   id: string;
@@ -131,6 +132,8 @@ interface ApplicationDetailDrawerProps {
   universities?: string[];
   programs?: string[];
   catalogUniversities?: CatalogUniversityOption[];
+  referrers?: string[];
+  partnerAgents?: PartnerAgentOption[];
   onClose: () => void;
   onMutated: () => void;
 }
@@ -159,6 +162,8 @@ export default function ApplicationDetailDrawer({
   universities = [],
   programs = [],
   catalogUniversities = [],
+  referrers = [],
+  partnerAgents = [],
   onClose,
   onMutated,
 }: ApplicationDetailDrawerProps) {
@@ -1297,10 +1302,21 @@ export default function ApplicationDetailDrawer({
                           <label className="mb-1 block text-[11px] font-semibold text-slate-600">Partner Agency / Reference</label>
                           <input
                             type="text"
+                            list="drawer-referrer-list"
                             value={form.referrer || ''}
                             onChange={(e) => setForm({ ...form, referrer: e.target.value })}
+                            placeholder="Select Portal agency or enter B2B agent"
                             className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
                           />
+                          <datalist id="drawer-referrer-list">
+                            {partnerAgents.length > 0
+                              ? partnerAgents.map((pa) => (
+                                  <option key={`${pa.source}:${pa.value}`} value={pa.value}>
+                                    {pa.label}
+                                  </option>
+                                ))
+                              : referrers.map((r) => <option key={r} value={r} />)}
+                          </datalist>
                         </div>
                       )}
                       {canSeeFinance && (

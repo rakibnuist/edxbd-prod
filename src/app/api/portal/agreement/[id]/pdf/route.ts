@@ -15,6 +15,16 @@ export async function GET(
   const { id } = await context.params;
   const agreement = await prisma.partnerAgreement.findUnique({
     where: { id },
+    include: {
+      agency: {
+        select: {
+          country: true,
+          contactEmail: true,
+          contactPhone: true,
+          commercialTermsJson: true,
+        },
+      },
+    },
   });
 
   if (!agreement) {
@@ -25,7 +35,14 @@ export async function GET(
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  const pdfBytes = await buildSignedAgreementPdf(agreement);
+  const pdfBytes = await buildSignedAgreementPdf({
+    ...agreement,
+    contactEmail: agreement.agency.contactEmail,
+    contactPhone: agreement.agency.contactPhone,
+    country: agreement.agency.country,
+    commercialTermsJson: agreement.commercialTermsJson || agreement.agency.commercialTermsJson,
+  });
+
   return new NextResponse(Buffer.from(pdfBytes), {
     status: 200,
     headers: {

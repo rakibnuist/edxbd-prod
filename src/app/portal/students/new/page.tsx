@@ -12,7 +12,7 @@ export default async function PortalNewStudentPage({
   searchParams: Promise<{ program?: string; university?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/portal/login');
 
   const sp = await searchParams;
   let preselectedCourse: {

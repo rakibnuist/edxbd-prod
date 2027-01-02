@@ -4,6 +4,13 @@ import { z } from 'zod';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { getSessionUser, hashPassword, isAdminRole } from '@/lib/b2b-portal/auth';
 import { logActivity } from '@/lib/b2b-portal/activity';
+import mainPrisma from '@/lib/prisma';
+import {
+  findCrmPartnershipByEmail,
+  generateUniqueAgencyCode,
+  generateUniqueAgreementNo,
+  syncPortalAgencyToCrm,
+} from '@/lib/b2b-alignment';
 
 const ActionSchema = z.object({
   action: z.enum(['APPROVE', 'REJECT']),
@@ -56,6 +63,18 @@ export async function PATCH(
         reviewedAt: new Date(),
       },
     });
+    const crmMatch = await findCrmPartnershipByEmail(application.email).catch(() => null);
+    if (crmMatch) {
+      await mainPrisma.partnership
+        .update({
+          where: { id: crmMatch.id },
+          data: {
+            status: 'rejected',
+            reviewNotes: parsed.data.reviewNotes || `Rejected in Portal by ${user.email}`,
+          },
+        })
+        .catch(() => undefined);
+    }
     return NextResponse.json({ ok: true, application: updated });
   }
 
@@ -73,13 +92,7 @@ export async function PATCH(
     );
   }
 
-  const agencyCount = await prisma.agency.count();
-  const countryCode =
-    application.country
-      .replace(/[^A-Za-z]/g, '')
-      .slice(0, 2)
-      .toUpperCase() || 'GL';
-  const code = `EE-${countryCode}-${String(agencyCount + 101).padStart(3, '0')}`;
+  const code = await generateUniqueAgencyCode(application.country);
   const tempPassword = `EE-${crypto.randomBytes(4).toString('hex')}!`;
   const passwordHash = await hashPassword(tempPassword);
 
@@ -125,8 +138,7 @@ export async function PATCH(
   // Automatically send the B2B Partner Agreement through the B2B Portal upon HQ approval
   let sentAgreement = null;
   if (parsed.data.sendAgreement !== false) {
-    const agrCount = await prisma.partnerAgreement.count();
-    const agreementNo = `AGR-2027-${String(agrCount + 101).padStart(4, '0')}`;
+    const agreementNo = await generateUniqueAgreementNo();
     const destinationsText = parseDestinationsList(application.targetDestinationsJson);
 
     sentAgreement = await prisma.partnerAgreement.create({
@@ -162,6 +174,11 @@ export async function PATCH(
     });
   }
 
+  await syncPortalAgencyToCrm(agency, {
+    actorEmail: user.email,
+    createIfMissing: true,
+  }).catch((err) => console.error('CRM partnership mirror warning on portal partner approve:', err));
+
   return NextResponse.json({
     ok: true,
     agency,
@@ -171,7 +188,7 @@ export async function PATCH(
       temporaryPassword: tempPassword,
       agencyCode: agency.code,
       agreementNo: sentAgreement?.agreementNo ?? null,
-      portalLoginUrl: 'https://eduexpressint.com/login',
+      portalLoginUrl: 'https://eduexpressint.com/portal/login',
       agreementUrl: 'https://eduexpressint.com/portal/agreement',
     },
   });

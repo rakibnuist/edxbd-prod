@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalCourseFinderPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/portal/login');
 
   const [cityRows, levelRows] = await Promise.all([
     prisma.university.findMany({

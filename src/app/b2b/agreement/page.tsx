@@ -84,7 +84,7 @@ export default function B2BAgreementInfoPage() {
               Complete Partner Application <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link
-              href="/login"
+              href="/portal/login"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
             >
               <FileSignature size={15} aria-hidden="true" /> Already Approved? Sign in to Portal
@@ -126,7 +126,7 @@ export default function B2BAgreementInfoPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wider text-petrol-600">
-                  Standard Terms Preview · Version 2027.1
+                  17-Section Institutional MOU + Live Schedule A · Edition 2027.2
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-black text-petrol-900">
                   What Your Approved B2B Agreement Covers

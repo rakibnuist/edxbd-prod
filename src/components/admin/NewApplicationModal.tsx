@@ -20,6 +20,7 @@ import {
   extractIntakeSession,
   extractIntakeYear,
 } from '@/lib/application-tracker';
+import type { PartnerAgentOption } from '@/lib/b2b-alignment-shared';
 
 export interface CatalogUniversityOption {
   name: string;
@@ -62,6 +63,7 @@ interface NewApplicationModalProps {
   programs?: string[];
   catalogUniversities?: CatalogUniversityOption[];
   referrers: string[];
+  partnerAgents?: PartnerAgentOption[];
   promotableLeads: PromotableLeadOption[];
   onClose: () => void;
   onCreated: (createdId: string) => void;
@@ -77,6 +79,7 @@ export default function NewApplicationModal({
   programs = [],
   catalogUniversities = [],
   referrers,
+  partnerAgents = [],
   promotableLeads,
   onClose,
   onCreated,
@@ -687,9 +690,13 @@ export default function NewApplicationModal({
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
                 />
                 <datalist id="tracker-referrer-list">
-                  {referrers.map((r) => (
-                    <option key={r} value={r} />
-                  ))}
+                  {partnerAgents.length > 0
+                    ? partnerAgents.map((pa) => (
+                        <option key={`${pa.source}:${pa.value}`} value={pa.value}>
+                          {pa.label}
+                        </option>
+                      ))
+                    : referrers.map((r) => <option key={r} value={r} />)}
                 </datalist>
               </div>
             )}

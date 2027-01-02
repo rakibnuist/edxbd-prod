@@ -21,6 +21,16 @@ export async function GET(
 
   const agreement = await prisma.partnerAgreement.findUnique({
     where: { agreementNo: normalizedNo },
+    include: {
+      agency: {
+        select: {
+          country: true,
+          contactEmail: true,
+          contactPhone: true,
+          commercialTermsJson: true,
+        },
+      },
+    },
   });
 
   if (!agreement) {
@@ -33,7 +43,14 @@ export async function GET(
     }
   }
 
-  const pdfBytes = await buildSignedAgreementPdf(agreement);
+  const pdfBytes = await buildSignedAgreementPdf({
+    ...agreement,
+    contactEmail: agreement.agency.contactEmail,
+    contactPhone: agreement.agency.contactPhone,
+    country: agreement.agency.country,
+    commercialTermsJson: agreement.commercialTermsJson || agreement.agency.commercialTermsJson,
+  });
+
   return new NextResponse(Buffer.from(pdfBytes), {
     status: 200,
     headers: {

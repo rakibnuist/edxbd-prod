@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalUniversityMatrixPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/portal/login');
 
   const cityRows = await prisma.university.findMany({
     where: { isActive: true },

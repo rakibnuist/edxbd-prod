@@ -21,6 +21,7 @@ import { Partnership } from '@/lib/types';
 import { useAuth } from '@/contexts/AuthContext';
 import { toSafeExternalUrl } from '@/lib/safe-url';
 import { formatPartnershipTypeLabel } from '@/lib/b2b-catalog';
+import { alignmentStateMeta } from '@/lib/b2b-alignment-shared';
 
 export interface CrmProvisionedCredentials {
   companyName: string;
@@ -34,11 +35,13 @@ export interface CrmProvisionedCredentials {
 
 interface AdminPartnershipsCrmTabProps {
   onApproved?: (creds: CrmProvisionedCredentials | null) => void;
+  onSynced?: () => void;
   onOpenAgreementsTab?: () => void;
 }
 
 const AdminPartnershipsCrmTab = ({
   onApproved,
+  onSynced,
   onOpenAgreementsTab,
 }: AdminPartnershipsCrmTabProps) => {
   const { authenticatedFetch } = useAuth();
@@ -236,11 +239,20 @@ const AdminPartnershipsCrmTab = ({
         body: JSON.stringify({ status: newStatus }),
       });
 
+      const data = await response.json().catch(() => ({}));
       if (response.ok) {
+        if (data.credentials) {
+          onApproved?.(data.credentials);
+          showMessage(
+            'success',
+            `Status updated & synced to B2B Portal (${data.credentials.agencyCode}).`,
+          );
+        } else {
+          onSynced?.();
+        }
         fetchPartnerships();
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        showMessage('error', `Failed to update status: ${errorData.error || errorData.message || 'Unknown error'}`);
+        showMessage('error', `Failed to update status: ${data.error || data.message || 'Unknown error'}`);
       }
     } catch (error) {
       console.error('Error updating status:', error);
@@ -261,7 +273,8 @@ const AdminPartnershipsCrmTab = ({
 
       if (response.ok) {
         // Show success message
-        showMessage('success', 'Partnership deleted successfully!');
+        showMessage('success', 'Partnership deleted and synced with B2B Portal!');
+        onSynced?.();
         fetchPartnerships();
       } else {
         const errorData = await response.json().catch(() => ({}));
@@ -294,8 +307,18 @@ const AdminPartnershipsCrmTab = ({
         body: JSON.stringify(createForm),
       });
 
+      const createData = await response.json().catch(() => ({}));
       if (response.ok) {
-        showMessage('success', 'Partnership created successfully!');
+        if (createData.credentials) {
+          onApproved?.(createData.credentials);
+          showMessage(
+            'success',
+            `Partnership created & provisioned in B2B Portal (${createData.credentials.agencyCode})!`,
+          );
+        } else {
+          showMessage('success', 'Partnership created & mirrored to B2B Portal!');
+          onSynced?.();
+        }
         setShowCreateModal(false);
         setCreateForm({
           companyName: '',
@@ -323,8 +346,7 @@ const AdminPartnershipsCrmTab = ({
         });
         fetchPartnerships();
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        showMessage('error', `Failed to create partnership: ${errorData.error || errorData.message || 'Unknown error'}`);
+        showMessage('error', `Failed to create partnership: ${createData.error || createData.message || 'Unknown error'}`);
       }
     } catch (error) {
       console.error('Error creating partnership:', error);
@@ -346,14 +368,23 @@ const AdminPartnershipsCrmTab = ({
         body: JSON.stringify(editForm),
       });
 
+      const updateData = await response.json().catch(() => ({}));
       if (response.ok) {
-        showMessage('success', 'Partnership updated successfully!');
+        if (updateData.credentials) {
+          onApproved?.(updateData.credentials);
+          showMessage(
+            'success',
+            `Partnership updated & provisioned in B2B Portal (${updateData.credentials.agencyCode})!`,
+          );
+        } else {
+          showMessage('success', 'Partnership updated & synced with B2B Portal!');
+          onSynced?.();
+        }
         setShowEditModal(false);
         setEditingPartnership(null);
         fetchPartnerships();
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        showMessage('error', `Failed to update partnership: ${errorData.error || errorData.message || 'Unknown error'}`);
+        showMessage('error', `Failed to update partnership: ${updateData.error || updateData.message || 'Unknown error'}`);
       }
     } catch (error) {
       console.error('Error updating partnership:', error);
@@ -568,6 +599,9 @@ const AdminPartnershipsCrmTab = ({
                   Status
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  B2B Portal
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Priority
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -581,7 +615,7 @@ const AdminPartnershipsCrmTab = ({
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center">
+                  <td colSpan={8} className="px-6 py-12 text-center">
                     <div className="flex items-center justify-center space-x-2">
                       <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
                       <span>Loading partnerships...</span>
@@ -590,7 +624,7 @@ const AdminPartnershipsCrmTab = ({
                 </tr>
               ) : partnerships.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={8} className="px-6 py-12 text-center text-gray-500">
                     No partnerships found
                   </td>
                 </tr>
@@ -643,6 +677,33 @@ const AdminPartnershipsCrmTab = ({
                       </select>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
+                      {partnership.portalLink ? (() => {
+                        const badge = alignmentStateMeta(partnership.portalLink.alignmentState);
+                        return (
+                          <div>
+                            <span className={`inline-flex px-2 py-0.5 text-[11px] font-bold rounded-full ${badge.badgeClass}`}>
+                              {badge.label}
+                            </span>
+                            {partnership.portalLink.agencyCode && (
+                              <div className="mt-1 font-mono text-[11px] font-bold text-[#0f3a5c]">
+                                {partnership.portalLink.agencyCode}
+                                {partnership.portalLink.latestAgreementNo
+                                  ? ` · ${partnership.portalLink.latestAgreementNo}`
+                                  : ''}
+                              </div>
+                            )}
+                            {partnership.portalLink.trackerFiles > 0 && (
+                              <div className="text-[10.5px] text-indigo-700 font-medium">
+                                {partnership.portalLink.trackerFiles} tracker file(s)
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })() : (
+                        <span className="text-xs text-gray-400">—</span>
+                      )}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${priorityColors[partnership.priority as keyof typeof priorityColors] || 'bg-gray-100 text-gray-800'}`}>
                         {partnership.priority}
                       </span>
@@ -676,6 +737,18 @@ const AdminPartnershipsCrmTab = ({
                             <span>{approvingId === partnership.id ? 'Sending...' : 'Approve & Send MOU'}</span>
                           </button>
                         )}
+                        {(partnership.status === 'approved' || partnership.status === 'active') &&
+                          !partnership.portalLink?.agencyId && (
+                            <button
+                              onClick={() => handleApproveAndSendMou(partnership)}
+                              disabled={approvingId === partnership.id}
+                              className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+                              title="Provision B2B Portal Login & Send Agreement"
+                            >
+                              <FileSignature className="w-3.5 h-3.5" />
+                              <span>{approvingId === partnership.id ? 'Provisioning...' : 'Provision Portal'}</span>
+                            </button>
+                          )}
                         <button
                           onClick={() => {
                             setSelectedPartnership(partnership);

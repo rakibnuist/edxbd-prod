@@ -89,10 +89,50 @@ export default function NewLeadModal({
   const [nextFollowup, setNextFollowup] = useState('');
   const [notes, setNotes] = useState('');
   const [assignedEmployeeId, setAssignedEmployeeId] = useState('');
+  const [referrer, setReferrer] = useState('');
+  const [b2bAgentOptions, setB2bAgentOptions] = useState<Array<{ value: string; label: string }>>([]);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [duplicateLead, setDuplicateLead] = useState<{ id: string; isApplication: boolean } | null>(null);
+
+  useEffect(() => {
+    if (!open || isCounselor) return;
+    let active = true;
+    authenticatedFetch('/api/admin/b2b')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!active || !d) return;
+        const opts: Array<{ value: string; label: string }> = [];
+        const seen = new Set<string>();
+        for (const ag of d.agencies || []) {
+          if (ag.isDemo || !ag.name) continue;
+          const key = String(ag.name).trim().toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          opts.push({ value: ag.name, label: `${ag.name} (${ag.code} · Portal)` });
+        }
+        for (const ta of d.trackerAgents || []) {
+          if (ta.isGeneric || !ta.name) continue;
+          const key = String(ta.name).trim().toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          opts.push({ value: ta.name, label: `${ta.name} (${ta.totalFiles} files)` });
+        }
+        for (const app of d.applications || []) {
+          if (!app.companyName || app.status === 'REJECTED') continue;
+          const key = String(app.companyName).trim().toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          opts.push({ value: app.companyName, label: `${app.companyName} (CRM · ${app.status})` });
+        }
+        setB2bAgentOptions(opts);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [open, isCounselor, authenticatedFetch]);
 
   useEffect(() => {
     if (!open) return;
@@ -146,6 +186,7 @@ export default function NewLeadModal({
         ...(nextFollowup ? { nextFollowup } : {}),
         ...(notes.trim() ? { notes: notes.trim() } : {}),
         ...(!isCounselor && assignedEmployeeId ? { assignedEmployeeId } : {}),
+        ...(!isCounselor && isB2B && referrer.trim() ? { referrer: referrer.trim() } : {}),
       };
 
       const res = await authenticatedFetch('/api/admin/leads', {
@@ -360,6 +401,31 @@ export default function NewLeadModal({
               </div>
             </div>
           </div>
+
+          {/* B2B Partner Agency Selector (Admin Only, when B2B Partner chip is selected) */}
+          {!isCounselor && source === 'b2b_agent' && (
+            <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5">
+              <label htmlFor="new-lead-referrer" className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-indigo-900">
+                B2B Partner Agency / Agent (Aligned With B2B Portal)
+              </label>
+              <input
+                id="new-lead-referrer"
+                type="text"
+                list="new-lead-b2b-agents"
+                value={referrer}
+                onChange={(e) => setReferrer(e.target.value)}
+                placeholder="Select Portal agency or type partner agent name (e.g. Higher Study Guideline, BheUni)"
+                className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-[#0f3a5c] focus:outline-none"
+              />
+              <datalist id="new-lead-b2b-agents">
+                {b2bAgentOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </datalist>
+            </div>
+          )}
 
           {/* 3. Academic & Follow-Up Details (Optional) */}
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">

@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic';
 
 export default async function PortalFinancePage() {
   const user = await getSessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/portal/login');
   return <PortalFinanceClient user={user} />;
 }

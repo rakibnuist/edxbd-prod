@@ -59,6 +59,11 @@ import NewApplicationModal, {
   type TrackerEmployeeOption,
 } from '@/components/admin/NewApplicationModal';
 import ApplicationDetailDrawer, { type DrawerTab } from '@/components/admin/ApplicationDetailDrawer';
+import {
+  isB2BTrackerRow,
+  matchesTrackerReferrerToPartner,
+  type PartnerAgentOption,
+} from '@/lib/b2b-alignment-shared';
 
 interface ApplicationsApiResponse {
   isAdmin: boolean;
@@ -73,6 +78,7 @@ interface ApplicationsApiResponse {
     programs?: string[];
     catalogUniversities?: Array<{ name: string; country: string; majors: string[] }>;
     referrers: string[];
+    partnerAgents?: PartnerAgentOption[];
     degrees: string[];
     promotableLeads: PromotableLeadOption[];
   };
@@ -120,7 +126,7 @@ function csvEscapeCell(val: unknown): string {
 }
 
 function isB2BRow(row: ApplicationRowDto): boolean {
-  return row.channelType === 'B2B' || row.source === 'B2B' || row.source === 'Agent';
+  return isB2BTrackerRow(row);
 }
 
 export default function ApplicationTrackerClient() {
@@ -2076,9 +2082,29 @@ export default function ApplicationTrackerClient() {
                             {row.employeeName || <span className="text-slate-400">Unassigned</span>}
                           </span>
                         )}
-                        {b2b && row.referrer && (
-                          <div className="px-1.5 text-[10px] font-medium text-indigo-700">{row.referrer}</div>
-                        )}
+                        {b2b && row.referrer && (() => {
+                          const matchedPortal = (data?.meta.partnerAgents ?? []).find(
+                            (pa) =>
+                              pa.agencyCode &&
+                              matchesTrackerReferrerToPartner(row.referrer, {
+                                code: pa.agencyCode,
+                                name: pa.value,
+                              }),
+                          );
+                          return (
+                            <div className="mt-0.5 flex flex-wrap items-center gap-1 px-1.5 text-[10px] font-medium text-indigo-700">
+                              <span>{row.referrer}</span>
+                              {matchedPortal?.agencyCode && (
+                                <span
+                                  className="rounded bg-emerald-50 px-1 py-0.2 font-mono text-[9px] font-bold text-emerald-700 ring-1 ring-emerald-200"
+                                  title={`Aligned with B2B Portal agency ${matchedPortal.value}`}
+                                >
+                                  {matchedPortal.agencyCode}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </td>
 
                       {/* Paid (Finance-admin only, All Files tab) */}
@@ -2250,6 +2276,7 @@ export default function ApplicationTrackerClient() {
         programs={data?.meta.programs ?? []}
         catalogUniversities={data?.meta.catalogUniversities ?? []}
         referrers={data?.meta.referrers ?? []}
+        partnerAgents={data?.meta.partnerAgents ?? []}
         promotableLeads={data?.meta.promotableLeads ?? []}
         onClose={() => setNewModalOpen(false)}
         onCreated={(createdId) => {
@@ -2270,6 +2297,8 @@ export default function ApplicationTrackerClient() {
         universities={data?.meta.universities ?? []}
         programs={data?.meta.programs ?? []}
         catalogUniversities={data?.meta.catalogUniversities ?? []}
+        referrers={data?.meta.referrers ?? []}
+        partnerAgents={data?.meta.partnerAgents ?? []}
         onClose={() => setActiveDrawerId(null)}
         onMutated={() => void loadApplications(true)}
       />

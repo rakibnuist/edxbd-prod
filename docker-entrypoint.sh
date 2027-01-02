@@ -34,13 +34,54 @@ if [ -f "$DATABASE_FILE" ]; then
   done
 fi
 
+# Initialize persistent B2B Portal database inside the mounted volume on first boot.
+B2B_DATABASE_FILE="/app/prisma/data/b2b-portal.db"
+export B2B_DATABASE_URL="${B2B_DATABASE_URL:-file:$B2B_DATABASE_FILE}"
+if [ ! -f "$B2B_DATABASE_FILE" ] && [ -f "/app/prisma/b2b-portal.db" ]; then
+  echo "Seeding persistent B2B Portal database into /app/prisma/data/b2b-portal.db..."
+  (umask 077 && cp "/app/prisma/b2b-portal.db" "$B2B_DATABASE_FILE")
+fi
+if [ -f "$B2B_DATABASE_FILE" ]; then
+  BACKUP_DIRECTORY="/app/prisma/data/backups"
+  mkdir -p "$BACKUP_DIRECTORY"
+  chmod 700 "$BACKUP_DIRECTORY"
+  BACKUP_PASS="${BACKUP_ENCRYPTION_KEY:-${SETTINGS_ENCRYPTION_KEY:-${JWT_SECRET:-}}}"
+  BACKUP_STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  if [ -n "$BACKUP_PASS" ]; then
+    B2B_BACKUP_OUT="$BACKUP_DIRECTORY/b2b-portal-${BACKUP_STAMP}.db.enc"
+    (
+      umask 077
+      export BACKUP_PASS
+      openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt \
+        -pass env:BACKUP_PASS -in "$B2B_DATABASE_FILE" -out "$B2B_BACKUP_OUT"
+    )
+    echo "Encrypted B2B Portal database backup created."
+  else
+    B2B_BACKUP_OUT="$BACKUP_DIRECTORY/b2b-portal-${BACKUP_STAMP}.db"
+    (umask 077 && cp "$B2B_DATABASE_FILE" "$B2B_BACKUP_OUT")
+    echo "B2B Portal database backup created."
+  fi
+  ls -1t "$BACKUP_DIRECTORY"/b2b-portal-* 2>/dev/null | tail -n +6 | while IFS= read -r old_backup; do
+    [ -n "$old_backup" ] && rm -f "$old_backup"
+  done
+fi
+
 # Apply additive Prisma changes. A destructive change now fails deployment
 # instead of being silently accepted.
 echo "Deploying Prisma Schema..."
 npx prisma db push
 
+echo "Deploying B2B Portal Prisma Schema..."
+npx prisma db push --schema=prisma/b2b-portal.prisma
+
 echo "Seeding production database..."
 node scripts/seed-production-db.mjs
+
+echo "Aligning B2B Agent List with B2B Partner Portal..."
+node scripts/sync-b2b-portal-alignment.mjs
+
+echo "Syncing University Catalog & Country Commercial Defaults into B2B Portal..."
+node scripts/sync-b2b-portal-catalog.mjs
 
 # Provision an independent per-boot revalidation secret when none is
 # supplied via .env so cache warming never reuses JWT_SECRET.

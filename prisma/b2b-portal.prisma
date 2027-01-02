@@ -29,6 +29,9 @@ model Destination {
   intakesJson            String   @default("[\"September\",\"March\"]")
   documentChecklistJson  String   @default("[]")
   defaultCommercialModel String   @default("COMMISSIONABLE") // NET_SERVICE_FEE | COMMISSIONABLE | HYBRID
+  showServiceCharge      Boolean  @default(true)
+  showCommission         Boolean  @default(false)
+  b2bPricingJson         String?  // JSON: country-wise B2B service charges, commission splits, BDT/USD notes
   commercialSummary      String
   displayOrder           Int      @default(0)
   createdAt              DateTime @default(now())
@@ -312,6 +315,7 @@ model Agency {
   maxCounselors            Int      @default(3)
 
   notes                    String?
+  commercialTermsJson      String?  // JSON: per-agency negotiated Schedule A overrides
   createdAt                DateTime @default(now())
   updatedAt                DateTime @updatedAt
 
@@ -643,8 +647,12 @@ model PartnerAgreement {
   bankSnapshot         String
   signedByName         String?
   signatoryTitle       String?
-  serviceTrack         String?
-  signatureDataUrl     String?
+  serviceTrack                String?
+  partnerDescription          String?
+  selectedPackage             String?  // LIVE_PORTAL_ANNEX | FLEXIBLE_PER_STUDENT | JW202_PACKAGE | FULL_PACKAGE
+  includeCommercialSchedule   Boolean  @default(false)
+  commercialTermsJson         String?
+  signatureDataUrl            String?
   signedIp             String?
   signedUserAgent      String?
   signedAt             DateTime?
@@ -659,17 +667,22 @@ model PartnerAgreement {
 }
 
 model PartnerCertificate {
-  id              String   @id @default(cuid())
-  certificateCode String   @unique
-  agencyId        String
-  agency          Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
-  agencyLegalName String
-  country         String
-  validFrom       DateTime
-  validUntil      DateTime
-  status          String   @default("ACTIVE") // ACTIVE | EXPIRED | REVOKED
-  issuedByName    String   @default("Abdullah Al Rakib, Founder & CEO")
-  createdAt       DateTime @default(now())
+  id                     String   @id @default(cuid())
+  certificateCode        String   @unique
+  agencyId               String
+  agency                 Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  agencyLegalName        String
+  city                   String?
+  country                String
+  authorizedDestinations String?  @default("China, Malaysia & Global Destinations")
+  partnerTier            String?  @default("STANDARD")
+  certificateTitle       String   @default("Certificate of Agentship")
+  customNote             String?
+  validFrom              DateTime
+  validUntil             DateTime
+  status                 String   @default("ACTIVE") // ACTIVE | EXPIRED | REVOKED
+  issuedByName           String   @default("Abdullah Al Rakib, Founder & CEO")
+  createdAt              DateTime @default(now())
 
   @@index([agencyId, status])
 }

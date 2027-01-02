@@ -11,6 +11,7 @@ import { getFinanceDashboardSnapshot } from '@/lib/finance-service';
 import { dhakaTodayIso } from '@/lib/kpi-workflow';
 import { buildCounselorDeskSummary, buildOwnerOfficePulse } from '@/lib/office-pulse';
 import { getAllSettings, resolveMetaConfig } from '@/lib/settings';
+import { countUnifiedPendingPartnerApplications } from '@/lib/b2b-alignment';
 import prisma from '@/lib/prisma';
 
 const CLOSED_OR_TERMINAL_STATUSES = ['closed', 'completed', 'enrolled', 'converted', 'not_interested'];
@@ -130,7 +131,11 @@ export async function GET(request: NextRequest) {
       isAdmin ? prisma.testimonial.count({ where: { isPublished: true } }) : Promise.resolve(0),
       prisma.country.count({ where: { isActive: true } }),
       isAdmin ? prisma.partnership.count() : Promise.resolve(0),
-      isAdmin ? prisma.partnership.count({ where: { status: 'pending' } }) : Promise.resolve(0),
+      isAdmin
+        ? countUnifiedPendingPartnerApplications().catch(() =>
+            prisma.partnership.count({ where: { status: 'pending' } }),
+          )
+        : Promise.resolve(0),
       prisma.lead.findMany({
         where: scopeWhere,
         orderBy: { createdAt: 'desc' },

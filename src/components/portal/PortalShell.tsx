@@ -93,7 +93,7 @@ export function PortalShell({
     setLoggingOut(true);
     try {
       await fetch('/api/portal/auth/logout', { method: 'POST' });
-      router.replace('/login');
+      router.replace('/portal/login');
       router.refresh();
     } finally {
       setLoggingOut(false);

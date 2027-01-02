@@ -3,13 +3,22 @@ import { z } from 'zod';
 import { prisma } from '@/lib/b2b-portal/prisma';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
 import { logActivity } from '@/lib/b2b-portal/activity';
+import { generateUniqueAgreementNo } from '@/lib/b2b-alignment';
+import {
+  DEFAULT_ALL_DESTINATIONS_LABEL,
+  parseAgencyCommercialSchedule,
+} from '@/lib/b2b-portal/commercial-schedule';
 
 const SendAgreementSchema = z.object({
   agencyId: z.string().min(1),
   serviceTrack: z.string().trim().min(2).max(140).optional(),
-  recruitmentCountries: z.string().trim().min(2).max(300).optional(),
+  recruitmentCountries: z.string().trim().min(2).max(500).optional(),
   territorialScope: z.string().trim().max(200).optional(),
   reviewNote: z.string().trim().max(1000).optional(),
+  selectedPackage: z
+    .enum(['FLEXIBLE_PER_STUDENT', 'JW202_PACKAGE', 'FULL_PACKAGE', 'LIVE_PORTAL_ANNEX'])
+    .optional(),
+  includeCommercialSchedule: z.boolean().optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -31,25 +40,36 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Agency not found' }, { status: 404 });
   }
 
-  const count = await prisma.partnerAgreement.count();
-  const agreementNo = `AGR-2027-${String(count + 101).padStart(4, '0')}`;
+  const schedule = parseAgencyCommercialSchedule(agency.commercialTermsJson, agency.country);
+  const includeCommercialSchedule = parsed.data.includeCommercialSchedule ?? false;
+  const selectedPackage =
+    parsed.data.selectedPackage ||
+    (includeCommercialSchedule ? 'FLEXIBLE_PER_STUDENT' : 'LIVE_PORTAL_ANNEX');
+  const agreementNo = await generateUniqueAgreementNo();
 
   const agreement = await prisma.partnerAgreement.create({
     data: {
       agreementNo,
       agencyId: agency.id,
-      version: '2027.1',
+      version: '2027.2',
       legalName: agency.name,
       ownerName: agency.ownerName || agency.name,
       contactName: agency.ownerName || agency.name,
       address: agency.address || `${agency.city}, ${agency.country}`,
-      recruitmentCountries: parsed.data.recruitmentCountries || 'China, Malaysia',
+      recruitmentCountries: parsed.data.recruitmentCountries || DEFAULT_ALL_DESTINATIONS_LABEL,
       territorialScope: parsed.data.territorialScope || 'Non-Exclusive Academic Recruitment',
       tradeLicenseNumber: agency.registrationNumber || null,
       bankSnapshot: agency.bankAccountNumber
         ? `${agency.payoutMethod || 'SWIFT'} · ${agency.bankAccountName || agency.name} · ${agency.bankName || ''} (${agency.bankAccountNumber})`
         : 'To be completed by partner during e-signing',
-      serviceTrack: parsed.data.serviceTrack || 'Multi-Destination B2B Desk',
+      serviceTrack:
+        parsed.data.serviceTrack ||
+        (schedule.profile === 'BANGLADESH_BDT'
+          ? 'Bangladesh Partner Desk (China BDT + Commission & Global)'
+          : 'Multi-Destination B2B Desk'),
+      selectedPackage,
+      includeCommercialSchedule,
+      commercialTermsJson: JSON.stringify(schedule),
       reviewNote:
         parsed.data.reviewNote ||
         'Sent by EduExpress HQ through the B2B Partner Portal. Please review terms, fill banking/legal fields, and e-sign online.',
@@ -66,7 +86,7 @@ export async function POST(request: NextRequest) {
     action: 'SEND_AGREEMENT',
     entityType: 'PartnerAgreement',
     entityId: agreement.id,
-    summary: `Sent B2B Partner Agreement ${agreementNo} to ${agency.name} (${agency.code}) via Portal`,
+    summary: `Sent B2B Partner MOU ${agreementNo} to ${agency.name} (${agency.code}) via Portal`,
   });
 
   return NextResponse.json({ ok: true, agreement }, { status: 201 });

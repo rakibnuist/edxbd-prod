@@ -7,6 +7,10 @@ import { jsonBodyErrorResponse, readLimitedJson } from '@/lib/request-body';
 import prisma from '@/lib/prisma';
 import { serializePartnership } from '@/lib/partnership-serialize';
 import { parsePagination } from '@/lib/pagination';
+import {
+  buildPortalLinkMapForPartnerships,
+  syncPartnershipRecordToPortal,
+} from '@/lib/b2b-alignment';
 
 export async function GET(request: NextRequest) {
   try {
@@ -75,8 +79,13 @@ export async function GET(request: NextRequest) {
     });
     const typeCounts = typeGroups.map(g => ({ id: g.partnershipType, count: g._count.partnershipType }));
 
+    const portalLinkMap = await buildPortalLinkMapForPartnerships(partnerships).catch(() => new Map());
+
     return NextResponse.json({
-      partnerships: partnerships.map((p) => serializePartnership(p as Record<string, unknown>)),
+      partnerships: partnerships.map((p) => ({
+        ...serializePartnership(p as Record<string, unknown>),
+        portalLink: portalLinkMap.get(p.id) ?? null,
+      })),
       pagination: {
         page,
         limit,
@@ -120,10 +129,22 @@ export async function POST(request: NextRequest) {
       data: validated.data as Prisma.PartnershipCreateInput
     });
 
+    const isApprovedOnCreate = partnership.status === 'approved' || partnership.status === 'active';
+    const syncResult = await syncPartnershipRecordToPortal(partnership, {
+      actorEmail: decoded.email,
+      provisionIfApproved: isApprovedOnCreate,
+      sendAgreement: isApprovedOnCreate,
+    }).catch((err) => {
+      console.error('B2B portal sync warning on POST /api/admin/partnerships:', err);
+      return { mirroredApp: false, updatedAgency: false, credentials: null };
+    });
+
     return NextResponse.json(
       {
         message: 'Partnership created successfully',
-        partnership: serializePartnership(partnership as Record<string, unknown>)
+        partnership: serializePartnership(partnership as Record<string, unknown>),
+        portalSynced: syncResult.mirroredApp,
+        credentials: syncResult.credentials,
       },
       { status: 201 }
     );

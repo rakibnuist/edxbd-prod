@@ -63,6 +63,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/src/data/chinaMarch2027Campaign.t
 COPY --from=builder --chown=nextjs:nodejs /app/src/lib/private-source-registry.ts ./src/lib/private-source-registry.ts
 COPY --from=deps --chown=nextjs:nodejs /app/node_modules/bcryptjs ./node_modules/bcryptjs
 COPY --from=deps --chown=nextjs:nodejs /app/node_modules/dotenv ./node_modules/dotenv
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@eduexpress/b2b-prisma ./node_modules/@eduexpress/b2b-prisma
 
 # Copy startup script
 COPY --chown=nextjs:nodejs docker-entrypoint.sh docker-warm-cache.mjs ./

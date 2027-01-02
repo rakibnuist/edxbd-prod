@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { getSessionUser, isAdminRole } from '@/lib/b2b-portal/auth';
 import { prisma } from '@/lib/b2b-portal/prisma';
+import { countUnifiedPendingPartnerApplications } from '@/lib/b2b-alignment';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { CopyReferralCard } from '@/components/portal/CopyReferralCard';
 import { formatUsd } from '@/lib/b2b-portal/currency';
@@ -49,7 +50,7 @@ function stagePill(status: string): { label: string; cls: string } {
 
 export default async function PortalDashboardPage() {
   const user = await getSessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/portal/login');
 
   const admin = isAdminRole(user.role);
   const scopeWhere = admin ? {} : { agencyId: user.agencyId ?? '__none__' };
@@ -62,6 +63,7 @@ export default async function PortalDashboardPage() {
     recentEvents,
     programCount,
     uniCount,
+    activeDestinations,
     pendingPartnerApps,
     openAgreement,
   ] = await Promise.all([
@@ -94,9 +96,26 @@ export default async function PortalDashboardPage() {
         },
       },
     }),
-    prisma.program.count({ where: { isActive: true, university: { destination: { status: 'ACTIVE' } } } }),
+    prisma.program.count({
+      where: { isActive: true, university: { isActive: true, destination: { status: 'ACTIVE' } } },
+    }),
     prisma.university.count({ where: { isActive: true, destination: { status: 'ACTIVE' } } }),
-    admin ? prisma.partnerApplication.count({ where: { status: 'PENDING' } }) : Promise.resolve(0),
+    prisma.destination.findMany({
+      where: { status: 'ACTIVE' },
+      orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+      select: {
+        slug: true,
+        name: true,
+        showServiceCharge: true,
+        showCommission: true,
+        _count: { select: { universities: { where: { isActive: true } } } },
+      },
+    }),
+    admin
+      ? countUnifiedPendingPartnerApplications().catch(() =>
+          prisma.partnerApplication.count({ where: { status: 'PENDING' } }),
+        )
+      : Promise.resolve(0),
     !admin && user.agencyId
       ? prisma.partnerAgreement.findFirst({
           where: { agencyId: user.agencyId, status: { in: ['SENT', 'REVISION_REQUIRED'] } },
@@ -442,19 +461,17 @@ export default async function PortalDashboardPage() {
 
           {/* Right Column (5 cols): Browse Courses + Referral Link + China Service Charge Guide */}
           <div className="space-y-5 lg:col-span-5">
-            {/* Browse Courses & 3-Market Launch Card */}
+            {/* Browse Courses & Active Destinations Card */}
             <div className="ap-card p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="font-display text-[15px] font-bold text-ink">
-                    Courses across 3 live launch markets
+                    Courses across {activeDestinations.length} active destinations
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-ink-soft">
                     Compare <strong className="text-ink">{programCount.toLocaleString()}</strong>{' '}
-                    programs across <strong className="text-ink">{uniCount}</strong> verified
-                    universities in <strong className="text-ink">China</strong> (CNY + USD service
-                    charge), <strong className="text-ink">Cyprus (EU)</strong>, and{' '}
-                    <strong className="text-ink">North Cyprus</strong> (EUR + USD commission).
+                    programs across <strong className="text-ink">{uniCount}</strong> approved
+                    universities with live country-wise service charges and commission splits.
                   </p>
                 </div>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
@@ -462,31 +479,36 @@ export default async function PortalDashboardPage() {
                 </span>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <Link
-                  href="/portal/courses?destination=china"
-                  className="rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-800 hover:bg-brand-100"
-                >
-                  China (Service Charge)
-                </Link>
-                <Link
-                  href="/portal/courses?destination=cyprus"
-                  className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100"
-                >
-                  Cyprus · EU (Commission)
-                </Link>
-                <Link
-                  href="/portal/courses?destination=north-cyprus"
-                  className="rounded-full border border-jade-600/20 bg-jade-50 px-2.5 py-1 text-[11px] font-semibold text-jade-700 hover:bg-jade-100"
-                >
-                  North Cyprus (Commission)
-                </Link>
+                {activeDestinations.map((d) => {
+                  const tag =
+                    d.showServiceCharge && d.showCommission
+                      ? 'Service + Comm.'
+                      : d.showCommission
+                        ? 'Commission'
+                        : d.showServiceCharge
+                          ? 'Service Charge'
+                          : 'Ask Desk';
+                  const pillCls =
+                    d.showCommission && !d.showServiceCharge
+                      ? 'border-jade-600/20 bg-jade-50 text-jade-700 hover:bg-jade-100'
+                      : 'border-brand-200 bg-brand-50 text-brand-800 hover:bg-brand-100';
+                  return (
+                    <Link
+                      key={d.slug}
+                      href={`/portal/courses?destination=${d.slug}`}
+                      className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${pillCls}`}
+                    >
+                      {d.name} ({tag})
+                    </Link>
+                  );
+                })}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href="/portal/courses" className="btn-primary py-2 text-xs">
                   Browse all courses →
                 </Link>
                 <Link href="/portal/pricing" className="btn-outline py-2 text-xs">
-                  Charges &amp; commissions
+                  Schedule A &amp; commissions
                 </Link>
               </div>
             </div>
@@ -498,45 +520,42 @@ export default async function PortalDashboardPage() {
               qrDataUrl={qrDataUrl}
             />
 
-            {/* How China B2B Service Charges Work (China adaptation of GAConnt's explainer) */}
+            {/* How B2B Partner Billing & Schedule A Work */}
             <div className="ap-card p-5">
               <h3 className="font-display text-[15px] font-bold text-ink">
-                How China B2B billing works
+                How EduExpress B2B billing works
               </h3>
               <p className="mt-1 text-xs text-ink-soft">
-                Most Chinese public &amp; scholarship universities do not pay outbound commission.
-                We keep every dollar written and transparent:
+                Transparent written Schedule A commercial tracks across every active destination:
               </p>
 
               <div className="mt-3.5 space-y-3 text-xs">
                 <div className="rounded-lg border border-rule bg-surface-subtle p-3">
-                  <div className="font-semibold text-ink">1. Pass-through university fees (CNY)</div>
+                  <div className="font-semibold text-ink">1. China Partner Packages (BD Agencies)</div>
                   <p className="mt-0.5 leading-relaxed text-ink-soft">
-                    Official university application fees (CNY 400–800) and seat deposits are billed
-                    at exact university cost with receipt — pay instantly via your USD Wallet or
-                    wire directly.
-                  </p>
-                </div>
-
-                <div className="rounded-lg border border-rule bg-surface-subtle p-3">
-                  <div className="font-semibold text-ink">
-                    2. Wholesale B2B service charge (USD)
-                  </div>
-                  <p className="mt-0.5 leading-relaxed text-ink-soft">
-                    Each net-fee program lists its exact wholesale USD service charge and billing
-                    trigger (e.g., <strong className="text-ink">Due on JW201/202</strong>). You set
-                    your own retail fee to the student and keep 100% of your margin.
+                    <strong>JW202 Package: 50,000 BDT</strong> or{' '}
+                    <strong>Full Package: 1,00,000 BDT</strong> — both include{' '}
+                    <strong>1 university application fee</strong>. International USD tier schedules apply for non-BD agencies.
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-jade-600/20 bg-jade-50/70 p-3">
                   <div className="font-semibold text-jade-700">
-                    3. Cyprus (EU) &amp; North Cyprus commissions
+                    2. Commission-Based Destinations
                   </div>
                   <p className="mt-0.5 leading-relaxed text-ink-soft">
-                    Republic of Cyprus (CYQAA · EU) and North Cyprus (YÖDAK) programs pay direct USD
-                    partner commission after enrollment ($550–$1,800/student) — withdrawable or
-                    usable toward China bills.
+                    Malaysia, Cyprus, North Cyprus &amp; eligible partner universities share{' '}
+                    <strong>30%–70% commission</strong> (or mutually agreed split) after verified enrollment.
+                  </p>
+                </div>
+
+                <div className="rounded-lg border border-rule bg-surface-subtle p-3">
+                  <div className="font-semibold text-ink">
+                    3. Other Service-Charge Destinations
+                  </div>
+                  <p className="mt-0.5 leading-relaxed text-ink-soft">
+                    Where our standard B2C charge is 1,00,000 BDT, approved Bangladeshi partners receive the discounted{' '}
+                    <strong>60,000 BDT</strong> partner rate.
                   </p>
                 </div>
               </div>

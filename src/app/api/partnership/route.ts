@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { notifyB2BPartnerAlert } from '@/lib/alerts';
+import { syncPartnershipRecordToPortal } from '@/lib/b2b-alignment';
 import { formatPartnershipTypeLabel } from '@/lib/b2b-catalog';
 import prisma from '@/lib/prisma';
 import { trackPartnershipInquiry } from '@/lib/meta-conversion-api';
@@ -192,6 +193,13 @@ export async function POST(request: NextRequest) {
         consentPolicyVersion
       }
     });
+
+    // Mirror into B2B Partner Portal queue so /partnership and /b2b stay aligned with /portal & /admin/partnerships
+    try {
+      await syncPartnershipRecordToPortal(partnership, { actorEmail: 'partnership_page' });
+    } catch (portalSyncErr) {
+      console.error('B2B portal mirror warning on /api/partnership:', portalSyncErr);
+    }
 
     after(() =>
       notifyB2BPartnerAlert({

@@ -5,9 +5,6 @@ import { prisma as b2bPrisma } from '@/lib/b2b-portal/prisma';
 import {
   isAdminRole as isPortalAdminRole,
   SESSION_COOKIE_NAME as PORTAL_SESSION_COOKIE_NAME,
-  signSessionToken as signPortalSessionToken,
-  UserRole as PortalUserRole,
-  verifyPassword as verifyPortalPassword,
 } from '@/lib/b2b-portal/auth';
 import { generateToken, isStaffRole } from '@/lib/auth';
 import { findLinkedEmployeeForUser } from '@/lib/auth-user';
@@ -112,81 +109,21 @@ export async function POST(request: NextRequest) {
       return response;
     }
 
-    // 2. Fallback: Approved B2B Partner Agency account (partner roles only; admins use main /admin users exclusively)
+    // 2. Keep B2B Partner Agent login strictly separated on /portal/login
     const portalUser = await b2bPrisma.user.findUnique({
       where: { email: normalizedEmail },
-      include: { agency: true },
+      select: { id: true, role: true },
     });
 
     if (portalUser && !isPortalAdminRole(portalUser.role)) {
-      if (!portalUser.isActive) {
-        return NextResponse.json(
-          { error: 'This partner account is inactive. Contact B2B support.' },
-          { status: 403 }
-        );
-      }
-
-      if (portalUser.agency && portalUser.agency.status !== 'ACTIVE') {
-        return NextResponse.json(
-          { error: 'This partner agency account is currently suspended. Contact B2B support.' },
-          { status: 403 }
-        );
-      }
-
-      let validPortalPassword = await verifyPortalPassword(password, portalUser.passwordHash);
-      if (!validPortalPassword && password !== password.trim()) {
-        validPortalPassword = await verifyPortalPassword(password.trim(), portalUser.passwordHash);
-      }
-
-      if (!validPortalPassword) {
-        return NextResponse.json(
-          { error: 'Invalid credentials' },
-          { status: 401 }
-        );
-      }
-
-      await b2bPrisma.user.update({
-        where: { id: portalUser.id },
-        data: { lastLoginAt: new Date() },
-      });
-
-      const portalToken = signPortalSessionToken({
-        sub: portalUser.id,
-        email: portalUser.email,
-        role: portalUser.role as PortalUserRole,
-      });
-
-      const response = NextResponse.json({
-        message: 'Partner login successful',
-        accountType: 'b2b_partner',
-        redirectTo: '/portal',
-        user: {
-          id: portalUser.id,
-          email: portalUser.email,
-          name: portalUser.fullName,
-          role: portalUser.role,
-          agencyId: portalUser.agencyId,
-          agencyName: portalUser.agency?.name ?? null,
-          agencyCode: portalUser.agency?.code ?? null,
+      await bcrypt.compare(password, DUMMY_BCRYPT_HASH);
+      return NextResponse.json(
+        {
+          error: 'B2B partner agencies sign in at /portal/login.',
+          redirectTo: '/portal/login',
         },
-      });
-      response.cookies.set(PORTAL_SESSION_COOKIE_NAME, portalToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        path: '/',
-        maxAge: 60 * 60 * 24 * 7,
-      });
-      // Clear any previous admin cookie so switching to a partner session is clean
-      response.cookies.set('admin_session', '', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/',
-        maxAge: 0,
-      });
-      response.headers.set('Cache-Control', 'no-store');
-      return response;
+        { status: 403 }
+      );
     }
 
     // Constant-time work even when neither staff nor partner account exists

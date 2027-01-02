@@ -5,9 +5,9 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 const base = pageMetadata({
-  title: 'Sign In | EduExpress International',
+  title: 'Staff Sign In | EduExpress International',
   description:
-    'Unified authentication for EduExpress International administrators, staff counselors, and approved B2B partner agencies.',
+    'Internal sign-in for EduExpress International administrators, admissions officers, and staff counselors.',
   path: '/login',
   noindex: true,
 });

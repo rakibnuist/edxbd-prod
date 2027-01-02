@@ -7,12 +7,15 @@ const Schema = z.object({
   status: z.enum(['ACTIVE', 'COMING_SOON']).optional(),
   localPerUsd: z.number().positive().optional(),
   defaultCommercialModel: z.enum(['NET_SERVICE_FEE', 'COMMISSIONABLE', 'HYBRID']).optional(),
+  showServiceCharge: z.boolean().optional(),
+  showCommission: z.boolean().optional(),
+  b2bPricingJson: z.string().max(4000).optional(),
   commercialSummary: z.string().max(500).optional(),
 });
 
 export async function PATCH(
   request: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   const user = await getSessionUser();
   if (!user || !isAdminRole(user.role)) {
@@ -20,7 +23,9 @@ export async function PATCH(
   }
   const { id } = await context.params;
   const parsed = Schema.safeParse(await request.json());
-  if (!parsed.success) return NextResponse.json({ error: 'Invalid destination update' }, { status: 400 });
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Invalid destination update' }, { status: 400 });
+  }
 
   const destination = await prisma.destination.update({
     where: { id },

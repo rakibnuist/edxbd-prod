@@ -11,27 +11,12 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const [partnerRedirecting, setPartnerRedirecting] = useState(false);
   const { login, user, isAuthenticated, loading: authLoading } = useAuth();
 
   useEffect(() => {
     if (!authLoading && isAuthenticated && user) {
       const target = user.role === 'counselor' ? '/admin/leads' : '/admin';
       window.location.replace(target);
-      return;
-    }
-
-    if (!authLoading && !isAuthenticated) {
-      // If an approved B2B partner already holds an active partner session, go straight to /portal
-      fetch('/api/portal/auth/me', { credentials: 'include', cache: 'no-store' })
-        .then(async (res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data?.authenticated && data?.user && data.user.role !== 'SUPER_ADMIN' && data.user.role !== 'OPS_ADMIN') {
-            setPartnerRedirecting(true);
-            window.location.replace('/portal');
-          }
-        })
-        .catch(() => undefined);
     }
   }, [authLoading, isAuthenticated, user]);
 
@@ -43,13 +28,7 @@ function LoginForm() {
     const result = await login(email, password);
 
     if (result.success && result.user) {
-      const target =
-        result.redirectTo ||
-        (result.accountType === 'b2b_partner'
-          ? '/portal'
-          : result.user.role === 'counselor'
-            ? '/admin/leads'
-            : '/admin');
+      const target = result.user.role === 'counselor' ? '/admin/leads' : '/admin';
       // Hard navigation ensures the newly issued HttpOnly session cookie and fresh assets
       // are used without hitting any cached client-side router state from an unauthenticated redirect.
       window.location.assign(target);
@@ -60,17 +39,13 @@ function LoginForm() {
     setSubmitting(false);
   };
 
-  if (authLoading || isAuthenticated || partnerRedirecting) {
+  if (authLoading || isAuthenticated) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center bg-[#081c2e] px-4 text-white">
         <div className="flex flex-col items-center gap-3 text-center">
           <div className="size-8 animate-spin rounded-full border-4 border-sky-400 border-t-transparent" />
           <p className="text-sm font-medium text-slate-300">
-            {partnerRedirecting
-              ? 'Opening B2B Partner Workspace...'
-              : isAuthenticated
-                ? 'Opening Operations Console...'
-                : 'Checking active session...'}
+            {isAuthenticated ? 'Opening Operations Console...' : 'Checking active session...'}
           </p>
         </div>
       </div>
@@ -93,7 +68,7 @@ function LoginForm() {
           </Link>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
             <ShieldCheck size={13} />
-            Unified Sign In
+            Staff Portal
           </span>
         </div>
 
@@ -103,10 +78,10 @@ function LoginForm() {
               <Lock size={20} />
             </div>
             <h1 className="mt-4 font-heading text-2xl font-bold tracking-tight text-slate-900">
-              Sign In
+              Staff Login
             </h1>
             <p className="mt-1 text-xs font-medium text-slate-500">
-              EduExpress International · Admin Console &amp; Approved B2B Partners
+              EduExpress International · Operations Console &amp; Counselor Desk
             </p>
           </div>
 
@@ -124,7 +99,7 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#0f3a5c] focus:outline-none focus:ring-2 focus:ring-[#0f3a5c]/20"
-                placeholder="name@eduexpressint.com or partner email"
+                placeholder="name@eduexpressint.com"
               />
             </div>
 
@@ -175,22 +150,21 @@ function LoginForm() {
                   Signing in...
                 </span>
               ) : (
-                'Sign in'
+                'Sign in to Console'
               )}
             </button>
           </form>
 
           <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-center text-[11.5px] leading-relaxed text-slate-600">
-            New B2B partner agency?{' '}
-            <Link href="/b2b#b2b-inquiry" className="font-bold text-[#0f3a5c] hover:underline">
-              Complete the Partner Application Form
-            </Link>{' '}
-            first — once approved in HQ, we issue your portal login &amp; online agreement.
+            B2B Partner Agency or Sub-Agent?{' '}
+            <Link href="/portal/login" className="font-bold text-[#0f3a5c] hover:underline">
+              Sign in at /portal/login →
+            </Link>
           </div>
         </div>
 
         <p className="text-center text-[11px] text-slate-300/80">
-          EduExpress International · Admin Staff route to /admin · Approved Partners route to /portal
+          Authorized EduExpress International staff only · Dhaka Office GMT+6
         </p>
       </div>
     </div>

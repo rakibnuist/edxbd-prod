@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Award, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Award, CheckCircle2, Download, ShieldAlert } from 'lucide-react';
 import { prisma } from '@/lib/b2b-portal/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -69,6 +69,20 @@ export default async function VerifyCertificatePage({
 
           <dl className="mt-6 space-y-2.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 text-left text-xs">
             <div className="flex items-center justify-between gap-3">
+              <dt className="font-semibold text-slate-500">Credential Title</dt>
+              <dd className="font-bold text-petrol-900">
+                {cert.certificateTitle || 'Certificate of Agentship'}
+              </dd>
+            </div>
+            {cert.authorizedDestinations && (
+              <div className="flex items-center justify-between gap-3">
+                <dt className="font-semibold text-slate-500">Authorized Destinations</dt>
+                <dd className="text-right font-bold text-petrol-900">
+                  {cert.authorizedDestinations}
+                </dd>
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-3">
               <dt className="font-semibold text-slate-500">Certificate ID</dt>
               <dd className="font-mono font-extrabold text-petrol-900">{cert.certificateCode}</dd>
             </div>
@@ -97,6 +111,20 @@ export default async function VerifyCertificatePage({
               <dd className="font-bold text-petrol-900">{cert.issuedByName}</dd>
             </div>
           </dl>
+
+          {isValid && (
+            <div className="mt-5">
+              <a
+                href={`/api/b2b/certificate/${cert.certificateCode}/pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0f3a5c] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0b2b45]"
+              >
+                <Download size={14} aria-hidden="true" />
+                Download Official Certificate PDF (A4 Landscape)
+              </a>
+            </div>
+          )}
 
           <p className="mt-5 text-[11.5px] leading-relaxed text-slate-500">
             Official verification registry of EduExpress International (eduexpressint.com). Authorized partners are bound by written non-poaching, ClearCost™ transparency, and academic-only admissions rules.

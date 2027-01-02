@@ -12,7 +12,7 @@ export default async function PortalApplicationsPage({
   searchParams: Promise<{ new?: string; studentId?: string; universityId?: string; programId?: string }>;
 }) {
   const user = await getSessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/portal/login');
 
   const sp = await searchParams;
   const admin = isAdminRole(user.role);

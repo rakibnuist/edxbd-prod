@@ -10,7 +10,6 @@ import {
   ExternalLink,
   FileSignature,
   MessageCircle,
-  Printer,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -18,11 +17,19 @@ import type { SessionUser } from '@/lib/b2b-portal/auth';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { SignaturePad } from '@/components/b2b/SignaturePad';
 import { B2B_WHATSAPP_DIGITS, B2B_WHATSAPP_DISPLAY } from '@/lib/b2b-portal/constants';
+import { B2BDestinationCheckboxPicker } from '@/components/admin/B2BDestinationCheckboxPicker';
+import {
+  DEFAULT_ALL_DESTINATIONS_LABEL,
+  formatBdt,
+  parseAgencyCommercialSchedule,
+  type SelectedChinaPackage,
+} from '@/lib/b2b-portal/commercial-schedule';
 
 interface AgreementRow {
   id: string;
   agreementNo: string;
   legalName: string;
+  partnerDescription?: string | null;
   ownerName: string;
   contactName: string;
   address: string;
@@ -30,6 +37,9 @@ interface AgreementRow {
   tradeLicenseNumber: string | null;
   bankSnapshot: string;
   serviceTrack: string | null;
+  selectedPackage?: string | null;
+  includeCommercialSchedule?: boolean;
+  commercialTermsJson?: string | null;
   reviewNote: string | null;
   signedByName: string | null;
   signatoryTitle: string | null;
@@ -42,8 +52,12 @@ interface AgreementRow {
 interface CertRow {
   id: string;
   certificateCode: string;
+  certificateTitle?: string | null;
   agencyLegalName: string;
+  city?: string | null;
   country: string;
+  authorizedDestinations?: string | null;
+  partnerTier?: string | null;
   validFrom: string;
   validUntil: string;
   status: string;
@@ -59,10 +73,11 @@ interface ActiveAgencyOption {
 }
 
 const CLAUSES = [
-  '1. Strictly academic higher-education counseling & admissions coordination (zero job/work/tourist visas).',
-  '2. Written Non-Poaching Covenant: every partner student file remains 100% attributed to your agency ID.',
-  '3. Dual-Track Settlement & ClearCost™ separation of official university/EMGS/embassy fees vs. consultancy charges.',
-  '4. 24–48h pre-submission audit, timestamped university portal proof, and honest outcome boundaries.',
+  '1. Strictly academic higher-education counseling & admissions coordination (zero job, work, or tourist visas).',
+  '2. Written Non-Poaching Covenant & 2-year Confidentiality: every partner student file remains 100% attributed to your agency ID.',
+  '3. Master MOU + Live Schedule A Governance: country-wise service charges & commission splits in your Partner Portal govern future intakes without re-signing the Master MOU.',
+  '4. ClearCost™ separation of third-party university/embassy fees, 15-day settlement window, transparent refund rules & voluntary cancellation penalties (20,000 / 30,000 / 50,000 BDT).',
+  '5. Honest outcome boundaries (final admission/visa decisions rest with universities/embassies), Force Majeure protection, and Bangladesh governing law (Dhaka arbitration).',
 ];
 
 function statusTone(status: string) {
@@ -84,13 +99,15 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
 
   // Admin: Send Agreement to Approved Agency state
   const [targetAgencyId, setTargetAgencyId] = useState('');
-  const [sendTrack, setSendTrack] = useState('China & Malaysia Multi-Destination Desk');
-  const [sendMarkets, setSendMarkets] = useState('China, Malaysia');
+  const [sendTrack, setSendTrack] = useState('Bangladesh Partner Desk (Live Portal Schedule A)');
+  const [sendMarkets, setSendMarkets] = useState(DEFAULT_ALL_DESTINATIONS_LABEL);
   const [sendNote, setSendNote] = useState('');
   const [sendingAgreement, setSendingAgreement] = useState(false);
 
   // Agency: Sign Assigned Agreement state
   const [legalName, setLegalName] = useState('');
+  const [partnerDescription, setPartnerDescription] = useState('');
+  const [selectedPackage, setSelectedPackage] = useState<SelectedChinaPackage>('LIVE_PORTAL_ANNEX');
   const [ownerName, setOwnerName] = useState('');
   const [contactName, setContactName] = useState(user.fullName);
   const [address, setAddress] = useState('');
@@ -124,6 +141,10 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
       const openAgr = list.find((a) => a.status === 'SENT' || a.status === 'REVISION_REQUIRED');
       if (openAgr) {
         setLegalName((prev) => prev || openAgr.legalName || '');
+        setPartnerDescription((prev) => prev || openAgr.partnerDescription || '');
+        if (openAgr.selectedPackage) {
+          setSelectedPackage(openAgr.selectedPackage as SelectedChinaPackage);
+        }
         setOwnerName((prev) => prev || openAgr.ownerName || '');
         setContactName((prev) => prev || openAgr.contactName || user.fullName);
         setAddress((prev) => prev || openAgr.address || '');
@@ -222,6 +243,8 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
       body: JSON.stringify({
         agreementId: openAgreementToSign.id,
         legalName,
+        partnerDescription: partnerDescription || undefined,
+        selectedPackage,
         ownerName,
         contactName,
         address,
@@ -284,13 +307,14 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
             </p>
           </div>
           {activeCert && (
-            <button
-              type="button"
-              onClick={() => window.print()}
+            <a
+              href={`/api/b2b/certificate/${activeCert.certificateCode}/pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-navy py-2 text-xs print:hidden"
             >
-              <Printer className="h-3.5 w-3.5" /> Print Official Certificate
-            </button>
+              <Download className="h-3.5 w-3.5" /> Download Framed Certificate PDF
+            </a>
           )}
         </div>
 
@@ -314,7 +338,7 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
                 Send B2B Agreement Through Portal (Approved Agencies Only)
               </h2>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label className="label-text">Select Approved Agency *</label>
                 <select
@@ -339,24 +363,20 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
                   className="input-field"
                 />
               </div>
-              <div>
-                <label className="label-text">Authorized Destinations *</label>
-                <input
-                  required
-                  value={sendMarkets}
-                  onChange={(e) => setSendMarkets(e.target.value)}
-                  className="input-field"
-                />
-              </div>
-              <div className="sm:col-span-3">
-                <label className="label-text">Commercial Schedule / Note for Partner (Optional)</label>
-                <input
-                  value={sendNote}
-                  onChange={(e) => setSendNote(e.target.value)}
-                  placeholder="e.g., China wholesale net-fee schedule + Malaysia MYR commission annex attached."
-                  className="input-field"
-                />
-              </div>
+            </div>
+            <B2BDestinationCheckboxPicker
+              label="Authorized Destinations for MOU *"
+              value={sendMarkets}
+              onChange={setSendMarkets}
+            />
+            <div>
+              <label className="label-text">Commercial Schedule / Note for Partner (Optional)</label>
+              <input
+                value={sendNote}
+                onChange={(e) => setSendNote(e.target.value)}
+                placeholder="e.g., Master MOU issued with Live Portal Schedule A active."
+                className="input-field"
+              />
             </div>
             <button type="submit" disabled={sendingAgreement} className="btn-primary py-2 text-xs">
               <Send className="h-3.5 w-3.5" />{' '}
@@ -365,50 +385,72 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
           </form>
         )}
 
-        {/* Verifiable Certificate Showcase */}
+        {/* Verifiable Certificate of Agentship Showcase */}
         {activeCert && (
-          <div className="card border-2 border-brand-700 bg-gradient-to-br from-white via-brand-50/30 to-white p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-700 text-white">
-              <Award className="h-6 w-6" />
-            </div>
-            <div className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-700">
-              EduExpress International · Official B2B Partner Network
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-extrabold text-brand-950">
-              Certificate of Authorized Representation
-            </h2>
-            <p className="mt-2 text-xs text-ink-soft">This certifies that</p>
-            <div className="mt-1 font-display text-xl font-extrabold text-brand-800">
-              {activeCert.agencyLegalName} ({activeCert.country})
-            </div>
-            <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-ink-soft">
-              is an officially authorized recruitment partner of EduExpress International (eduexpressint.com) for higher-education student counseling and admissions coordination under written B2B terms.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs">
-              <div>
-                <span className="text-ink-mute">Certificate ID:</span>{' '}
-                <strong className="font-mono text-brand-800">{activeCert.certificateCode}</strong>
+          <div className="relative overflow-hidden rounded-2xl border-4 border-[#0f3a5c] bg-[#fcfbf6] p-8 text-center shadow-sm">
+            <div className="pointer-events-none absolute inset-2 rounded-xl border border-[#c59b27]/70" />
+            <div className="relative">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#c59b27] bg-[#0f3a5c] text-[#f4e4b8]">
+                <Award className="h-6 w-6" />
               </div>
-              <div>
-                <span className="text-ink-mute">Valid Until:</span>{' '}
+              <div className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#9b7714]">
+                EduExpress International · Official B2B Partner Credential
+              </div>
+              <h2 className="mt-2 font-display text-2xl font-black text-[#071d32] sm:text-3xl">
+                {activeCert.certificateTitle || 'Certificate of Agentship'}
+              </h2>
+              <p className="mt-2 text-xs italic text-ink-soft">This is to proudly certify that</p>
+              <div className="mt-1 font-display text-xl font-extrabold text-[#0f3a5c] sm:text-2xl">
+                {activeCert.agencyLegalName}
+              </div>
+              <div className="mt-1 text-xs font-semibold text-ink-soft">
+                {[activeCert.city, activeCert.country].filter(Boolean).join(', ')}
+              </div>
+              <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-ink-soft">
+                is an officially authorized recruitment agent of EduExpress International (eduexpressint.com) for higher-education student counseling, accredited admissions, and student visa coordination across{' '}
                 <strong className="text-ink">
-                  {new Date(activeCert.validUntil).toLocaleDateString()}
+                  {activeCert.authorizedDestinations || 'China, Malaysia & Global Destinations'}
                 </strong>
+                .
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs">
+                <div>
+                  <span className="text-ink-mute">Certificate ID:</span>{' '}
+                  <strong className="font-mono text-[#0f3a5c]">{activeCert.certificateCode}</strong>
+                </div>
+                <div>
+                  <span className="text-ink-mute">Valid Until:</span>{' '}
+                  <strong className="text-ink">
+                    {new Date(activeCert.validUntil).toLocaleDateString('en-GB', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                    })}
+                  </strong>
+                </div>
+                <div>
+                  <span className="text-ink-mute">Authorized By:</span>{' '}
+                  <strong className="text-ink">Abdullah Al Rakib &amp; Sakib Al Jubaer</strong>
+                </div>
               </div>
-              <div>
-                <span className="text-ink-mute">Issued By:</span>{' '}
-                <strong className="text-ink">{activeCert.issuedByName}</strong>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 print:hidden">
+                <a
+                  href={`/api/b2b/certificate/${activeCert.certificateCode}/pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3a5c] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#0a2a44]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[#f4e4b8]" /> Download Framed PDF (A4 Landscape)
+                </a>
+                <Link
+                  href={`/verify/${activeCert.certificateCode}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-jade-600/30 bg-jade-50 px-4 py-2 text-xs font-bold text-jade-700 hover:bg-jade-100"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" /> Public Verification Page{' '}
+                  <ExternalLink className="h-3 w-3" />
+                </Link>
               </div>
-            </div>
-            <div className="mt-4 print:hidden">
-              <Link
-                href={`/verify/${activeCert.certificateCode}`}
-                target="_blank"
-                className="inline-flex items-center gap-1.5 rounded-full border border-jade-600/30 bg-jade-50 px-3.5 py-1.5 text-xs font-bold text-jade-700 hover:bg-jade-100"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" /> Public Verification Page{' '}
-                <ExternalLink className="h-3 w-3" />
-              </Link>
             </div>
           </div>
         )}
@@ -441,7 +483,7 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
 
             <div className="rounded-xl border border-rule bg-surface-subtle p-4 text-xs text-ink-soft">
               <div className="mb-1.5 font-extrabold uppercase tracking-wider text-brand-700">
-                Key Binding Clauses Included in Signed PDF
+                17-Section Institutional MOU Coverage (Included in Signed PDF)
               </div>
               <ul className="space-y-1">
                 {CLAUSES.map((c) => (
@@ -449,6 +491,64 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
                 ))}
               </ul>
             </div>
+
+            {(() => {
+              const sched = parseAgencyCommercialSchedule(
+                openAgreementToSign.commercialTermsJson,
+                openAgreementToSign.agency.country,
+              );
+              const embedded = openAgreementToSign.includeCommercialSchedule !== false;
+              return (
+                <div className="rounded-xl border border-brand-200 bg-white p-4 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-extrabold uppercase tracking-wider text-brand-800">
+                      Schedule A · Commercial Terms ({embedded ? 'Embedded in MOU PDF' : 'Live Portal Schedule A Annex'})
+                    </div>
+                    <Link href="/portal/pricing" target="_blank" className="font-bold text-brand-700 hover:underline">
+                      View Live Portal Pricing →
+                    </Link>
+                  </div>
+                  {embedded && sched.profile === 'BANGLADESH_BDT' ? (
+                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                      <div className="rounded-lg border border-rule bg-surface-subtle p-3">
+                        <div className="font-bold text-ink">China JW202 Package</div>
+                        <div className="mt-1 font-display text-base font-extrabold text-brand-800">
+                          {formatBdt(sched.chinaJw202Bdt)}
+                        </div>
+                        <div className="mt-1 text-[11px] text-ink-soft">
+                          Includes {sched.chinaIncludesAppFeesCount} university app fee, Admission Notice, Scholarship assistance &amp; JW202 Form. Due on JW202 issuance.
+                        </div>
+                      </div>
+                      <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-3">
+                        <div className="font-bold text-ink">China Full Package</div>
+                        <div className="mt-1 font-display text-base font-extrabold text-brand-800">
+                          {formatBdt(sched.chinaFullPackageBdt)}
+                        </div>
+                        <div className="mt-1 text-[11px] text-ink-soft">
+                          Includes {sched.chinaIncludesAppFeesCount} uni app fee, JW202, Visa filing &amp; Embassy fee, BD Medical, Air Ticket &amp; China Airport Pickup. Due after Visa before air ticket.
+                        </div>
+                      </div>
+                      <div className="rounded-lg border border-jade-600/25 bg-jade-50/50 p-3">
+                        <div className="font-bold text-ink">Commission &amp; Other Countries</div>
+                        <div className="mt-1 text-xs font-extrabold text-jade-700">
+                          {sched.commissionShareMinPct}%–{sched.commissionShareMaxPct}% Commission Share
+                        </div>
+                        <div className="mt-1 text-[11px] text-ink-soft">
+                          On commission-based countries (or discussed). Other {formatBdt(sched.otherCountriesB2cBdt)} B2C countries offered to partners at <strong>{formatBdt(sched.otherCountriesPartnerBdt)}</strong>.
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-ink-soft">
+                      Country-by-country service charges, commission splits ({sched.commissionShareMinPct}%–{sched.commissionShareMaxPct}%), and negotiated rates are governed dynamically via your authenticated Partner Portal Schedule A (<span className="font-mono">/portal/pricing</span>) without needing to re-sign the Master MOU.
+                    </p>
+                  )}
+                  <p className="mt-2.5 text-[11px] text-ink-mute">
+                    Voluntary cancellation penalties (Section 7.4): {formatBdt(sched.cancellationPreAdmissionBdt)} after Pre-Admission · {formatBdt(sched.cancellationJw202Bdt)} after JW202 · {formatBdt(sched.cancellationVisaBdt)} after Visa (waived on Force Majeure).
+                  </p>
+                </div>
+              );
+            })()}
 
             <div className="space-y-3 border-t border-rule pt-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
@@ -458,6 +558,15 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
                 <div>
                   <label className="label-text">Registered Legal Name *</label>
                   <input required value={legalName} onChange={(e) => setLegalName(e.target.value)} className="input-field" />
+                </div>
+                <div>
+                  <label className="label-text">Parent Group / Organization Description (Optional)</label>
+                  <input
+                    value={partnerDescription}
+                    onChange={(e) => setPartnerDescription(e.target.value)}
+                    placeholder="e.g., A Sister Concern of ... / Study Abroad Division"
+                    className="input-field"
+                  />
                 </div>
                 <div>
                   <label className="label-text">Owner / Director Name *</label>
@@ -490,6 +599,21 @@ export function PortalAgreementClient({ user }: { user: SessionUser }) {
                 <div>
                   <label className="label-text">Annual Recruitment Goal (Students)</label>
                   <input type="number" value={annualGoal} onChange={(e) => setAnnualGoal(e.target.value)} className="input-field" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="label-text">Preferred China Package Selection</label>
+                  <select
+                    value={selectedPackage}
+                    onChange={(e) => setSelectedPackage(e.target.value as SelectedChinaPackage)}
+                    className="input-field"
+                  >
+                    <option value="FLEXIBLE_PER_STUDENT">
+                      Flexible Per-Student Selection (Choose JW202 50,000 BDT or Full 1,00,000 BDT per file)
+                    </option>
+                    <option value="JW202_PACKAGE">China JW202 Package — 50,000 BDT (incl. 1 uni app fee)</option>
+                    <option value="FULL_PACKAGE">China Full Package — 1,00,000 BDT (incl. 1 uni app fee)</option>
+                    <option value="LIVE_PORTAL_ANNEX">Governed by Live Portal Schedule A</option>
+                  </select>
                 </div>
               </div>
             </div>
