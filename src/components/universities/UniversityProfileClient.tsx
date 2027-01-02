@@ -57,9 +57,9 @@ const LEVEL_LABELS: Record<ProgramLevel, string> = {
   Diploma: 'Diploma',
 };
 
-const titleClass = 'font-display text-[26px] font-black leading-tight tracking-[-0.01em] text-petrol-800 sm:text-[32px] lg:text-[36px]';
-const mutedClass = 'text-sm leading-7 text-slate-500';
-const sheetClass = 'rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-200/90';
+const titleClass = 'font-display text-[22px] font-black leading-tight tracking-[-0.01em] text-petrol-800 sm:text-[26px] lg:text-[28px]';
+const mutedClass = 'text-sm leading-6 text-slate-500';
+const sheetClass = 'rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-slate-200/90';
 
 type Props = {
   faq: { question: string; answer: string }[];
@@ -724,7 +724,7 @@ export default function UniversityProfileClient({
       </nav>
 
       {/* Main Content Area */}
-      <div className="mx-auto max-w-[1200px] space-y-9 px-5 pt-9 sm:px-8 lg:px-10 [&>section]:scroll-mt-[126px] sm:[&>section]:scroll-mt-[136px] lg:[&>section]:scroll-mt-[176px]">
+      <div className="mx-auto max-w-[1200px] space-y-5 px-4 pt-5 sm:px-6 lg:px-8 [&>section]:scroll-mt-[126px] sm:[&>section]:scroll-mt-[136px] lg:[&>section]:scroll-mt-[176px]">
         {/* 1. Overview & Student Snapshot Section */}
         <section {...panelProps('overview')} className={sheetClass}>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
