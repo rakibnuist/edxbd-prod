@@ -78,7 +78,7 @@ export interface AgencyCommercialSchedule {
   chinaJw202Bdt: number;
   chinaFullPackageBdt: number;
   chinaIncludesAppFeesCount: number;
-  // Commission-Based Countries (e.g., Malaysia, Cyprus, North Cyprus, eligible UK/EU universities)
+  // Commission-Based Countries (e.g., Malaysia, Cyprus, North Cyprus, Greece, eligible UK/EU universities)
   commissionShareMinPct: number;
   commissionShareMaxPct: number;
   commissionNegotiableNote: string;
@@ -356,6 +356,27 @@ export function getDefaultDestinationPricing(slug: string): DestinationPricingCo
     };
   }
 
+  if (key === 'greece') {
+    return {
+      showServiceCharge: false,
+      showCommission: true,
+      bdJw202Bdt: null,
+      bdFullPackageBdt: null,
+      bdServiceFeeBdt: 0,
+      b2cReferenceBdt: null,
+      includesAppFeesCount: null,
+      serviceChargeLabel: '0 BDT EduExpress Service Charge (Commission-based destination)',
+      serviceChargeTrigger: 'No B2B service fee',
+      commissionShareMinPct: 30,
+      commissionShareMaxPct: 70,
+      commissionLabel: '30%–70% Commission Share (or discussed per university & intake volume)',
+      commissionTrigger: 'Payable after verified student enrollment & tuition settlement',
+      usdSummary: 'Commission share 30%–70% · Zero B2B desk fee',
+      partnerNotes:
+        'Schengen EU destination (HAHE-accredited Greek universities & partner colleges). Student self-pays direct university tuition, apostille/attestation, Type-D visa fees, and air ticket. Commission split confirmed per university in Partner Portal.',
+    };
+  }
+
   if (key === 'uk' || key === 'united-kingdom') {
     return {
       showServiceCharge: true,
@@ -377,7 +398,7 @@ export function getDefaultDestinationPricing(slug: string): DestinationPricingCo
     };
   }
 
-  // Other service-charge destinations (Hungary, Finland, South Korea, Malta, Georgia, Greece, Croatia, Thailand, etc.)
+  // Other service-charge destinations (Hungary, Finland, South Korea, Malta, Georgia, Croatia, Thailand, etc.)
   return {
     showServiceCharge: true,
     showCommission: false,

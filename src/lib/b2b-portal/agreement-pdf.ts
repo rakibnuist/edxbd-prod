@@ -814,7 +814,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
         ['Destination Category', 'B2B Partner Commercial Term', 'Settlement Trigger & Notes'],
         [
           [
-            'Commission-Based Countries (e.g., Malaysia, Cyprus, North Cyprus, eligible UK / Partner Universities)',
+            'Commission-Based Countries (e.g., Malaysia, Cyprus, North Cyprus, Greece, eligible UK / Partner Universities)',
             `${schedule.commissionShareMinPct}% - ${schedule.commissionShareMaxPct}% Commission Share (or mutually discussed)`,
             schedule.commissionNegotiableNote,
           ],
@@ -837,7 +837,7 @@ export async function buildSignedAgreementPdf(input: SignedAgreementPdfInput): P
             'Due upon JW201/JW202 issuance; official CNY university application fees pass-through with receipt.',
           ],
           [
-            'Commission-Based Destinations (Malaysia, Cyprus, North Cyprus, UK, Partner Unis)',
+            'Commission-Based Destinations (Malaysia, Cyprus, North Cyprus, Greece, UK, Partner Unis)',
             `${schedule.commissionShareMinPct}% - ${schedule.commissionShareMaxPct}% Commission Share (or fixed USD table in Portal)`,
             'Payable after verified student enrollment and full first-year/semester tuition clearance.',
           ],

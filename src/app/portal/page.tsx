@@ -547,7 +547,7 @@ export default async function PortalDashboardPage() {
                     2. Commission-Based Destinations
                   </div>
                   <p className="mt-0.5 leading-relaxed text-ink-soft">
-                    Malaysia, Cyprus, North Cyprus &amp; eligible partner universities share{' '}
+                    Malaysia, Cyprus, North Cyprus, Greece &amp; eligible partner universities share{' '}
                     <strong>30%–70% commission</strong> (or mutually agreed split) after verified enrollment.
                   </p>
                 </div>

@@ -115,6 +115,12 @@ function marketBadge(slug: string, name?: string): { label: string; cls: string 
       cls: 'bg-jade-50 text-jade-700 border border-jade-600/20',
     };
   }
+  if (slug === 'greece') {
+    return {
+      label: 'Greece · EU Schengen',
+      cls: 'bg-blue-50 text-blue-700 border border-blue-200',
+    };
+  }
   return {
     label: name || slug.toUpperCase(),
     cls: 'bg-surface-subtle text-ink border border-rule',

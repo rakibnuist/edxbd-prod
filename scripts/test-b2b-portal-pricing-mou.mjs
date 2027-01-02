@@ -103,6 +103,13 @@ test('Country-wise pricing defaults and visibility flags work per destination', 
   assert.equal(malaysia.commissionShareMinPct, 30);
   assert.equal(malaysia.commissionShareMaxPct, 70);
 
+  const greece = getDefaultDestinationPricing('greece');
+  assert.equal(greece.showServiceCharge, false);
+  assert.equal(greece.showCommission, true);
+  assert.equal(greece.bdServiceFeeBdt, 0);
+  assert.equal(greece.commissionShareMinPct, 30);
+  assert.equal(greece.commissionShareMaxPct, 70);
+
   const uk = getDefaultDestinationPricing('united-kingdom');
   assert.equal(uk.showServiceCharge, true);
   assert.equal(uk.showCommission, true);

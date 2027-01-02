@@ -332,7 +332,7 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
     const summaryRows: string[][] = [];
     if (!input.hideCommissions) {
       summaryRows.push([
-        'Commission-Based Countries (Malaysia, Cyprus, North Cyprus, eligible UK / Partner Unis)',
+        'Commission-Based Countries (Malaysia, Cyprus, North Cyprus, Greece, eligible UK / Partner Unis)',
         `${sched.commissionShareMinPct}% - ${sched.commissionShareMaxPct}% Commission Share (or mutually discussed)`,
         'Settled after verified student enrollment & first-semester/year tuition clearance.',
       ]);
@@ -361,7 +361,7 @@ export async function buildLiveScheduleAPdf(input: ScheduleAPdfInput): Promise<U
           ? []
           : [
               [
-                'Commissionable Destinations (Malaysia, Cyprus, North Cyprus, UK)',
+                'Commissionable Destinations (Malaysia, Cyprus, North Cyprus, Greece, UK)',
                 `${sched.commissionShareMinPct}% - ${sched.commissionShareMaxPct}% Commission Share`,
                 'Payable after verified enrollment & tuition settlement.',
               ],

@@ -144,10 +144,10 @@ export async function buildPartnerProcessPackPdf(data: PartnerProcessPackData = 
       desc: 'Direct university, EMGS/eVAL, CYQAA EU & YÖDAK scholarship tracks with transparent partner commission sharing inside your Portal.',
     },
     {
-      tag: 'EUROPE',
+      tag: 'COMMISSION',
       title: 'Greece Schengen Admissions & Type-D Visa Desk',
-      badge: 'Partner B2B Rate',
-      desc: 'Affordable English-taught Greek universities with Schengen Type-D visa guidance and confidential B2B wholesale rates after verification.',
+      badge: 'Commission Split',
+      desc: 'English-taught Greek universities & Schengen Type-D visa guidance with transparent partner commission sharing inside your Portal.',
     },
     {
       tag: 'VERIFIED',

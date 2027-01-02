@@ -705,7 +705,7 @@ export function PortalPricingClient({
                     No commissionable entries yet
                   </p>
                   <p className="mx-auto mt-1 max-w-md text-xs text-ink-soft">
-                    Browse Malaysia, Cyprus, North Cyprus, UK, or commission-eligible programs in{' '}
+                    Browse Malaysia, Cyprus, North Cyprus, Greece, or commission-eligible programs in{' '}
                     <Link href="/portal/courses" className="font-bold text-brand-700 underline">
                       Browse Courses
                     </Link>

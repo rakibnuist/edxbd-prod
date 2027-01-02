@@ -80,7 +80,7 @@ export const B2B_DESTINATION_CATALOG_META: DestinationSeedMeta[] = [
     localPerUsd: 0.92,
     tagline: 'Schengen EU universities with affordable English-taught programs.',
     visaType: 'Greece National Type-D Student Visa',
-    defaultCommercialModel: 'NET_SERVICE_FEE',
+    defaultCommercialModel: 'COMMISSIONABLE',
     defaultStatus: 'ACTIVE',
     displayOrder: 5,
   },
